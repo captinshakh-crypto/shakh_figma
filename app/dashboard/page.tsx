@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LogOut, ShieldCheck, Store, Wallet, Package, Truck, UserRound, Gift } from "lucide-react";
+import { LogOut, ShieldCheck, Store, Wallet, Package, Truck, UserRound, Gift, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
@@ -109,6 +109,13 @@ export default function DashboardPage() {
                   <span className="mt-1 block text-sm leading-6 text-slate-600">بەڕێوەبردنی دوکان و پۆستەکان، کاپتن، کڕیاران و داواکارییەکان لە یەک پانێڵدا.</span>
                 </span>
               </div>
+            </Link>
+          )}
+          {profile && ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(profile.role) && (
+            <Link href="/dashboard/store/zones" className="rounded-2xl border border-blue-100 bg-blue-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
+              <MapPin className="text-shakh-blue"/>
+              <b className="mt-4 block">زۆنەکانی گەیاندنی دوکان</b>
+              <p className="mt-1 text-sm leading-6 text-slate-600">ناوچە و کرێی گەیاندنی تایبەت بە دوکانەکەت دیاری بکە.</p>
             </Link>
           )}
           <Link href="/dashboard/profile" className="rounded-2xl border border-orange-100 bg-orange-50 p-6 shadow-soft">
