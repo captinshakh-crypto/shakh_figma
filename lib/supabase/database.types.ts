@@ -948,6 +948,7 @@ export type Database = {
           description: string | null
           id: string
           is_active: boolean
+          merchant_id: string | null
           name: string
           shakh_delivery_share_iqd: number
           zone_type: string
@@ -964,6 +965,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean
+          merchant_id?: string | null
           name: string
           shakh_delivery_share_iqd: number
           zone_type?: string
@@ -980,6 +982,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_active?: boolean
+          merchant_id?: string | null
           name?: string
           shakh_delivery_share_iqd?: number
           zone_type?: string
@@ -1194,6 +1197,51 @@ export type Database = {
           product_commission_iqd: number
           sales_iqd: number
         }[]
+      }
+      merchant_save_service_zone: {
+        Args: {
+          p_boundary_geojson: Json
+          p_delivery_fee_iqd: number
+          p_description?: string
+          p_is_active?: boolean
+          p_name?: string
+          p_zone_id?: string
+        }
+        Returns: string
+      }
+      merchant_save_service_zone_circle: {
+        Args: {
+          p_center_latitude: number
+          p_center_longitude: number
+          p_delivery_fee_iqd: number
+          p_description?: string
+          p_is_active?: boolean
+          p_name?: string
+          p_outer_radius_m: number
+          p_zone_id?: string
+        }
+        Returns: string
+      }
+      merchant_set_service_zone_active: {
+        Args: { p_is_active: boolean; p_zone_id: string }
+        Returns: undefined
+      }
+      merchant_delete_service_zone: {
+        Args: { p_zone_id: string }
+        Returns: undefined
+      }
+      create_multi_store_orders_with_location_v2: {
+        Args: {
+          p_delivery_address: string
+          p_delivery_latitude?: number
+          p_delivery_longitude?: number
+          p_delivery_notes?: string
+          p_delivery_phone: string
+          p_groups: Json
+          p_idempotency_key?: string
+          p_reward_campaign_id?: string
+        }
+        Returns: string[]
       }
       admin_save_service_zone: {
         Args: {
