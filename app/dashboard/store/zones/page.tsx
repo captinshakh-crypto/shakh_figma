@@ -36,7 +36,6 @@ const initialForm = {
 export default function MerchantZonesPage() {
   const [zones, setZones] = useState<Zone[]>([]);
   const [merchantName, setMerchantName] = useState("");
-  const [merchantId, setMerchantId] = useState("");
   const [form, setForm] = useState(initialForm);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
@@ -70,7 +69,6 @@ export default function MerchantZonesPage() {
       return;
     }
 
-    setMerchantId(merchant.id);
     setMerchantName(merchant.business_name);
     const { data, error } = await supabase.from("service_zones")
       .select("id,name,description,delivery_fee_iqd,merchant_id,shakh_delivery_share_iqd,captain_delivery_share_iqd,is_active,boundary_geojson,zone_type,circle_center_latitude,circle_center_longitude,circle_outer_radius_m,circle_ring_order")
