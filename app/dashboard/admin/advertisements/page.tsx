@@ -42,13 +42,29 @@ function fromLocalDateTime(value: string) {
   return value ? new Date(value).toISOString() : null;
 }
 
-function validTarget(value: string) {
+function normalizeTarget(value: string): string | null {
   const target = value.trim();
-  if (target.startsWith("/") && !target.startsWith("//")) return true;
+  if (!target) return null;
+
+  if (/^https?:\/\//i.test(target)) {
+    try {
+      const parsed = new URL(target);
+      if (!["https:", "http:"].includes(parsed.protocol) || !parsed.hostname) return null;
+      return parsed.toString();
+    } catch {
+      return null;
+    }
+  }
+
+  if (!target.startsWith("/") || target.startsWith("//") || target.includes("://")) return null;
   try {
-    return ["https:", "http:"].includes(new URL(target).protocol);
+    const parsed = new URL(target, "https://shakh.invalid");
+    const route = parsed.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+    const allowedRoutes = new Set(["/", "/shop", "/cart", "/support", "/login"]);
+    if (!allowedRoutes.has(route)) return null;
+    return route + parsed.search + parsed.hash;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -172,8 +188,9 @@ export default function AdminHeroAdvertisementsPage() {
         return;
       }
     }
-    if (!validTarget(form.cta_url)) {
-      setError("لینکی دوگمە دەبێت لینکی ناوخۆیی یان HTTP/HTTPS بێت.");
+    const normalizedTarget = normalizeTarget(form.cta_url);
+    if (!normalizedTarget) {
+      setError("لینکەکە نادروستە. لینکی دەرەکی بە https:// بنووسە، یان یەکێک لەم بەشانە: /shop، /cart، /support، /login.");
       return;
     }
     const startsAt = fromLocalDateTime(form.starts_at);
@@ -213,7 +230,7 @@ export default function AdminHeroAdvertisementsPage() {
         image_alt: form.image_alt.trim() || form.title.trim(),
         image_path: imagePath,
         cta_label: form.cta_label.trim() || "بینینی زیاتر",
-        cta_url: form.cta_url.trim(),
+        cta_url: normalizedTarget,
         sort_order: Math.max(0, Math.floor(Number(form.sort_order) || 0)),
         starts_at: startsAt,
         ends_at: endsAt,
@@ -341,7 +358,7 @@ export default function AdminHeroAdvertisementsPage() {
                 <input maxLength={40} value={form.cta_label} onChange={(e) => setForm({ ...form, cta_label: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
               </label>
               <label className="text-sm font-bold text-[#173954]">لینکی دوگمە *
-                <input required value={form.cta_url} onChange={(e) => setForm({ ...form, cta_url: e.target.value })} placeholder="/shop یان https://..." className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-900" dir="ltr"/>
+                <input required value={form.cta_url} onChange={(e) => setForm({ ...form, cta_url: e.target.value })} placeholder="https://www.govdeals.com/... یان /shop" className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-900" dir="ltr"/>
               </label>
               <label className="text-sm font-bold text-[#173954]">ڕیزبەندی پیشاندان
                 <input type="number" min="0" step="1" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
