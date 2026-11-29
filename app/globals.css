@@ -95,3 +95,201 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .shakh-share-control button { transition: none; }
 }
+
+
+/* SHAKH refreshed visual system — landing page and all role dashboards. */
+.shakh-home {
+  --shakh-orange: #f47721;
+  --shakh-blue: #0a2d50;
+  --shakh-sky: #1769aa;
+  background:
+    radial-gradient(circle at 6% 8%, rgba(255, 178, 29, .09), transparent 25rem),
+    linear-gradient(180deg, #f8fbff 0%, #f3f7fb 100%);
+}
+.shakh-home-hero { isolation: isolate; }
+.shakh-home-hero::before,
+.shakh-home-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(1px);
+}
+.shakh-home-hero::before {
+  width: 23rem;
+  height: 23rem;
+  inset-inline-start: -11rem;
+  top: 7%;
+  border: 2px solid rgba(244, 119, 33, .12);
+  box-shadow: 0 0 0 28px rgba(244, 119, 33, .035), 0 0 0 62px rgba(23, 105, 170, .025);
+  animation: shakh-orbit 24s linear infinite;
+}
+.shakh-home-hero::after {
+  width: 18rem;
+  height: 18rem;
+  inset-inline-end: -9rem;
+  bottom: -4rem;
+  background: radial-gradient(circle, rgba(23, 105, 170, .09), transparent 70%);
+}
+.shakh-home-hero-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 2rem;
+  box-shadow: 0 28px 80px rgba(14, 47, 80, .12), 0 2px 9px rgba(14, 47, 80, .035);
+  animation: shakh-fade-up .72s cubic-bezier(.2,.75,.25,1) both;
+}
+.shakh-home-hero-title { text-wrap: balance; letter-spacing: -.035em; }
+.shakh-home-art { isolation: isolate; }
+.shakh-home-art::before {
+  content: "";
+  position: absolute;
+  inset: 9% 11%;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 48% 52% 58% 42%;
+  transform: rotate(-14deg);
+  box-shadow: 0 0 0 20px rgba(255,255,255,.055), 0 0 0 42px rgba(255,255,255,.035);
+  animation: shakh-float 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.shakh-hero-primary,
+.shakh-hero-secondary,
+.shakh-category-card {
+  transform: translateZ(0);
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease, background-color .24s ease;
+}
+.shakh-hero-primary {
+  box-shadow: 0 12px 26px rgba(244, 119, 33, .27), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.shakh-hero-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 32px rgba(244, 119, 33, .32);
+}
+.shakh-hero-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(10,45,80,.09);
+}
+.shakh-category-card { position: relative; isolation: isolate; overflow: hidden; }
+.shakh-category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,245,233,.42));
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.shakh-category-card:hover::after { opacity: 1; }
+.shakh-category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px rgba(12,44,75,.13);
+}
+.shakh-home article { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.shakh-home article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244,119,33,.34);
+  box-shadow: 0 18px 38px rgba(12,44,75,.11);
+}
+
+/* Every dashboard route uses the shared min-h-screen / px-4 / py-8 canvas. */
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 2% 4%, rgba(244,119,33,.10), transparent 24rem),
+    radial-gradient(circle at 96% 12%, rgba(23,105,170,.09), transparent 25rem),
+    linear-gradient(180deg, #f8fbff 0%, #f1f6fb 100%);
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div { position: relative; z-index: 1; }
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > h1 {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 1.35rem;
+  padding: .78rem 1rem;
+  border: 1px solid rgba(196,215,232,.78);
+  border-inline-start: 4px solid #f47721;
+  border-radius: 1rem;
+  background: linear-gradient(110deg,#fff 0%,#fffaf4 100%);
+  box-shadow: 0 12px 28px rgba(10,45,80,.065);
+  color: #0a2d50;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] section,
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] article {
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] article {
+  border-color: rgba(214,226,237,.9);
+  box-shadow: 0 8px 22px rgba(10,45,80,.055);
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-2xl,
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-3xl {
+  border: 1px solid rgba(214,226,237,.82);
+  box-shadow: 0 12px 30px rgba(10,45,80,.055);
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] a[class*="rounded-"],
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button {
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] a[class*="rounded-"]:hover,
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(10,45,80,.10);
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button:active,
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] a[class*="rounded-"]:active {
+  transform: translateY(0) scale(.985);
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button:disabled {
+  cursor: not-allowed;
+  opacity: .56;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] :is(input,select,textarea) {
+  border-color: #d8e3ee;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] :is(input,select,textarea):focus {
+  border-color: #f5a15d;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13);
+  outline: none;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] :is(a,button,input,select,textarea,summary):focus-visible,
+.shakh-home :is(a,button):focus-visible {
+  outline: 3px solid rgba(23,105,170,.42);
+  outline-offset: 3px;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] [role="status"] { border-radius: 1rem; }
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] th { color: #0a2d50; font-weight: 900; }
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] .shadow-soft { box-shadow: 0 10px 26px rgba(10,45,80,.07); }
+@keyframes shakh-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shakh-float {
+  0%,100% { transform: translateY(0) rotate(-14deg); }
+  50% { transform: translateY(-12px) rotate(-10deg); }
+}
+@keyframes shakh-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > section,
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > article {
+    animation: shakh-fade-up .42s ease both;
+  }
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > section:nth-of-type(2) { animation-delay: 55ms; }
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > section:nth-of-type(3) { animation-delay: 100ms; }
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > section:nth-of-type(4) { animation-delay: 145ms; }
+}
+@media (max-width:640px) {
+  .shakh-home-hero-card { border-radius: 1.45rem; }
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > h1 { font-size: clamp(1.45rem,6vw,2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-home-hero::before,.shakh-home-art::before { animation: none; }
+  .shakh-home-hero-card { animation: none; }
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > section,
+  main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > article { animation: none; }
+}
