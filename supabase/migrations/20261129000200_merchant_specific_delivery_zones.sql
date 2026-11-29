@@ -742,7 +742,30 @@ begin
     select * into v_zone
     from public.service_zones z
     where z.id=v_zone_id and z.is_active=true
-      and (z.merchant_id is null or z.merchant_id=v_merchant_id);
+      and (
+        (v_merchant_id is null and z.merchant_id is null)
+        or
+        (
+          v_merchant_id is not null
+          and (
+            (
+              exists(
+                select 1 from public.service_zones own_zone
+                where own_zone.merchant_id=v_merchant_id and own_zone.is_active=true
+              )
+              and z.merchant_id=v_merchant_id
+            )
+            or
+            (
+              not exists(
+                select 1 from public.service_zones own_zone
+                where own_zone.merchant_id=v_merchant_id and own_zone.is_active=true
+              )
+              and z.merchant_id is null
+            )
+          )
+        )
+      );
     if not found then
       raise exception 'The selected delivery zone is not available for this store';
     end if;
