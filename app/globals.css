@@ -1013,3 +1013,23 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 @media (prefers-reduced-motion: reduce) {
   .shakh-home-ad-cta { transition: none; }
 }
+
+
+/* Required field labels for advertisement management and product posting. */
+.shakh-dashboard-shell form label:has(:required),
+.shakh-dashboard-shell form .shakh-required-label {
+  color: #b91c1c !important;
+}
+.shakh-dashboard-shell form label:has(:required) :is(input, textarea, select),
+.shakh-dashboard-shell form .shakh-required-label :is(input, textarea, select) {
+  color: #0f172a !important;
+}
+.shakh-dashboard-shell form .shakh-required-choice-label {
+  color: #b91c1c !important;
+}
+.shakh-dashboard-shell form .shakh-required-choice-label span {
+  color: #dc2626 !important;
+}
+.shakh-dashboard-shell form .shakh-required-label small {
+  color: #64748b !important;
+}

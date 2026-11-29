@@ -348,7 +348,7 @@ export default function AdminHeroAdvertisementsPage() {
           </div>
           <form onSubmit={saveAdvertisement} className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_320px]" dir="rtl">
             <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-              <label className="text-sm font-bold text-[#173954] sm:col-span-2">ناونیشانی ڕیکلام *
+              <label className="shakh-required-label text-sm font-bold text-[#173954] sm:col-span-2">ناونیشانی ڕیکلام *
                 <input required maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="بۆ نموونە: داشکاندنی تایبەتی ئەم هەفتەیە" className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
               </label>
               <label className="text-sm font-bold text-[#173954] sm:col-span-2">دەقی ژێر ناونیشان
@@ -357,7 +357,7 @@ export default function AdminHeroAdvertisementsPage() {
               <label className="text-sm font-bold text-[#173954]">دەقی دوگمە
                 <input maxLength={40} value={form.cta_label} onChange={(e) => setForm({ ...form, cta_label: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
               </label>
-              <label className="text-sm font-bold text-[#173954]">لینکی دوگمە *
+              <label className="shakh-required-label text-sm font-bold text-[#173954]">لینکی دوگمە *
                 <input required value={form.cta_url} onChange={(e) => setForm({ ...form, cta_url: e.target.value })} placeholder="https://www.govdeals.com/... یان /shop" className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-900" dir="ltr"/>
               </label>
               <label className="text-sm font-bold text-[#173954]">ڕیزبەندی پیشاندان
@@ -379,7 +379,7 @@ export default function AdminHeroAdvertisementsPage() {
             </div>
 
             <div className="min-w-0">
-              <label className="block text-sm font-bold text-[#173954]">وێنەی بانەر * <span className="font-normal text-slate-400">(JPG / PNG / WEBP · تا ٨MB)</span></label>
+              <label className="shakh-required-label block text-sm font-bold text-[#173954]">وێنەی بانەر * <span className="font-normal text-slate-400">(JPG / PNG / WEBP · تا ٨MB)</span></label>
               <div className="mt-2 overflow-hidden rounded-2xl border border-dashed border-blue-200 bg-[#f5f9fd]">
                 {filePreview || editing?.image_path ? (
                   <img src={filePreview || imageUrl(editing!.image_path)} alt="پێشبینینی ڕیکلام" className="aspect-[16/10] w-full object-cover"/>
