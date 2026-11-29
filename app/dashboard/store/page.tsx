@@ -801,29 +801,29 @@ export default function StorePage() {
         <header className="shakh-store-banner relative mt-1 overflow-hidden rounded-[1.8rem] bg-gradient-to-l from-[#082b58] via-[#0d477b] to-[#1769aa] p-5 text-white shadow-[0_22px_55px_rgba(8,43,88,.2)] sm:p-8">
           <div className="pointer-events-none absolute -left-10 -top-20 h-72 w-72 rounded-full border-[32px] border-white/10"/>
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full border-[26px] border-orange-300/15"/>
-          <div className="relative z-10 flex flex-wrap items-end justify-between gap-5" dir="rtl">
-            <div className="max-w-2xl text-right">
+          <div className="shakh-store-banner-content" dir="rtl">
+            <div className="shakh-store-banner-copy text-right">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-black text-orange-100">
                 <span className="h-2 w-2 rounded-full bg-[#ff9d43]"/> {isAdmin ? "SHAKH STORE · بەڕێوەبردنی گشتی" : roleNames[merchant?.merchant_type || role] || "داشبۆردی دوکان"}
               </div>
-              <h1 className="mt-4 text-2xl font-black leading-[1.4] sm:text-3xl lg:text-4xl">{isAdmin ? "بەڕێوەبردنی شاخ ستۆر و پۆستەکان" : merchant?.business_name || "بەشی فرۆشگاکەت"}</h1>
+              <h1 dir="auto" className="mt-4 text-2xl font-black leading-[1.4] sm:text-3xl lg:text-4xl">{isAdmin ? "بەڕێوەبردنی شاخ ستۆر و پۆستەکان" : merchant?.business_name || "بەشی فرۆشگاکەت"}</h1>
               <p className="mt-3 text-xs font-medium leading-7 text-blue-100 sm:text-sm">کاڵا، نرخ، کۆگا، داواکاری و گەیاندن لە داشبۆردێکی یەکگرتوودا بەڕێوەببە.</p>
               {!isAdmin && merchant && <p className="mt-2 text-xs font-semibold text-blue-100">شوێنی دوکان: {merchant.address?.trim() || "شوێن تۆمار نەکراوە"}</p>}
               {isAdmin && <p className="mt-2 text-xs leading-6 text-blue-100">هەموو پۆستەکانی شاخ ستۆر و دوکانە هاوبەشەکان لێرە بەڕێوەببە؛ دەستکاریی پۆستی دوکاندار لە لای خاوەنی دوکان دەمێنێتەوە.</p>}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="shakh-store-banner-actions">
               <Link href="/dashboard/orders" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-black text-white transition hover:bg-white/20"><ClipboardList size={16}/> داواکارییەکان</Link>
               {!isAdmin && <Link href="/dashboard/store/zones" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-600"><MapPin size={16}/> زۆنی گەیاندن</Link>}
               <Link href="/dashboard/wallet" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-black text-white transition hover:bg-white/20"><Wallet size={16}/> جزدان</Link>
             </div>
           </div>
-          <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4 text-xs font-bold text-blue-100" dir="rtl">
+          <div className="shakh-store-banner-meta mt-5 border-t border-white/15 pt-4 text-xs font-bold text-blue-100" dir="rtl">
             <span className="inline-flex items-center gap-2"><TrendingUp size={15} className="text-[#ffad68]"/> پوختەی کارکردن</span>
             <span className="text-white/30">•</span>
             <span>{isAdmin ? "کۆنترۆڵی پۆست و بازاڕ" : "باڵانسی جزدان: " + walletBalance.toLocaleString("en-US") + " د.ع"}</span>
             {(isAdmin || merchant?.approval_status === "approved") && <span className="mr-auto inline-flex items-center gap-2 rounded-full bg-green-400/15 px-3 py-1.5 text-[10px] font-black text-green-100"><span className="h-1.5 w-1.5 rounded-full bg-green-300"/> دوکان چالاکە</span>}
           </div>
-                  <div aria-hidden="true" className="pointer-events-none absolute left-7 top-1/2 hidden h-[160px] w-[220px] -translate-y-1/2 overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl xl:block">
+                  <div aria-hidden="true" className="shakh-store-banner-product pointer-events-none absolute left-7 top-1/2 hidden h-[160px] w-[220px] -translate-y-1/2 overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl 2xl:block">
             {(() => {
               const bannerProduct = products.find((item) => Boolean(item.image_path));
               return bannerProduct?.image_path
