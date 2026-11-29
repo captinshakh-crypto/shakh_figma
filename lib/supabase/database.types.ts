@@ -197,6 +197,75 @@ export type Database = {
           },
         ]
       }
+      hero_advertisements: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          cta_label: string
+          cta_url: string
+          ends_at: string | null
+          id: string
+          image_alt: string | null
+          image_path: string
+          is_active: boolean
+          sort_order: number
+          starts_at: string | null
+          subtitle: string | null
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          cta_label?: string
+          cta_url?: string
+          ends_at?: string | null
+          id?: string
+          image_alt?: string | null
+          image_path: string
+          is_active?: boolean
+          sort_order?: number
+          starts_at?: string | null
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          cta_label?: string
+          cta_url?: string
+          ends_at?: string | null
+          id?: string
+          image_alt?: string | null
+          image_path?: string
+          is_active?: boolean
+          sort_order?: number
+          starts_at?: string | null
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hero_advertisements_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "hero_advertisements_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       merchant_profiles: {
         Row: {
           address: string | null
@@ -707,29 +776,152 @@ export type Database = {
         ]
       }
       product_categories: {
-        Row: { category_key: string; created_at: string; id: string; is_active: boolean; name: string; sort_order: number; store_type: string; updated_at: string }
-        Insert: { category_key: string; created_at?: string; id?: string; is_active?: boolean; name: string; sort_order?: number; store_type: string; updated_at?: string }
-        Update: { category_key?: string; created_at?: string; id?: string; is_active?: boolean; name?: string; sort_order?: number; store_type?: string; updated_at?: string }
+        Row: {
+          category_key: string
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          sort_order: number
+          store_type: string
+          updated_at: string
+        }
+        Insert: {
+          category_key: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          store_type: string
+          updated_at?: string
+        }
+        Update: {
+          category_key?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          store_type?: string
+          updated_at?: string
+        }
         Relationships: []
       }
       product_subcategories: {
-        Row: { category_id: string; created_at: string; id: string; is_active: boolean; name: string; sort_order: number; subcategory_key: string; updated_at: string }
-        Insert: { category_id: string; created_at?: string; id?: string; is_active?: boolean; name: string; sort_order?: number; subcategory_key: string; updated_at?: string }
-        Update: { category_id?: string; created_at?: string; id?: string; is_active?: boolean; name?: string; sort_order?: number; subcategory_key?: string; updated_at?: string }
-        Relationships: [{ foreignKeyName: "product_subcategories_category_id_fkey"; columns: ["category_id"]; isOneToOne: false; referencedRelation: "product_categories"; referencedColumns: ["id"] }]
+        Row: {
+          category_id: string
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          sort_order: number
+          subcategory_key: string
+          updated_at: string
+        }
+        Insert: {
+          category_id: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          subcategory_key: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          subcategory_key?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_subcategories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       product_variants: {
-        Row: { color_hex: string | null; color_name: string | null; cost_price_iqd: number | null; created_at: string; id: string; image_path: string | null; is_active: boolean; price_iqd: number; product_id: string; scent: string | null; size_label: string | null; sku: string | null; sort_order: number; stock_quantity: number | null; unit: string | null; updated_at: string; variant_label: string }
-        Insert: { color_hex?: string | null; color_name?: string | null; cost_price_iqd?: number | null; created_at?: string; id?: string; image_path?: string | null; is_active?: boolean; price_iqd: number; product_id: string; scent?: string | null; size_label?: string | null; sku?: string | null; sort_order?: number; stock_quantity?: number | null; unit?: string | null; updated_at?: string; variant_label: string }
-        Update: { color_hex?: string | null; color_name?: string | null; cost_price_iqd?: number | null; created_at?: string; id?: string; image_path?: string | null; is_active?: boolean; price_iqd?: number; product_id?: string; scent?: string | null; size_label?: string | null; sku?: string | null; sort_order?: number; stock_quantity?: number | null; unit?: string | null; updated_at?: string; variant_label?: string }
-        Relationships: [{ foreignKeyName: "product_variants_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "products"; referencedColumns: ["id"] }]
+        Row: {
+          color_hex: string | null
+          color_name: string | null
+          cost_price_iqd: number | null
+          created_at: string
+          id: string
+          image_path: string | null
+          is_active: boolean
+          price_iqd: number
+          product_id: string
+          scent: string | null
+          size_label: string | null
+          sku: string | null
+          sort_order: number
+          stock_quantity: number | null
+          unit: string | null
+          updated_at: string
+          variant_label: string
+        }
+        Insert: {
+          color_hex?: string | null
+          color_name?: string | null
+          cost_price_iqd?: number | null
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          is_active?: boolean
+          price_iqd: number
+          product_id: string
+          scent?: string | null
+          size_label?: string | null
+          sku?: string | null
+          sort_order?: number
+          stock_quantity?: number | null
+          unit?: string | null
+          updated_at?: string
+          variant_label: string
+        }
+        Update: {
+          color_hex?: string | null
+          color_name?: string | null
+          cost_price_iqd?: number | null
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          is_active?: boolean
+          price_iqd?: number
+          product_id?: string
+          scent?: string | null
+          size_label?: string | null
+          sku?: string | null
+          sort_order?: number
+          stock_quantity?: number | null
+          unit?: string | null
+          updated_at?: string
+          variant_label?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
           approval_status: string
           category_id: string | null
           category_key: string
-          subcategory_id: string | null
           cost_price_iqd: number | null
           created_at: string
           description: string | null
@@ -742,19 +934,19 @@ export type Database = {
           price_iqd: number
           referral_commission_iqd: number
           rejection_reason: string | null
-          views_count: number
           reviewed_at: string | null
           reviewed_by: string | null
           stock_quantity: number | null
+          subcategory_id: string | null
           title: string
           unit: string
           updated_at: string
+          views_count: number
         }
         Insert: {
           approval_status?: string
           category_id?: string | null
           category_key: string
-          subcategory_id?: string | null
           cost_price_iqd?: number | null
           created_at?: string
           description?: string | null
@@ -767,19 +959,19 @@ export type Database = {
           price_iqd: number
           referral_commission_iqd?: number
           rejection_reason?: string | null
-          views_count?: number
           reviewed_at?: string | null
           reviewed_by?: string | null
           stock_quantity?: number | null
+          subcategory_id?: string | null
           title: string
           unit?: string
           updated_at?: string
+          views_count?: number
         }
         Update: {
           approval_status?: string
           category_id?: string | null
           category_key?: string
-          subcategory_id?: string | null
           cost_price_iqd?: number | null
           created_at?: string
           description?: string | null
@@ -792,13 +984,14 @@ export type Database = {
           price_iqd?: number
           referral_commission_iqd?: number
           rejection_reason?: string | null
-          views_count?: number
           reviewed_at?: string | null
           reviewed_by?: string | null
           stock_quantity?: number | null
+          subcategory_id?: string | null
           title?: string
           unit?: string
           updated_at?: string
+          views_count?: number
         }
         Relationships: [
           {
@@ -806,13 +999,6 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "product_categories"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "products_subcategory_id_fkey"
-            columns: ["subcategory_id"]
-            isOneToOne: false
-            referencedRelation: "product_subcategories"
             referencedColumns: ["id"]
           },
           {
@@ -827,6 +1013,13 @@ export type Database = {
             columns: ["reviewed_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_subcategory_id_fkey"
+            columns: ["subcategory_id"]
+            isOneToOne: false
+            referencedRelation: "product_subcategories"
             referencedColumns: ["id"]
           },
         ]
@@ -987,7 +1180,15 @@ export type Database = {
           shakh_delivery_share_iqd?: number
           zone_type?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "service_zones_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchant_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       wallet_ledger: {
         Row: {
@@ -1131,10 +1332,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      increment_product_views: {
-        Args: { p_product_ids: string[] }
-        Returns: { product_id: string; views_count: number }[]
-      }
       admin_assign_captain: {
         Args: { p_captain_user_id: string; p_order_id: string }
         Returns: undefined
@@ -1198,51 +1395,6 @@ export type Database = {
           sales_iqd: number
         }[]
       }
-      merchant_save_service_zone: {
-        Args: {
-          p_boundary_geojson: Json
-          p_delivery_fee_iqd: number
-          p_description?: string
-          p_is_active?: boolean
-          p_name?: string
-          p_zone_id?: string
-        }
-        Returns: string
-      }
-      merchant_save_service_zone_circle: {
-        Args: {
-          p_center_latitude: number
-          p_center_longitude: number
-          p_delivery_fee_iqd: number
-          p_description?: string
-          p_is_active?: boolean
-          p_name?: string
-          p_outer_radius_m: number
-          p_zone_id?: string
-        }
-        Returns: string
-      }
-      merchant_set_service_zone_active: {
-        Args: { p_is_active: boolean; p_zone_id: string }
-        Returns: undefined
-      }
-      merchant_delete_service_zone: {
-        Args: { p_zone_id: string }
-        Returns: undefined
-      }
-      create_multi_store_orders_with_location_v2: {
-        Args: {
-          p_delivery_address: string
-          p_delivery_latitude?: number
-          p_delivery_longitude?: number
-          p_delivery_notes?: string
-          p_delivery_phone: string
-          p_groups: Json
-          p_idempotency_key?: string
-          p_reward_campaign_id?: string
-        }
-        Returns: string[]
-      }
       admin_save_service_zone: {
         Args: {
           p_captain_share_iqd?: number
@@ -1254,6 +1406,10 @@ export type Database = {
           p_zone_id?: string
         }
         Returns: string
+      }
+      admin_save_service_zone_boundary: {
+        Args: { p_boundary_geojson: Json; p_zone_id: string }
+        Returns: undefined
       }
       admin_save_service_zone_circle: {
         Args: {
@@ -1269,10 +1425,6 @@ export type Database = {
           p_zone_id?: string
         }
         Returns: string
-      }
-      admin_save_service_zone_boundary: {
-        Args: { p_boundary_geojson: Json; p_zone_id: string }
-        Returns: undefined
       }
       admin_set_product_commission: {
         Args: { p_amount_iqd: number; p_product_id: string }
@@ -1333,6 +1485,19 @@ export type Database = {
         }
         Returns: string[]
       }
+      create_multi_store_orders_with_location_v2: {
+        Args: {
+          p_delivery_address: string
+          p_delivery_latitude?: number
+          p_delivery_longitude?: number
+          p_delivery_notes?: string
+          p_delivery_phone: string
+          p_groups: Json
+          p_idempotency_key?: string
+          p_reward_campaign_id?: string
+        }
+        Returns: string[]
+      }
       create_order: {
         Args: {
           p_items: Json
@@ -1383,7 +1548,46 @@ export type Database = {
         Args: never
         Returns: Database["public"]["Enums"]["app_role"]
       }
+      increment_product_views: {
+        Args: { p_product_ids: string[] }
+        Returns: {
+          product_id: string
+          views_count: number
+        }[]
+      }
       is_super_admin: { Args: never; Returns: boolean }
+      merchant_delete_service_zone: {
+        Args: { p_zone_id: string }
+        Returns: undefined
+      }
+      merchant_save_service_zone: {
+        Args: {
+          p_boundary_geojson?: Json
+          p_delivery_fee_iqd?: number
+          p_description?: string
+          p_is_active?: boolean
+          p_name?: string
+          p_zone_id?: string
+        }
+        Returns: string
+      }
+      merchant_save_service_zone_circle: {
+        Args: {
+          p_center_latitude?: number
+          p_center_longitude?: number
+          p_delivery_fee_iqd?: number
+          p_description?: string
+          p_is_active?: boolean
+          p_name?: string
+          p_outer_radius_m?: number
+          p_zone_id?: string
+        }
+        Returns: string
+      }
+      merchant_set_service_zone_active: {
+        Args: { p_is_active: boolean; p_zone_id: string }
+        Returns: undefined
+      }
       request_captain_application: {
         Args: {
           p_captain_type: Database["public"]["Enums"]["captain_type"]
@@ -1424,6 +1628,17 @@ export type Database = {
           p_request_id: string
         }
         Returns: undefined
+      }
+      service_zone_circle_contains_point: {
+        Args: {
+          p_center_latitude: number
+          p_center_longitude: number
+          p_delivery_latitude: number
+          p_delivery_longitude: number
+          p_inner_radius_m: number
+          p_outer_radius_m: number
+        }
+        Returns: boolean
       }
       service_zone_contains_point: {
         Args: {
