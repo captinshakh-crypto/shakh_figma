@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import PwaInstallCta from "@/components/pwa-install-cta";
+import HeroAdvertisementBanner from "@/components/hero-advertisement";
 import ShakhBrand from "@/components/shakh-brand";
 import { NotificationsHeaderBell } from "@/components/notifications-center";
 import { ShakhDeliveryArt } from "@/components/shakh-delivery-art";
@@ -166,6 +167,8 @@ export default function HomePage() {
         </div>
         <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
       </header>
+
+      <HeroAdvertisementBanner />
 
       <section aria-labelledby="home-hero-title" className="shakh-v3-hero relative isolate overflow-hidden bg-[#062b59]">
         <div className="absolute inset-y-0 left-0 hidden w-[68%] md:block">
