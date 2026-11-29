@@ -66,7 +66,8 @@ export default function ZonesPage() {
     if (profile?.role !== "super_admin") { window.location.href = "/dashboard"; return; }
 
     const { data, error } = await supabase.from("service_zones")
-      .select("id,name,description,delivery_fee_iqd,shakh_delivery_share_iqd,captain_delivery_share_iqd,is_active,boundary_geojson,zone_type,circle_center_latitude,circle_center_longitude,circle_outer_radius_m,circle_ring_order")
+      .select("id,name,description,delivery_fee_iqd,merchant_id,shakh_delivery_share_iqd,captain_delivery_share_iqd,is_active,boundary_geojson,zone_type,circle_center_latitude,circle_center_longitude,circle_outer_radius_m,circle_ring_order")
+      .is("merchant_id", null)
       .order("name");
     if (error) throw error;
     setZones((data || []) as unknown as Zone[]);
