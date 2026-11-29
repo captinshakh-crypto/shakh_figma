@@ -1152,6 +1152,10 @@ export type Database = {
         Args: { p_amount_iqd: number; p_note?: string }
         Returns: undefined
       }
+      admin_delete_service_zone: {
+        Args: { p_zone_id: string }
+        Returns: undefined
+      }
       admin_mark_payout_paid: {
         Args: { p_admin_note?: string; p_request_id: string }
         Returns: undefined

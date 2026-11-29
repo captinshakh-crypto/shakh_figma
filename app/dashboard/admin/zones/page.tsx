@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { Pencil, Plus, Save, X } from "lucide-react";
+import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import { ZoneBoundaryEditor, type ZoneBoundary } from "@/components/zone-boundary-editor";
 import { ZoneCircleEditor } from "@/components/zone-circle-editor";
 
@@ -191,7 +191,56 @@ export default function ZonesPage() {
     if (!error) await load();
   }
 
-  const circleZones = useMemo(
+async function deleteZone(zone: Zone) {
+    const confirmed = window.confirm(
+      `دڵنیایت لە سڕینەوەی زۆنی «${zone.name}»؟ ئەم کردارە ناگەڕێتەوە.`
+    );
+    if (!confirmed) return;
+
+    setSaving(true);
+    setMessage("");
+    try {
+      const { error } = await createClient().rpc("admin_delete_service_zone", {
+        p_zone_id: zone.id,
+      });
+      if (error) throw new Error(error.message);
+
+      if (editingId === zone.id) {
+        const remainingCircleZones = circleZones.filter((item) => item.id !== zone.id);
+        const remainingOuterRadius = remainingCircleZones.reduce(
+          (max, item) => Math.max(max, item.circle_outer_radius_m || 0),
+          0
+        );
+        setEditingId(null);
+        setForm(initialForm);
+        setBoundary(null);
+        setZoneType("circle");
+        setCircleCenter(null);
+        setOuterRadiusKm(String(Math.max(1, (remainingOuterRadius + 1000) / 1000)));
+        setBoundaryEditorVersion((version) => version + 1);
+      }
+
+      setMessage("زۆن بە سەرکەوتوویی سڕایەوە.");
+      await load().catch(() => {
+        setMessage("زۆن سڕایەوە، بەڵام نوێکردنەوەی لیستی زۆنەکان سەرکەوتوو نەبوو.");
+      });
+    } catch (error) {
+      const reason = error instanceof Error ? error.message.toLowerCase() : "";
+      if (reason.includes("existing orders") || reason.includes("order history")) {
+        setMessage("ئەم زۆنە لە ئۆردەری پێشوودا بەکارهاتووە؛ بۆ پاراستنی مێژووی ئۆردەر ناتوانرێت بسڕدرێتەوە. تکایە ناچالاکی بکە.");
+      } else if (reason.includes("merchant")) {
+        setMessage("ئەم زۆنە بە دوکانێکەوە بەستراوەتەوە. سەرەتا پەیوەندیی زۆن لە دوکانەکە لاببە، پاشان بیسڕەوە.");
+      } else if (reason.includes("outermost") || reason.includes("later circular")) {
+        setMessage("تەنها دەرەوەترین هەڵقەی زۆنی بازنەیی دەتوانرێت بسڕدرێتەوە. سەرەتا هەڵقە دەرەکییەکان بسڕەوە یان ئەم زۆنە ناچالاک بکە.");
+      } else {
+        setMessage(error instanceof Error ? error.message : "سڕینەوەی زۆن سەرکەوتوو نەبوو.");
+      }
+    } finally {
+      setSaving(false);
+    }
+  }
+
+    const circleZones = useMemo(
     () => zones.filter((zone) => zone.zone_type === "circle").sort((a, b) => (a.circle_ring_order || 0) - (b.circle_ring_order || 0)),
     [zones]
   );
@@ -343,9 +392,28 @@ export default function ZonesPage() {
                 <div><p className="text-xs text-slate-500">بەشی کاپتن</p><b className="text-lg text-shakh-blue">{zone.captain_delivery_share_iqd.toLocaleString("en-US")} د.ع</b></div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <button onClick={() => editZone(zone)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700">دەستکاری</button>
+                <button disabled={saving} onClick={() => editZone(zone)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-50">دەستکاری</button>
                 <button disabled={saving} onClick={() => void toggleZone(zone)} className="rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold disabled:opacity-50">{zone.is_active ? "ناچالاککردن" : "چالاککردن"}</button>
+                <button
+                  disabled={saving || (zone.zone_type === "circle" && zones.some((item) =>
+                    item.zone_type === "circle" &&
+                    item.circle_ring_order !== null &&
+                    zone.circle_ring_order !== null &&
+                    item.circle_ring_order > zone.circle_ring_order
+                  ))}
+                  title={zone.zone_type === "circle" && zones.some((item) =>
+                    item.zone_type === "circle" &&
+                    item.circle_ring_order !== null &&
+                    zone.circle_ring_order !== null &&
+                    item.circle_ring_order > zone.circle_ring_order
+                  ) ? "تەنها دەرەوەترین هەڵقە دەتوانرێت بسڕدرێتەوە" : "سڕینەوەی زۆن"}
+                  onClick={() => void deleteZone(zone)}
+                  className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <Trash2 size={15}/> سڕینەوە
+                </button>
               </div>
+              <p className="mt-2 text-[11px] leading-5 text-slate-400">ئەگەر زۆنێک لە ئۆردەری پێشوودا بەکارهاتووە، بۆ پاراستنی مێژووی ئۆردەر تەنها ناچالاکی بکە و مەیسڕەوە.</p>
             </article>
           ))}
         </section>
