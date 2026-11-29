@@ -293,3 +293,18 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] .shadow-soft { box-sha
   main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > section,
   main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > article { animation: none; }
 }
+
+
+/* Extend the same dashboard treatment to card-like div wrappers. */
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-xl"][class*="p-"],
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-2xl"][class*="p-"],
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3xl"][class*="p-"] {
+  border-color: rgba(214,226,237,.9);
+  box-shadow: 0 8px 22px rgba(10,45,80,.055);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-xl"][class*="p-"]:hover,
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-2xl"][class*="p-"]:hover,
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3xl"][class*="p-"]:hover {
+  border-color: rgba(244,119,33,.28);
+}
