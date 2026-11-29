@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Megaphone } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/supabase/database.types";
@@ -56,6 +57,24 @@ export default function HeroAdvertisementBanner() {
   if (!ad) return null;
   const imageUrl = createClient().storage.from("hero-ad-images").getPublicUrl(ad.image_path).data.publicUrl;
   const external = /^https?:\/\//i.test(ad.cta_url);
+  let ctaHref: string | null = null;
+  if (external) {
+    try {
+      const parsed = new URL(ad.cta_url);
+      if (["https:", "http:"].includes(parsed.protocol) && parsed.hostname) ctaHref = parsed.toString();
+    } catch {
+      ctaHref = null;
+    }
+  } else if (ad.cta_url.startsWith("/") && !ad.cta_url.startsWith("//") && !ad.cta_url.includes("://")) {
+    try {
+      const parsed = new URL(ad.cta_url, "https://shakh.invalid");
+      const allowedRoutes = new Set(["/", "/shop", "/cart", "/support", "/login"]);
+      const route = parsed.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+      if (allowedRoutes.has(route)) ctaHref = route + parsed.search + parsed.hash;
+    } catch {
+      ctaHref = null;
+    }
+  }
 
   const move = (direction: -1 | 1) => {
     setActiveIndex((current) => (current + direction + ads.length) % ads.length);
@@ -71,14 +90,20 @@ export default function HeroAdvertisementBanner() {
             <span className="shakh-home-ad-label"><Megaphone size={13} /> ڕیکلام</span>
             <h2>{ad.title}</h2>
             {ad.subtitle && <p>{ad.subtitle}</p>}
-            <a
-              href={ad.cta_url}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              className="shakh-home-ad-cta"
-            >
-              {ad.cta_label || "بینینی زیاتر"} <ArrowLeft size={16} />
-            </a>
+            {ctaHref && (external ? (
+              <a
+                href={ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shakh-home-ad-cta"
+              >
+                {ad.cta_label || "بینینی زیاتر"} <ArrowLeft size={16} />
+              </a>
+            ) : (
+              <Link href={ctaHref} className="shakh-home-ad-cta">
+                {ad.cta_label || "بینینی زیاتر"} <ArrowLeft size={16} />
+              </Link>
+            ))}
           </div>
         </div>
         {ads.length > 1 && (
