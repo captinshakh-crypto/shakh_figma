@@ -135,7 +135,7 @@ export default function HomePage() {
   const accountLabel = authLoading ? "..." : profile ? profile.full_name : "چوونەژوورەوە";
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f5f8fc] text-shakh-ink">
+    <main className="shakh-home min-h-screen overflow-hidden bg-[#f5f8fc] text-shakh-ink">
       <div className="relative overflow-hidden bg-[#0a2d50] px-4 py-2 text-center text-xs font-bold text-white/90 sm:text-sm">
         شاخ ستۆر · هەموو پێویستییەکانت لە یەک بازاڕدا
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-transparent"/>
@@ -160,17 +160,17 @@ export default function HomePage() {
         <div aria-hidden="true" className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#0b4778]"/>
       </header>
 
-      <section aria-labelledby="home-hero-title" className="relative overflow-hidden bg-[linear-gradient(135deg,#f8fbff_0%,#fff_48%,#fff5e9_100%)] py-7 sm:py-10 lg:py-14">
+      <section aria-labelledby="home-hero-title" className="shakh-home-hero relative overflow-hidden bg-[linear-gradient(135deg,#f8fbff_0%,#fff_48%,#fff5e9_100%)] py-7 sm:py-10 lg:py-14">
         <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-8 h-80 w-80 rounded-full border-[36px] border-orange-100/55"/>
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full border-[46px] border-blue-50/90"/>
         <div className="relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-2 overflow-hidden rounded-[2rem] border border-white bg-white/90 shadow-[0_28px_80px_rgba(14,47,80,.12)] md:grid-cols-[1.02fr_.98fr] md:gap-0">
+          <div className="shakh-home-hero-card grid items-center gap-2 overflow-hidden rounded-[2rem] border border-white bg-white/90 shadow-[0_28px_80px_rgba(14,47,80,.12)] md:grid-cols-[1.02fr_.98fr] md:gap-0">
             <div dir="rtl" className="relative z-10 order-2 px-5 py-7 text-right sm:px-9 sm:py-10 lg:px-12 lg:py-12 md:order-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-orange-50 px-3.5 py-2 text-[11px] font-black tracking-[.12em] text-[#e96916] sm:text-xs">SHAKH STORE</span>
                 <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-xs font-bold text-[#1769aa]">بازاڕی ئۆنلاین و گەیاندن</span>
               </div>
-              <h1 id="home-hero-title" className="mt-5 text-[2rem] font-black leading-[1.48] tracking-tight text-[#0a2d50] sm:mt-6 sm:text-4xl sm:leading-[1.38] lg:text-[3.35rem]">
+              <h1 id="home-hero-title" className="shakh-home-hero-title mt-5 text-[2rem] font-black leading-[1.48] tracking-tight text-[#0a2d50] sm:mt-6 sm:text-4xl sm:leading-[1.38] lg:text-[3.35rem]">
                 هەموو پێویستییەکانت
                 <span className="block text-[#f47721]">لە شاخ ستۆر</span>
               </h1>
@@ -178,10 +178,10 @@ export default function HomePage() {
                 چێشتخانە، سوپەرمارکێت، گۆشت و سپیاتی و بەقالی لە یەک بازاڕدا ببینە؛ کاڵای دڵخوازت هەڵبژێرە و داواکارییەکەت بە ئاسانی ڕێکبخە.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600 sm:px-6 sm:text-base">
+                <Link href="/shop" className="shakh-hero-primary inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-600 sm:px-6 sm:text-base">
                   بینینی بازاڕ <ArrowLeft size={18}/>
                 </Link>
-                <Link href={accountHref} className="inline-flex items-center gap-2 rounded-xl border border-[#dbe5ef] bg-white px-4 py-3.5 text-sm font-black text-[#0a2d50] transition hover:border-orange-200 hover:bg-orange-50">
+                <Link href={accountHref} className="shakh-hero-secondary inline-flex items-center gap-2 rounded-xl border border-[#dbe5ef] bg-white px-4 py-3.5 text-sm font-black text-[#0a2d50] transition hover:border-orange-200 hover:bg-orange-50">
                   {profile ? "چوون بۆ داشبۆرد" : "چوونەژوورەوە"} <ChevronLeft size={17}/>
                 </Link>
               </div>
@@ -191,7 +191,7 @@ export default function HomePage() {
                 <span className="inline-flex items-center gap-2"><CircleCheck size={16} className="text-[#f47721]"/> چوار جۆری بازاڕ</span>
               </div>
             </div>
-            <div className="relative order-1 flex min-h-[290px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_35%_35%,#ffb21d_0%,#ff8a12_48%,#ed4b0d_100%)] px-5 py-7 sm:min-h-[390px] md:order-2 md:min-h-[510px] lg:min-h-[560px]">
+            <div className="shakh-home-art relative order-1 flex min-h-[290px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_35%_35%,#ffb21d_0%,#ff8a12_48%,#ed4b0d_100%)] px-5 py-7 sm:min-h-[390px] md:order-2 md:min-h-[510px] lg:min-h-[560px]">
               <div aria-hidden="true" className="absolute inset-0 opacity-25">
                 <div className="absolute -right-12 -top-20 h-72 w-72 rounded-full border-[30px] border-white"/>
                 <div className="absolute -bottom-32 -left-10 h-80 w-80 rounded-full border-[35px] border-white"/>
@@ -231,7 +231,7 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {categories.map(({ key, label, detail, icon: Icon, tone, color, href }) => (
-            <Link href={href} key={key} className="group flex min-h-[190px] flex-col items-center justify-center rounded-[1.65rem] border border-slate-200/80 bg-white px-3 py-5 text-center shadow-[0_9px_25px_rgba(12,44,75,.07)] transition duration-300 hover:-translate-y-1.5 hover:border-orange-200 hover:shadow-[0_18px_38px_rgba(12,44,75,.12)] sm:min-h-[218px] sm:rounded-[1.9rem] sm:px-4">
+            <Link href={href} key={key} className="shakh-category-card group flex min-h-[190px] flex-col items-center justify-center rounded-[1.65rem] border border-slate-200/80 bg-white px-3 py-5 text-center shadow-[0_9px_25px_rgba(12,44,75,.07)] transition duration-300 hover:-translate-y-1.5 hover:border-orange-200 hover:shadow-[0_18px_38px_rgba(12,44,75,.12)] sm:min-h-[218px] sm:rounded-[1.9rem] sm:px-4">
               <span className={`grid h-[76px] w-[76px] place-items-center rounded-[1.55rem] bg-gradient-to-br ${tone} ${color} shadow-inner transition duration-300 group-hover:scale-105 sm:h-[88px] sm:w-[88px]`}>
                 <Icon size={36} strokeWidth={1.9}/>
               </span>
