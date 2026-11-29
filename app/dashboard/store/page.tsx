@@ -823,7 +823,16 @@ export default function StorePage() {
             <span>{isAdmin ? "کۆنترۆڵی پۆست و بازاڕ" : "باڵانسی جزدان: " + walletBalance.toLocaleString("en-US") + " د.ع"}</span>
             {(isAdmin || merchant?.approval_status === "approved") && <span className="mr-auto inline-flex items-center gap-2 rounded-full bg-green-400/15 px-3 py-1.5 text-[10px] font-black text-green-100"><span className="h-1.5 w-1.5 rounded-full bg-green-300"/> دوکان چالاکە</span>}
           </div>
-        </header>
+                  <div aria-hidden="true" className="pointer-events-none absolute left-7 top-1/2 hidden h-[160px] w-[220px] -translate-y-1/2 overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl xl:block">
+            {(() => {
+              const bannerProduct = products.find((item) => Boolean(item.image_path));
+              return bannerProduct?.image_path
+                ? <img src={createClient().storage.from("product-images").getPublicUrl(bannerProduct.image_path).data.publicUrl} alt="" className="h-full w-full object-cover opacity-80"/>
+                : <div className="grid h-full w-full place-items-center text-white/70"><Store size={70} strokeWidth={1.2}/></div>;
+            })()}
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06234a] to-transparent px-3 pb-3 pt-8 text-right text-xs font-black text-white">شاخ ستۆر · دوکانی تایبەت</span>
+          </div>
+</header>
 
         {message && <p role="status" className="mt-5 rounded-xl bg-blue-50 p-4 text-sm text-blue-800">{message}</p>}
         {!isAdmin && merchant?.approval_status === "approved" && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><b>ڕێسای کۆمسیۆنی پۆست:</b> هەر پۆستێکی نوێ تا سوپەر ئەدمین کۆمسیۆنی هەر دانەیەکی دیاری نەکات، ناچالاک و نادیار دەمێنێتەوە. دوای دیاریکردنی کۆمسیۆن، پۆستەکە چالاک دەبێت. کۆمسیۆن لە کاتی فرۆشتن و تەواوبوونی گەیاندن لە جزدان کەم دەکرێتەوە.</div>}
@@ -931,7 +940,7 @@ export default function StorePage() {
             <section className="mt-5 grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
               <div className="shakh-store-panel overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" dir="rtl">
                 <div className="flex items-start justify-between gap-3">
-                  <div><p className="text-[10px] font-black text-[#f47721]">گەیاندن و ناوچە</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">زۆنی گەیاندن</h2><p className="mt-1 text-[11px] leading-6 text-slate-500">شوێن و کرێی گەیاندنی دوکانەکەت لە بەشی تایبەت ڕێکبخە.</p></div>
+                  <div><p className="text-[10px] font-black text-[#f47721]">گەیاندن و ناوچە</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">زۆنی گەیاندن</h2><p className="mt-1 text-[11px] leading-6 text-slate-500">{isAdmin ? "زۆنە گشتییەکان و سنووری خزمەتی گەیاندن بەڕێوەببە." : "شوێن و کرێی گەیاندنی دوکانەکەت لە بەشی تایبەت ڕێکبخە."}</p></div>
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-[#1769aa]"><MapPin size={20}/></span>
                 </div>
                 <div className="relative mt-4 h-36 overflow-hidden rounded-xl bg-[#edf5f3]">
