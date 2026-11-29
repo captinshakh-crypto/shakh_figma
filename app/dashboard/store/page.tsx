@@ -868,11 +868,12 @@ export default function StorePage() {
               </article>
               <article className="shakh-store-stat rounded-2xl border border-purple-100 bg-white p-4 shadow-sm sm:p-5">
                 <div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-purple-50 text-purple-700"><ClipboardList size={19}/></span><span className="text-[10px] font-black text-slate-400">04</span></div>
-                <p className="mt-3 text-xs font-bold text-slate-500">کۆی داواکارییەکان</p><b className="mt-1 block text-2xl font-black text-purple-700 tabular-nums">{totalOrders.toLocaleString("en-US")}</b>
-                <span className="mt-1 block text-[10px] font-semibold text-slate-400">داواکارییەکانی دوکان</span>
+                <p className="mt-3 text-xs font-bold text-slate-500">{isAdmin ? "ڕاپۆرتی ئۆردەر" : "کۆی داواکارییەکان"}</p>{isAdmin ? <Link href="/dashboard/admin/orders" className="mt-2 inline-flex rounded-lg bg-purple-50 px-3 py-2 text-[10px] font-black text-purple-700">بینینی ئۆردەرەکان</Link> : <b className="mt-1 block text-2xl font-black text-purple-700 tabular-nums">{totalOrders.toLocaleString("en-US")}</b>}
+                <span className="mt-1 block text-[10px] font-semibold text-slate-400">{isAdmin ? "ئۆردەرەکانی هەموو دوکانەکان" : "داواکارییەکانی دوکان"}</span>
               </article>
             </section>
 
+            {!isAdmin ? (
             <section className="mt-5 grid gap-4 xl:grid-cols-[1.15fr_.85fr]">
               <div className="shakh-store-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3" dir="rtl">
@@ -919,7 +920,42 @@ export default function StorePage() {
               </div>
             </section>
 
-            <section id="product-form" className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
+                        <section className="mt-5 grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
+              <div className="shakh-store-panel overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" dir="rtl">
+                <div className="flex items-start justify-between gap-3">
+                  <div><p className="text-[10px] font-black text-[#f47721]">گەیاندن و ناوچە</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">زۆنی گەیاندن</h2><p className="mt-1 text-[11px] leading-6 text-slate-500">شوێن و کرێی گەیاندنی دوکانەکەت لە بەشی تایبەت ڕێکبخە.</p></div>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-[#1769aa]"><MapPin size={20}/></span>
+                </div>
+                <div className="relative mt-4 h-36 overflow-hidden rounded-xl bg-[#edf5f3]">
+                  <div className="absolute inset-0 opacity-70" style={{backgroundImage:"linear-gradient(rgba(23,105,170,.08) 1px, transparent 1px),linear-gradient(90deg,rgba(23,105,170,.08) 1px, transparent 1px)",backgroundSize:"22px 22px"}}/>
+                  <svg viewBox="0 0 420 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                    <path d="M-15 108 C65 80 84 30 156 43 S260 124 430 46" fill="none" stroke="#fff" strokeWidth="18" strokeLinecap="round"/>
+                    <path d="M-15 108 C65 80 84 30 156 43 S260 124 430 46" fill="none" stroke="#c7d8e6" strokeWidth="2.5" strokeLinecap="round"/>
+                    <path d="M92 -5 C107 45 201 50 214 155 M305 -10 C282 42 323 74 371 155" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round"/>
+                    <path d="M92 -5 C107 45 201 50 214 155 M305 -10 C282 42 323 74 371 155" fill="none" stroke="#c7d8e6" strokeWidth="2" strokeLinecap="round"/>
+                    <path d="M52 118 C110 75 154 33 210 60 S305 119 356 38" fill="none" stroke="#f47721" strokeWidth="4" strokeDasharray="6 7" strokeLinecap="round"/>
+                    <circle cx="52" cy="118" r="8" fill="#1769aa" stroke="#fff" strokeWidth="4"/>
+                    <circle cx="356" cy="38" r="9" fill="#f47721" stroke="#fff" strokeWidth="4"/>
+                  </svg>
+                  <span className="absolute bottom-2 right-2 rounded-lg bg-white/90 px-2.5 py-1 text-[9px] font-black text-[#1769aa] shadow-sm">دوکان</span>
+                  <span className="absolute left-2 top-2 rounded-lg bg-white/90 px-2.5 py-1 text-[9px] font-black text-[#f47721] shadow-sm">زۆنی گەیاندن</span>
+                </div>
+                <Link href={isAdmin ? "/dashboard/admin/zones" : "/dashboard/store/zones"} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-xs font-black text-[#1769aa] transition hover:bg-blue-100">بەڕێوەبردنی زۆنەکان <ChevronLeft size={15}/></Link>
+                <p className="mt-2 text-[9px] text-slate-400">نەخشەکە پێشبینینی ڕووکارییە؛ بۆ گۆڕینی زۆنە ڕاستەقینەکان بچۆ بۆ بەشی زۆنەکان.</p>
+              </div>
+              <div className="shakh-store-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" dir="rtl">
+                <p className="text-[10px] font-black text-[#f47721]">دەستگەیشتنی خێرا</p>
+                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">بەشە گرنگەکان</h2>
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <Link href="#product-form" className="flex flex-col items-start rounded-xl border border-orange-100 bg-orange-50 p-3 text-right transition hover:-translate-y-1 hover:bg-orange-100"><Store size={19} className="text-[#f47721]"/><b className="mt-3 text-xs font-black text-[#0a2d50]">زیادکردنی کاڵا</b><span className="mt-1 text-[9px] text-slate-500">پۆستی نوێ</span></Link>
+                  <Link href="/dashboard/orders" className="flex flex-col items-start rounded-xl border border-blue-100 bg-blue-50 p-3 text-right transition hover:-translate-y-1 hover:bg-blue-100"><ClipboardList size={19} className="text-[#1769aa]"/><b className="mt-3 text-xs font-black text-[#0a2d50]">ئۆردەرەکان</b><span className="mt-1 text-[9px] text-slate-500">پێداچوونەوە</span></Link>
+                  <Link href="/dashboard/wallet" className="flex flex-col items-start rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-right transition hover:-translate-y-1 hover:bg-emerald-100"><Wallet size={19} className="text-emerald-700"/><b className="mt-3 text-xs font-black text-[#0a2d50]">جزدان</b><span className="mt-1 text-[9px] text-slate-500">باڵانس و مامەڵە</span></Link>
+                  <Link href="/dashboard/rewards" className="flex flex-col items-start rounded-xl border border-purple-100 bg-purple-50 p-3 text-right transition hover:-translate-y-1 hover:bg-purple-100"><Gift size={19} className="text-purple-700"/><b className="mt-3 text-xs font-black text-[#0a2d50]">شێر و خەڵات</b><span className="mt-1 text-[9px] text-slate-500">لینک و خەڵات</span></Link>
+                </div>
+              </div>
+            </section>
+
+<section id="product-form" className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
               <div className="flex items-center gap-2">
                 {editing ? <Pencil className="text-shakh-orange"/> : <PackagePlus className="text-shakh-orange"/>}
                 <h2 className="text-xl font-black">{editing ? "دەستکاریکردنی کاڵا" : isAdmin ? "زیادکردن بۆ شاخ ستۆر" : "زیادکردنی کاڵای نوێ"}</h2>
