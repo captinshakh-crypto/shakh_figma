@@ -919,8 +919,16 @@ export default function StorePage() {
                 ) : <div className="mt-4 grid min-h-[165px] place-items-center rounded-xl bg-slate-50 text-center text-xs text-slate-400">هیچ داواکارییەکی تازە نییە</div>}
               </div>
             </section>
+          ) : (
+            <section className="shakh-store-panel mt-5 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3" dir="rtl">
+                <div><p className="text-[10px] font-black text-[#f47721]">ڕاپۆرتی گشتی</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">داواکاری و داهاتی هەموو دوکانەکان</h2><p className="mt-1 text-xs leading-6 text-slate-500">ڕاپۆرتی گشتی، ئۆردەرەکان و کۆمسیۆنەکان لە پانێڵی سوپەر ئەدمین بەردەستن.</p></div>
+                <Link href="/dashboard/admin/orders" className="inline-flex items-center gap-2 rounded-xl bg-[#1769aa] px-4 py-3 text-xs font-black text-white transition hover:bg-[#0b568f]"><ClipboardList size={15}/> چوون بۆ ئۆردەرەکان</Link>
+              </div>
+            </section>
+          )}
 
-                        <section className="mt-5 grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
+            <section className="mt-5 grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
               <div className="shakh-store-panel overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" dir="rtl">
                 <div className="flex items-start justify-between gap-3">
                   <div><p className="text-[10px] font-black text-[#f47721]">گەیاندن و ناوچە</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">زۆنی گەیاندن</h2><p className="mt-1 text-[11px] leading-6 text-slate-500">شوێن و کرێی گەیاندنی دوکانەکەت لە بەشی تایبەت ڕێکبخە.</p></div>
