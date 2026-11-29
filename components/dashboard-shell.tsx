@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   LogOut,
   MapPin,
+  Megaphone,
   Menu,
   PackageCheck,
   ShieldCheck,
@@ -102,6 +103,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       return [
         { href: "/dashboard/store", label: "شاخ ستۆر و بەرهەمەکان", Icon: Store },
         { href: "/dashboard/admin/products", label: "پۆست و کاڵاکان", Icon: Boxes },
+        { href: "/dashboard/admin/advertisements", label: "ڕیکلامی Hero", Icon: Megaphone },
         { href: "/dashboard/admin/categories", label: "کاتەگۆرییەکان", Icon: Tags },
         { href: "/dashboard/admin/orders", label: "ئۆردەرەکانی شاخ ستۆر", Icon: PackageCheck },
         { href: "/dashboard/orders", label: "هەموو داواکارییەکان", Icon: ClipboardList },
