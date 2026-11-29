@@ -632,7 +632,8 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 
 /* Unify cards, action controls, fields and table surfaces across every dashboard route. */
 .shakh-dashboard-shell main[class*="min-h-screen"] h1 {
-  color: #0a2d50;
+  /* Preserve each heading's intended foreground. Dark text on the navy store banner
+     made merchant names nearly invisible. */
   letter-spacing: -.035em;
   line-height: 1.35;
 }
@@ -774,5 +775,100 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   .shakh-dashboard-shell main[class*="min-h-screen"] a[class*="rounded-2xl"][class*="p-"],
   .shakh-dashboard-shell main[class*="min-h-screen"] button[class*="rounded-"] {
     transition: none !important;
+  }
+}
+
+
+/* Store hero contrast and responsive collision prevention. */
+.shakh-dashboard-shell .shakh-store-banner {
+  color: #f8fbff;
+  isolation: isolate;
+}
+.shakh-dashboard-shell .shakh-store-banner h1 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0,20,48,.18);
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.shakh-dashboard-shell .shakh-store-banner p {
+  color: #e6f2ff;
+}
+.shakh-dashboard-shell .shakh-store-banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.shakh-dashboard-shell .shakh-store-banner-copy {
+  min-width: 0;
+  max-width: 42rem;
+}
+.shakh-dashboard-shell .shakh-store-banner-actions {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .55rem;
+}
+.shakh-dashboard-shell .shakh-store-banner-actions a {
+  min-height: 42px;
+  white-space: nowrap;
+}
+.shakh-dashboard-shell .shakh-store-banner-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem .8rem;
+  min-width: 0;
+}
+.shakh-dashboard-shell .shakh-store-banner-product {
+  z-index: 1;
+  max-width: min(220px, 24vw);
+}
+@media (min-width: 1536px) {
+  /* Reserve the exact left-hand space occupied by the decorative product tile. */
+  .shakh-dashboard-shell .shakh-store-banner-content {
+    padding-left: 15rem;
+  }
+}
+@media (max-width: 1100px) {
+  .shakh-dashboard-shell .shakh-store-banner-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .shakh-dashboard-shell .shakh-store-banner-copy {
+    max-width: none;
+  }
+  .shakh-dashboard-shell .shakh-store-banner-actions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-shell .shakh-store-banner {
+    padding: 1.1rem;
+    border-radius: 1.25rem;
+  }
+  .shakh-dashboard-shell .shakh-store-banner h1 {
+    margin-top: .8rem;
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+    line-height: 1.35;
+  }
+  .shakh-dashboard-shell .shakh-store-banner-actions a {
+    flex: 1 1 8.5rem;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+  .shakh-dashboard-shell .shakh-store-banner-meta {
+    align-items: flex-start;
+    font-size: .68rem;
+    line-height: 1.7;
   }
 }
