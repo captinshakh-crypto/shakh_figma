@@ -978,7 +978,7 @@ export default function StorePage() {
                 <h2 className="text-xl font-black">{editing ? "دەستکاریکردنی کاڵا" : isAdmin ? "زیادکردن بۆ شاخ ستۆر" : "زیادکردنی کاڵای نوێ"}</h2>
               </div>
               <form onSubmit={saveProduct} className="mt-5 space-y-4">
-                <label className="block text-sm font-bold">ناوی کاڵا
+                <label className="shakh-required-label block text-sm font-bold">ناوی کاڵا <span aria-hidden="true" className="text-red-600">*</span>
                   <input required maxLength={180} value={form.title} onChange={(event) => setForm((old) => ({ ...old, title: event.target.value }))} placeholder="بۆ نموونە: برنجی باسماتی، قۆزی، بسکویت..." className="mt-2 w-full rounded-xl border border-slate-200 p-3.5"/>
                 </label>
 
@@ -986,7 +986,7 @@ export default function StorePage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-[11px] font-black uppercase tracking-wide text-shakh-orange">هەنگاوی ١</p>
-                      <h3 className="mt-1 text-base font-black text-slate-900">بەشی کاڵا هەڵبژێرە</h3>
+                      <h3 className="shakh-required-choice-label mt-1 text-base font-black">بەشی کاڵا هەڵبژێرە <span aria-hidden="true">*</span></h3>
                       <p className="mt-1 text-xs text-slate-500">بەشەکان بە شێوەی ئاسۆیی بخزێنە بۆ بینینی هەموویان.</p>
                     </div>
                     <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-500">{formCategories.length} بەش</span>
@@ -1033,7 +1033,7 @@ export default function StorePage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <p className="text-[11px] font-black text-shakh-orange">هەنگاوی ٢</p>
-                          <h4 className="mt-1 text-sm font-black text-slate-900">ژێربەش هەڵبژێرە</h4>
+                          <h4 className="shakh-required-choice-label mt-1 text-sm font-black">ژێربەش هەڵبژێرە <span aria-hidden="true">*</span></h4>
                         </div>
                         <span className="text-xs font-bold text-slate-500">{formSubcategories.length} هەڵبژاردە</span>
                       </div>
@@ -1064,10 +1064,10 @@ export default function StorePage() {
                   <textarea maxLength={1000} rows={3} value={form.description} onChange={(event) => setForm((old) => ({ ...old, description: event.target.value }))} placeholder="پێناسە و زانیاریی کاڵا..." className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                 </label>
                 <div className={`grid gap-4 ${isAdmin ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
-                  {isAdmin && <label className="block text-sm font-bold">نرخی کڕین (د.ع)
+                  {isAdmin && <label className="shakh-required-label block text-sm font-bold">نرخی کڕین (د.ع) <span aria-hidden="true" className="text-red-600">*</span>
                     <input required type="number" min="0" step="1" value={form.costPrice} onChange={(event) => setForm((old) => ({ ...old, costPrice: event.target.value }))} placeholder="نرخی کڕین" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                   </label>}
-                  <label className="block text-sm font-bold">نرخ بە دیناری عێراقی
+                  <label className="shakh-required-label block text-sm font-bold">نرخ بە دیناری عێراقی <span aria-hidden="true" className="text-red-600">*</span>
                     <input required type="number" min="1" step="1" value={form.price} onChange={(event) => setForm((old) => ({ ...old, price: event.target.value }))} placeholder="١٠٠٠" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                   </label>
                   <label className="block text-sm font-bold">یەکەی فرۆشتن
@@ -1108,7 +1108,7 @@ export default function StorePage() {
                             <div className="flex items-center gap-3">
                               {variant.image_preview ? <img src={variant.image_preview} alt={`وێنەی جۆری ${index + 1}`} className="h-20 w-20 rounded-lg border bg-white object-contain p-1"/> : <div className="grid h-20 w-20 shrink-0 place-items-center rounded-lg border bg-white text-slate-300"><ImagePlus size={26}/></div>}
                               <div className="min-w-0 flex-1">
-                                <label className="block text-xs font-black">وێنەی ئەم ڕەنگە
+                                <label className={`block text-xs font-black ${!variant.id && !variant.image_path && !variant.image_file ? "shakh-required-label" : ""}`}>وێنەی ئەم ڕەنگە {!variant.id && !variant.image_path && !variant.image_file && <span aria-hidden="true" className="text-red-600">*</span>}
                                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setVariantImage(index, event.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-medium"/>
                                 </label>
                                 <p className="mt-1 text-[11px] text-slate-500">وێنەی ئەم ڕەنگە؛ JPG / PNG / WebP تا ١٠MB</p>
@@ -1118,13 +1118,13 @@ export default function StorePage() {
                               {(variant.image_path || variant.image_file) && <button type="button" onClick={() => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, image_path: null, image_file: null, image_preview: null } : row))} className="rounded-lg border border-red-200 p-2 text-red-600" aria-label="لابردنی وێنەی جۆر"><X size={16}/></button>}
                             </div>
                           </div>
-                          <label className="text-xs font-bold">ناوی ڕەنگ / جۆر (پێویستە)
+                          <label className="shakh-required-label text-xs font-bold">ناوی ڕەنگ / جۆر (پێویستە) <span aria-hidden="true" className="text-red-600">*</span>
                             <input required maxLength={160} value={variant.variant_label} onChange={(event) => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, variant_label: event.target.value } : row))} placeholder="نموونە: ڕەش، سپی، سوور" className="mt-1 w-full rounded-lg border p-2.5 text-sm"/>
                           </label>
-                          {isAdmin && <label className="text-xs font-bold">نرخی کڕین (د.ع)
+                          {isAdmin && <label className="shakh-required-label text-xs font-bold">نرخی کڕین (د.ع) <span aria-hidden="true" className="text-red-600">*</span>
                             <input required type="number" min="0" step="1" value={variant.costPrice} onChange={(event) => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, costPrice: event.target.value } : row))} className="mt-1 w-full rounded-lg border p-2.5 text-sm"/>
                           </label>}
-                          <label className="text-xs font-bold">نرخی فرۆشتن (د.ع)
+                          <label className="shakh-required-label text-xs font-bold">نرخی فرۆشتن (د.ع) <span aria-hidden="true" className="text-red-600">*</span>
                             <input required type="number" min="1" step="1" value={variant.price} onChange={(event) => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, price: event.target.value } : row))} className="mt-1 w-full rounded-lg border p-2.5 text-sm"/>
                           </label>
                         </div>
