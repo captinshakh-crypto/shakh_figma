@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import {
-  ArrowLeft, ArrowUpLeft, Beef, Carrot, ChevronLeft, Clock3,
+  ArrowLeft, ArrowUpLeft, Beef, Carrot, ChevronLeft, Clock3, LayoutDashboard,
   PackageCheck, Search, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
   UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Headset,
 } from "lucide-react";
