@@ -872,3 +872,144 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
     line-height: 1.7;
   }
 }
+
+
+/* Homepage sponsored hero banner below the sticky navigation header. */
+.shakh-home-ad-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 1rem 1rem 0;
+  background:
+    radial-gradient(circle at 4% 0, rgba(244,119,33,.09), transparent 24rem),
+    #f5f8fc;
+}
+.shakh-home-ad-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 190px;
+  max-width: 1480px;
+  margin-inline: auto;
+  overflow: hidden;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 1.45rem;
+  background: #0a315d;
+  box-shadow: 0 16px 42px rgba(10,45,80,.12);
+}
+.shakh-home-ad-image,
+.shakh-home-ad-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.shakh-home-ad-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+.shakh-home-ad-overlay {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(4,22,45,.12) 0%, rgba(5,35,70,.75) 40%, rgba(5,35,70,.96) 100%);
+}
+.shakh-home-ad-content {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 1.4rem clamp(1.2rem, 5vw, 4.5rem);
+}
+.shakh-home-ad-copy {
+  width: min(100%, 650px);
+  color: #fff;
+  text-align: right;
+}
+.shakh-home-ad-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  padding: .35rem .7rem;
+  color: #fff2df;
+  background: rgba(244,119,33,.23);
+  font-size: .68rem;
+  font-weight: 900;
+}
+.shakh-home-ad-copy h2 {
+  margin-top: .75rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  font-weight: 950;
+  line-height: 1.35;
+  text-shadow: 0 2px 14px rgba(0,0,0,.2);
+  overflow-wrap: anywhere;
+}
+.shakh-home-ad-copy p {
+  margin-top: .4rem;
+  color: #e6f1ff;
+  font-size: .82rem;
+  line-height: 1.9;
+}
+.shakh-home-ad-cta {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .9rem;
+  border-radius: .8rem;
+  padding: .65rem 1rem;
+  color: #fff;
+  background: #f47721;
+  font-size: .75rem;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(0,0,0,.15);
+  transition: background .2s ease, transform .2s ease;
+}
+.shakh-home-ad-cta:hover { transform: translateY(-2px); background: #e55e12; }
+.shakh-home-ad-controls {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  padding: .3rem .45rem;
+  color: #fff;
+  background: rgba(3,24,49,.58);
+  font-size: .65rem;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+.shakh-home-ad-controls button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.13);
+}
+.shakh-home-ad-controls button:hover { background: rgba(255,255,255,.25); }
+@media (min-width: 1024px) {
+  .shakh-home-ad-wrap { padding: 1.4rem 2.5rem 0; }
+  .shakh-home-ad-banner { min-height: 250px; border-radius: 1.8rem; }
+  .shakh-home-ad-content { padding-inline: 4.5rem; }
+}
+@media (max-width: 640px) {
+  .shakh-home-ad-wrap { padding: .7rem .75rem 0; }
+  .shakh-home-ad-banner { min-height: 245px; border-radius: 1.1rem; }
+  .shakh-home-ad-overlay {
+    background: linear-gradient(0deg, rgba(4,24,50,.97) 0%, rgba(4,32,64,.8) 52%, rgba(4,32,64,.12) 100%);
+  }
+  .shakh-home-ad-content { align-items: flex-end; padding: 5.5rem 1rem 1.25rem; }
+  .shakh-home-ad-copy h2 { font-size: 1.35rem; }
+  .shakh-home-ad-copy p { font-size: .72rem; line-height: 1.7; }
+  .shakh-home-ad-controls { left: .65rem; bottom: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-home-ad-cta { transition: none; }
+}
