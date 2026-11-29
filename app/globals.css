@@ -832,7 +832,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   z-index: 1;
   max-width: min(220px, 24vw);
 }
-@media (min-width: 1280px) {
+@media (min-width: 1536px) {
   /* Reserve the exact left-hand space occupied by the decorative product tile. */
   .shakh-dashboard-shell .shakh-store-banner-content {
     padding-left: 15rem;
