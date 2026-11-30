@@ -169,12 +169,12 @@ export default function HomePage() {
       </header>
 
       <section aria-labelledby="home-hero-title" className="shakh-v3-hero relative isolate overflow-hidden bg-[#062b59]">
-        <div className="shakh-v3-hero-grid relative mx-auto grid min-h-[520px] max-w-[1480px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-7 lg:min-h-[560px] lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-14">
-          <div dir="rtl" className="order-1 w-full text-right lg:order-2">
+        <div className="shakh-v3-hero-grid relative mx-auto grid min-h-[520px] max-w-[1480px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-7 md:min-h-[480px] md:grid-cols-2 md:gap-5 md:py-10 lg:min-h-[560px] lg:gap-12 lg:px-10 lg:py-14">
+          <div dir="rtl" className="order-1 w-full text-right md:order-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
               <Sparkles size={15}/> شاخ ستۆر · هەموو پێویستییەکانت
             </div>
-            <h1 id="home-hero-title" className="mt-5 text-4xl font-black leading-[1.35] tracking-tight text-white sm:text-5xl lg:text-[3.65rem]">
+            <h1 id="home-hero-title" className="mt-5 text-4xl font-black leading-[1.35] tracking-tight text-white sm:text-5xl md:text-[2.65rem] md:leading-[1.25] lg:text-[3.65rem] lg:leading-[1.35]">
               بازاڕەکەت
               <span className="block text-[#ff9a38]">لە یەک شوێن</span>
               <span className="block">بە گەیاندنی خێرا</span>
@@ -196,7 +196,7 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#ff9a38]"/> بەدواداچوون</span>
             </div>
           </div>
-          <div className="shakh-v3-hero-ad order-2 min-w-0 lg:order-1">
+          <div className="shakh-v3-hero-ad order-2 min-w-0 md:order-1">
             <HeroAdvertisementBanner />
             <div className="mt-3 flex items-center justify-center gap-2 text-xs font-bold text-blue-100/75">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff9a38]"/>
