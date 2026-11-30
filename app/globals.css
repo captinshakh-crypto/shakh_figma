@@ -1067,3 +1067,47 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   .shakh-v3-hero-ad .shakh-home-ad-banner { min-height: 260px; border-radius: 1.2rem; }
   .shakh-v3-hero-ad .shakh-home-ad-content { padding: 5.25rem 1rem 1.4rem; }
 }
+
+
+/* Tablet and laptop hero: keep copy and sponsored card side by side from 768px up. */
+@media (min-width: 768px) {
+  .shakh-v3-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .shakh-v3-hero-ad { align-self: center; }
+  .shakh-v3-hero-ad .shakh-home-ad-wrap { padding: 0; }
+  .shakh-v3-hero-ad .shakh-home-ad-banner {
+    min-height: 320px;
+    height: 100%;
+    border-radius: 1.45rem;
+  }
+  .shakh-v3-hero-ad .shakh-home-ad-content {
+    align-items: flex-end;
+    padding: 1.35rem 1.25rem 4.5rem;
+  }
+  .shakh-v3-hero-ad .shakh-home-ad-copy { max-width: 100%; }
+  .shakh-v3-hero-ad .shakh-home-ad-copy h2 {
+    font-size: clamp(1.2rem, 2vw, 1.75rem);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .shakh-v3-hero-ad .shakh-home-ad-copy p {
+    font-size: .82rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .shakh-v3-hero-ad .shakh-home-ad-cta {
+    display: inline-flex;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .shakh-v3-hero-ad .shakh-home-ad-controls {
+    left: .85rem;
+    bottom: .85rem;
+    z-index: 3;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .shakh-v3-hero-grid { gap: 1.25rem; padding-inline: 1.25rem; }
+  .shakh-v3-hero-ad .shakh-home-ad-banner { min-height: 300px; }
+  .shakh-v3-hero-ad .shakh-home-ad-content { padding: 1.1rem 1rem 4.25rem; }
+}
