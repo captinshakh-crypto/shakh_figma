@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  Activity, AlertTriangle, ArrowUpRight, BadgeCheck, Ban, CheckCircle2, CircleDollarSign,
-  Clock3, ExternalLink, HeartPulse, LoaderCircle, Play, RefreshCw, ShieldAlert,
-  ShieldCheck, StopCircle, Wrench, XCircle,
+  Activity, AlertTriangle, Ban, CheckCircle2, CircleDollarSign,
+  ExternalLink, LoaderCircle, RefreshCw, ShieldCheck, Wrench,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/supabase/database.types";
@@ -209,7 +208,7 @@ export default function SystemOperationsPage() {
     }
   }
 
-  async function createPayment(event: React.FormEvent<HTMLFormElement>) {
+  async function createPayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSavingPayment(true);
     setError("");
@@ -452,6 +451,17 @@ export default function SystemOperationsPage() {
               <span className={"rounded-full border px-2.5 py-1 text-[10px] font-black " + (action.status === "succeeded" ? statusStyles.healthy : action.status === "failed" ? statusStyles.failed : statusStyles.warning)}>{action.status === "succeeded" ? "سەرکەوتوو" : action.status === "failed" ? "شکستخواردوو" : action.status === "started" ? "لە جێبەجێکردندایە" : action.status === "awaiting_approval" ? "چاوەڕوانی ڕێگەپێدان" : "جێبەجێ نەکرا"}</span>
             </div>)}
           </div>}
+        </section>
+
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm" dir="rtl">
+          <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-700"/><h2 className="text-lg font-black text-amber-950">پەیوەندییە تەکنیکییە ماوەکان</h2></div>
+          <p className="mt-2 text-xs leading-6 text-amber-900">چاودێریی گشتی ئێستا کار دەکات؛ بۆ ئەوەی ئەجێنت بتوانێت کردارەکانی بەڕێوەبردنی Vercel، Resend و GitHub بە خۆکاری زیاتر ئەنجام بدات، ئەم کلیلانە لە شوێنی نهێنییەکانی Supabase دابنێ. کلیلەکان لەم پەڕەیەدا پیشان نادرێن.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">VERCEL_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Deployments: read بۆ دۆخی Production.</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">RESEND_API_KEY</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Domains: read بۆ پشتڕاستکردنەوەی دۆمەین و ئیمەیڵ.</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">GITHUB_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">Contents: read و Actions: write بۆ Retry ـی Workflow ـی شکستخواردوو.</p></div>
+          </div>
+          <a href="https://supabase.com/dashboard/project/zafspwzqxxddbfmtjziq/functions/secrets" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0a2d50] px-4 py-3 text-xs font-black text-white">کردنەوەی شوێنی Secret ـەکانی Edge Functions <ExternalLink size={15}/></a>
         </section>
 
         <p className="rounded-xl bg-slate-50 p-4 text-xs leading-7 text-slate-500" dir="rtl">
