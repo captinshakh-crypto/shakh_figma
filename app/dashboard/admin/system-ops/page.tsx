@@ -220,11 +220,11 @@ export default function SystemOperationsPage() {
         p_reason: form.reason,
         p_amount: Number(form.amount),
         p_currency: form.currency,
-        p_invoice_url: form.invoiceUrl.trim() || null,
-        p_request_reference: form.reference.trim() || null,
+        p_invoice_url: form.invoiceUrl.trim() || undefined,
+        p_request_reference: form.reference.trim() || undefined,
         p_fee_amount: Number(form.feeAmount || 0),
-        p_due_at: form.dueAt ? new Date(form.dueAt).toISOString() : null,
-        p_impact_if_unpaid: form.impact.trim() || null,
+        p_due_at: form.dueAt ? new Date(form.dueAt).toISOString() : undefined,
+        p_impact_if_unpaid: form.impact.trim() || undefined,
       });
       if (rpcError) throw rpcError;
       setForm(emptyPayment);
