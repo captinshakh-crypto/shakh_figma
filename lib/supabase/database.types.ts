@@ -348,6 +348,362 @@ export type Database = {
           },
         ]
       }
+      ops_actions: {
+        Row: {
+          action_key: string
+          action_type: string
+          actor_id: string | null
+          actor_type: string
+          completed_at: string | null
+          id: string
+          incident_id: string | null
+          safe_result: Json
+          service_key: string | null
+          started_at: string
+          status: string
+          summary: string
+        }
+        Insert: {
+          action_key: string
+          action_type: string
+          actor_id?: string | null
+          actor_type?: string
+          completed_at?: string | null
+          id?: string
+          incident_id?: string | null
+          safe_result?: Json
+          service_key?: string | null
+          started_at?: string
+          status: string
+          summary: string
+        }
+        Update: {
+          action_key?: string
+          action_type?: string
+          actor_id?: string | null
+          actor_type?: string
+          completed_at?: string | null
+          id?: string
+          incident_id?: string | null
+          safe_result?: Json
+          service_key?: string | null
+          started_at?: string
+          status?: string
+          summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ops_actions_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ops_actions_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "ops_incidents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ops_actions_service_key_fkey"
+            columns: ["service_key"]
+            isOneToOne: false
+            referencedRelation: "ops_services"
+            referencedColumns: ["service_key"]
+          },
+        ]
+      }
+      ops_agent_settings: {
+        Row: {
+          auto_repair_enabled: boolean
+          check_interval_seconds: number
+          enabled: boolean
+          last_heartbeat_at: string | null
+          last_run_at: string | null
+          last_run_status: string
+          last_run_summary: string | null
+          max_retry_per_incident: number
+          singleton: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          auto_repair_enabled?: boolean
+          check_interval_seconds?: number
+          enabled?: boolean
+          last_heartbeat_at?: string | null
+          last_run_at?: string | null
+          last_run_status?: string
+          last_run_summary?: string | null
+          max_retry_per_incident?: number
+          singleton?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          auto_repair_enabled?: boolean
+          check_interval_seconds?: number
+          enabled?: boolean
+          last_heartbeat_at?: string | null
+          last_run_at?: string | null
+          last_run_status?: string
+          last_run_summary?: string | null
+          max_retry_per_incident?: number
+          singleton?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ops_agent_settings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ops_incidents: {
+        Row: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          created_at: string
+          fingerprint: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          occurrences: number
+          recommended_action: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          safe_details: Json
+          service_key: string
+          severity: string
+          state: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          created_at?: string
+          fingerprint: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          occurrences?: number
+          recommended_action?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          safe_details?: Json
+          service_key: string
+          severity: string
+          state?: string
+          summary: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          created_at?: string
+          fingerprint?: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          occurrences?: number
+          recommended_action?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          safe_details?: Json
+          service_key?: string
+          severity?: string
+          state?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ops_incidents_acknowledged_by_fkey"
+            columns: ["acknowledged_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ops_incidents_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ops_incidents_service_key_fkey"
+            columns: ["service_key"]
+            isOneToOne: false
+            referencedRelation: "ops_services"
+            referencedColumns: ["service_key"]
+          },
+        ]
+      }
+      ops_payment_approvals: {
+        Row: {
+          amount: number
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          due_at: string | null
+          fee_amount: number
+          id: string
+          impact_if_unpaid: string | null
+          invoice_url: string | null
+          paid_confirmed_at: string | null
+          payment_reference: string | null
+          provider: string
+          reason: string
+          rejected_at: string | null
+          rejected_by: string | null
+          request_reference: string | null
+          safe_details: Json
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          description: string
+          due_at?: string | null
+          fee_amount?: number
+          id?: string
+          impact_if_unpaid?: string | null
+          invoice_url?: string | null
+          paid_confirmed_at?: string | null
+          payment_reference?: string | null
+          provider: string
+          reason: string
+          rejected_at?: string | null
+          rejected_by?: string | null
+          request_reference?: string | null
+          safe_details?: Json
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          description?: string
+          due_at?: string | null
+          fee_amount?: number
+          id?: string
+          impact_if_unpaid?: string | null
+          invoice_url?: string | null
+          paid_confirmed_at?: string | null
+          payment_reference?: string | null
+          provider?: string
+          reason?: string
+          rejected_at?: string | null
+          rejected_by?: string | null
+          request_reference?: string | null
+          safe_details?: Json
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ops_payment_approvals_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ops_payment_approvals_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ops_payment_approvals_rejected_by_fkey"
+            columns: ["rejected_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ops_services: {
+        Row: {
+          category: string
+          check_interval_seconds: number
+          consecutive_failures: number
+          created_at: string
+          display_name: string
+          is_enabled: boolean
+          is_required: boolean
+          last_checked_at: string | null
+          last_error: string | null
+          last_failure_at: string | null
+          last_http_status: number | null
+          last_success_at: string | null
+          safe_details: Json
+          service_key: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          check_interval_seconds?: number
+          consecutive_failures?: number
+          created_at?: string
+          display_name: string
+          is_enabled?: boolean
+          is_required?: boolean
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_failure_at?: string | null
+          last_http_status?: number | null
+          last_success_at?: string | null
+          safe_details?: Json
+          service_key: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          check_interval_seconds?: number
+          consecutive_failures?: number
+          created_at?: string
+          display_name?: string
+          is_enabled?: boolean
+          is_required?: boolean
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_failure_at?: string | null
+          last_http_status?: number | null
+          last_success_at?: string | null
+          safe_details?: Json
+          service_key?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           cost_price_snapshot_iqd: number | null
@@ -1588,6 +1944,196 @@ export type Database = {
         Args: { p_is_active: boolean; p_zone_id: string }
         Returns: undefined
       }
+      ops_admin_ack_incident: {
+        Args: { p_incident_id: string }
+        Returns: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          created_at: string
+          fingerprint: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          occurrences: number
+          recommended_action: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          safe_details: Json
+          service_key: string
+          severity: string
+          state: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "ops_incidents"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      ops_admin_authorize_payment: {
+        Args: { p_payment_id: string }
+        Returns: {
+          amount: number
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          due_at: string | null
+          fee_amount: number
+          id: string
+          impact_if_unpaid: string | null
+          invoice_url: string | null
+          paid_confirmed_at: string | null
+          payment_reference: string | null
+          provider: string
+          reason: string
+          rejected_at: string | null
+          rejected_by: string | null
+          request_reference: string | null
+          safe_details: Json
+          status: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "ops_payment_approvals"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      ops_admin_create_payment_request: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_description: string
+          p_due_at?: string
+          p_fee_amount?: number
+          p_impact_if_unpaid?: string
+          p_invoice_url?: string
+          p_provider: string
+          p_reason: string
+          p_request_reference?: string
+        }
+        Returns: {
+          amount: number
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          due_at: string | null
+          fee_amount: number
+          id: string
+          impact_if_unpaid: string | null
+          invoice_url: string | null
+          paid_confirmed_at: string | null
+          payment_reference: string | null
+          provider: string
+          reason: string
+          rejected_at: string | null
+          rejected_by: string | null
+          request_reference: string | null
+          safe_details: Json
+          status: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "ops_payment_approvals"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      ops_admin_reject_payment: {
+        Args: { p_payment_id: string }
+        Returns: {
+          amount: number
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          due_at: string | null
+          fee_amount: number
+          id: string
+          impact_if_unpaid: string | null
+          invoice_url: string | null
+          paid_confirmed_at: string | null
+          payment_reference: string | null
+          provider: string
+          reason: string
+          rejected_at: string | null
+          rejected_by: string | null
+          request_reference: string | null
+          safe_details: Json
+          status: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "ops_payment_approvals"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      ops_admin_resolve_incident: {
+        Args: { p_incident_id: string }
+        Returns: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          created_at: string
+          fingerprint: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          occurrences: number
+          recommended_action: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          safe_details: Json
+          service_key: string
+          severity: string
+          state: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "ops_incidents"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      ops_admin_set_settings: {
+        Args: { p_auto_repair_enabled: boolean; p_enabled: boolean }
+        Returns: {
+          auto_repair_enabled: boolean
+          check_interval_seconds: number
+          enabled: boolean
+          last_heartbeat_at: string | null
+          last_run_at: string | null
+          last_run_status: string
+          last_run_summary: string | null
+          max_retry_per_incident: number
+          singleton: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "ops_agent_settings"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       request_captain_application: {
         Args: {
           p_captain_type: Database["public"]["Enums"]["captain_type"]
@@ -1677,6 +2223,10 @@ export type Database = {
         Returns: undefined
       }
       verify_push_webhook_secret: {
+        Args: { p_candidate: string }
+        Returns: boolean
+      }
+      verify_shakh_ops_monitor_secret: {
         Args: { p_candidate: string }
         Returns: boolean
       }
