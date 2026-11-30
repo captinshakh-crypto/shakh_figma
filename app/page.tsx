@@ -168,30 +168,9 @@ export default function HomePage() {
         <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
       </header>
 
-      <HeroAdvertisementBanner />
-
       <section aria-labelledby="home-hero-title" className="shakh-v3-hero relative isolate overflow-hidden bg-[#062b59]">
-        <div className="absolute inset-y-0 left-0 hidden w-[68%] md:block">
-          <img
-            src="https://images.unsplash.com/photo-1774977866843-eef12e4b6e59?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
-            alt="پیکێکی گەیاندن لەسەر ماتۆڕ"
-            fetchPriority="high"
-            className="h-full w-full object-cover object-[48%_40%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#062b59]/0 via-[#062b59]/20 to-[#062b59]"/>
-          <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-[#062b59] to-transparent"/>
-        </div>
-        <div className="absolute inset-x-0 top-0 h-[270px] md:hidden">
-          <img
-            src="https://images.unsplash.com/photo-1774977866843-eef12e4b6e59?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full object-cover object-[48%_42%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#062b59]/15 to-[#062b59]"/>
-        </div>
-        <div className="relative mx-auto flex min-h-[590px] max-w-[1480px] items-center px-4 pb-10 pt-[250px] sm:px-7 md:min-h-[490px] md:py-12 lg:min-h-[550px] lg:px-10 lg:py-16">
-          <div dir="rtl" className="ml-auto w-full max-w-[590px] text-right">
+        <div className="shakh-v3-hero-grid relative mx-auto grid min-h-[520px] max-w-[1480px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-7 lg:min-h-[560px] lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-14">
+          <div dir="rtl" className="order-1 w-full text-right lg:order-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
               <Sparkles size={15}/> شاخ ستۆر · هەموو پێویستییەکانت
             </div>
@@ -215,6 +194,13 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-[#ff9a38]"/> پارێزراو</span>
               <span className="inline-flex items-center gap-2"><Truck size={16} className="text-[#ff9a38]"/> گەیاندن</span>
               <span className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#ff9a38]"/> بەدواداچوون</span>
+            </div>
+          </div>
+          <div className="shakh-v3-hero-ad order-2 min-w-0 lg:order-1">
+            <HeroAdvertisementBanner />
+            <div className="mt-3 flex items-center justify-center gap-2 text-xs font-bold text-blue-100/75">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff9a38]"/>
+              ڕیکلام و پێشکەشکردنە تایبەتەکانی شاخ ستۆر
             </div>
           </div>
         </div>
