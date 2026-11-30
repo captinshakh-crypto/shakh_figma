@@ -1,0 +1,4 @@
+project_id = "zafspwzqxxddbfmtjziq"
+
+[functions.shakh-ops-monitor]
+verify_jwt = false
