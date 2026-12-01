@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
   routingUrl.searchParams.set("steps", "false");
 
   try {
-    const headers: HeadersInit = { Accept: "application/json" };
+    const headers: Record<string, string> = { Accept: "application/json" };
     const apiKey = process.env.ROUTING_API_KEY;
     if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
     const response = await fetch(routingUrl, {
