@@ -101,7 +101,7 @@ export default function MerchantZonesPage() {
       const latitude = position.coords.latitude;
       const longitude = position.coords.longitude;
       const accuracy = Number.isFinite(position.coords.accuracy) ? position.coords.accuracy : null;
-      const { error } = await createClient().rpc("merchant_save_shop_location", { p_latitude: latitude, p_longitude: longitude, p_accuracy_m: accuracy });
+      const { error } = await createClient().rpc("merchant_save_shop_location", { p_latitude: latitude, p_longitude: longitude, p_accuracy_m: accuracy ?? undefined });
       if (error) throw error;
       setShopCenter({ latitude, longitude }); setShopAccuracy(accuracy); setShopLocationCapturedAt(new Date().toISOString());
       setBoundary(null); setBoundaryEditorVersion((version) => version + 1);
