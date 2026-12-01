@@ -2308,6 +2308,20 @@ export type Database = {
         Args: { p_order_id: string }
         Returns: undefined
       }
+      captain_get_order_route: {
+        Args: { p_order_id: string }
+        Returns: {
+          order_id: string
+          order_status: string
+          shop_name: string | null
+          shop_address: string | null
+          shop_latitude: number | null
+          shop_longitude: number | null
+          customer_address: string | null
+          customer_latitude: number | null
+          customer_longitude: number | null
+        }[]
+      }
       update_captain_live_location: {
         Args: {
           p_accuracy_m?: number
