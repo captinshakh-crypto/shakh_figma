@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ChartColumn, PackageCheck, ShoppingBag, TrendingUp } from "lucide-react";
+import { ArrowRight, TrendingUp, PackageCheck, ShoppingBag, TrendingUp } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type SalesBucket = {
@@ -125,7 +125,7 @@ export default function MerchantSalesPage() {
         </Link>
         <header className="mt-6 rounded-3xl bg-gradient-to-l from-[#062b59] to-[#1769aa] p-6 text-white sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10"><ChartColumn size={25}/></span>
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10"><TrendingUp size={25}/></span>
             <div>
               <p className="text-sm text-blue-100">ڕاپۆرتی تایبەت بە دوکان</p>
               <h1 className="mt-1 text-2xl font-black sm:text-3xl">{merchant?.business_name || "ئاماری فرۆشتن"}</h1>
@@ -173,7 +173,7 @@ export default function MerchantSalesPage() {
                 <p className="mt-1 text-2xl font-black tabular-nums">{formatIQD(totals.sales)}</p>
               </article>
               <article className="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm">
-                <ChartColumn className="text-violet-700"/>
+                <TrendingUp className="text-violet-700"/>
                 <p className="mt-3 text-sm text-slate-500">کۆی کۆمسیۆنی دوکان</p>
                 <p className="mt-1 text-2xl font-black tabular-nums">{formatIQD(totals.commission)}</p>
               </article>
