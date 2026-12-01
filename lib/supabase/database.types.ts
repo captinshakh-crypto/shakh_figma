@@ -19,16 +19,17 @@ export type Database = {
           action: string
           actor_user_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity_id: string | null
           entity_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_type: string
           id?: string
@@ -37,7 +38,7 @@ export type Database = {
           action?: string
           actor_user_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_type?: string
           id?: string
@@ -64,6 +65,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           captain_type: Database["public"]["Enums"]["captain_type"]
           created_at?: string
@@ -120,6 +122,7 @@ export type Database = {
           merchant_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string
           approved_by?: string | null
@@ -171,6 +174,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_rate_bps?: number
           fixed_commission_per_unit_iqd?: number
@@ -215,6 +219,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -278,6 +283,7 @@ export type Database = {
           service_zone_ids: string[] | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           approval_status?: Database["public"]["Enums"]["record_status"]
@@ -310,6 +316,52 @@ export type Database = {
           },
         ]
       }
+      merchant_shop_locations: {
+        Row: {
+          captured_at: string
+          merchant_id: string
+          shop_latitude: number
+          shop_location_accuracy_m: number | null
+          shop_longitude: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          captured_at?: string
+          merchant_id: string
+          shop_latitude: number
+          shop_location_accuracy_m?: number | null
+          shop_longitude: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          captured_at?: string
+          merchant_id?: string
+          shop_latitude?: number
+          shop_location_accuracy_m?: number | null
+          shop_longitude?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "merchant_shop_locations_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: true
+            referencedRelation: "merchant_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "merchant_shop_locations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string
@@ -320,6 +372,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -357,12 +410,13 @@ export type Database = {
           completed_at: string | null
           id: string
           incident_id: string | null
-          safe_result: Json
+          safe_result: NonNullable<Json>
           service_key: string | null
           started_at: string
           status: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           action_key: string
           action_type: string
@@ -371,7 +425,7 @@ export type Database = {
           completed_at?: string | null
           id?: string
           incident_id?: string | null
-          safe_result?: Json
+          safe_result?: NonNullable<Json>
           service_key?: string | null
           started_at?: string
           status: string
@@ -385,7 +439,7 @@ export type Database = {
           completed_at?: string | null
           id?: string
           incident_id?: string | null
-          safe_result?: Json
+          safe_result?: NonNullable<Json>
           service_key?: string | null
           started_at?: string
           status?: string
@@ -429,6 +483,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_repair_enabled?: boolean
           check_interval_seconds?: number
@@ -478,7 +533,7 @@ export type Database = {
           recommended_action: string | null
           resolved_at: string | null
           resolved_by: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           severity: string
           state: string
@@ -486,6 +541,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -498,7 +554,7 @@ export type Database = {
           recommended_action?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key: string
           severity: string
           state?: string
@@ -518,7 +574,7 @@ export type Database = {
           recommended_action?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key?: string
           severity?: string
           state?: string
@@ -571,10 +627,11 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approved_at?: string | null
@@ -595,7 +652,7 @@ export type Database = {
           rejected_at?: string | null
           rejected_by?: string | null
           request_reference?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -619,7 +676,7 @@ export type Database = {
           rejected_at?: string | null
           rejected_by?: string | null
           request_reference?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -661,11 +718,12 @@ export type Database = {
           last_failure_at: string | null
           last_http_status: number | null
           last_success_at: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           check_interval_seconds?: number
@@ -679,7 +737,7 @@ export type Database = {
           last_failure_at?: string | null
           last_http_status?: number | null
           last_success_at?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key: string
           status?: string
           updated_at?: string
@@ -697,7 +755,7 @@ export type Database = {
           last_failure_at?: string | null
           last_http_status?: number | null
           last_success_at?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key?: string
           status?: string
           updated_at?: string
@@ -718,8 +776,9 @@ export type Database = {
           referral_commission_snapshot_iqd: number
           unit_price_iqd: number
           variant_id: string | null
-          variant_snapshot: Json
+          variant_snapshot: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           cost_price_snapshot_iqd?: number | null
           id?: string
@@ -733,7 +792,7 @@ export type Database = {
           referral_commission_snapshot_iqd?: number
           unit_price_iqd: number
           variant_id?: string | null
-          variant_snapshot?: Json
+          variant_snapshot?: NonNullable<Json>
         }
         Update: {
           cost_price_snapshot_iqd?: number | null
@@ -748,7 +807,7 @@ export type Database = {
           referral_commission_snapshot_iqd?: number
           unit_price_iqd?: number
           variant_id?: string | null
-          variant_snapshot?: Json
+          variant_snapshot?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -783,6 +842,7 @@ export type Database = {
           order_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accuracy_m?: number | null
           captain_user_id: string
@@ -827,6 +887,7 @@ export type Database = {
           order_id: string
           to_status: string
         }
+        ComputedFields: never
         Insert: {
           actor_role: Database["public"]["Enums"]["app_role"]
           changed_by?: string | null
@@ -894,6 +955,7 @@ export type Database = {
           subtotal_iqd: number
           total_iqd: number | null
         }
+        ComputedFields: never
         Insert: {
           captain_delivery_share_iqd?: number
           captain_user_id?: string | null
@@ -1012,6 +1074,7 @@ export type Database = {
           reviewed_by: string | null
           status: Database["public"]["Enums"]["record_status"]
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount_iqd: number
@@ -1067,6 +1130,7 @@ export type Database = {
           revenue_type: string
           source_ledger_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_iqd: number
           created_at?: string
@@ -1107,19 +1171,20 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
           updated_by?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -1142,6 +1207,7 @@ export type Database = {
           store_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_key: string
           created_at?: string
@@ -1175,6 +1241,7 @@ export type Database = {
           subcategory_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -1225,6 +1292,7 @@ export type Database = {
           updated_at: string
           variant_label: string
         }
+        ComputedFields: never
         Insert: {
           color_hex?: string | null
           color_name?: string | null
@@ -1299,6 +1367,7 @@ export type Database = {
           updated_at: string
           views_count: number
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string
           category_id?: string | null
@@ -1391,6 +1460,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -1424,6 +1494,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -1456,6 +1527,7 @@ export type Database = {
           reward_amount_iqd: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1502,6 +1574,7 @@ export type Database = {
           shakh_delivery_share_iqd: number
           zone_type: string
         }
+        ComputedFields: never
         Insert: {
           boundary_geojson?: Json | null
           captain_delivery_share_iqd: number
@@ -1560,6 +1633,7 @@ export type Database = {
           reference_type: string | null
           wallet_user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_iqd: number
           created_at?: string
@@ -1615,6 +1689,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_iqd: number
           created_at?: string
@@ -1661,6 +1736,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_iqd?: number
           referral_balance_iqd?: number
@@ -1716,8 +1792,20 @@ export type Database = {
         Args: { p_admin_note?: string; p_request_id: string }
         Returns: undefined
       }
+      admin_merchant_sales_summary: {
+        Args: { p_period?: string }
+        Returns: {
+          business_name: string
+          delivered_orders: number
+          merchant_commission_iqd: number
+          merchant_id: string
+          merchant_type: string
+          sales_iqd: number
+          units_sold: number
+        }[]
+      }
       admin_platform_revenue_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           revenue_type: string
           total_iqd: number
@@ -1798,7 +1886,7 @@ export type Database = {
         Returns: undefined
       }
       admin_shakh_store_profit: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           delivered_orders: number
           gross_profit_iqd: number
@@ -1901,7 +1989,7 @@ export type Database = {
         Returns: string
       }
       current_app_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]
       }
       increment_product_views: {
@@ -1911,10 +1999,21 @@ export type Database = {
           views_count: number
         }[]
       }
-      is_super_admin: { Args: never; Returns: boolean }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       merchant_delete_service_zone: {
         Args: { p_zone_id: string }
         Returns: undefined
+      }
+      merchant_sales_chart: {
+        Args: { p_period?: string }
+        Returns: {
+          bucket_start: string
+          delivered_count: number
+          merchant_commission_iqd: number
+          orders_count: number
+          sales_iqd: number
+          units_sold: number
+        }[]
       }
       merchant_save_service_zone: {
         Args: {
@@ -1940,6 +2039,10 @@ export type Database = {
         }
         Returns: string
       }
+      merchant_save_shop_location: {
+        Args: { p_accuracy_m?: number; p_latitude: number; p_longitude: number }
+        Returns: undefined
+      }
       merchant_set_service_zone_active: {
         Args: { p_is_active: boolean; p_zone_id: string }
         Returns: undefined
@@ -1958,7 +2061,7 @@ export type Database = {
           recommended_action: string | null
           resolved_at: string | null
           resolved_by: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           severity: string
           state: string
@@ -1995,7 +2098,7 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
@@ -2039,7 +2142,7 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
@@ -2072,7 +2175,7 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
@@ -2097,7 +2200,7 @@ export type Database = {
           recommended_action: string | null
           resolved_at: string | null
           resolved_by: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           severity: string
           state: string
