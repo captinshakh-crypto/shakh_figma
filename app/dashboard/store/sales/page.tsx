@@ -89,21 +89,25 @@ export default function MerchantSalesPage() {
     let active = true;
     setLoadingSales(true);
     setMessage("");
-    createClient().rpc("merchant_sales_chart", { p_period: period }).then(({ data, error }) => {
-      if (!active) return;
-      if (error) {
-        setMessage("نەتوانرا ئاماری فرۆشتن باربکرێت: " + error.message);
+    async function loadSales() {
+      try {
+        const { data, error } = await createClient().rpc("merchant_sales_chart", { p_period: period });
+        if (!active) return;
+        if (error) {
+          setMessage("نەتوانرا ئاماری فرۆشتن باربکرێت: " + error.message);
+          setBuckets([]);
+        } else {
+          setBuckets((data || []) as SalesBucket[]);
+        }
+      } catch {
+        if (!active) return;
+        setMessage("کێشەیەک لە وەرگرتنی ئاماری فرۆشتن ڕوویدا.");
         setBuckets([]);
-      } else {
-        setBuckets((data || []) as SalesBucket[]);
+      } finally {
+        if (active) setLoadingSales(false);
       }
-      setLoadingSales(false);
-    }).catch(() => {
-      if (!active) return;
-      setMessage("کێشەیەک لە وەرگرتنی ئاماری فرۆشتن ڕوویدا.");
-      setBuckets([]);
-      setLoadingSales(false);
-    });
+    }
+    void loadSales();
     return () => { active = false; };
   }, [merchant, period]);
 
