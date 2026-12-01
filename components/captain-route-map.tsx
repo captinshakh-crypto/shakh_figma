@@ -106,7 +106,7 @@ export default function CaptainRouteMap({
       })
       .finally(() => setRouteLoading(false));
     return () => controller.abort();
-  }, [orderId, captainLatitude, captainLongitude, hasCaptain, destination?.lat, destination?.lon]);
+  }, [orderId, captainLatitude, captainLongitude, hasCaptain, pickedUp, destination?.lat, destination?.lon]);
 
   const mapDocument = useMemo(() => {
     const points = [
