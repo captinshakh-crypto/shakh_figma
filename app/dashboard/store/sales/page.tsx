@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, TrendingUp, PackageCheck, ShoppingBag, TrendingUp } from "lucide-react";
+import { ArrowRight, PackageCheck, ShoppingBag, TrendingUp } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type SalesBucket = {
