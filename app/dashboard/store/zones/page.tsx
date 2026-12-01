@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
+import { LocateFixed, MapPin, Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import { ZoneBoundaryEditor, type ZoneBoundary } from "@/components/zone-boundary-editor";
 import { ZoneCircleEditor } from "@/components/zone-circle-editor";
 
@@ -42,9 +42,12 @@ export default function MerchantZonesPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [boundary, setBoundary] = useState<ZoneBoundary | null>(null);
+  const [shopCenter, setShopCenter] = useState<CircleCenter | null>(null);
+  const [shopAccuracy, setShopAccuracy] = useState<number | null>(null);
+  const [shopLocationCapturedAt, setShopLocationCapturedAt] = useState<string | null>(null);
+  const [locating, setLocating] = useState(false);
   const [boundaryEditorVersion, setBoundaryEditorVersion] = useState(0);
   const [zoneType, setZoneType] = useState<"polygon" | "circle">("circle");
-  const [circleCenter, setCircleCenter] = useState<CircleCenter | null>(null);
   const [outerRadiusKm, setOuterRadiusKm] = useState("1");
 
   const fee = Number(form.fee);
@@ -70,6 +73,13 @@ export default function MerchantZonesPage() {
     }
 
     setMerchantName(merchant.business_name);
+    const { data: savedLocation, error: locationError } = await supabase.from("merchant_shop_locations").select("shop_latitude,shop_longitude,shop_location_accuracy_m,captured_at").eq("merchant_id", merchant.id).maybeSingle();
+    if (locationError) throw locationError;
+    if (savedLocation) {
+      setShopCenter({ latitude: Number(savedLocation.shop_latitude), longitude: Number(savedLocation.shop_longitude) });
+      setShopAccuracy(savedLocation.shop_location_accuracy_m === null ? null : Number(savedLocation.shop_location_accuracy_m));
+      setShopLocationCapturedAt(savedLocation.captured_at);
+    }
     const { data, error } = await supabase.from("service_zones")
       .select("id,name,description,delivery_fee_iqd,merchant_id,shakh_delivery_share_iqd,captain_delivery_share_iqd,is_active,boundary_geojson,zone_type,circle_center_latitude,circle_center_longitude,circle_outer_radius_m,circle_ring_order")
       .eq("merchant_id", merchant.id)
@@ -83,15 +93,31 @@ export default function MerchantZonesPage() {
     load().catch(() => { setMessage("نەتوانرا زۆنەکان باربکرێن."); setLoading(false); });
   }, []);
 
+  async function captureShopLocation() {
+    if (!navigator.geolocation) { setMessage("ئەم وێبگەڕە پشتگیری GPS ناکات."); return; }
+    setLocating(true); setMessage("");
+    try {
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }));
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      const accuracy = Number.isFinite(position.coords.accuracy) ? position.coords.accuracy : null;
+      const { error } = await createClient().rpc("merchant_save_shop_location", { p_latitude: latitude, p_longitude: longitude, p_accuracy_m: accuracy });
+      if (error) throw error;
+      setShopCenter({ latitude, longitude }); setShopAccuracy(accuracy); setShopLocationCapturedAt(new Date().toISOString());
+      setBoundary(null); setBoundaryEditorVersion((version) => version + 1);
+      setMessage("شوێنی دوکان بە GPS پاشەکەوت کرا؛ ئەم خاڵە ناوەندی زۆنەکان دەبێت.");
+    } catch (error) {
+      const geoError = error as GeolocationPositionError;
+      const descriptions: Record<number,string> = { 1: "ڕێگەپێدانی GPS ڕەتکرایەوە؛ لە ڕێکخستنەکانی وێبگەڕدا شوێن چالاک بکە.", 2: "شوێنی GPS نەدۆزرایەوە؛ GPS بپشکنە و دووبارە هەوڵ بدەرەوە.", 3: "وەرگرتنی شوێنی GPS کاتی زۆری برد؛ دووبارە هەوڵ بدەرەوە." };
+      setMessage(typeof geoError?.code === "number" ? (descriptions[geoError.code] || "وەرگرتنی GPS سەرکەوتوو نەبوو.") : error instanceof Error ? error.message : "پاشەکەوتکردنی شوێنی دوکان سەرکەوتوو نەبوو.");
+    } finally { setLocating(false); }
+  }
   function editZone(zone: Zone) {
     setEditingId(zone.id);
     setBoundaryEditorVersion((version) => version + 1);
     setBoundary(zone.boundary_geojson);
     setZoneType(zone.zone_type || "polygon");
-    setCircleCenter(zone.zone_type === "circle" && zone.circle_center_latitude !== null && zone.circle_center_longitude !== null
-      ? { latitude: zone.circle_center_latitude, longitude: zone.circle_center_longitude }
-      : null);
-    setOuterRadiusKm(zone.circle_outer_radius_m ? String(zone.circle_outer_radius_m / 1000) : "1");
+setOuterRadiusKm(zone.circle_outer_radius_m ? String(zone.circle_outer_radius_m / 1000) : "1");
     setForm({
       name: zone.name,
       description: zone.description || "",
@@ -107,7 +133,7 @@ export default function MerchantZonesPage() {
     setForm(initialForm);
     setBoundary(null);
     setZoneType("circle");
-    setCircleCenter(null);
+
     const lastRadius = circleZones.reduce((max, item) => Math.max(max, item.circle_outer_radius_m || 0), 0);
     setOuterRadiusKm(String(Math.max(1, (lastRadius + 1000) / 1000)));
     setBoundaryEditorVersion((version) => version + 1);
@@ -116,6 +142,7 @@ export default function MerchantZonesPage() {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const parsedOuterRadiusKm = Number(outerRadiusKm);
+    if (!shopCenter) { setMessage("پێش درووستکردنی زۆن، سەرەتا شوێنی دوکان بە GPS دیاری بکە."); return; }
     if (!validFee || !form.name.trim()) {
       setMessage("ناوی زۆن و کرێی گەیاندنی دروست بنووسە.");
       return;
@@ -148,8 +175,8 @@ export default function MerchantZonesPage() {
       if (zoneType === "circle") {
         const { data: savedZoneId, error } = await supabase.rpc("merchant_save_service_zone_circle", {
           ...args,
-          p_center_latitude: effectiveCircleCenter!.latitude,
-          p_center_longitude: effectiveCircleCenter!.longitude,
+          p_center_latitude: shopCenter!.latitude,
+          p_center_longitude: shopCenter!.longitude,
           p_outer_radius_m: Math.round(parsedOuterRadiusKm * 1000),
         });
         if (error) throw error;
@@ -210,7 +237,7 @@ async function deleteZone(zone: Zone) {
         setForm(initialForm);
         setBoundary(null);
         setZoneType("circle");
-        setCircleCenter(null);
+
         setOuterRadiusKm(String(Math.max(1, (remainingOuterRadius + 1000) / 1000)));
         setBoundaryEditorVersion((version) => version + 1);
       }
@@ -245,11 +272,7 @@ async function deleteZone(zone: Zone) {
     return circleZones.reduce((max, item) => item.circle_ring_order !== null && item.circle_ring_order < ringOrder
       ? Math.max(max, item.circle_outer_radius_m || 0) : max, 0);
   }, [circleZones, editingZone]);
-  const sharedCircleCenter = circleZones.length > 0 && circleZones[0].circle_center_latitude !== null && circleZones[0].circle_center_longitude !== null
-    ? { latitude: circleZones[0].circle_center_latitude, longitude: circleZones[0].circle_center_longitude }
-    : null;
-  const effectiveCircleCenter = circleCenter || sharedCircleCenter;
-  const canChangeCircleCenter = circleZones.length === 0 || (editingZone?.zone_type === "circle" && circleZones.length === 1);
+  const effectiveCircleCenter = shopCenter;
   const activeCount = useMemo(() => zones.filter((zone) => zone.is_active).length, [zones]);
 
   return (
@@ -265,6 +288,21 @@ async function deleteZone(zone: Zone) {
         </div>
 
         {message && <p role="status" className="mt-5 rounded-xl bg-blue-50 p-4 text-sm text-blue-800">{message}</p>}
+        <section className="mt-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-soft">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div><h2 className="flex items-center gap-2 text-xl font-black"><MapPin className="text-shakh-blue"/> شوێنی سەرەکی دوکان</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">پێش درووستکردنی زۆن، شوێنی ڕاستەقینەی دوکان بە GPS وەربگرە. ئەم خاڵە لە نەخشەی زۆنەکاندا پیشان دەدرێت و ناوەندی بازنەکان دەبێت.</p></div>
+            <button type="button" onClick={() => void captureShopLocation()} disabled={locating || saving} className="inline-flex items-center gap-2 rounded-xl bg-shakh-blue px-4 py-3 text-sm font-black text-white disabled:opacity-50"><LocateFixed size={17}/>{locating ? "GPS شوێن دەدۆزێتەوە..." : shopCenter ? "نوێکردنەوەی شوێن بە GPS" : "دیاریکردنی شوێن بە GPS"}</button>
+          </div>
+          {shopCenter ? <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50 p-4">
+            <p className="font-black text-emerald-900">شوێنی دوکان پاشەکەوت کرا</p>
+            <p dir="ltr" className="mt-2 break-all font-mono text-sm text-emerald-800">{shopCenter.latitude.toFixed(6)}, {shopCenter.longitude.toFixed(6)}</p>
+            <p className="mt-2 text-sm text-emerald-800">وردی GPS: {shopAccuracy === null ? "بەردەست نییە" : `${Math.round(shopAccuracy)} مەتر`}</p>
+            {shopLocationCapturedAt && <p className="mt-1 text-xs text-emerald-800">کاتی تۆمارکردن: {new Date(shopLocationCapturedAt).toLocaleString("ckb-IQ", { timeZone: "Asia/Baghdad" })}</p>}
+            <a href={`https://www.openstreetmap.org/?mlat=${shopCenter.latitude}&mlon=${shopCenter.longitude}#map=17/${shopCenter.latitude}/${shopCenter.longitude}`} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-sm font-bold text-shakh-blue underline">بینینی لە نەخشەی گەورە</a>
+            <p className="mt-2 text-xs leading-6 text-emerald-900">خاڵی ناوەند لە نەخشەی درووستکردنی زۆن نیشان دەدرێت. پاش درووستکردنی زۆن، شوێنی سەرەکی بۆ پاراستنی ئۆردەرەکان دەبەسترێت.</p>
+          </div> : <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">هێشتا شوێنی دوکان تۆمار نەکراوە. تا GPS دیاری نەکەیت، زیادکردنی زۆن ڕێگەپێدراو نابێت.</p>}
+        </section>
 
         <section className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
           <div className="flex items-center gap-2">
@@ -311,16 +349,16 @@ async function deleteZone(zone: Zone) {
                   </label>
                 </div>
                 <ZoneCircleEditor
-                  key={`${editingId || "new-circle"}-${canChangeCircleCenter ? "center-editable" : "center-locked"}`}
+                  key={`${editingId || "new-circle"}-${shopCenter?.latitude ?? "no-gps"}-${shopCenter?.longitude ?? "no-gps"}`}
                   center={effectiveCircleCenter}
-                  onChange={setCircleCenter}
+                  onChange={() => {}}
                   innerRadiusM={innerRadiusM}
                   outerRadiusM={Math.max(1, Math.round((Number(outerRadiusKm) || 0) * 1000))}
-                  allowCenterChange={canChangeCircleCenter}
+                  allowCenterChange={false}
                 />
               </div>
             ) : (
-              <ZoneBoundaryEditor key={`${editingId || "new-zone"}-${boundaryEditorVersion}`} initialValue={boundary} onChange={setBoundary} />
+              <ZoneBoundaryEditor key={`${editingId || "new-zone"}-${boundaryEditorVersion}`} initialValue={boundary} onChange={setBoundary} center={shopCenter} />
             )}
 
             <label className="flex items-center gap-3 text-sm font-bold">
@@ -329,7 +367,7 @@ async function deleteZone(zone: Zone) {
             </label>
 
             <div className="flex flex-wrap gap-2">
-              <button disabled={saving || !validFee || !form.name.trim() || (zoneType === "circle" && (!effectiveCircleCenter || Number(outerRadiusKm) * 1000 <= innerRadiusM || Number(outerRadiusKm) > 100)) || (zoneType === "polygon" && (!boundary || boundary.coordinates?.[0]?.length < 4))} className="inline-flex items-center gap-2 rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">
+              <button disabled={saving || !shopCenter || !validFee || !form.name.trim() || (zoneType === "circle" && (!effectiveCircleCenter || Number(outerRadiusKm) * 1000 <= innerRadiusM || Number(outerRadiusKm) > 100)) || (zoneType === "polygon" && (!boundary || boundary.coordinates?.[0]?.length < 4))} className="inline-flex items-center gap-2 rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">
                 <Save size={17}/>{saving ? "پاشەکەوت دەکرێت..." : editingId ? "پاشەکەوتکردنی گۆڕانکاری" : "زیادکردنی زۆن"}
               </button>
               {editingId && <button type="button" onClick={resetForm} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700"><X size={17}/> هەڵوەشاندنەوە</button>}
