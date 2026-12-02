@@ -78,6 +78,16 @@ const unitLabels: Record<string, string> = {
   portion: "پرس", plate: "قاپ", cup: "پەرداخ", bottle: "بوتڵ", bunch: "دەستە",
 };
 
+const roleLabels: Record<string, string> = {
+  customer: "کڕیار",
+  supermarket: "سوپەرمارکێت",
+  restaurant: "چێشتخانە",
+  butcher_poultry: "گۆشت و سپیاتی",
+  grocery: "بەقالی",
+  captain: "کاپتن",
+  super_admin: "سوپەر ئەدمین",
+};
+
 export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [zones, setZones] = useState<Zone[]>([]);
@@ -91,6 +101,8 @@ export default function CartPage() {
   const [busy, setBusy] = useState(false);
   const [cartVerified, setCartVerified] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [accountRole, setAccountRole] = useState<string | null>(null);
+  const [accountRoleLoaded, setAccountRoleLoaded] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState("");
 
   useEffect(() => {
@@ -202,6 +214,20 @@ export default function CartPage() {
       ]);
       if (!active) return;
       setIsAuthenticated(Boolean(user));
+      if (user) {
+        const { data: profile } = await supabase.from("profiles")
+          .select("phone,role,is_active").eq("id", user.id).maybeSingle();
+        if (!active) return;
+        if (profile?.is_active) {
+          setAccountRole(profile.role);
+          if (profile.phone) setDeliveryPhone(profile.phone);
+        } else {
+          setAccountRole(null);
+        }
+      } else {
+        setAccountRole(null);
+      }
+      setAccountRoleLoaded(true);
       const zoneRows = (zoneResult.data || []) as unknown as Omit<Zone, "circle_inner_radius_m">[];
       const circleRows = zoneRows.filter((item) => item.zone_type === "circle");
       const zoneRowsWithInner = zoneRows.map((item) => ({
@@ -220,10 +246,6 @@ export default function CartPage() {
       setZones(orderedZones);
       if (zoneResult.error) {
         setMessage("نەتوانرا زۆن و نرخی گەیاندن باربکرێت. تکایە دووبارە هەوڵ بدەرەوە.");
-      }
-      if (user) {
-        const { data: profile } = await supabase.from("profiles").select("phone").eq("id", user.id).maybeSingle();
-        if (active && profile?.phone) setDeliveryPhone(profile.phone);
       }
       const savedKey = localStorage.getItem("shakh-checkout-key");
       if (savedKey) setIdempotencyKey(savedKey);
@@ -279,6 +301,8 @@ export default function CartPage() {
     ? storeGroups.reduce((sum, group) => sum + (selectedZoneForGroup(group)?.delivery_fee_iqd || 0), 0)
     : null;
   const total = subtotal + (deliveryFee ?? 0);
+  const checkoutRoleAllowed = accountRole === "customer" || accountRole === "super_admin";
+  const checkoutRoleBlocked = isAuthenticated === true && accountRoleLoaded && !checkoutRoleAllowed;
 
   function persist(next: CartItem[]) {
     setItems(next);
@@ -377,6 +401,16 @@ export default function CartPage() {
 
   async function checkout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isAuthenticated === null || !accountRoleLoaded) {
+      setMessage("تکایە چاوەڕێ بکە تا زانیاری هەژمارەکەت پشتڕاست دەکرێتەوە.");
+      return;
+    }
+    if (isAuthenticated === true && !checkoutRoleAllowed) {
+      setMessage(accountRole
+        ? `ئەم هەژمارە بە ڕۆڵی «${roleLabels[accountRole] || accountRole}» تۆمارکراوە. بۆ ناردنی داواکاری پێویستە بە هەژماری کڕیار بچیتە ژوورەوە.`
+        : "هەژماری چالاکی کڕیار بۆ ئەم بەکارهێنەرە نەدۆزرایەوە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە.");
+      return;
+    }
     if (!items.length || !allGroupsCovered || !cartVerified) return;
     if (storeGroups.length > 2) { setMessage("لە یەک Checkout ـدا تەنها دەتوانیت لە دوو فرۆشگا بکڕیت."); return; }
     if (mixedReferrals) { setMessage("کاڵاکانی سەبەتەکەت بە چەند لینکی شێر و خەڵات زیاد کراون؛ تکایە تەنها یەک لینکی شێر و خەڵات بەکاربهێنە."); return; }
@@ -569,8 +603,18 @@ export default function CartPage() {
                   <div className="mt-2 flex justify-between text-sm"><span>کۆی کرێی گەیاندن</span><b>{deliveryFee === null ? "دوای دیاریکردنی شوێن" : `${deliveryFee.toLocaleString("en-US")} د.ع`}</b></div>
                   <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>کۆی گشتی</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} د.ع` : "شوێنی گەیاندن دیاری بکە"}</span></div>
                 </div>
-                <button type="submit" disabled={busy || !allGroupsCovered || storeGroups.length > 2 || mixedReferrals || !cartVerified} className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
-                  {busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : "پشتڕاستکردنەوە و ناردنی داواکاری"}
+                {checkoutRoleBlocked && (
+                  <div role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
+                    <b className="block">ئەم هەژمارە ناتوانێت داواکاری بنێرێت.</b>
+                    {accountRole
+                      ? <>ڕۆڵی هەژمارەکەت «{roleLabels[accountRole] || accountRole}» ـە. ناردنی داواکاری تەنها بۆ هەژماری «کڕیار» بەردەستە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە؛ کاڵاکانی سەبەتەکەت دەمێننەوە.</>
+                      : <>هەژماری چالاکی کڕیار بۆ ئەم بەکارهێنەرە نەدۆزرایەوە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە یان پەیوەندی بە پشتگیرییەوە بکە.</>}
+                  </div>
+                )}
+                <button type="submit"
+                  disabled={busy || isAuthenticated === null || !accountRoleLoaded || checkoutRoleBlocked || !allGroupsCovered || storeGroups.length > 2 || mixedReferrals || !cartVerified}
+                  className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
+                  {busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : checkoutRoleBlocked ? "تەنها هەژماری کڕیار ڕێگەی هەیە" : isAuthenticated === null ? "پشکنینی هەژمار..." : "پشتڕاستکردنەوە و ناردنی داواکاری"}
                 </button>
               </section>
             </form>
