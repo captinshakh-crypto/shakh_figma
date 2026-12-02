@@ -477,7 +477,10 @@ export default function CartPage() {
       setMessage("هەموو داواکارییەکان بە سەرکەوتوویی تۆمار کران: " +
         orderIds.map((orderId, index) => storeGroups[index]?.storeName + ": " + orderId).join(" · "));
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "نەتوانرا داواکاری تۆمار بکرێت.");
+      const errorMessage = error instanceof Error ? error.message : "";
+      setMessage(/Only customers can checkout/i.test(errorMessage)
+        ? "بۆ ناردنی داواکاری، بە هەژماری کڕیار یان سوپەر ئەدمین بچۆ ژوورەوە. ئەم هەژمارە ڕۆڵی فرۆشیاری هەیە."
+        : errorMessage || "نەتوانرا داواکاری تۆمار بکرێت. تکایە دووبارە هەوڵ بدەرەوە.");
     } finally {
       setBusy(false);
     }
@@ -607,7 +610,7 @@ export default function CartPage() {
                   <div role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
                     <b className="block">ئەم هەژمارە ناتوانێت داواکاری بنێرێت.</b>
                     {accountRole
-                      ? <>ڕۆڵی هەژمارەکەت «{roleLabels[accountRole] || accountRole}» ـە. ناردنی داواکاری تەنها بۆ هەژماری «کڕیار» بەردەستە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە؛ کاڵاکانی سەبەتەکەت دەمێننەوە.</>
+                      ? <>ڕۆڵی هەژمارەکەت «{roleLabels[accountRole] || accountRole}» ـە. ناردنی داواکاری بۆ هەژماری «کڕیار» یان «سوپەر ئەدمین» بەردەستە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە؛ کاڵاکانی سەبەتەکەت دەمێننەوە.</>
                       : <>هەژماری چالاکی کڕیار بۆ ئەم بەکارهێنەرە نەدۆزرایەوە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە یان پەیوەندی بە پشتگیرییەوە بکە.</>}
                   </div>
                 )}
