@@ -98,7 +98,7 @@ begin
   )
   on conflict (user_id)
     where user_id is not null and status in ('pending','in_review')
-  do update set updated_at = public.account_deletion_requests.updated_at
+  do update set request_note = coalesce(excluded.request_note, account_deletion_requests.request_note)
   returning id into v_request_id;
 
   insert into public.notifications(user_id, title, body, kind)
