@@ -366,6 +366,8 @@ export default function HomePage() {
           <Link href="/shop" className="hover:text-[#f47721]">بازاڕ</Link>
           <Link href="/cart" className="hover:text-[#f47721]">سەبەتە</Link>
           <Link href="/support" className="hover:text-[#f47721]">پشتگیری</Link>
+          <Link href="/privacy" className="hover:text-[#f47721]">پاراستنی تایبەتمەندی</Link>
+          <Link href="/delete-account" className="hover:text-[#f47721]">سڕینەوەی هەژمار</Link>
           <Link href={accountHref} className="hover:text-[#f47721]">هەژمار</Link>
         </div>
         <p className="mt-3 text-[10px] text-slate-400">وێنەی گەیاندن: Adhitya Sibikumar / Unsplash</p>
