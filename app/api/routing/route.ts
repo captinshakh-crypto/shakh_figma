@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "destination_gps_missing" }, { status: 422 });
   }
 
-  const provider = (process.env.ROUTING_PROVIDER?.trim().toLowerCase() || "osrm").toLowerCase();
+  const provider = (process.env.ROUTING_PROVIDER?.trim().toLowerCase() || "mapbox").toLowerCase();
   let routingUrl: URL;
   let trafficAware = false;
   const headers: Record<string, string> = { Accept: "application/json" };
