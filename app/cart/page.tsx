@@ -80,7 +80,6 @@ export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [zones, setZones] = useState<Zone[]>([]);
   const [merchantNames, setMerchantNames] = useState<Record<string, string>>({});
-  const [selectedZones, setSelectedZones] = useState<Record<string, string>>({});
   const [deliveryAddress, setDeliveryAddress] = useState("");
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [deliveryNotes, setDeliveryNotes] = useState("");
@@ -200,6 +199,9 @@ export default function CartPage() {
         ...zoneRowsWithInner.filter((item)=>item.zone_type!=="circle").sort((a,b)=>a.name.localeCompare(b.name)),
       ];
       setZones(orderedZones);
+      if (zoneResult.error) {
+        setMessage("نەتوانرا زۆن و نرخی گەیاندن باربکرێت. تکایە دووبارە هەوڵ بدەرەوە.");
+      }
       if (user) {
         const { data: profile } = await supabase.from("profiles").select("phone").eq("id", user.id).maybeSingle();
         if (active && profile?.phone) setDeliveryPhone(profile.phone);
@@ -239,15 +241,25 @@ export default function CartPage() {
     return zones.filter((item) => item.merchant_id === null);
   }
 
-  function selectedZoneForGroup(group: (typeof storeGroups)[number]) {
-    const available = zonesForGroup(group);
-    const selectedId = selectedZones[group.storeId];
-    return available.find((item) => item.id === selectedId) || available[0] || null;
+  function zoneForGroupAtLocation(
+    group: (typeof storeGroups)[number],
+    coordinates: { latitude: number; longitude: number } | null
+  ) {
+    if (!coordinates) return null;
+    return zonesForGroup(group).find((zone) =>
+      zoneContainsPoint(zone, coordinates.latitude, coordinates.longitude)
+    ) || null;
   }
 
-  const allZonesSelected = storeGroups.length > 0 && storeGroups.every((group) => !!selectedZoneForGroup(group));
-  const deliveryFee = storeGroups.reduce((sum, group) => sum + (selectedZoneForGroup(group)?.delivery_fee_iqd || 0), 0);
-  const total = subtotal + deliveryFee;
+  function selectedZoneForGroup(group: (typeof storeGroups)[number]) {
+    return zoneForGroupAtLocation(group, deliveryCoordinates);
+  }
+
+  const allGroupsCovered = storeGroups.length > 0 && storeGroups.every((group) => !!selectedZoneForGroup(group));
+  const deliveryFee = allGroupsCovered
+    ? storeGroups.reduce((sum, group) => sum + (selectedZoneForGroup(group)?.delivery_fee_iqd || 0), 0)
+    : null;
+  const total = subtotal + (deliveryFee ?? 0);
 
   function persist(next: CartItem[]) {
     setItems(next);
@@ -288,17 +300,19 @@ export default function CartPage() {
       (position) => {
         const coordinates={latitude:position.coords.latitude,longitude:position.coords.longitude,accuracy:position.coords.accuracy};
         setDeliveryCoordinates(coordinates); setLocating(false);
-        const invalidGroup = storeGroups.find((group) => {
-          const selectedZone = selectedZoneForGroup(group);
-          return !selectedZone || !zoneContainsPoint(selectedZone,coordinates.latitude,coordinates.longitude);
-        });
-        if (invalidGroup) {
-          const selectedZone = selectedZoneForGroup(invalidGroup);
-          setMessage(selectedZone
-            ? `شوێنی GPS لە دەرەوەی زۆنی ${invalidGroup.storeName} ـە.`
-            : `بۆ ${invalidGroup.storeName} زۆنی گەیاندن نییە؛ تکایە پەیوەندی بە دوکانەکەوە بکە.`);
+        const matches = storeGroups.map((group) => ({
+          group,
+          zone: zoneForGroupAtLocation(group, coordinates),
+        }));
+        const invalidMatch = matches.find((match) => !match.zone);
+        if (invalidMatch) {
+          const available = zonesForGroup(invalidMatch.group);
+          setMessage(available.length === 0
+            ? `بۆ ${invalidMatch.group.storeName} زۆنی گەیاندنی چالاک نییە.`
+            : `ببورە، گەیاندن بۆ شوێنی دیاریکراوت لە ${invalidMatch.group.storeName} بەردەست نییە.`);
         } else {
-          setMessage("شوێنی GPS لە ناو زۆنی گەیاندنی هەموو دوکانەکانە.");
+          const fee = matches.reduce((sum, match) => sum + (match.zone?.delivery_fee_iqd || 0), 0);
+          setMessage(`کرێی گەیاندن بۆ ئەم شوێنە: ${fee.toLocaleString("en-US")} د.ع`);
         }
       },
       (error) => {
@@ -313,7 +327,7 @@ export default function CartPage() {
 
   async function checkout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!items.length || !allZonesSelected || !cartVerified) return;
+    if (!items.length || !allGroupsCovered || !cartVerified) return;
     if (storeGroups.length > 2) { setMessage("لە یەک Checkout ـدا تەنها دەتوانیت لە دوو فرۆشگا بکڕیت."); return; }
     if (mixedReferrals) { setMessage("کاڵاکانی سەبەتەکەت بە چەند لینکی شێر و خەڵات زیاد کراون؛ تکایە تەنها یەک لینکی شێر و خەڵات بەکاربهێنە."); return; }
     if (deliveryAddress.trim().length < 8) { setMessage("ناونیشانی تەواوی گەیاندن بنووسە."); return; }
@@ -469,50 +483,31 @@ export default function CartPage() {
               </section>
 
               <section className="rounded-2xl bg-white p-5 shadow-soft">
-                <h2 className="font-black">زۆنی گەیاندنی هەر دوکان</h2>
-                <p className="mt-1 text-xs leading-5 text-slate-500">هەر دوکان زۆنی خۆی هەڵدەبژێرێت. ئەگەر دوکان زۆنی تایبەتی هەبێت، تەنها هەمان زۆنەکان بەکاردێن؛ ئەگەر نەبێت زۆنی گشتی بەکاردێت.</p>
-                <div className="mt-4 space-y-4">
+                <h2 className="font-black">کرێی گەیاندن بۆ شوێنی تۆ</h2>
+                <p className="mt-1 text-xs leading-6 text-slate-500">تۆ پێویست ناکات زۆن هەڵبژێریت. بە دیاریکردن یان نوێکردنەوەی شوێنی گەیاندن، شاخ بە خۆکارانە زۆنی دروست و نرخی گەیاندن بۆ هەر فرۆشگا هەژمار دەکات.</p>
+                <div className="mt-4 space-y-3">
                   {storeGroups.map((group) => {
                     const available = zonesForGroup(group);
                     const selected = selectedZoneForGroup(group);
                     const privateZonesExist = group.merchantId !== null && available.some((item) => item.merchant_id === group.merchantId);
-                    const configured = !!selected && (selected.zone_type === "circle"
-                      ? selected.circle_center_latitude !== null && selected.circle_center_longitude !== null && selected.circle_outer_radius_m !== null
-                      : selected.boundary_geojson !== null);
-                    const inside = !!deliveryCoordinates && !!selected && zoneContainsPoint(selected,deliveryCoordinates.latitude,deliveryCoordinates.longitude);
                     return (
                       <div key={group.storeId} className="rounded-xl border border-slate-200 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <b className="text-shakh-blue">{group.storeName}</b>
                           <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${privateZonesExist ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"}`}>
-                            {privateZonesExist ? "زۆنی تایبەتی دوکان" : "زۆنی گشتی شاخ"}
+                            {privateZonesExist ? "کرێی تایبەتی دوکان" : "کرێی گشتی شاخ"}
                           </span>
                         </div>
-                        <select
-                          required
-                          value={selected?.id || ""}
-                          onChange={(event) => {
-                            setSelectedZones((current) => ({ ...current, [group.storeId]: event.target.value }));
-                            if (deliveryCoordinates) {
-                              const nextZone = available.find((item) => item.id === event.target.value);
-                              setMessage(nextZone && zoneContainsPoint(nextZone,deliveryCoordinates.latitude,deliveryCoordinates.longitude)
-                                ? `شوێنی GPS لە زۆنی ${group.storeName} ـە.`
-                                : `شوێنی GPS لە دەرەوەی زۆنی گەیاندنی ${group.storeName} ـە.`);
-                            }
-                          }}
-                          className="mt-3 w-full rounded-xl border border-slate-200 p-3"
-                        >
-                          <option value="">زۆنی گەیاندن هەڵبژێرە</option>
-                          {available.map((item) => (
-                            <option key={item.id} value={item.id}>
-                              {item.name}{item.zone_type === "circle" ? ` · ${(item.circle_inner_radius_m/1000).toFixed(2)}–${((item.circle_outer_radius_m||0)/1000).toFixed(2)} کم` : ""} · {item.delivery_fee_iqd.toLocaleString("en-US")} د.ع
-                            </option>
-                          ))}
-                        </select>
-                        {!selected && <p className="mt-2 text-xs font-bold text-rose-700">ئەم دوکانە هێشتا زۆنی بەردەستی نییە.</p>}
-                        {selected && (
-                          <p className={`mt-2 rounded-lg p-3 text-xs font-bold ${!configured ? "bg-amber-50 text-amber-800" : deliveryCoordinates && inside ? "bg-emerald-50 text-emerald-800" : "bg-slate-50 text-slate-600"}`}>
-                            {!configured ? "سنووری ئەم زۆنە هێشتا تەواو نەکراوە." : !deliveryCoordinates ? "شوێنی GPS دیاری بکە بۆ پشکنینی مەودا." : inside ? "شوێنی GPS لە ناو زۆنی ئەم دوکانەیە." : "شوێنی GPS لە دەرەوەی زۆنی ئەم دوکانەیە."}
+                        {!deliveryCoordinates ? (
+                          <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-6 text-slate-600">شوێنی گەیاندن دیاری بکە بۆ ئەوەی نرخی گەیاندن بۆ ئەم فرۆشگایە پیشان بدرێت.</p>
+                        ) : selected ? (
+                          <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-emerald-50 p-3">
+                            <span className="text-xs font-bold text-emerald-900">کرێی گەیاندن بۆ ئەم شوێنە</span>
+                            <b className="shrink-0 text-sm text-emerald-800">{selected.delivery_fee_iqd.toLocaleString("en-US")} د.ع</b>
+                          </div>
+                        ) : (
+                          <p className="mt-3 rounded-lg bg-rose-50 p-3 text-xs leading-6 font-bold text-rose-800">
+                            {available.length === 0 ? "بۆ ئەم فرۆشگایە زۆنی گەیاندنی چالاک نییە." : "ببورە، گەیاندن بۆ شوێنی دیاریکراوت لەم فرۆشگایە بەردەست نییە."}
                           </p>
                         )}
                       </div>
@@ -521,10 +516,10 @@ export default function CartPage() {
                 </div>
                 <div className="mt-4 rounded-xl bg-shakh-mist p-4">
                   <div className="flex justify-between text-sm"><span>کۆی کاڵاکان</span><b>{subtotal.toLocaleString("en-US")} د.ع</b></div>
-                  <div className="mt-2 flex justify-between text-sm"><span>کۆی کرێی گەیاندن</span><b>{deliveryFee.toLocaleString("en-US")} د.ع</b></div>
-                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>کۆی گشتی</span><span>{total.toLocaleString("en-US")} د.ع</span></div>
+                  <div className="mt-2 flex justify-between text-sm"><span>کۆی کرێی گەیاندن</span><b>{deliveryFee === null ? "دوای دیاریکردنی شوێن" : `${deliveryFee.toLocaleString("en-US")} د.ع`}</b></div>
+                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>کۆی گشتی</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} د.ع` : "شوێنی گەیاندن دیاری بکە"}</span></div>
                 </div>
-                <button type="submit" disabled={busy || !allZonesSelected || storeGroups.length > 2 || mixedReferrals || !cartVerified} className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
+                <button type="submit" disabled={busy || !allGroupsCovered || storeGroups.length > 2 || mixedReferrals || !cartVerified} className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
                   {busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : "پشتڕاستکردنەوە و ناردنی داواکاری"}
                 </button>
               </section>
