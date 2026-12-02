@@ -170,6 +170,15 @@ export default function ProfilePage() {
             </form>
           </section>
 
+          <section className="mt-5 rounded-2xl border border-red-100 bg-white p-6 shadow-soft">
+            <h2 className="text-lg font-black text-red-800">بەڕێوەبردنی هەژمار</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">دەتوانیت سیاسەتی پاراستنی تایبەتمەندی بخوێنیتەوە یان داوای سڕینەوەی هەژمارەکەت بکەیت.</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link href="/privacy" className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-shakh-blue">سیاسەتی تایبەتمەندی</Link>
+              <Link href="/delete-account" className="rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white">داوای سڕینەوەی هەژمار</Link>
+            </div>
+          </section>
+
           {profile.role === "customer" && !captain?.is_active && (
             <section className="mt-5 rounded-2xl bg-white p-6 shadow-soft">
               <h2 className="text-xl font-black">داواکاری بوون بە کاپتن</h2>
