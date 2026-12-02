@@ -7,5 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl + "/", lastModified, changeFrequency: "weekly", priority: 1 },
     { url: siteUrl + "/shop", lastModified, changeFrequency: "daily", priority: 0.95 },
+    { url: siteUrl + "/privacy", lastModified, changeFrequency: "yearly", priority: 0.4 },
+    { url: siteUrl + "/delete-account", lastModified, changeFrequency: "yearly", priority: 0.4 },
+    { url: siteUrl + "/support", lastModified, changeFrequency: "yearly", priority: 0.5 },
   ];
 }
