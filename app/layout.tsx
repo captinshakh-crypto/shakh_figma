@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "شاخ ستۆر", statusBarStyle: "default" },
   icons: {
-    icon: [{ url: "/icon.svg?v=delivery-20261124-1", type: "image/svg+xml" }],
-    shortcut: [{ url: "/icon.svg?v=delivery-20261124-1", type: "image/svg+xml" }],
-    apple: [{ url: "/apple-icon?v=20261124-rtl2", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: "/icon.svg?v=shakh-3d-20261202", type: "image/svg+xml" }],
+    shortcut: [{ url: "/icon.svg?v=shakh-3d-20261202", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon?v=shakh-3d-20261202", sizes: "180x180", type: "image/png" }],
   },
 };
 
