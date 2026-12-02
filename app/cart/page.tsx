@@ -14,6 +14,7 @@ type CartItem = {
   quantity: number;
   unit?: string;
   stock_quantity?: number | null;
+  shared_stock_quantity?: number | null;
   variant_id?: string;
   variant_label?: string;
   variant_image_path?: string | null;
@@ -38,6 +39,7 @@ type VariantSnapshot = {
   variant_label: string;
   image_path: string | null;
   price_iqd: number;
+  stock_quantity: number | null;
   is_active: boolean;
 };
 
@@ -109,7 +111,7 @@ export default function CartPage() {
         const variantIds = [...new Set(saved.map((item) => item.variant_id).filter((id): id is string => !!id))];
         const variantResult = variantIds.length
           ? await supabase.from("product_variants")
-              .select("id,product_id,variant_label,image_path,price_iqd,is_active")
+              .select("id,product_id,variant_label,image_path,price_iqd,stock_quantity,is_active")
               .in("id", variantIds)
           : { data: [], error: null };
 
@@ -127,7 +129,8 @@ export default function CartPage() {
           );
           let removed = 0;
           let adjusted = false;
-          const remainingStockByProduct = new Map<string, number | null>();
+          const remainingSharedStockByProduct = new Map<string, number>();
+          const remainingVariantStockById = new Map<string, number>();
           const refreshed = saved.flatMap((item) => {
             const product = productMap[item.product_id];
             if (!product || !product.is_available || product.stock_quantity === 0) {
@@ -141,12 +144,27 @@ export default function CartPage() {
             }
             const currentPrice = variant?.price_iqd ?? product.price_iqd;
             const currentUnit = product.unit;
-            const currentStock = product.stock_quantity;
-            const remainingStock = remainingStockByProduct.has(product.id) ? remainingStockByProduct.get(product.id) ?? null : currentStock;
-            const quantity = remainingStock === null ? item.quantity : Math.min(item.quantity, remainingStock);
-            if (remainingStock !== null) remainingStockByProduct.set(product.id, Math.max(0, remainingStock - quantity));
+            const sharedStock = variant ? product.stock_quantity : null;
+            const currentStock = product.stock_quantity ?? variant?.stock_quantity ?? null;
+            let quantity = item.quantity;
+
+            if (sharedStock !== null && sharedStock !== undefined) {
+              const remaining = remainingSharedStockByProduct.has(product.id)
+                ? remainingSharedStockByProduct.get(product.id) || 0
+                : sharedStock;
+              quantity = Math.min(quantity, remaining);
+              remainingSharedStockByProduct.set(product.id, Math.max(0, remaining - quantity));
+            } else if (variant?.stock_quantity !== null && variant?.stock_quantity !== undefined) {
+              const remaining = remainingVariantStockById.has(variant.id)
+                ? remainingVariantStockById.get(variant.id) || 0
+                : variant.stock_quantity;
+              quantity = Math.min(quantity, remaining);
+              remainingVariantStockById.set(variant.id, Math.max(0, remaining - quantity));
+            }
+
             if (quantity <= 0) { removed += 1; return []; }
-            if (quantity !== item.quantity || currentPrice !== item.price_iqd) adjusted = true;
+            if (quantity !== item.quantity || currentPrice !== item.price_iqd ||
+                currentStock !== item.stock_quantity || sharedStock !== item.shared_stock_quantity) adjusted = true;
             return [{
               ...item,
               title: product.title,
@@ -154,6 +172,7 @@ export default function CartPage() {
               merchant_id: product.merchant_id,
               unit: currentUnit,
               stock_quantity: currentStock,
+              shared_stock_quantity: sharedStock,
               is_shakh_store: product.is_shakh_store,
               ...(variant ? {
                 variant_label: variant.variant_label,
@@ -273,14 +292,45 @@ export default function CartPage() {
     update(item.product_id, item.variant_id, nextQuantity);
   }
 
+  function hasSharedStock(item: CartItem) {
+    return item.shared_stock_quantity !== undefined
+      ? item.shared_stock_quantity !== null
+      : item.stock_quantity !== null && item.stock_quantity !== undefined;
+  }
+
+  function stockLimitForItem(item: CartItem) {
+    return item.shared_stock_quantity === undefined
+      ? item.stock_quantity
+      : item.shared_stock_quantity ?? item.stock_quantity;
+  }
+
+  function canIncreaseItem(item: CartItem) {
+    const step = item.unit === "kg" ? 0.5 : 1;
+    const shared = hasSharedStock(item);
+    const competingQuantity = shared
+      ? items.filter((value) =>
+          value.product_id === item.product_id &&
+          (value.variant_id || "") !== (item.variant_id || "")
+        ).reduce((total, value) => total + value.quantity, 0)
+      : 0;
+    const stockLimit = stockLimitForItem(item);
+    return stockLimit === null || stockLimit === undefined ||
+      competingQuantity + item.quantity + step <= stockLimit;
+  }
+
   function update(id: string, variantId: string | undefined, quantity: number) {
     const item = items.find((value) => value.product_id === id && (value.variant_id || "") === (variantId || ""));
     if (!item) return;
-    const otherColorQuantity = items
-      .filter((value) => value.product_id === id && (value.variant_id || "") !== (variantId || ""))
-      .reduce((total, value) => total + value.quantity, 0);
-    if (quantity > 0 && item.stock_quantity !== null && item.stock_quantity !== undefined && otherColorQuantity + quantity > item.stock_quantity) {
-      setMessage("کۆگای هاوبەشی ئەم کاڵایە بەشی ئەو بڕە نییە؛ هەموو ڕەنگەکان لە یەک کۆگادا هەژمار دەکرێن.");
+    const shared = hasSharedStock(item);
+    const otherVariantQuantity = shared
+      ? items.filter((value) => value.product_id === id && (value.variant_id || "") !== (variantId || ""))
+          .reduce((total, value) => total + value.quantity, 0)
+      : 0;
+    const stockLimit = stockLimitForItem(item);
+    if (quantity > 0 && stockLimit !== null && stockLimit !== undefined && otherVariantQuantity + quantity > stockLimit) {
+      setMessage(shared
+        ? "کۆگای هاوبەشی ئەم کاڵایە بەشی کۆی جۆرەکان نییە."
+        : "کۆگای ئەم جۆرە بەشی ئەو بڕە نییە.");
       return;
     }
     const next = items.map((value) => value.product_id === id && (value.variant_id || "") === (variantId || "")
@@ -433,7 +483,7 @@ export default function CartPage() {
                       <div className="flex shrink-0 items-center gap-2">
                         <button type="button" aria-label="کەمکردنەوەی بڕ" onClick={() => changeQuantity(item, -1)} className="h-9 w-9 rounded-lg bg-slate-100">−</button>
                         <b className="min-w-16 text-center">{item.quantity.toLocaleString("en-US", { maximumFractionDigits: 3 })} {unitLabels[item.unit || "piece"] || item.unit}</b>
-                        <button type="button" aria-label="زیادکردنی بڕ" disabled={item.stock_quantity !== null && item.stock_quantity !== undefined && item.quantity + (item.unit === "kg" ? 0.5 : 1) > item.stock_quantity} onClick={() => changeQuantity(item, 1)} className="h-9 w-9 rounded-lg bg-slate-100 disabled:opacity-40">+</button>
+                        <button type="button" aria-label="زیادکردنی بڕ" disabled={!canIncreaseItem(item)} onClick={() => changeQuantity(item, 1)} className="h-9 w-9 rounded-lg bg-slate-100 disabled:opacity-40">+</button>
                       </div>
                     </div>
                   ))}
