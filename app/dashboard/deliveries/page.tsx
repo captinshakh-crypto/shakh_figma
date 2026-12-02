@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import OrderLiveMap from "@/components/order-live-map";
+import CaptainRouteMap from "@/components/captain-route-map";
 import { createClient } from "@/lib/supabase/client";
 import { MapPin, Phone, Package, Clock3, Wallet, CheckCircle2, RefreshCw, Navigation, NavigationOff } from "lucide-react";
 
@@ -24,6 +24,17 @@ type Order = {
 type Item = { id: string; order_id: string; product_title_snapshot: string; quantity: number; line_total_iqd: number; merchant_commission_per_unit_snapshot_iqd: number; merchant_commission_line_snapshot_iqd: number };
 type Event = { id: string; order_id: string; to_status: string; created_at: string };
 type LiveLocation = { order_id: string; latitude: number; longitude: number; accuracy_m: number | null; updated_at: string };
+type OrderRoute = {
+  order_id: string;
+  order_status: string;
+  shop_name: string | null;
+  shop_address: string | null;
+  shop_latitude: number | null;
+  shop_longitude: number | null;
+  customer_address: string | null;
+  customer_latitude: number | null;
+  customer_longitude: number | null;
+};
 
 const labels: Record<string, string> = {
   assigned: "داواکاری بۆ تۆ دیاریکرا",
@@ -41,6 +52,7 @@ export default function DeliveriesPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [liveLocations, setLiveLocations] = useState<Record<string, LiveLocation>>({});
   const [merchantAddresses, setMerchantAddresses] = useState<Record<string, string>>({});
+  const [orderRoutes, setOrderRoutes] = useState<Record<string, OrderRoute>>({});
   const [trackingOrderId, setTrackingOrderId] = useState<string | null>(null);
   const [trackingMessage, setTrackingMessage] = useState("");
   const watchIdRef = useRef<number | null>(null);
@@ -68,7 +80,7 @@ export default function DeliveriesPage() {
     setOrders(rows);
     const merchantIds = [...new Set(rows.map((row) => row.merchant_id).filter((id): id is string => !!id))];
     const ids = rows.map((row) => row.id);
-    if (!ids.length) { setItems([]); setEvents([]); setLiveLocations({}); setLoading(false); return; }
+    if (!ids.length) { setItems([]); setEvents([]); setLiveLocations({}); setOrderRoutes({}); setLoading(false); return; }
 
     const [itemResult, eventResult, locationResult, merchantResult] = await Promise.all([
       supabase.from("order_items").select("id,order_id,product_title_snapshot,quantity,line_total_iqd,merchant_commission_per_unit_snapshot_iqd,merchant_commission_line_snapshot_iqd").in("order_id", ids),
@@ -84,6 +96,16 @@ export default function DeliveriesPage() {
     setItems(itemResult.data || []);
     setEvents(eventResult.data || []);
     setLiveLocations(Object.fromEntries((locationResult.data || []).map((location) => [location.order_id, { ...location, order_id: location.order_id }])));
+    const activeRouteRows = rows.filter((order) => ["assigned", "picked_up"].includes(order.status));
+    const routeEntries = await Promise.all(activeRouteRows.map(async (order) => {
+      const { data: routeData, error: routeError } = await supabase.rpc("captain_get_order_route", {
+        p_order_id: order.id,
+      });
+      if (routeError) return [order.id, null] as const;
+      const route = Array.isArray(routeData) ? routeData[0] : routeData;
+      return [order.id, (route as OrderRoute | null) ?? null] as const;
+    }));
+    setOrderRoutes(Object.fromEntries(routeEntries.filter((entry): entry is readonly [string, OrderRoute] => entry[1] !== null)));
     setLoading(false);
   }, []);
 
@@ -253,6 +275,7 @@ export default function DeliveriesPage() {
             {orders.map((order) => {
               const orderItems = items.filter((item) => item.order_id === order.id);
               const orderEvents = events.filter((event) => event.order_id === order.id);
+              const orderRoute = orderRoutes[order.id];
               return (
                 <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b p-5">
@@ -297,7 +320,20 @@ export default function DeliveriesPage() {
                           ) : (
                             <button onClick={() => void startTracking(order.id)} className="w-full rounded-xl bg-shakh-blue p-3 text-sm font-bold text-white"><Navigation size={16} className="mr-1 inline"/> دەستپێکردنی نیشاندانی شوێن</button>
                           )}
-                          {liveLocations[order.id] && <OrderLiveMap latitude={liveLocations[order.id].latitude} longitude={liveLocations[order.id].longitude} accuracyM={liveLocations[order.id].accuracy_m} updatedAt={liveLocations[order.id].updated_at}/>}
+                          <CaptainRouteMap
+                            orderId={order.id}
+                            orderStatus={order.status}
+                            captainLatitude={liveLocations[order.id]?.latitude ?? null}
+                            captainLongitude={liveLocations[order.id]?.longitude ?? null}
+                            captainAccuracyM={liveLocations[order.id]?.accuracy_m ?? null}
+                            shopName={orderRoute?.shop_name ?? "دوکان"}
+                            shopAddress={orderRoute?.shop_address ?? (order.merchant_id ? merchantAddresses[order.merchant_id] : null)}
+                            shopLatitude={orderRoute?.shop_latitude ?? null}
+                            shopLongitude={orderRoute?.shop_longitude ?? null}
+                            customerAddress={orderRoute?.customer_address ?? order.delivery_address}
+                            customerLatitude={orderRoute?.customer_latitude ?? null}
+                            customerLongitude={orderRoute?.customer_longitude ?? null}
+                          />
                         </div>
                       )}
                       {order.status === "delivered" && !order.settled_at && <button disabled={busyId === order.id} onClick={() => void settle(order.id)} className="mt-5 w-full rounded-xl bg-shakh-orange p-3 text-sm font-bold text-white disabled:opacity-50"><Wallet size={16} className="mr-1 inline"/>{busyId === order.id ? "تکایە چاوەڕێ بکە..." : "داخستنی حساب"}</button>}

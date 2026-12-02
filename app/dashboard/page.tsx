@@ -118,6 +118,13 @@ export default function DashboardPage() {
               <p className="mt-1 text-sm leading-6 text-slate-600">ناوچە و کرێی گەیاندنی تایبەت بە دوکانەکەت دیاری بکە.</p>
             </Link>
           )}
+          {profile && ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(profile.role) && (
+            <Link href="/dashboard/store/sales" className="rounded-2xl border border-emerald-100 bg-emerald-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
+              <Package className="text-emerald-700"/>
+              <b className="mt-4 block">ئاماری فرۆشتنی دوکان</b>
+              <p className="mt-1 text-sm leading-6 text-slate-600">هێڵکاری و کۆی فرۆشتن بەپێی کاتژمێر، ڕۆژ، هەفتە، مانگ و ساڵ.</p>
+            </Link>
+          )}
           <Link href="/dashboard/profile" className="rounded-2xl border border-orange-100 bg-orange-50 p-6 shadow-soft">
             <UserRound className="text-shakh-orange"/>
             <b className="mt-4 block">پڕۆفایل و ڕۆڵ</b>
