@@ -83,31 +83,52 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "destination_gps_missing" }, { status: 422 });
   }
 
-  const baseUrl = process.env.ROUTING_API_BASE_URL?.trim().replace(/\/+$/, "");
-  if (!baseUrl) {
-    return NextResponse.json({ error: "routing_provider_not_configured" }, { status: 503 });
-  }
+  const provider = (process.env.ROUTING_PROVIDER?.trim().toLowerCase() || "osrm").toLowerCase();
   let routingUrl: URL;
-  try {
-    routingUrl = new URL(baseUrl);
-    if (!["https:", "http:"].includes(routingUrl.protocol)) throw new Error("Invalid protocol");
-  } catch {
-    return NextResponse.json({ error: "routing_provider_url_invalid" }, { status: 500 });
+  let trafficAware = false;
+  const headers: Record<string, string> = { Accept: "application/json" };
+
+  if (provider === "mapbox") {
+    const accessToken = process.env.MAPBOX_ACCESS_TOKEN?.trim();
+    if (!accessToken) {
+      return NextResponse.json({ error: "routing_provider_not_configured" }, { status: 503 });
+    }
+    const profile = process.env.MAPBOX_ROUTING_PROFILE?.trim() || "mapbox/driving-traffic";
+    if (!["mapbox/driving", "mapbox/driving-traffic"].includes(profile)) {
+      return NextResponse.json({ error: "routing_profile_invalid" }, { status: 500 });
+    }
+    trafficAware = profile === "mapbox/driving-traffic";
+    routingUrl = new URL(
+      `https://api.mapbox.com/directions/v5/${profile}/${body.captainLongitude},${body.captainLatitude};${destinationLongitude},${destinationLatitude}`
+    );
+    routingUrl.searchParams.set("access_token", accessToken);
+  } else if (provider === "osrm") {
+    const baseUrl = process.env.ROUTING_API_BASE_URL?.trim().replace(/\/+$/, "");
+    if (!baseUrl) {
+      return NextResponse.json({ error: "routing_provider_not_configured" }, { status: 503 });
+    }
+    try {
+      routingUrl = new URL(baseUrl);
+      if (routingUrl.protocol !== "https:") throw new Error("HTTPS is required");
+    } catch {
+      return NextResponse.json({ error: "routing_provider_url_invalid" }, { status: 500 });
+    }
+    const profile = process.env.ROUTING_PROFILE?.trim() || "driving";
+    if (!/^[a-z0-9_-]+$/i.test(profile)) {
+      return NextResponse.json({ error: "routing_profile_invalid" }, { status: 500 });
+    }
+    routingUrl.pathname = `${routingUrl.pathname.replace(/\/+$/, "")}/route/v1/${profile}/${body.captainLongitude},${body.captainLatitude};${destinationLongitude},${destinationLatitude}`;
+    const apiKey = process.env.ROUTING_API_KEY?.trim();
+    if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+  } else {
+    return NextResponse.json({ error: "routing_provider_invalid" }, { status: 500 });
   }
 
-  const profile = process.env.ROUTING_PROFILE?.trim() || "driving";
-  if (!/^[a-z0-9_-]+$/i.test(profile)) {
-    return NextResponse.json({ error: "routing_profile_invalid" }, { status: 500 });
-  }
-  routingUrl.pathname = `${routingUrl.pathname.replace(/\/+$/, "")}/route/v1/${profile}/${body.captainLongitude},${body.captainLatitude};${destinationLongitude},${destinationLatitude}`;
   routingUrl.searchParams.set("overview", "full");
   routingUrl.searchParams.set("geometries", "geojson");
   routingUrl.searchParams.set("steps", "false");
 
   try {
-    const headers: Record<string, string> = { Accept: "application/json" };
-    const apiKey = process.env.ROUTING_API_KEY;
-    if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
     const response = await fetch(routingUrl, {
       headers,
       cache: "no-store",
@@ -136,6 +157,8 @@ export async function POST(request: NextRequest) {
       distanceMeters: selected.distance,
       durationSeconds: selected.duration,
       geometry: selected.geometry,
+      provider,
+      trafficAware,
     }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: "routing_provider_unreachable" }, { status: 502 });
