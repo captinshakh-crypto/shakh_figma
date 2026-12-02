@@ -22,6 +22,8 @@ type RouteMetrics = {
   distanceMeters: number;
   durationSeconds: number;
   geometry: { type: "LineString"; coordinates: [number, number][] };
+  provider: "mapbox" | "osrm";
+  trafficAware: boolean;
 };
 
 const isValidPoint = (lat?: number | null, lon?: number | null): lat is number =>
@@ -168,7 +170,7 @@ export default function CaptainRouteMap({
         <div className="grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-slate-50 p-3"><p className="flex items-center gap-1 text-[11px] text-slate-500"><RouteIcon size={12}/> دووری ڕێگا</p><p className="mt-1 text-sm font-black text-slate-900">{routeLoading ? "..." : routeMetrics ? formatDistance(routeMetrics.distanceMeters) : "بەردەست نییە"}</p></div>
           <div className="rounded-xl bg-slate-50 p-3"><p className="flex items-center gap-1 text-[11px] text-slate-500"><Clock3 size={12}/> کاتی گەیشتن</p><p className="mt-1 text-sm font-black text-slate-900">{routeLoading ? "..." : routeMetrics ? formatDuration(routeMetrics.durationSeconds) : "بەردەست نییە"}</p></div>
-          <p className="col-span-2 text-[10px] leading-5 text-slate-500">{routeMetrics ? "دووری و کات لە خزمەتگوزاری ڕێڕەوی ئۆتۆمبێل وەرگیراوە؛ گۆڕانی هاتوچۆی ڕاستەوخۆ لەخۆناگرێت." : routeLoading ? "خەریکی هەژمارکردنی ڕێڕەوی شەقامە..." : routeError === "routing_provider_not_configured" ? "خزمەتگوزاری ڕێڕەوی شەقام لە سێرڤەر ڕێکنەخراوە؛ ROUTING_API_BASE_URL زیاد بکە." : hasCaptain && destination ? "ڕێڕەوی شەقام بەردەست نەبوو؛ هێڵی خاڵ‌خاڵ تەنها پەیوەندی نێوان شوێنەکانە، نەک ڕێگای ئۆتۆمبێل." : "بۆ پیشاندانی دووری و ETA، کاپتن دەبێت شوێنکەوتنی GPS چالاک بکات."}</p>
+          <p className="col-span-2 text-[10px] leading-5 text-slate-500">{routeMetrics ? (routeMetrics.trafficAware ? "ڕێگا و ETA بە Mapbox و لەبەرچاوگرتنی داتای هاتوچۆ هەژمار کراوە؛ بەردەستی داتا بەپێی ناوچە دەگۆڕێت." : "دووری و کات لە خزمەتگوزاری ڕێڕەوی شەقام وەرگیراوە.") : routeLoading ? "خەریکی هەژمارکردنی ڕێڕەوی شەقامە..." : routeError === "routing_provider_not_configured" ? "خزمەتگوزاری ڕێڕەوی ڕێکنەخراوە؛ ROUTING_PROVIDER=mapbox و MAPBOX_ACCESS_TOKEN یان OSRM-compatible زیاد بکە." : hasCaptain && destination ? "ڕێڕەوی شەقام بەردەست نەبوو؛ هێڵی خاڵ‌خاڵ تەنها پەیوەندی نێوان شوێنەکانە، نەک ڕێگای ئۆتۆمبێل." : "بۆ پیشاندانی دووری و ETA، کاپتن دەبێت شوێنکەوتنی GPS چالاک بکات."}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {shopWaze && <a href={shopWaze} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700"><Navigation size={15}/> Waze · دوکان <ExternalLink size={12}/></a>}
