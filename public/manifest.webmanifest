@@ -14,10 +14,10 @@
   "categories": ["shopping", "food"],
   "prefer_related_applications": false,
   "icons": [
-    {"src": "/icon?brand=delivery-20261124-1", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/icon?brand=delivery-20261124-1", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-    {"src": "/icon-192?brand=delivery-20261124-1", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "/apple-icon?brand=delivery-20261124-1", "sizes": "180x180", "type": "image/png", "purpose": "any"}
+    {"src": "/icon?brand=shakh-3d-20261202", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon?brand=shakh-3d-20261202", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "/icon-192?brand=shakh-3d-20261202", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/apple-icon?brand=shakh-3d-20261202", "sizes": "180x180", "type": "image/png", "purpose": "any"}
   ],
   "id": "/"
 }
