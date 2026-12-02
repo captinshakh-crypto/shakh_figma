@@ -13,6 +13,7 @@ type ProductVariant = {
   variant_label: string;
   image_path: string | null;
   price_iqd: number;
+  stock_quantity: number | null;
 };
 type ProductCategory = { id: string; store_type: string; category_key: string; name: string; is_active: boolean };
 type ProductSubcategory = { id: string; category_id: string; subcategory_key: string; name: string; is_active: boolean };
@@ -47,6 +48,7 @@ type CartItem = {
   quantity: number;
   unit?: string;
   stock_quantity?: number | null;
+  shared_stock_quantity?: number | null;
   referral_campaign_id?: string | null;
 };
 
@@ -78,8 +80,9 @@ export default function ShopPage() {
   const [catalogSubcategories, setCatalogSubcategories] = useState<ProductSubcategory[]>([]);
   const [variantProduct, setVariantProduct] = useState<Product | null>(null);
   const [imagePreviewProduct, setImagePreviewProduct] = useState<Product | null>(null);
-  const [selectedVariantId, setSelectedVariantId] = useState("");
-  const [variantQuantity, setVariantQuantity] = useState(1);
+  const [selectedVariantQuantities, setSelectedVariantQuantities] = useState<Record<string, number>>({});
+  const [variantCartQuantities, setVariantCartQuantities] = useState<Record<string, number>>({});
+  const [variantCartProductQuantity, setVariantCartProductQuantity] = useState(0);
   const [cartCount, setCartCount] = useState(0);
   const [search, setSearch] = useState("");
   const [searchInitialized, setSearchInitialized] = useState(false);
@@ -272,28 +275,44 @@ export default function ShopPage() {
   }
 
 
+  function readCartItems(): CartItem[] {
+    try {
+      const saved = JSON.parse(localStorage.getItem("shakh-cart") || "[]") as CartItem[];
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+
   function addToCart(product: Product, quantity = 1, variant?: ProductVariant) {
-    const availableStock = product.stock_quantity;
-    if (availableStock === 0 || (availableStock !== null && availableStock !== undefined && quantity > availableStock)) {
+    const sharedStock = variant ? product.stock_quantity : null;
+    const availableStock = product.stock_quantity ?? variant?.stock_quantity ?? null;
+    if (availableStock === 0 || (availableStock !== null && quantity > availableStock)) {
       setMessage("ئەو بڕەی هەڵبژێردراو لە کۆگادا بەردەست نییە.");
       return;
     }
     try {
-      const cart = JSON.parse(localStorage.getItem("shakh-cart") || "[]") as CartItem[];
+      const cart = readCartItems();
       const activeReferral = referralCampaignId || cart.find((item) => item.referral_campaign_id)?.referral_campaign_id || null;
       const otherReferral = cart.find((item) => item.referral_campaign_id && item.referral_campaign_id !== activeReferral);
       if (otherReferral) { setMessage("سەبەتەکەت بە لینکی شێر و خەڵاتێکی ترە؛ تکایە یەک لینک بەکاربهێنە."); return; }
+
       const sameProductItems = cart.filter((item) => item.product_id === product.id);
       const existing = sameProductItems.find((item) => (item.variant_id || "") === (variant?.id || ""));
       const totalProductQuantity = sameProductItems.reduce((total, item) => total + item.quantity, 0);
-      if (availableStock !== null && availableStock !== undefined && totalProductQuantity + quantity > availableStock) {
-        setMessage("کۆگای هاوبەشی ئەم کاڵایە بەشی ئەو بڕە نییە؛ هەموو ڕەنگەکان لە یەک کۆگادا هەژمار دەکرێن.");
+      if (sharedStock !== null && sharedStock !== undefined && totalProductQuantity + quantity > sharedStock) {
+        setMessage("کۆگای هاوبەشی ئەم کاڵایە بەشی ئەو بڕە نییە؛ هەموو جۆرەکان لە یەک کۆگادا هەژمار دەکرێن.");
         return;
       }
+      if ((sharedStock === null || sharedStock === undefined) && availableStock !== null && (existing?.quantity || 0) + quantity > availableStock) {
+        setMessage("کۆگای ئەم جۆرە بەشی ئەو بڕە نییە.");
+        return;
+      }
+
       if (existing) {
-        const nextQuantity = existing.quantity + quantity;
-        existing.quantity = nextQuantity;
+        existing.quantity += quantity;
         existing.stock_quantity = availableStock;
+        existing.shared_stock_quantity = sharedStock;
         if (activeReferral) existing.referral_campaign_id = activeReferral;
       } else {
         cart.push({
@@ -309,6 +328,7 @@ export default function ShopPage() {
           quantity,
           unit: product.unit,
           stock_quantity: availableStock,
+          shared_stock_quantity: sharedStock,
           referral_campaign_id: activeReferral,
         });
       }
@@ -321,6 +341,118 @@ export default function ShopPage() {
     }
   }
 
+  function addSelectedVariantsToCart(product: Product, selections: { variant: ProductVariant; quantity: number }[]) {
+    if (selections.length === 0) {
+      setMessage("تکایە لانیکەم یەک جۆر هەڵبژێرە.");
+      return false;
+    }
+    try {
+      const cart = readCartItems();
+      const activeReferral = referralCampaignId || cart.find((item) => item.referral_campaign_id)?.referral_campaign_id || null;
+      const otherReferral = cart.find((item) => item.referral_campaign_id && item.referral_campaign_id !== activeReferral);
+      if (otherReferral) {
+        setMessage("سەبەتەکەت بە لینکی شێر و خەڵاتێکی ترە؛ تکایە یەک لینک بەکاربهێنە.");
+        return false;
+      }
+
+      const sameProductItems = cart.filter((item) => item.product_id === product.id);
+      const totalAlreadyInCart = sameProductItems.reduce((total, item) => total + item.quantity, 0);
+      const selectedTotal = selections.reduce((total, item) => total + item.quantity, 0);
+      const sharedStock = product.stock_quantity;
+
+      if (sharedStock !== null && sharedStock !== undefined && totalAlreadyInCart + selectedTotal > sharedStock) {
+        setMessage("کۆگای هاوبەشی ئەم کاڵایە بەشی کۆی جۆرە هەڵبژێردراوەکان نییە.");
+        return false;
+      }
+
+      if (sharedStock === null || sharedStock === undefined) {
+        for (const selection of selections) {
+          const alreadySelected = sameProductItems
+            .filter((item) => item.variant_id === selection.variant.id)
+            .reduce((total, item) => total + item.quantity, 0);
+          const stock = selection.variant.stock_quantity;
+          if (stock !== null && stock !== undefined && alreadySelected + selection.quantity > stock) {
+            setMessage(`کۆگای جۆری «${selection.variant.variant_label}» بەشی ئەو بڕە نییە.`);
+            return false;
+          }
+        }
+      }
+
+      for (const selection of selections) {
+        const { variant, quantity } = selection;
+        const availableStock = product.stock_quantity ?? variant.stock_quantity;
+        const existing = cart.find((item) => item.product_id === product.id && item.variant_id === variant.id);
+        if (existing) {
+          existing.quantity += quantity;
+          existing.price_iqd = variant.price_iqd;
+          existing.title = product.title;
+          existing.variant_label = variant.variant_label;
+          existing.variant_image_path = variant.image_path;
+          existing.stock_quantity = availableStock;
+          existing.shared_stock_quantity = sharedStock;
+          if (activeReferral) existing.referral_campaign_id = activeReferral;
+        } else {
+          cart.push({
+            product_id: product.id,
+            variant_id: variant.id,
+            variant_label: variant.variant_label,
+            variant_image_path: variant.image_path,
+            title: product.title,
+            price_iqd: variant.price_iqd,
+            merchant_id: product.merchant_id,
+            quantity,
+            unit: product.unit,
+            stock_quantity: availableStock,
+            shared_stock_quantity: sharedStock,
+            referral_campaign_id: activeReferral,
+          });
+        }
+      }
+
+      localStorage.setItem("shakh-cart", JSON.stringify(cart));
+      window.dispatchEvent(new Event("shakh:cart-updated"));
+      setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+      setMessage(`${selections.length} جۆری جیاواز زیاد کران بۆ سەبەتە.`);
+      return true;
+    } catch {
+      setMessage("نەتوانرا جۆرە هەڵبژێردراوەکان زیاد بکرێن بۆ سەبەتە.");
+      return false;
+    }
+  }
+
+  function changeSelectedVariantQuantity(variant: ProductVariant, direction: -1 | 1) {
+    if (!variantProduct) return;
+    const step = variantProduct.unit === "kg" ? 0.5 : 1;
+    const currentQuantity = selectedVariantQuantities[variant.id] || 0;
+    const nextQuantity = Math.max(0, Math.round((currentQuantity + direction * step) * 1000) / 1000);
+
+    if (direction > 0) {
+      const selectedTotal = Object.values(selectedVariantQuantities).reduce((total, value) => total + value, 0);
+      const sharedStock = variantProduct.stock_quantity;
+      if (sharedStock !== null && sharedStock !== undefined) {
+        if (variantCartProductQuantity + selectedTotal + step > sharedStock) {
+          setMessage("کۆگای هاوبەشی ئەم کاڵایە تەواو دەبێت؛ بڕی جۆرەکان بەیەکەوە هەژمار دەکرێن.");
+          return;
+        }
+      } else {
+        const alreadyInCart = variantCartQuantities[variant.id] || 0;
+        if (variant.stock_quantity !== null && variant.stock_quantity !== undefined &&
+            alreadyInCart + nextQuantity > variant.stock_quantity) {
+          setMessage(`کۆگای جۆری «${variant.variant_label}» بەشی ئەو بڕە نییە.`);
+          return;
+        }
+      }
+    }
+
+    setSelectedVariantQuantities((current) => {
+      const next = { ...current };
+      if (nextQuantity > 0) next[variant.id] = nextQuantity;
+      else delete next[variant.id];
+      return next;
+    });
+    setMessage("");
+  }
+
   async function add(product: Product) {
     if (loadingVariantProductId) return;
     setLoadingVariantProductId(product.id);
@@ -329,7 +461,7 @@ export default function ShopPage() {
       if (!product.variants_loaded) {
         const { data, error } = await createClient()
           .from("product_variants")
-          .select("id,product_id,variant_label,image_path,price_iqd")
+          .select("id,product_id,variant_label,image_path,price_iqd,stock_quantity")
           .eq("product_id", product.id)
           .eq("is_active", true)
           .order("sort_order");
@@ -344,9 +476,14 @@ export default function ShopPage() {
       }
 
       if (readyProduct.variants.length > 0) {
+        const existingItems = readCartItems().filter((item) => item.product_id === readyProduct.id);
+        setVariantCartProductQuantity(existingItems.reduce((total, item) => total + item.quantity, 0));
+        setVariantCartQuantities(Object.fromEntries(existingItems
+          .filter((item) => item.variant_id)
+          .map((item) => [item.variant_id as string, item.quantity])));
+        setSelectedVariantQuantities({});
         setVariantProduct(readyProduct);
-        setSelectedVariantId(readyProduct.variants[0].id);
-        setVariantQuantity(readyProduct.unit === "kg" ? 0.5 : 1);
+        setMessage("");
       } else {
         addToCart(readyProduct);
       }
@@ -356,8 +493,6 @@ export default function ShopPage() {
       setLoadingVariantProductId(null);
     }
   }
-
-  const selectedVariant = variantProduct?.variants.find((variant) => variant.id === selectedVariantId) || null;
 
 
   function getShopShareUrl(productId?: string) {
@@ -535,41 +670,70 @@ export default function ShopPage() {
           <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-3 sm:items-center" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setVariantProduct(null); }}>
             <section role="dialog" aria-modal="true" aria-labelledby="variant-dialog-title" className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl">
               <div className="flex items-start justify-between gap-3">
-                <div><p className="text-xs font-bold text-shakh-orange">هەڵبژاردنی جۆری کاڵا</p><h2 id="variant-dialog-title" className="mt-1 text-xl font-black">{variantProduct.title}</h2></div>
+                <div>
+                  <p className="text-xs font-bold text-shakh-orange">هەڵبژاردنی جۆرەکانی کاڵا</p>
+                  <h2 id="variant-dialog-title" className="mt-1 text-xl font-black">{variantProduct.title}</h2>
+                  <p className="mt-1 text-xs leading-6 text-slate-500">دەتوانیت زیاتر لە یەک جۆر هەڵبژێریت؛ بۆ هەر جۆرێک بڕی خۆی دیاری بکە.</p>
+                </div>
                 <button type="button" onClick={() => setVariantProduct(null)} className="rounded-full border p-2" aria-label="داخستن">×</button>
               </div>
               <div className="mt-4 space-y-2">
                 {variantProduct.variants.map((variant) => {
-                  const isSelected = selectedVariantId === variant.id;
-                  const exhausted = variantProduct.stock_quantity === 0;
+                  const quantity = selectedVariantQuantities[variant.id] || 0;
+                  const alreadyInCart = variantCartQuantities[variant.id] || 0;
+                  const availableStock = variantProduct.stock_quantity ?? variant.stock_quantity;
+                  const exhausted = availableStock === 0;
                   const variantImageUrl = variant.image_path ? createClient().storage.from("product-images").getPublicUrl(variant.image_path).data.publicUrl : null;
+                  const step = variantProduct.unit === "kg" ? 0.5 : 1;
+                  const selectedTotal = Object.values(selectedVariantQuantities).reduce((total, value) => total + value, 0);
+                  const canAddMore = !exhausted && (
+                    variantProduct.stock_quantity !== null && variantProduct.stock_quantity !== undefined
+                      ? variantCartProductQuantity + selectedTotal + step <= variantProduct.stock_quantity
+                      : availableStock === null || alreadyInCart + quantity + step <= availableStock
+                  );
                   return (
-                    <button key={variant.id} type="button" disabled={exhausted} onClick={() => { setSelectedVariantId(variant.id); setVariantQuantity(variantProduct.unit === "kg" ? 0.5 : 1); }}
-                      className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-right transition ${isSelected ? "border-shakh-blue bg-blue-50 ring-1 ring-shakh-blue" : "border-slate-200"} ${exhausted ? "opacity-40" : ""}`}>
-                      {variantImageUrl ? <img src={variantImageUrl} alt={variant.variant_label} loading="lazy" className="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"/> : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-300"><Package size={22}/></span>}
-                      <span className="min-w-0 flex-1"><b className="block text-sm">{variant.variant_label}</b><span className="mt-1 block text-[11px] text-slate-400">{exhausted ? "لە کۆگا نەماوە" : "بەردەست"}</span></span>
-                      <span className="shrink-0 text-sm font-black text-shakh-orange">{variant.price_iqd.toLocaleString("en-US")} د.ع</span>
-                      {isSelected && <span className="text-shakh-blue">✓</span>}
-                    </button>
+                    <div key={variant.id} className={`flex items-center gap-3 rounded-2xl border p-3 ${quantity > 0 ? "border-shakh-blue bg-blue-50 ring-1 ring-shakh-blue" : "border-slate-200"} ${exhausted ? "opacity-55" : ""}`}>
+                      {variantImageUrl ? <img src={variantImageUrl} alt={variant.variant_label} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"/> : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-300"><Package size={22}/></span>}
+                      <div className="min-w-0 flex-1">
+                        <b className="block text-sm leading-6">{variant.variant_label}</b>
+                        <span className="mt-1 block text-xs font-black text-shakh-orange">{variant.price_iqd.toLocaleString("en-US")} د.ع</span>
+                        <span className="mt-1 block text-[11px] text-slate-500">{exhausted ? "لە کۆگا نەماوە" : quantity > 0 ? "هەڵبژێردراوە" : "بەردەستە"}</span>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2" dir="ltr">
+                        <button type="button" aria-label={`کەمکردنەوەی ${variant.variant_label}`} disabled={quantity <= 0} onClick={() => changeSelectedVariantQuantity(variant, -1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">−</button>
+                        <b className="min-w-6 text-center tabular-nums">{quantity}</b>
+                        <button type="button" aria-label={`زیادکردنی ${variant.variant_label}`} disabled={!canAddMore} onClick={() => changeSelectedVariantQuantity(variant, 1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">+</button>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
-              {selectedVariant && (
+              {Object.values(selectedVariantQuantities).some((quantity) => quantity > 0) && (
                 <div className="mt-4 rounded-2xl bg-slate-50 p-4">
-                  <div className="flex items-center justify-between gap-3"><b className="text-sm">بڕی داواکراو</b><span className="text-xs text-slate-500">{unitLabels[variantProduct.unit] || variantProduct.unit}</span></div>
-                  <div className="mt-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <button type="button" onClick={() => setVariantQuantity((q) => Math.max(variantProduct.unit === "kg" ? 0.5 : 1, Math.round((q - (variantProduct.unit === "kg" ? 0.5 : 1)) * 1000) / 1000))} className="h-10 w-10 rounded-xl border bg-white">−</button>
-                      <b className="min-w-10 text-center">{variantQuantity}</b>
-                      <button type="button" disabled={variantProduct.stock_quantity !== null && variantQuantity + (variantProduct.unit === "kg" ? 0.5 : 1) > variantProduct.stock_quantity} onClick={() => setVariantQuantity((q) => Math.round((q + (variantProduct.unit === "kg" ? 0.5 : 1)) * 1000) / 1000)} className="h-10 w-10 rounded-xl border bg-white disabled:opacity-40">+</button>
-                    </div>
-                    <b className="text-lg text-shakh-orange">{Math.round(selectedVariant.price_iqd * variantQuantity).toLocaleString("en-US")} د.ع</b>
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <b>{Object.values(selectedVariantQuantities).filter((quantity) => quantity > 0).length} جۆر هەڵبژێردراوە</b>
+                    <span className="text-xs text-slate-500">کۆی بڕ: {Object.values(selectedVariantQuantities).reduce((total, value) => total + value, 0).toLocaleString("en-US")} {unitLabels[variantProduct.unit] || variantProduct.unit}</span>
                   </div>
-                  <button type="button" disabled={variantProduct.stock_quantity === 0 || (variantProduct.stock_quantity !== null && variantQuantity > variantProduct.stock_quantity)}
-                    onClick={() => { addToCart(variantProduct, variantQuantity, selectedVariant); setVariantProduct(null); }}
-                    className="mt-4 min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-40">زیادکردن بۆ سەبەتە</button>
+                  <div className="mt-2 flex justify-between text-sm">
+                    <span className="text-slate-500">کۆی نرخی جۆرەکان</span>
+                    <b className="text-lg text-shakh-orange">{variantProduct.variants.reduce((total, variant) => total + variant.price_iqd * (selectedVariantQuantities[variant.id] || 0), 0).toLocaleString("en-US")} د.ع</b>
+                  </div>
                 </div>
               )}
+              <button type="button"
+                disabled={!Object.values(selectedVariantQuantities).some((quantity) => quantity > 0)}
+                onClick={() => {
+                  const selections = variantProduct.variants
+                    .filter((variant) => (selectedVariantQuantities[variant.id] || 0) > 0)
+                    .map((variant) => ({ variant, quantity: selectedVariantQuantities[variant.id] }));
+                  if (addSelectedVariantsToCart(variantProduct, selections)) {
+                    setVariantProduct(null);
+                    setSelectedVariantQuantities({});
+                  }
+                }}
+                className="mt-4 min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-40">
+                زیادکردنی جۆرە هەڵبژێردراوەکان بۆ سەبەتە
+              </button>
             </section>
           </div>
         )}
