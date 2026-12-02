@@ -76,8 +76,8 @@ export default function CaptainRouteMap({
       setRouteLoading(false);
       return;
     }
-    // GPS is uploaded every ~20 seconds; recalculate road routing at most once per 35 seconds.
-    if (Date.now() - lastRequestAtRef.current < 35000) return;
+    // GPS is uploaded every ~20 seconds; refresh road distance/ETA at most once per minute.
+    if (Date.now() - lastRequestAtRef.current < 60000) return;
     const controller = new AbortController();
     lastRequestAtRef.current = Date.now();
     setRouteLoading(true);
