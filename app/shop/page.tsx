@@ -335,7 +335,7 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-      setMessage(variant ? \`جۆری «\${variant.variant_label}» زیاد کرا بۆ سەبەتە.\` : "کاڵا زیاد کرا بۆ سەبەتە.");
+      setMessage(variant ? `جۆری «${variant.variant_label}» زیاد کرا بۆ سەبەتە.` : "کاڵا زیاد کرا بۆ سەبەتە.");
     } catch {
       setMessage("نەتوانرا کاڵا زیاد بکرێت بۆ سەبەتە.");
     }
@@ -372,7 +372,7 @@ export default function ShopPage() {
             .reduce((total, item) => total + item.quantity, 0);
           const stock = selection.variant.stock_quantity;
           if (stock !== null && stock !== undefined && alreadySelected + selection.quantity > stock) {
-            setMessage(\`کۆگای جۆری «\${selection.variant.variant_label}» بەشی ئەو بڕە نییە.\`);
+            setMessage(`کۆگای جۆری «${selection.variant.variant_label}» بەشی ئەو بڕە نییە.`);
             return false;
           }
         }
@@ -412,7 +412,7 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-      setMessage(\`\${selections.length} جۆری جیاواز زیاد کران بۆ سەبەتە.\`);
+      setMessage(`${selections.length} جۆری جیاواز زیاد کران بۆ سەبەتە.`);
       return true;
     } catch {
       setMessage("نەتوانرا جۆرە هەڵبژێردراوەکان زیاد بکرێن بۆ سەبەتە.");
@@ -438,7 +438,7 @@ export default function ShopPage() {
         const alreadyInCart = variantCartQuantities[variant.id] || 0;
         if (variant.stock_quantity !== null && variant.stock_quantity !== undefined &&
             alreadyInCart + nextQuantity > variant.stock_quantity) {
-          setMessage(\`کۆگای جۆری «\${variant.variant_label}» بەشی ئەو بڕە نییە.\`);
+          setMessage(`کۆگای جۆری «${variant.variant_label}» بەشی ئەو بڕە نییە.`);
           return;
         }
       }
@@ -692,7 +692,7 @@ export default function ShopPage() {
                       : availableStock === null || alreadyInCart + quantity + step <= availableStock
                   );
                   return (
-                    <div key={variant.id} className={\`flex items-center gap-3 rounded-2xl border p-3 \${quantity > 0 ? "border-shakh-blue bg-blue-50 ring-1 ring-shakh-blue" : "border-slate-200"} \${exhausted ? "opacity-55" : ""}\`}>
+                    <div key={variant.id} className={`flex items-center gap-3 rounded-2xl border p-3 ${quantity > 0 ? "border-shakh-blue bg-blue-50 ring-1 ring-shakh-blue" : "border-slate-200"} ${exhausted ? "opacity-55" : ""}`}>
                       {variantImageUrl ? <img src={variantImageUrl} alt={variant.variant_label} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"/> : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-300"><Package size={22}/></span>}
                       <div className="min-w-0 flex-1">
                         <b className="block text-sm leading-6">{variant.variant_label}</b>
@@ -700,9 +700,9 @@ export default function ShopPage() {
                         <span className="mt-1 block text-[11px] text-slate-500">{exhausted ? "لە کۆگا نەماوە" : quantity > 0 ? "هەڵبژێردراوە" : "بەردەستە"}</span>
                       </div>
                       <div className="flex shrink-0 items-center gap-2" dir="ltr">
-                        <button type="button" aria-label={\`کەمکردنەوەی \${variant.variant_label}\`} disabled={quantity <= 0} onClick={() => changeSelectedVariantQuantity(variant, -1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">−</button>
+                        <button type="button" aria-label={`کەمکردنەوەی ${variant.variant_label}`} disabled={quantity <= 0} onClick={() => changeSelectedVariantQuantity(variant, -1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">−</button>
                         <b className="min-w-6 text-center tabular-nums">{quantity}</b>
-                        <button type="button" aria-label={\`زیادکردنی \${variant.variant_label}\`} disabled={!canAddMore} onClick={() => changeSelectedVariantQuantity(variant, 1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">+</button>
+                        <button type="button" aria-label={`زیادکردنی ${variant.variant_label}`} disabled={!canAddMore} onClick={() => changeSelectedVariantQuantity(variant, 1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">+</button>
                       </div>
                     </div>
                   );
