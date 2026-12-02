@@ -14,6 +14,62 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_deletion_requests: {
+        Row: {
+          account_email: string | null
+          account_full_name: string | null
+          account_phone: string | null
+          account_role: Database["public"]["Enums"]["app_role"] | null
+          admin_note: string | null
+          id: string
+          request_note: string | null
+          requested_at: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          account_email?: string | null
+          account_full_name?: string | null
+          account_phone?: string | null
+          account_role?: Database["public"]["Enums"]["app_role"] | null
+          admin_note?: string | null
+          id?: string
+          request_note?: string | null
+          requested_at?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          account_email?: string | null
+          account_full_name?: string | null
+          account_phone?: string | null
+          account_role?: Database["public"]["Enums"]["app_role"] | null
+          admin_note?: string | null
+          id?: string
+          request_note?: string | null
+          requested_at?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_deletion_requests_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -2236,6 +2292,18 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      request_account_deletion: {
+        Args: { p_note?: string | null }
+        Returns: string
+      }
+      admin_update_account_deletion_request: {
+        Args: {
+          p_admin_note?: string | null
+          p_request_id: string
+          p_status: string
+        }
+        Returns: undefined
       }
       request_captain_application: {
         Args: {
