@@ -51,6 +51,8 @@ begin
     values (v_req.user_id, 0)
     on conflict (user_id) do nothing;
 
+    -- Ensure retries cannot duplicate the credit. The unique idempotency key
+    -- is authoritative; balance is changed only when this insert is new.
     insert into public.wallet_ledger(
       wallet_user_id, entry_type, amount_iqd, direction,
       reference_type, reference_id, idempotency_key, note, created_by
