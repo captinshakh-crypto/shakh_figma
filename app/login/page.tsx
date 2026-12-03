@@ -7,7 +7,7 @@ import ShakhBrand from "@/components/shakh-brand";
 function getPostAuthPath() {
   if (typeof window === "undefined") return "/dashboard";
   const requested = new URLSearchParams(window.location.search).get("next");
-  return requested === "/cart" || requested === "/delete-account" ? requested : "/dashboard";
+  return ["/cart", "/delete-account", "/dashboard/profile", "/dashboard/store"].includes(requested || "") ? requested! : "/dashboard";
 }
 
 export default function LoginPage() {
