@@ -18,8 +18,8 @@ function isWithinSchedule(ad: HeroAdvertisement, now: number) {
 
 function getSafeCta(ad: HeroAdvertisement) {
   let target = ad.cta_url?.trim().replace(/^<|>$/g, "").replace(/[),.;]+$/g, "") || "";
-  if (/^(www\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+(?:[/:?#]|$)/i.test(target)) target = "https://" + target;
-  if (/^https?:\\/\\//i.test(target)) {
+  if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(?:[/:?#]|$)/i.test(target)) target = "https://" + target;
+  if (/^https?:\/\//i.test(target)) {
     try {
       const parsed = new URL(target);
       if (["https:", "http:"].includes(parsed.protocol) && parsed.hostname && !parsed.username && !parsed.password) return { href: parsed.toString(), external: true };
@@ -28,7 +28,7 @@ function getSafeCta(ad: HeroAdvertisement) {
   if (target.startsWith("/") && !target.startsWith("//") && !target.includes("://")) {
     try {
       const parsed = new URL(target, "https://shakh.invalid");
-      const route = parsed.pathname.toLowerCase().replace(/\\/+$/, "") || "/";
+      const route = parsed.pathname.toLowerCase().replace(/\/+$/, "") || "/";
       const allowedRoutes = new Set(["/", "/shop", "/cart", "/support", "/login", "/dashboard/profile", "/dashboard/store"]);
       if (allowedRoutes.has(route)) return { href: route + parsed.search + parsed.hash, external: false };
     } catch { return null; }
