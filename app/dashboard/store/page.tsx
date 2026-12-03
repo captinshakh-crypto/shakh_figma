@@ -336,6 +336,22 @@ export default function StorePage() {
     load().catch(() => { setMessage("نەتوانرا بەشی فرۆشگا باربکرێت."); setLoading(false); });
   }, []);
 
+  // Keep the merchant inventory card and available/unavailable filters in sync
+  // when checkout decrements stock or another authorized action changes a product.
+  useEffect(() => {
+    const supabase = createClient();
+    const channel = supabase
+      .channel("merchant-product-inventory-live")
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "products" }, () => {
+        void load().catch(() => setMessage("نوێکردنەوەی کۆگا سەرکەوتوو نەبوو."));
+      })
+      .subscribe();
+
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, []);
+
   const filteredProducts = useMemo(() => products.filter((product) => {
     const matchesSearch = (product.title + " " + (product.description || "")).toLowerCase().includes(search.toLowerCase());
     const outOfStock = product.stock_quantity === 0;
@@ -718,6 +734,10 @@ export default function StorePage() {
   }
 
   async function toggleAvailability(product: Product) {
+    if (!product.is_available && product.stock_quantity === 0) {
+      setMessage("کۆگای ئەم بەرهەمە تەواو بووە؛ سەرەتا لە دەستکاریکردندا ژمارەی کۆگا زیاد بکە، پاشان بەردەستی بکە.");
+      return;
+    }
     setSaving(true);
     setMessage("");
     try {
@@ -729,10 +749,10 @@ export default function StorePage() {
       if (error) throw error;
       if (!data) throw new Error("پۆستەکە نەدۆزرایەوە یان مۆڵەتی گۆڕینی دۆخت نییە.");
       setProducts((current) => current.map((item) => item.id === product.id ? { ...item, is_available: data.is_available } : item));
-      setMessage(data.is_available ? "پۆستەکە دووبارە بەردەست کرا." : "پۆستەکە ناچالاک کرا و لە بازاڕ شاردرایەوە.");
+      setMessage(data.is_available ? "بەرهەمەکە دووبارە لە لیستی بەردەست دانرا." : "بەرهەمەکە خراوەتە لیستی بەردەست نەبوون و لە بازاڕ شاردرایەوە.");
       await load();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "گۆڕینی دۆخی پۆست سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : "گۆڕینی دۆخی بەردەستبوونی بەرهەم سەرکەوتوو نەبوو.");
     } finally {
       setSaving(false);
     }
@@ -1232,7 +1252,7 @@ export default function StorePage() {
                           )}
                           {(!isAdmin || product.is_shakh_store) && <>
                             <button disabled={saving} onClick={() => startEditing(product)} className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1.5 text-xs font-bold text-blue-700 disabled:opacity-50"><Pencil size={15}/> دەستکاری</button>
-                            <button disabled={saving} onClick={() => void toggleAvailability(product)} className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1.5 text-xs font-bold text-slate-700 disabled:opacity-50">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? "ناچالاککردن" : "بەردەستکردن"}</button>
+                            <button disabled={saving || (!product.is_available && product.stock_quantity === 0)} onClick={() => void toggleAvailability(product)} title={!product.is_available && product.stock_quantity === 0 ? "سەرەتا کۆگا زیاد بکە" : undefined} className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1.5 text-xs font-bold text-slate-700 disabled:opacity-50">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? "خستنە بەردەست نەبوون" : product.stock_quantity === 0 ? "کۆگا تەواوە" : "گەڕاندنەوە بۆ بەردەست"}</button>
                           </>}
                           <button disabled={saving} onClick={() => void removeProduct(product)} className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-2 py-1.5 text-xs font-bold text-red-700 disabled:opacity-50"><Trash2 size={15}/> سڕینەوەی یەکجاری</button>
                         </div>
