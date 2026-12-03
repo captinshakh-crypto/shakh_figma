@@ -4,6 +4,20 @@ The Android wrapper uses the canonical website origin:
 
 `https://www.daim-post.online`
 
+## Exact Google Play / Android display name
+
+Use this exact English app display name everywhere the Android application is named:
+
+**`Shakh`**
+
+- Google Play Store listing title: `Shakh` (capital S, remaining letters lowercase).
+- Bubblewrap `twa-manifest.json`: set both `name` and `launcherName` to `Shakh`.
+- Android launcher label: `Shakh`.
+- Do not use `Shakh Store`, `Shakh Stor`, or another expanded spelling as the Google Play app title.
+- The existing website/PWA manifest name `شاخ ستۆر` is a separate website identity field; do not change it just to set the Android/Play display name.
+
+**Important:** `Shakh` is only the human-readable app name. It is not the Android package/application ID. The final `packageId` / Gradle `applicationId` must be the exact unique ID selected and registered by the Android developer in Play Console.
+
 The apex host `https://daim-post.online` currently redirects (HTTP 308) to the canonical `www` host. Use the `www` origin in Bubblewrap/TWA configuration so Android verifies the same origin used by the web manifest.
 
 ## Endpoint
