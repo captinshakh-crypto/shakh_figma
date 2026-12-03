@@ -75,7 +75,7 @@ export default function AdvertisementStudioControls() {
     <div
       dir="rtl"
       className={
-        "mx-auto grid w-full overflow-hidden rounded-[24px] border border-white/15 bg-[#082b58] shadow-[0_20px_55px_rgba(8,43,88,.22)] " +
+        "relative mx-auto grid w-full overflow-hidden rounded-[24px] border border-white/15 bg-[#082b58] shadow-[0_20px_55px_rgba(8,43,88,.22)] " +
         (device === "mobile"
           ? "max-w-[330px] grid-cols-1"
           : device === "tablet"
