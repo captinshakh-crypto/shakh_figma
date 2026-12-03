@@ -23,7 +23,9 @@ Set both variables on the `shakh-figma` project for **Production** (Preview is u
 - `ANDROID_APP_PACKAGE_NAME`: the final Android application ID/package name registered for the Shakh Store app in Play Console. It must exactly match the `applicationId` used to build the Android TWA.
 - `ANDROID_PLAY_APP_SIGNING_SHA256`: the **App signing key certificate SHA-256** shown in Play Console → App integrity → App signing. Do not use the upload-key certificate fingerprint as a substitute.
 
-The fingerprint must be in colon-separated SHA-256 format, for example `AA:BB:...` (64 hexadecimal characters / 32 bytes). Multiple fingerprints may be separated by commas or new lines when Play App Signing key rotation requires it.
+Each fingerprint must be in colon-separated SHA-256 format (64 hexadecimal characters / 32 bytes). Multiple fingerprints may be separated by commas or new lines. Current Google Play guidance states that apps enrolled in quantum-ready hybrid signing may need three fingerprints: the new classical key, the post-quantum (PQC) key, and the classical key used for older Android versions. Copy every required fingerprint shown in the app's Play Console App signing section; do not assume one value is sufficient.
+
+The package name must match the exact `applicationId` used by the Android project (normally in `app/build.gradle` or `app/build.gradle.kts`).
 
 Do not add a `NEXT_PUBLIC_` prefix. These settings belong on the server only. Never commit keystores, passwords or private signing keys.
 
