@@ -17,6 +17,21 @@ function isWithinSchedule(ad: HeroAdvertisement, now: number) {
 export default function HeroAdvertisementBanner() {
   const [ads, setAds] = useState<HeroAdvertisement[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [heroEnabled, setHeroEnabled] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    async function loadDisplaySettings() {
+      const { data, error } = await (createClient() as any)
+        .from("site_display_settings")
+        .select("hero_enabled")
+        .eq("id", "global")
+        .maybeSingle();
+      if (mounted && !error && data) setHeroEnabled(data.hero_enabled !== false);
+    }
+    void loadDisplaySettings();
+    return () => { mounted = false; };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -51,6 +66,7 @@ export default function HeroAdvertisementBanner() {
     return () => window.clearInterval(timer);
   }, [ads.length]);
 
+  if (!heroEnabled) return <style>{".shakh-landing-v3 .shakh-v3-hero{display:none!important}"}</style>;
   if (!ads.length) return null;
 
   const ad = ads[activeIndex];
