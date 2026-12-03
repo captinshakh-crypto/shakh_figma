@@ -1111,3 +1111,40 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   .shakh-v3-hero-ad .shakh-home-ad-banner { min-height: 300px; }
   .shakh-v3-hero-ad .shakh-home-ad-content { padding: 1.1rem 1rem 4.25rem; }
 }
+
+
+/* One-pass homepage advertisement slide: image first on mobile, split card on larger screens. */
+.shakh-ad-slide {
+  animation: shakh-ad-enter .55s cubic-bezier(.2,.75,.25,1) both;
+}
+.shakh-ad-slide-image img {
+  animation: shakh-ad-image-enter .9s ease both;
+}
+.shakh-ad-progress-fill {
+  width: 100%;
+  transform-origin: right center;
+  animation-name: shakh-ad-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes shakh-ad-enter {
+  from { opacity: 0; transform: translateY(14px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes shakh-ad-image-enter {
+  from { transform: scale(1.035); }
+  to { transform: scale(1); }
+}
+@keyframes shakh-ad-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@media (max-width: 767px) {
+  .shakh-ad-slide-image { min-height: clamp(210px, 62vw, 330px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-ad-slide,
+  .shakh-ad-slide-image img,
+  .shakh-ad-progress-fill { animation: none !important; }
+  .shakh-ad-progress-fill { transform: scaleX(0); }
+}
