@@ -47,9 +47,9 @@ function normalizeTarget(value: string): string | null {
   // Accept browser URLs, bare domains, and links copied with surrounding punctuation.
   let target = value.trim().replace(/^<|>$/g, "").replace(/[),.;]+$/g, "");
   if (!target) return null;
-  if (/^(www\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+(?:[/:?#]|$)/i.test(target)) target = "https://" + target;
+  if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(?:[/:?#]|$)/i.test(target)) target = "https://" + target;
 
-  if (/^https?:\\/\\//i.test(target)) {
+  if (/^https?:\/\//i.test(target)) {
     try {
       const parsed = new URL(target);
       if (!["https:", "http:"].includes(parsed.protocol) || !parsed.hostname || parsed.username || parsed.password) return null;
@@ -60,7 +60,7 @@ function normalizeTarget(value: string): string | null {
   if (!target.startsWith("/") || target.startsWith("//") || target.includes("://")) return null;
   try {
     const parsed = new URL(target, "https://shakh.invalid");
-    const route = parsed.pathname.toLowerCase().replace(/\\/+$/, "") || "/";
+    const route = parsed.pathname.toLowerCase().replace(/\/+$/, "") || "/";
     const allowedRoutes = new Set(["/", "/shop", "/cart", "/support", "/login", "/dashboard/profile", "/dashboard/store"]);
     if (!allowedRoutes.has(route)) return null;
     return route + parsed.search + parsed.hash;
