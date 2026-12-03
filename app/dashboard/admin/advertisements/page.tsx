@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CalendarClock, Check, Edit3, ImagePlus, Megaphone, Pause, Play, Plus, Save, Trash2, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/supabase/database.types";
+import AdvertisementStudioControls from "@/components/advertisement-studio-controls";
 
 type HeroAd = Tables<"hero_advertisements">;
 type AdForm = {
@@ -337,6 +338,8 @@ export default function AdminHeroAdvertisementsPage() {
             <span className="text-slate-500">{ads.length}</span> کۆی ڕیکلامەکان
           </div>
         </header>
+
+        <AdvertisementStudioControls />
 
         {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</p>}
         {notice && <p role="status" className="mt-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-semibold text-green-800">{notice}</p>}
