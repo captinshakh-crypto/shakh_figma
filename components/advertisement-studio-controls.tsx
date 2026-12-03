@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye, EyeOff, Megaphone, Monitor, Smartphone, Save } from "lucide-react";
+import { Eye, EyeOff, Megaphone, Monitor, Smartphone, Tablet } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/supabase/database.types";
 
 type HeroAd = Tables<"hero_advertisements">;
-type Device = "desktop" | "mobile";
+type Device = "desktop" | "tablet" | "mobile";
 
 function isScheduled(ad: HeroAd) {
   const now = Date.now();
@@ -72,16 +72,34 @@ export default function AdvertisementStudioControls() {
 
   const imageUrl = ad ? createClient().storage.from("hero-ad-images").getPublicUrl(ad.image_path).data.publicUrl : "";
   const preview = (
-    <div className={"relative isolate flex w-full overflow-hidden rounded-[24px] border border-white/20 bg-[#082b58] shadow-[0_20px_55px_rgba(8,43,88,.22)] " + (device === "mobile" ? "mx-auto aspect-[4/5] max-w-[330px] items-end" : "aspect-[16/7] min-h-[230px] items-center")}>
-      {imageUrl ? <img src={imageUrl} alt={ad?.image_alt || ad?.title || ""} className="absolute inset-0 -z-20 h-full w-full object-cover" /> : <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_35%,#ff9a38_0%,transparent_34%),linear-gradient(120deg,#082b58,#0d4b80_65%,#f47721)]" />}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-l from-[#061d38]/70 via-[#061d38]/25 to-transparent" />
-      <div dir="rtl" className={"relative z-10 w-full text-right " + (device === "mobile" ? "p-4" : "max-w-[62%] p-7")}>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#f47721]/35 px-3 py-1.5 text-[11px] font-black text-white"><Megaphone size={13}/> ڕیکلامی شاخ</span>
-        <div className="mt-3 rounded-2xl border border-white/15 bg-[#061d38]/45 p-4 text-white shadow-lg backdrop-blur-[3px]">
-          <h3 className={"font-black leading-[1.4] drop-shadow " + (device === "mobile" ? "text-xl" : "text-2xl sm:text-4xl")}>{ad?.title || "پێشبینینی ڕیکلامی شاخ"}</h3>
-          <p className={"mt-2 leading-7 text-white/90 " + (device === "mobile" ? "text-xs" : "text-sm")}>{ad?.subtitle || "ڕیکلامی چالاک لە پەڕەی سەرەکی لێرە پیشان دەدرێت."}</p>
-          {ad && <span className="mt-3 inline-flex rounded-xl bg-[#f47721] px-4 py-2 text-xs font-black text-white">{ad.cta_label || "بینینی زیاتر"}</span>}
+    <div
+      dir="rtl"
+      className={
+        "relative mx-auto grid w-full overflow-hidden rounded-[24px] border border-white/15 bg-[#082b58] shadow-[0_20px_55px_rgba(8,43,88,.22)] " +
+        (device === "mobile"
+          ? "max-w-[330px] grid-cols-1"
+          : device === "tablet"
+            ? "max-w-[620px] grid-cols-[1fr_1fr] aspect-[4/3]"
+            : "grid-cols-[1.05fr_.95fr] aspect-[16/7] min-h-[250px]")
+      }
+    >
+      <div className={"relative overflow-hidden bg-[#123e69] " + (device === "mobile" ? "aspect-[16/9]" : "min-h-[190px]")}>
+        {imageUrl ? (
+          <img src={imageUrl} alt={ad?.image_alt || ad?.title || ""} className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_35%,#ff9a38_0%,transparent_34%),linear-gradient(120deg,#082b58,#0d4b80_65%,#f47721)]" />
+        )}
+        <div className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#061d38]/65 px-3 py-1.5 text-[10px] font-black text-white backdrop-blur-md">
+          <Megaphone size={12} /> پێشکەشی تایبەتی شاخ
         </div>
+      </div>
+      <div className={"relative flex min-w-0 flex-col justify-center overflow-hidden bg-[radial-gradient(circle_at_100%_0%,rgba(244,119,33,.22),transparent_42%),linear-gradient(145deg,#0b3768_0%,#06264c_100%)] text-right " + (device === "mobile" ? "p-4" : device === "tablet" ? "p-4" : "p-5 lg:p-7")}>
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#ffb36f]/30 bg-[#f47721]/15 px-2.5 py-1.5 text-[9px] font-black text-[#ffd2ad]">
+          <Megaphone size={11}/> ڕیکلامی شاخ
+        </span>
+        <h3 className={"mt-2 break-words font-black leading-[1.4] text-white " + (device === "mobile" ? "text-lg" : device === "tablet" ? "text-lg" : "text-xl lg:text-2xl")}>{ad?.title || "پێشبینینی ڕیکلامی شاخ"}</h3>
+        <p className={"mt-2 break-words leading-6 text-blue-100/90 " + (device === "mobile" ? "text-[11px]" : "text-xs")}>{ad?.subtitle || "ڕیکلامی چالاک لە پەڕەی سەرەکی لێرە پیشان دەدرێت."}</p>
+        {ad && <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-xl bg-gradient-to-l from-[#ff9a38] to-[#f47721] px-3.5 py-2 text-[10px] font-black text-white">{ad.cta_label || "بینینی زیاتر"}</span>}
       </div>
       {!heroEnabled && <div className="absolute inset-0 z-20 grid place-items-center bg-slate-950/65 p-5 text-center text-white"><div><EyeOff size={28} className="mx-auto mb-2"/><strong className="block text-lg">Hero شاردراوەتەوە</strong><span className="mt-1 block text-xs text-white/80">ئەم بەشە بۆ کڕیاران پیشان نادرێت</span></div></div>}
     </div>
@@ -103,8 +121,9 @@ export default function AdvertisementStudioControls() {
         <div className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div><h3 className="font-black text-[#082b58]">پێشبینینی بانەر</h3><p className="mt-1 text-xs text-slate-500">وێنەی ڕیکلام و دەقەکان لە شێوەی پیشاندانی کڕیار ببینە.</p></div>
-            <div className="inline-flex rounded-xl bg-slate-100 p-1">
-              <button type="button" onClick={() => setDevice("desktop")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-black " + (device === "desktop" ? "bg-white text-[#f47721] shadow-sm" : "text-slate-500")}><Monitor size={14}/> کۆمپیوتەر</button>
+            <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1">
+              <button type="button" onClick={() => setDevice("desktop")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-black " + (device === "desktop" ? "bg-white text-[#f47721] shadow-sm" : "text-slate-500")}><Monitor size={14}/> لاپتۆپ</button>
+              <button type="button" onClick={() => setDevice("tablet")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-black " + (device === "tablet" ? "bg-white text-[#f47721] shadow-sm" : "text-slate-500")}><Tablet size={14}/> تابلێت</button>
               <button type="button" onClick={() => setDevice("mobile")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-black " + (device === "mobile" ? "bg-white text-[#f47721] shadow-sm" : "text-slate-500")}><Smartphone size={14}/> مۆبایل</button>
             </div>
           </div>
