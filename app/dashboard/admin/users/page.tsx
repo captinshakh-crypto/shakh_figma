@@ -124,7 +124,7 @@ export default function AdminUsersPage() {
               <h1 className="mt-1 text-2xl font-black sm:text-3xl">بەکارهێنەران و گۆڕینی ڕۆڵ</h1>
             </div>
           </div>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-blue-50">سوپەر ئەدمین دەتوانێت هەژمارەکان بگۆڕێت بۆ کڕیار، کاپتنی شاخ، هەر جۆرە دوکاندار، یان سوپەر ئەدمین.</p>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-blue-50">سوپەر ئەدمین دەتوانێت هەژمارەکان بگۆڕێت بۆ کڕیار، کاپتنی شاخ، ئەدمین، هەر جۆرە دوکاندار، یان سوپەر ئەدمین.</p>
         </header>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
