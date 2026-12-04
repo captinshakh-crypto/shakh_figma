@@ -6,7 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   ArrowLeft, ArrowUpLeft, Beef, Carrot, ChevronLeft, Clock3, LayoutDashboard,
   PackageCheck, Search, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
-  UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Headset,
+  UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Headset, MapPin,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import PwaInstallCta from "@/components/pwa-install-cta";
@@ -24,6 +24,15 @@ type Product = {
   image_path: string | null;
   category_key: string;
   is_shakh_store: boolean;
+  merchant_id: string | null;
+};
+
+type Merchant = {
+  id: string;
+  business_name: string;
+  merchant_type: string;
+  address: string | null;
+  description: string | null;
 };
 
 type ProfileSummary = {
@@ -76,6 +85,8 @@ function publicProductImage(path: string) {
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [merchants, setMerchants] = useState<Merchant[]>([]);
+  const [merchantCoverImages, setMerchantCoverImages] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [profile, setProfile] = useState<ProfileSummary | null>(null);
@@ -85,16 +96,44 @@ export default function HomePage() {
     let active = true;
     async function loadProducts() {
       try {
-        const { data, error: queryError } = await createClient()
-          .from("products")
-          .select("id,title,description,price_iqd,image_path,category_key,is_shakh_store")
-          .eq("is_available", true)
-          .eq("approval_status", "approved")
-          .order("created_at", { ascending: false })
-          .limit(8);
+        const supabase = createClient();
+        const [productResult, merchantResult, coverResult] = await Promise.all([
+          supabase.from("products")
+            .select("id,title,description,price_iqd,image_path,category_key,is_shakh_store,merchant_id")
+            .eq("is_shakh_store", true)
+            .eq("is_available", true)
+            .eq("approval_status", "approved")
+            .order("created_at", { ascending: false })
+            .limit(8),
+          supabase.from("merchant_profiles")
+            .select("id,business_name,merchant_type,address,description")
+            .eq("approval_status", "approved")
+            .order("created_at", { ascending: false }),
+          supabase.from("products")
+            .select("merchant_id,image_path")
+            .eq("is_available", true)
+            .eq("approval_status", "approved")
+            .not("merchant_id", "is", null)
+            .not("image_path", "is", null)
+            .order("created_at", { ascending: false })
+            .limit(500),
+        ]);
         if (!active) return;
-        if (queryError) setError("لە ئێستادا نەتوانرا کاڵاکان باربکرێن. تکایە دواتر هەوڵ بدەرەوە.");
-        else setProducts((data || []) as Product[]);
+        if (productResult.error) {
+          setError("لە ئێستادا نەتوانرا کاڵاکانی شاخ ستۆر باربکرێن. تکایە دواتر هەوڵ بدەرەوە.");
+        } else {
+          setProducts((productResult.data || []) as Product[]);
+        }
+        if (!merchantResult.error) setMerchants((merchantResult.data || []) as Merchant[]);
+        if (!coverResult.error) {
+          const covers: Record<string, string> = {};
+          for (const row of coverResult.data || []) {
+            if (row.merchant_id && row.image_path && !covers[row.merchant_id]) {
+              covers[row.merchant_id] = row.image_path;
+            }
+          }
+          setMerchantCoverImages(covers);
+        }
       } catch {
         if (active) setError("پەیوەندی بە خزمەتگوزاریی بازاڕەوە بەردەست نییە.");
       } finally {
@@ -168,6 +207,114 @@ export default function HomePage() {
         <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
       </header>
 
+      <section className="bg-[#f5f8fc] px-4 pb-6 pt-5 sm:px-7 lg:px-10">
+        <div className="mx-auto max-w-[1480px]">
+          <Link
+            href="/shop?store=shakh_store"
+            className="group grid overflow-hidden rounded-[1.75rem] border border-orange-100 bg-gradient-to-br from-[#fff6eb] via-white to-[#e9f3fb] shadow-[0_18px_48px_rgba(8,43,88,.1)] transition hover:-translate-y-1 hover:shadow-[0_24px_58px_rgba(8,43,88,.14)] md:grid-cols-[1.2fr_.8fr]"
+          >
+            <div dir="rtl" className="flex flex-col items-start justify-center p-5 text-right sm:p-8 lg:p-10">
+              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/85 px-3 py-1.5 text-[11px] font-black text-[#d95e12] shadow-sm">
+                <ShieldCheck size={14}/> دوکانی تایبەت بە سوپەر ئەدمین
+              </span>
+              <p className="mt-4 text-xs font-black tracking-[.18em] text-[#1769aa]">THE OFFICIAL STORE</p>
+              <h1 className="mt-2 text-3xl font-black tracking-tight text-[#092d52] sm:text-4xl lg:text-5xl">SHAKH STORE</h1>
+              <p className="mt-3 max-w-2xl text-sm font-semibold leading-8 text-slate-600 sm:text-base">
+                دوکانی فەرمی شاخ؛ کاڵا و پۆستە تایبەتەکان لە یەک شوێن ببینە و بە ئاسانی زیاد بکە بۆ سەبەتە.
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-5 py-3 text-sm font-black text-white shadow-lg shadow-orange-900/15 transition group-hover:bg-[#e96517]">
+                بینینی هەموو پۆستەکان <ArrowLeft size={17}/>
+              </span>
+            </div>
+            <div className="relative min-h-[190px] overflow-hidden bg-gradient-to-br from-[#0a2d50] via-[#14588c] to-[#f47721] sm:min-h-[250px]">
+              {products.find((item) => item.image_path)?.image_path ? (
+                <img
+                  src={publicProductImage(products.find((item) => item.image_path)!.image_path!)}
+                  alt="بەرهەمەکانی شاخ ستۆر"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-105"
+                />
+              ) : (
+                <div dir="rtl" className="absolute inset-0 flex flex-col items-center justify-center text-center text-white">
+                  <span className="grid h-20 w-20 place-items-center rounded-3xl border border-white/25 bg-white/10 text-4xl font-black shadow-2xl backdrop-blur-sm">ش</span>
+                  <span className="mt-3 text-2xl font-black tracking-wide">شاخ ستۆر</span>
+                  <span className="mt-1 text-[10px] font-extrabold tracking-[.28em] text-orange-100">SHAKH STORE</span>
+                </div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-l from-[#082b58]/55 via-transparent to-[#f47721]/10"/>
+              <div className="absolute bottom-4 right-4 rounded-xl border border-white/20 bg-[#082b58]/70 px-3 py-2 text-xs font-black text-white backdrop-blur-sm">
+                SHAKH · OFFICIAL STORE
+              </div>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      <section id="partner-stores" className="bg-white px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
+        <div className="mx-auto max-w-[1480px]">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div dir="rtl" className="text-right">
+              <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">دوکانە هاوبەشەکان</p>
+              <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">دوکانەکانی بەردەست</h2>
+              <p className="mt-2 text-sm leading-7 text-slate-500">وێنە، جۆر و شوێنی دوکان ببینە؛ پاشان هەموو پۆستەکانی ئەو دوکانە بکەرەوە.</p>
+            </div>
+            <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-sm font-black text-[#1769aa] transition hover:bg-blue-100">
+              هەموو کاڵاکان <ArrowLeft size={15}/>
+            </Link>
+          </div>
+          {merchants.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-[#f8fafc] p-8 text-center text-sm font-semibold text-slate-500">
+              لە ئێستادا دوکانی هاوبەشی پەسەندکراو بۆ پیشاندان نییە.
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+              {merchants.map((merchant) => {
+                const Icon = merchant.merchant_type === "restaurant" ? Utensils
+                  : merchant.merchant_type === "butcher_poultry" ? Beef
+                  : merchant.merchant_type === "grocery" ? Carrot
+                  : Store;
+                const coverPath = merchantCoverImages[merchant.id];
+                const coverUrl = coverPath ? publicProductImage(coverPath) : null;
+                return (
+                  <Link
+                    key={merchant.id}
+                    href={"/shop?store=" + encodeURIComponent(merchant.id)}
+                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_26px_rgba(8,43,88,.07)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_18px_38px_rgba(8,43,88,.13)] sm:rounded-3xl"
+                  >
+                    <div className="relative aspect-[5/3] overflow-hidden bg-gradient-to-br from-[#0a2d50] via-[#1769aa] to-[#f47721]">
+                      {coverUrl ? (
+                        <img src={coverUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
+                      ) : (
+                        <div className="grid h-full place-items-center text-white">
+                          <span className="grid h-16 w-16 place-items-center rounded-2xl border border-white/25 bg-white/10 shadow-lg backdrop-blur-sm">
+                            <Icon size={31}/>
+                          </span>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#061f42]/85 via-transparent to-transparent"/>
+                      <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-[#082b58]/70 px-3 py-1 text-[10px] font-black text-white backdrop-blur-sm">
+                        {roleLabels[merchant.merchant_type] || "دوکان"}
+                      </span>
+                    </div>
+                    <div dir="rtl" className="p-3 text-right sm:p-4">
+                      <h3 className="truncate text-sm font-black text-[#0a2d50] sm:text-base">{merchant.business_name}</h3>
+                      <p className="mt-2 flex min-h-9 items-start gap-1.5 text-[11px] font-semibold leading-5 text-slate-500">
+                        <MapPin size={14} className="mt-1 shrink-0 text-[#f47721]"/>
+                        <span className="line-clamp-2">{merchant.address?.trim() || "شوێنی دوکان دیاری نەکراوە"}</span>
+                      </p>
+                      {merchant.description && <p className="mt-1 line-clamp-1 text-[10px] text-slate-400">{merchant.description}</p>}
+                      <span className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fff0e2] px-3 py-2.5 text-xs font-black text-[#d95e12] transition group-hover:bg-[#f47721] group-hover:text-white">
+                        بینینی دوکان <ArrowLeft size={14}/>
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
       <HeroAdvertisementBanner>
         <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
           <div dir="rtl" className="w-full max-w-5xl text-right">
@@ -235,11 +382,11 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1480px] px-4 sm:px-7 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div dir="rtl" className="text-right">
-              <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">هەڵبژاردەی بازاڕ</p>
-              <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">کاڵاکانی بەردەست</h2>
-              <p className="mt-2 text-sm text-slate-500">وێنە و نرخی کاڵاکانی فرۆشگاکانی چالاک.</p>
+              <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">SHAKH STORE · دوکانی فەرمی</p>
+              <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">کاڵاکانی شاخ ستۆر</h2>
+              <p className="mt-2 text-sm text-slate-500">پۆست و نرخەکانی دوکانی تایبەت بە سوپەر ئەدمین.</p>
             </div>
-            <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-sm font-black text-[#1769aa] transition hover:bg-blue-100">چوون بۆ بازاڕ <ArrowLeft size={15}/></Link>
+            <Link href="/shop?store=shakh_store" className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-sm font-black text-[#1769aa] transition hover:bg-blue-100">هەموو پۆستەکان <ArrowLeft size={15}/></Link>
           </div>
           {loading ? (
             <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -266,7 +413,7 @@ export default function HomePage() {
                     {product.description && <p className="mt-1 line-clamp-1 text-xs text-slate-500">{product.description}</p>}
                     <div className="mt-3 flex items-center justify-between gap-2">
                       <b className="text-sm font-black text-[#f47721] sm:text-base">{Number(product.price_iqd).toLocaleString("en-US")} <span className="text-[10px]">د.ع</span></b>
-                      <Link href="/shop" className="inline-flex items-center gap-1 rounded-lg bg-[#edf4fa] px-2.5 py-2 text-[10px] font-black text-[#1769aa] transition hover:bg-blue-100 sm:text-xs">بینین <ArrowLeft size={12}/></Link>
+                      <Link href={"/shop?store=shakh_store&product=" + encodeURIComponent(product.id)} className="inline-flex items-center gap-1 rounded-lg bg-[#edf4fa] px-2.5 py-2 text-[10px] font-black text-[#1769aa] transition hover:bg-blue-100 sm:text-xs">بینین <ArrowLeft size={12}/></Link>
                     </div>
                   </div>
                 </article>
