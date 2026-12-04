@@ -898,6 +898,15 @@ export default function ShopPage() {
                         )}
                       </div>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => void add(product)}
+                      disabled={outOfStock || Boolean(loadingVariantProductId)}
+                      className="mt-1 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#f47721] to-[#e76618] px-3 py-2.5 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-45"
+                    >
+                      <ShoppingBasket size={16}/>
+                      {outOfStock ? "لە کۆگا نەماوە" : "زیادکردن بۆ سەبەتە"}
+                    </button>
                   </div>
                 </article>
               );
