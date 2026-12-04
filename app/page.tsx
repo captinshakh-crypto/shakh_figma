@@ -9,7 +9,6 @@ import {
   UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Headset, MapPin,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import PwaInstallCta from "@/components/pwa-install-cta";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
 import ShakhBrand from "@/components/shakh-brand";
 import { NotificationsHeaderBell } from "@/components/notifications-center";
@@ -199,7 +198,7 @@ export default function HomePage() {
           </nav>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <NotificationsHeaderBell />
-            <PwaInstallCta compact />
+
             <Link href="/cart" aria-label="سەبەتە" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 transition hover:bg-white/20"><ShoppingBasket size={19}/></Link>
             <Link href={accountHref} aria-label={accountLabel} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 transition hover:bg-white/20"><UserRound size={19}/></Link>
           </div>

@@ -10,8 +10,9 @@ function getPublicShareUrl() {
   const isPrivate = privatePrefixes.some((prefix) =>
     current.pathname === prefix || current.pathname.startsWith(prefix + "/")
   );
-  if (isPrivate) return canonicalOrigin + "/";
-  return canonicalOrigin + current.pathname + current.search;
+  const target = new URL(isPrivate ? "/" : current.pathname + current.search, canonicalOrigin);
+  target.searchParams.set("shakh_share", "1");
+  return target.toString();
 }
 
 async function copyText(value: string) {
