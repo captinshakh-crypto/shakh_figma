@@ -8,7 +8,7 @@ import type { Enums } from "@/lib/supabase/database.types";
 
 type Role = Enums<"app_role">;
 type UserRow = { id: string; email: string | null; full_name: string | null; role: Role; created_at: string };
-type Draft = { role: Role; businessName: string };
+type Draft = { role: Role; businessName: string; originalBusinessName: string };
 
 const roleOptions: { value: Role; label: string; group: "base" | "merchant" | "admin" }[] = [
   { value: "customer", label: "کڕیار", group: "base" },
@@ -45,16 +45,20 @@ export default function AdminUsersPage() {
     if (!user) { window.location.href = "/login"; return; }
     const profile = await client.from("profiles").select("role").eq("id", user.id).single();
     if (profile.data?.role !== "super_admin") { window.location.href = "/dashboard"; return; }
-    const result = await client.from("profiles")
-      .select("id,email,full_name,role,created_at")
-      .order("created_at", { ascending: false })
-      .limit(200);
+    const [result, merchantResult] = await Promise.all([
+      client.from("profiles").select("id,email,full_name,role,created_at")
+        .order("created_at", { ascending: false }).limit(200),
+      client.from("merchant_profiles").select("user_id,business_name"),
+    ]);
     if (result.error) throw result.error;
+    if (merchantResult.error) throw merchantResult.error;
     const rows = (result.data || []) as UserRow[];
+    const businessNames = Object.fromEntries((merchantResult.data || []).map((merchant) => [merchant.user_id, merchant.business_name]));
     setUsers(rows);
     setDrafts(Object.fromEntries(rows.map((row) => [row.id, {
       role: row.role,
-      businessName: row.full_name || "",
+      businessName: businessNames[row.id] || (merchantRoles.has(row.role) ? "" : row.full_name || ""),
+      originalBusinessName: businessNames[row.id] || "",
     }])));
     setLoading(false);
   }
@@ -145,9 +149,9 @@ export default function AdminUsersPage() {
         {loading ? <p className="mt-6 rounded-2xl bg-white p-8 text-center">بارکردنی بەکارهێنەران...</p> : (
           <div className="mt-4 space-y-3">
             {visibleUsers.map((row) => {
-              const draft = drafts[row.id] || { role: row.role, businessName: row.full_name || "" };
+              const draft = drafts[row.id] || { role: row.role, businessName: row.full_name || "", originalBusinessName: "" };
               const protectedAdmin = row.role === "super_admin";
-              const changed = draft.role !== row.role || (merchantRoles.has(draft.role) && draft.businessName.trim() !== "");
+              const changed = draft.role !== row.role || (merchantRoles.has(draft.role) && draft.businessName.trim() !== draft.originalBusinessName.trim());
               return (
                 <article key={row.id} className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
