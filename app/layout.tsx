@@ -105,6 +105,11 @@ export default function RootLayout({
   return (
     <html lang="ckb" dir="rtl">
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__shakhInstallPrompt=event;window.dispatchEvent(new Event("shakh:installprompt"));});',
+          }}
+        />
         <PwaRegister />
         <NotificationsCenter />
         <script
