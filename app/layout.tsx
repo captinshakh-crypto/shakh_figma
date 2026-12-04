@@ -12,11 +12,11 @@ const siteDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "شاخ ستۆر | بازاڕی ئۆنلاین و گەیاندن",
-    template: "%s | شاخ ستۆر",
+    default: "Shakh | بازاڕی ئۆنلاین و گەیاندن",
+    template: "%s | Shakh",
   },
   description: siteDescription,
-  applicationName: "شاخ ستۆر",
+  applicationName: "Shakh",
   alternates: { canonical: "/" },
   keywords: [
     "SHAKH STORE", "SHAKH", "شاخ ستۆر", "شاخ", "Shakh Store", "Shakh Stor", "بازاڕی ئۆنلاین", "گەیاندن", "داواکاری خواردن",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "شاخ ستۆر", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Shakh", statusBarStyle: "default" },
   icons: {
     icon: [{ url: "/icon.svg?v=shakh-3d-20261202", type: "image/svg+xml" }],
     shortcut: [{ url: "/icon.svg?v=shakh-3d-20261202", type: "image/svg+xml" }],
@@ -82,8 +82,8 @@ const structuredData = {
     {
       "@type": "WebApplication",
       "@id": siteUrl + "#webapp",
-      name: "شاخ ستۆر",
-      alternateName: ["SHAKH STORE", "SHAKH", "Shakh Store"],
+      name: "Shakh",
+      alternateName: ["شاخ ستۆر", "SHAKH STORE"],
       url: siteUrl,
       applicationCategory: "ShoppingApplication",
       operatingSystem: "Web browser",
