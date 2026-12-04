@@ -140,7 +140,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Deprecated("Deprecated in Android, retained for permission callback compatibility")
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         val granted = grantResults.any { it == PackageManager.PERMISSION_GRANTED }
         when (requestCode) {
