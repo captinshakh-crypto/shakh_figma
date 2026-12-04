@@ -1148,3 +1148,57 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   .shakh-ad-progress-fill { animation: none !important; }
   .shakh-ad-progress-fill { transform: scaleX(0); }
 }
+
+
+/* SHAKH dashboard visual finish — consistent surfaces across all role dashboards. */
+.shakh-dashboard-shell {
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(244,119,33,.085), transparent 28rem),
+    radial-gradient(ellipse at 0 72%, rgba(23,105,170,.055), transparent 32rem),
+    #f4f8fc;
+}
+.shakh-dashboard-sidebar {
+  background:
+    radial-gradient(ellipse at 0 0, rgba(244,119,33,.22), transparent 18rem),
+    linear-gradient(155deg, #07284e 0%, #0b3d6d 54%, #071f3d 100%);
+}
+.shakh-dashboard-brand {
+  box-shadow: 0 12px 28px rgba(2,17,36,.18), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.shakh-dashboard-account {
+  border-color: rgba(255,255,255,.15);
+  background: linear-gradient(115deg, rgba(255,255,255,.1), rgba(255,255,255,.045));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.shakh-dashboard-nav-link {
+  min-height: 45px;
+  border-radius: .95rem;
+}
+.shakh-dashboard-nav-link.is-active {
+  border-color: rgba(255,181,120,.34);
+  background: linear-gradient(105deg, rgba(244,119,33,.38), rgba(255,255,255,.105));
+  box-shadow: 0 8px 20px rgba(2,17,36,.13), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.shakh-dashboard-main {
+  background: transparent;
+}
+.shakh-dashboard-mobilebar {
+  border-bottom-color: rgba(207,221,235,.9);
+  box-shadow: 0 8px 24px rgba(8,43,88,.07);
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(h1,h2,h3) {
+  text-wrap: pretty;
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(article,section)[class*="bg-white"] {
+  border: 1px solid rgba(214,226,238,.92);
+  box-shadow: 0 10px 28px rgba(8,43,88,.055);
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(input,select,textarea) {
+  min-height: 42px;
+  background-color: #fff;
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-mobilebar {
+    background: rgba(255,255,255,.97);
+  }
+}
