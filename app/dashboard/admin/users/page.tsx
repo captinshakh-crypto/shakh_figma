@@ -88,7 +88,7 @@ export default function AdminUsersPage() {
       const { error: rpcError } = await createClient().rpc("admin_update_user_role", {
         p_user_id: row.id,
         p_role: draft.role,
-        p_business_name: merchantRoles.has(draft.role) ? draft.businessName.trim() : null,
+        ...(merchantRoles.has(draft.role) ? { p_business_name: draft.businessName.trim() } : {}),
       });
       if (rpcError) throw rpcError;
       setMessage("ڕۆڵی " + (row.full_name || row.email || "بەکارهێنەر") + " گۆڕدرا بۆ " + roleLabels[draft.role] + ".");
