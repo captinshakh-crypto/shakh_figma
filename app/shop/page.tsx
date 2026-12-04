@@ -107,6 +107,8 @@ export default function ShopPage() {
     const urlParams = new URLSearchParams(window.location.search);
     const urlReferral = urlParams.get("ref");
     setSelectedStoreId(urlParams.get("store") || "");
+    const requestedType = urlParams.get("type") || "all";
+    if (storeTypes.some((item) => item.value === requestedType)) setStoreType(requestedType);
     setSharedProductId(urlParams.get("product") || "");
     const savedReferral = urlReferral || localStorage.getItem("shakh-referral-campaign") || "";
     if (urlReferral) localStorage.setItem("shakh-referral-campaign", urlReferral);
@@ -638,6 +640,48 @@ export default function ShopPage() {
           </div>
         </section>
 
+        {storeType !== "all" && !selectedStoreId && !sharedProductId && (
+          <section dir="rtl" className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-black text-shakh-orange">دوکانەکانی ئەم بەشە</p>
+                <h2 className="mt-1 text-lg font-black text-shakh-blue">{typeLabels[storeType] || "دوکانەکان"}</h2>
+                <p className="mt-1 text-xs text-slate-500">دوکانێک هەڵبژێرە بۆ بینینی هەموو پۆست و کاڵاکانی</p>
+              </div>
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-blue-800">
+                {merchants.filter((merchant) => merchant.merchant_type === storeType).length} دوکان
+              </span>
+            </div>
+            {merchants.filter((merchant) => merchant.merchant_type === storeType).length === 0 ? (
+              <p className="rounded-xl bg-slate-50 p-5 text-center text-sm font-semibold text-slate-500">لە ئێستادا دوکانێکی پەسەندکراو لەم بەشەدا نییە.</p>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {merchants.filter((merchant) => merchant.merchant_type === storeType).map((merchant) => {
+                  const cover = products.find((product) => product.merchant_id === merchant.id && product.image_path)?.image_path;
+                  const coverUrl = cover ? createClient().storage.from("product-images").getPublicUrl(cover).data.publicUrl : null;
+                  return (
+                    <Link key={merchant.id} href={"/shop?store=" + encodeURIComponent(merchant.id)}
+                      className="group overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-md">
+                      <div className="relative aspect-[5/3] overflow-hidden bg-gradient-to-br from-[#0a2d50] to-[#f47721]">
+                        {coverUrl ? <img src={coverUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" /> :
+                          <div className="grid h-full place-items-center text-3xl font-black text-white">{merchant.business_name.slice(0,1)}</div>}
+                      </div>
+                      <div className="p-3 text-right">
+                        <b className="block truncate text-sm text-shakh-blue">{merchant.business_name}</b>
+                        <span className="mt-2 flex items-start gap-1 text-[11px] leading-5 text-slate-500">
+                          <MapPin size={13} className="mt-1 shrink-0 text-shakh-orange" />
+                          <span className="line-clamp-2">{merchant.address || "شوێنی دوکان دیاری نەکراوە"}</span>
+                        </span>
+                        <span className="mt-3 block rounded-lg bg-orange-50 px-2 py-2 text-center text-xs font-black text-orange-700 group-hover:bg-shakh-orange group-hover:text-white">بینینی پۆستەکان</span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
+
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
 
         {imagePreviewProduct && (
@@ -785,7 +829,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-2.5 sm:gap-3">
             {filtered.map((product) => {
               const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
               const storeName = product.is_shakh_store ? "شاخ ستۆر" : merchant?.business_name || "فرۆشگا";
@@ -803,8 +847,8 @@ export default function ShopPage() {
               const detailsOpen = expandedProductIds.includes(product.id);
 
               return (
-                <article key={product.id} className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
-                  <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
+                <article key={product.id} dir="rtl" className="group relative flex flex-row items-stretch overflow-hidden rounded-xl border border-slate-100 bg-white shadow-[0_5px_18px_rgba(8,43,88,.06)] transition hover:border-orange-100 hover:shadow-md sm:rounded-2xl">
+                  <div className="relative grid aspect-square w-28 shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue sm:w-36 md:w-40">
                     {imageUrl ? (
                       <button
                         type="button"
@@ -850,7 +894,7 @@ export default function ShopPage() {
                       <Share2 size={15}/>
                     </button>
                   </div>
-                  <div className="flex flex-col gap-2 p-3 sm:p-4">
+                  <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-2.5 text-right sm:gap-2 sm:p-4">
                     <p className="truncate text-sm font-black text-[#0a2d50]">{storeName}</p>
                     {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
                     <p className="text-xs text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
