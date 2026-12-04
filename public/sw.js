@@ -1,4 +1,4 @@
-const CACHE_NAME = "shakh-pwa-v8";
+const CACHE_NAME = "shakh-pwa-v9";
 const APP_ICON = "/icon-192";
 const PRECACHE_URLS = [
   "/offline.html",
