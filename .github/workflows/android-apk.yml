@@ -1,0 +1,72 @@
+name: Build Shakh Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "components/pwa-install-cta.tsx"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shakh-android-apk
+  cancel-in-progress: false
+
+jobs:
+  build-apk:
+    name: Build and publish Shakh APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Download Shakh app icon
+        run: |
+          mkdir -p android/app/src/main/res
+          curl --fail --location --retry 3 "https://daim-post.online/icon" -o /tmp/shakh-icon.png
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          source = Image.open("/tmp/shakh-icon.png").convert("RGBA")
+          sizes = {"mipmap-mdpi":48,"mipmap-hdpi":72,"mipmap-xhdpi":96,"mipmap-xxhdpi":144,"mipmap-xxxhdpi":192}
+          root = Path("android/app/src/main/res")
+          for folder, size in sizes.items():
+              target = root / folder
+              target.mkdir(parents=True, exist_ok=True)
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(target / "ic_launcher.png", optimize=True)
+              icon.save(target / "ic_launcher_round.png", optimize=True)
+          PY
+      - name: Build debug APK
+        working-directory: android
+        run: gradle --no-daemon assembleDebug
+      - name: Prepare APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Shakh.apk
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: shakh-android-${{ github.run_number }}
+          name: Shakh Android APK ${{ github.run_number }}
+          body: |
+            Shakh Android app installer.
+            Install the APK on Android. If prompted, allow your browser or file manager to install unknown apps.
+          files: Shakh.apk
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
