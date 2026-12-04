@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
-  Check, Download, MonitorDown, MoreVertical, PlusSquare, Share, Smartphone, X,
+  Check, Download, MonitorDown, PlusSquare, Share, Smartphone, X,
 } from "lucide-react";
 
 type InstallPromptEvent = Event & {
@@ -95,15 +95,6 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
       media.removeEventListener?.("change", onDisplayModeChange);
     };
   }, []);
-
-  function openInChrome() {
-    const target = new URL(window.location.href);
-    target.hash = "";
-    window.location.href = `intent://${target.host}${target.pathname}${target.search}#Intent;scheme=https;package=com.android.chrome;end`;
-  }
-
-  const isAndroidInAppBrowser = platform === "android" &&
-    /FBAN|FBAV|Instagram|Line\/|WhatsApp|Messenger/i.test(navigator.userAgent);
 
   async function install() {
     if (busy || installed) return;
