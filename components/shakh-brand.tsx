@@ -12,9 +12,8 @@ export default function ShakhBrand({ size = "md", className = "", onDark = false
   return (
     <Link href="/" aria-label="شاخ ستۆر – SHAKH STORE"
       className={"inline-flex min-w-0 items-center justify-center gap-2 " + className} dir="rtl">
-      <span aria-hidden="true"
-        className={"grid shrink-0 place-items-center overflow-hidden rounded-[.82rem] bg-white shadow-sm ring-1 ring-orange-200 " + dimensions.mark}>
-        <img src="/icon.svg?v=20261202-shakh-3d" alt="" className="h-full w-full object-cover"/>
+      <span aria-hidden="true" className={"grid shrink-0 place-items-center overflow-hidden rounded-[.82rem] bg-[#f47721] shadow-sm ring-1 ring-orange-200 " + dimensions.mark}>
+        <img src="/icon?v=20261204-box-only" alt="" className="h-full w-full object-cover"/>
       </span>
       <span className="min-w-0 text-center leading-none">
         <span lang="ckb-IQ" dir="rtl" className={"block whitespace-nowrap font-black tracking-tight " + primaryText + " " + dimensions.title}>شاخ ستۆر</span>

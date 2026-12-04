@@ -6,6 +6,7 @@ on:
     paths:
       - "android/**"
       - "components/pwa-install-cta.tsx"
+      - "components/shakh-delivery-art.tsx"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
@@ -39,22 +40,22 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Prepare Shakh app icon from bundled brand asset
+      - name: Prepare Shakh app icon from the shared brand asset
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
           node <<'NODE'
           const fs = require("fs");
           const source = fs.readFileSync("components/shakh-delivery-art.tsx", "utf8");
-          const match = source.match(/const shakhLogoDataUrl = "data:image\/webp;base64,([^"]+)"/);
-          if (!match) throw new Error("Bundled Shakh logo data URL was not found");
-          fs.writeFileSync("/tmp/shakh-icon.webp", Buffer.from(match[1], "base64"));
+          const match = source.match(/export const shakhLogoDataUrl = "data:image[^;]+;base64,([^"]+)"/);
+          if (!match) throw new Error("Shared Shakh box-only logo was not found");
+          fs.writeFileSync("/tmp/shakh-icon.png", Buffer.from(match[1], "base64"));
           NODE
           declare -A sizes=( [mipmap-mdpi]=48 [mipmap-hdpi]=72 [mipmap-xhdpi]=96 [mipmap-xxhdpi]=144 [mipmap-xxxhdpi]=192 )
           for folder in "${!sizes[@]}"; do
             mkdir -p "android/app/src/main/res/$folder"
             size="${sizes[$folder]}"
-            convert /tmp/shakh-icon.webp -resize "${size}x${size}" "android/app/src/main/res/$folder/ic_launcher.png"
+            convert /tmp/shakh-icon.png -resize "${size}x${size}" "android/app/src/main/res/$folder/ic_launcher.png"
             cp "android/app/src/main/res/$folder/ic_launcher.png" "android/app/src/main/res/$folder/ic_launcher_round.png"
           done
 
