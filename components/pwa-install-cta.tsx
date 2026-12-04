@@ -13,6 +13,7 @@ type InstallPlatform = "ios-safari" | "ios-other" | "mac-safari" | "android" | "
 type NavigatorWithStandalone = Navigator & { standalone?: boolean };
 type WindowWithInstallPrompt = Window & { __shakhInstallPrompt?: InstallPromptEvent };
 const INSTALLED_STORAGE_KEY = "shakh:pwa:installed:v1";
+const APK_DOWNLOAD_URL = "https://github.com/captinshakh-crypto/shakh_figma/releases/latest/download/Shakh.apk";
 
 function markInstalled() {
   try { window.localStorage.setItem(INSTALLED_STORAGE_KEY, "yes"); } catch { /* Storage may be unavailable. */ }
@@ -38,6 +39,7 @@ function detectPlatform(): InstallPlatform {
 }
 
 function isInstalled() {
+  if (/ShakhNativeApp/i.test(navigator.userAgent)) return true;
   const nav = navigator as NavigatorWithStandalone;
   return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true || wasMarkedInstalled();
 }
@@ -105,6 +107,10 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
 
   async function install() {
     if (busy || installed) return;
+    if (platform === "android") {
+      window.location.href = APK_DOWNLOAD_URL;
+      return;
+    }
     if (platform === "android" && !installPrompt && isAndroidInAppBrowser) {
       openInChrome();
       return;
@@ -133,7 +139,7 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
   }
 
   const label = platform === "android"
-    ? "دابەزاندنی ئەپلیکەیشنی Shakh"
+    ? "دابەزاندنی ئەپی Shakh (APK)"
     : platform === "ios-safari" || platform === "ios-other"
       ? "زیادکردن بۆ شاشەی سەرەکی"
       : platform === "mac-safari"
@@ -198,16 +204,10 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
               </div>
             ) : platform === "android" ? (
               <div className="mt-5 rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
-                <p className="font-black text-emerald-900">Android · Chrome</p>
-                <p className="mt-2 text-sm leading-7 text-emerald-900/90">لە Chrome مینیوی سێ خاڵەکە (⋮) بکەرەوە، <b>Install app</b> یان <b>Add to Home screen</b> هەڵبژێرە و دامەزراندن پشتڕاست بکەرەوە.</p>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-black text-emerald-800"><MoreVertical size={17}/> Chrome <span>←</span> Install app</div>
-                {installPrompt ? (
-                  <button type="button" onClick={() => void install()} className="mt-4 min-h-11 w-full rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white">ئێستا Shakh دابمەزرێنە <Download size={16} className="mr-2 inline"/></button>
-                ) : isAndroidInAppBrowser ? (
-                  <button type="button" onClick={openInChrome} className="mt-4 min-h-11 w-full rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white">کردنەوەی Shakh لە Chrome <Smartphone size={16} className="mr-2 inline"/></button>
-                ) : (
-                  <p className="mt-3 text-xs leading-6 text-emerald-900/80">ئەگەر دوگمەی دامەزراندن لەم براوزەرەدا نەردەکەوێت، لە Chrome ئەم لینکە بکەرەوە؛ Chrome پەنجەرەی Install app پیشان دەدات کاتێک دامەزراندن بەردەست بێت.</p>
-                )}
+                <p className="font-black text-emerald-900">Shakh Android · APK</p>
+                <p className="mt-2 text-sm leading-7 text-emerald-900/90">فایلی فەرمی Shakh دابەزێنە، پاشان فایلەکە بکەرەوە و <b>Install</b> دابگرە. ئەگەر Android داوای ڕێگەپێدان کرد، ڕێگە بە دامەزراندن لەم سەرچاوەیە بدە.</p>
+                <a href={APK_DOWNLOAD_URL} className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white">دابەزاندنی Shakh APK <Download size={16}/></a>
+                <p className="mt-3 text-xs leading-6 text-emerald-900/80">ئەمە ئەپی Android ـە، نەک زیادکردنی وێبسایت بۆ شاشەی سەرەکی.</p>
               </div>
             ) : platform === "desktop" ? (
               <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50 p-4">
