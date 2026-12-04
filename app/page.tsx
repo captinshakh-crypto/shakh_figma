@@ -361,7 +361,7 @@ export default function HomePage() {
             const product = products.find((item) => category.keys.includes(item.category_key) && item.image_path);
             const imageSrc = product?.image_path ? publicProductImage(product.image_path) : category.cover;
             return (
-              <Link key={category.key} href={category.href} className="shakh-category-photo group relative min-h-[168px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(10,45,80,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_rgba(10,45,80,.14)] sm:min-h-[188px]">
+              <Link key={category.key} href={["restaurant", "supermarket", "butcher_poultry", "grocery"].includes(category.key) ? "/shop?type=" + encodeURIComponent(category.key) : category.href} className="shakh-category-photo group relative min-h-[168px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(10,45,80,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_rgba(10,45,80,.14)] sm:min-h-[188px]">
                 {imageSrc ? (
                   <img src={imageSrc} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
                 ) : (
