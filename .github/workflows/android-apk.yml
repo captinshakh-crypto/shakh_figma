@@ -47,7 +47,7 @@ jobs:
           node <<'NODE'
           const fs = require("fs");
           const source = fs.readFileSync("components/shakh-delivery-art.tsx", "utf8");
-          const match = source.match(/export const shakhLogoDataUrl = "data:image\\/png;base64,([^"]+)"/);
+          const match = source.match(/export const shakhLogoDataUrl = "data:image[^;]+;base64,([^"]+)"/);
           if (!match) throw new Error("Shared Shakh box-only logo was not found");
           fs.writeFileSync("/tmp/shakh-icon.png", Buffer.from(match[1], "base64"));
           NODE
