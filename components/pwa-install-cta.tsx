@@ -102,10 +102,6 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
       window.location.href = APK_DOWNLOAD_URL;
       return;
     }
-    if (platform === "android" && !installPrompt && isAndroidInAppBrowser) {
-      openInChrome();
-      return;
-    }
     if (platform === "ios-safari" || platform === "ios-other" || platform === "mac-safari" || !installPrompt) {
       setShowGuide(true);
       return;
