@@ -417,8 +417,10 @@ export default function CartPage() {
     if (deliveryAddress.trim().length < 8) { setMessage("ناونیشانی تەواوی گەیاندن بنووسە."); return; }
     if (deliveryPhone.replace(/\D/g, "").length < 7) { setMessage("ژمارەی تەلەفۆنی دروست بنووسە."); return; }
     if (!deliveryCoordinates) {
-      setMessage("بۆ ناردنی ئۆردەر پێویستە شوێنی گەیاندنت دیاری بکرێت. لە پەنجەرەی وێبگەڕ «ڕێگە بدە / Allow» هەڵبژێرە.");
       captureDeliveryLocation();
+      if (navigator.geolocation) {
+        setMessage("بۆ ناردنی ئۆردەر پێویستە شوێنی گەیاندنت دیاری بکرێت. لە پەنجەرەی وێبگەڕ «ڕێگە بدە / Allow» هەڵبژێرە؛ دوای وەرگرتنی شوێن، جارێکی تر ناردنی ئۆردەر پشتڕاست بکەرەوە.");
+      }
       return;
     }
     const invalidGroup = storeGroups.find((group) => {
@@ -616,9 +618,9 @@ export default function CartPage() {
                   </div>
                 )}
                 <button type="submit"
-                  disabled={busy || isAuthenticated === null || !accountRoleLoaded || checkoutRoleBlocked || (deliveryCoordinates !== null && !allGroupsCovered) || storeGroups.length > 2 || mixedReferrals || !cartVerified}
+                  disabled={busy || locating || isAuthenticated === null || !accountRoleLoaded || checkoutRoleBlocked || (deliveryCoordinates !== null && !allGroupsCovered) || storeGroups.length > 2 || mixedReferrals || !cartVerified}
                   className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
-                  {busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : checkoutRoleBlocked ? "تەنها هەژماری کڕیار ڕێگەی هەیە" : isAuthenticated === null ? "پشکنینی هەژمار..." : !deliveryCoordinates ? "دیاریکردنی شوێن بە GPS و ناردنی ئۆردەر" : "پشتڕاستکردنەوە و ناردنی داواکاری"}
+                  {locating ? "وەرگرتنی شوێنی GPS..." : busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : checkoutRoleBlocked ? "تەنها هەژماری کڕیار ڕێگەی هەیە" : isAuthenticated === null ? "پشکنینی هەژمار..." : !deliveryCoordinates ? "دیاریکردنی شوێن بە GPS و ناردنی ئۆردەر" : "پشتڕاستکردنەوە و ناردنی داواکاری"}
                 </button>
               </section>
             </form>
