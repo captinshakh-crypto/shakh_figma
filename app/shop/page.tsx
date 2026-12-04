@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Eye } from "lucide-react";
+import { ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Eye, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
@@ -87,6 +87,7 @@ export default function ShopPage() {
   const [search, setSearch] = useState("");
   const [searchInitialized, setSearchInitialized] = useState(false);
   const [storeType, setStoreType] = useState("all");
+  const [selectedStoreId, setSelectedStoreId] = useState("");
   const [category, setCategory] = useState("all");
   const [subcategory, setSubcategory] = useState("all");
   const [message, setMessage] = useState("");
@@ -105,6 +106,7 @@ export default function ShopPage() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const urlReferral = urlParams.get("ref");
+    setSelectedStoreId(urlParams.get("store") || "");
     setSharedProductId(urlParams.get("product") || "");
     const savedReferral = urlReferral || localStorage.getItem("shakh-referral-campaign") || "";
     if (urlReferral) localStorage.setItem("shakh-referral-campaign", urlReferral);
@@ -243,6 +245,14 @@ export default function ShopPage() {
     [catalogSubcategories, category]
   );
 
+  const selectedMerchant = selectedStoreId && selectedStoreId !== "shakh_store"
+    ? merchants.find((merchant) => merchant.id === selectedStoreId) || null
+    : null;
+  const selectedStoreName = selectedStoreId === "shakh_store"
+    ? "شاخ ستۆر"
+    : selectedMerchant?.business_name || "دوکان";
+  const selectedStoreAddress = selectedMerchant?.address?.trim() || "";
+
   const filtered = useMemo(() => products.filter((product) => {
     const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
     const storeName = product.is_shakh_store ? "SHAKH Store شاخ ستۆر" : merchant?.business_name || "";
@@ -252,8 +262,13 @@ export default function ShopPage() {
     const matchesCategory = category === "all" || product.category_id === category;
     const matchesSubcategory = subcategory === "all" || product.subcategory_id === subcategory;
     const matchesSharedProduct = !sharedProductId || product.id === sharedProductId;
-    return matchesSearch && matchesType && matchesCategory && matchesSubcategory && matchesSharedProduct;
-  }), [products, merchants, search, storeType, category, subcategory, sharedProductId]);
+    const matchesStore = !selectedStoreId || (
+      selectedStoreId === "shakh_store"
+        ? product.is_shakh_store
+        : !product.is_shakh_store && product.merchant_id === selectedStoreId
+    );
+    return matchesSearch && matchesType && matchesCategory && matchesSubcategory && matchesSharedProduct && matchesStore;
+  }), [products, merchants, search, storeType, category, subcategory, sharedProductId, selectedStoreId]);
 
   function registerProductView(productId: string) {
     const viewClient = createClient();
@@ -497,6 +512,7 @@ export default function ShopPage() {
 
   function getShopShareUrl(productId?: string) {
     const url = new URL("https://www.daim-post.online/shop");
+    if (selectedStoreId) url.searchParams.set("store", selectedStoreId);
     if (productId) url.searchParams.set("product", productId);
     if (referralCampaignId) url.searchParams.set("ref", referralCampaignId);
     return url.toString();
@@ -573,12 +589,29 @@ export default function ShopPage() {
 
         {referralCampaignId && <p className="mt-5 rounded-xl bg-purple-50 p-3 text-sm font-bold text-purple-800">لینکی شێر و خەڵات چالاکە؛ ئەگەر لەم لینکەوە بکڕیت، خەڵاتی دیاریکراوی کاڵا بۆ خاوەن لینک تۆمار دەکرێت.</p>}
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
-          <div><p className="font-bold text-shakh-orange">بازاڕی شاخ</p><h1 className="mt-2 text-3xl font-black">کاڵاکان و فرۆشگاکان</h1></div>
+          <div dir="rtl" className="text-right">
+            <p className="font-bold text-shakh-orange">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
+            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : "کاڵاکان و فرۆشگاکان"}</h1>
+            {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
+          </div>
           <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
             <Search size={18} className="text-slate-400"/>
             <input aria-label="گەڕان بە ناوی کاڵا یان دوکان" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="گەڕان بە ناوی کاڵا یان دوکان..." className="w-full bg-transparent p-3 outline-none"/>
           </label>
         </div>
+
+        {selectedStoreId && (
+          <section dir="rtl" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-gradient-to-l from-[#fff5e9] via-white to-[#edf5fb] p-4 shadow-[0_10px_28px_rgba(8,43,88,.06)]">
+            <div>
+              <p className="text-xs font-black text-[#d95e12]">{selectedStoreId === "shakh_store" ? "SHAKH STORE" : "دوکانی هاوبەش"}</p>
+              <h2 className="mt-1 text-lg font-black text-[#0a2d50]">{selectedStoreName}</h2>
+              <p className="mt-1 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "هەموو پۆست و کاڵاکانی دوکانی فەرمی شاخ" : selectedStoreAddress || "هەموو پۆست و کاڵاکانی ئەم دوکانە"}</p>
+            </div>
+            <Link href="/" className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-black text-[#d95e12] transition hover:bg-orange-50">
+              گەڕانەوە بۆ دوکانەکان <ArrowLeft size={14}/>
+            </Link>
+          </section>
+        )}
 
         {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
         <section className="mt-6 rounded-2xl bg-white p-4 shadow-soft">
@@ -770,8 +803,8 @@ export default function ShopPage() {
               const detailsOpen = expandedProductIds.includes(product.id);
 
               return (
-                <article key={product.id} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-soft">
-                  <div className="relative grid aspect-square w-full shrink-0 place-items-center overflow-hidden bg-shakh-mist text-shakh-blue">
+                <article key={product.id} className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
+                  <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
                     {imageUrl ? (
                       <button
                         type="button"
@@ -818,7 +851,8 @@ export default function ShopPage() {
                     </button>
                   </div>
                   <div className="flex flex-col gap-2 p-3 sm:p-4">
-                    <p className="truncate text-sm font-semibold text-slate-600">{storeName}</p>
+                    <p className="truncate text-sm font-black text-[#0a2d50]">{storeName}</p>
+                    {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
                     <p className="text-xs text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
                     <p className="font-black text-lg text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
                     <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500" aria-label={`بینراوە ${product.views_count.toLocaleString("en-US")} جار`}>
