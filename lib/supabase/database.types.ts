@@ -2312,6 +2312,7 @@ export type Database = {
         | "super_admin"
         | "captain"
         | "customer"
+        | "admin"
         | "supermarket"
         | "restaurant"
         | "butcher_poultry"
