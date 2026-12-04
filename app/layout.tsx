@@ -4,6 +4,7 @@ import { PwaRegister } from "@/components/pwa-register";
 import NotificationsCenter from "@/components/notifications-center";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
 import ShareAppButton from "@/components/share-app-button";
+import PwaInstallCta from "@/components/pwa-install-cta";
 
 const siteUrl = "https://www.daim-post.online";
 const siteDescription =
@@ -108,6 +109,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <PwaInstallCta compact />
         <ShareAppButton />
         <MobileBottomNav />
       </body>

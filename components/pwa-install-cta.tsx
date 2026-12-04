@@ -51,6 +51,9 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
   useEffect(() => {
     setPlatform(detectPlatform());
     setInstalled(isInstalled());
+    if (new URLSearchParams(window.location.search).get("shakh_share") === "1" && !isInstalled()) {
+      setShowGuide(true);
+    }
 
     const onBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
@@ -76,6 +79,15 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
       media.removeEventListener?.("change", onDisplayModeChange);
     };
   }, []);
+
+  function openInChrome() {
+    const target = new URL(window.location.href);
+    target.hash = "";
+    window.location.href = `intent://${target.host}${target.pathname}${target.search}#Intent;scheme=https;package=com.android.chrome;end`;
+  }
+
+  const isAndroidInAppBrowser = platform === "android" &&
+    /FBAN|FBAV|Instagram|Line\/|WhatsApp|Messenger/i.test(navigator.userAgent);
 
   async function install() {
     if (busy || installed) return;
@@ -154,7 +166,7 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
                   </ol>
                 </div>
                 <div className="mt-3 flex items-center justify-center gap-3 rounded-xl border border-blue-100 bg-white p-3 text-xs font-black text-[#1769aa]"><Share size={20}/> Share <span className="text-slate-300">←</span> <PlusSquare size={20}/> Add to Home Screen</div>
-                <button type="button" onClick={() => { markInstalled(); setInstalled(true); setShowGuide(false); }} className="mt-4 min-h-11 w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-black text-white">Shakh زیاد کردم · تەواو</button>
+                <button type="button" onClick={() => setShowGuide(false)} className="mt-4 min-h-11 w-full rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white">داخستن</button>
               </>
             ) : platform === "ios-other" ? (
               <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
@@ -171,6 +183,13 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
                 <p className="font-black text-emerald-900">Android · Chrome</p>
                 <p className="mt-2 text-sm leading-7 text-emerald-900/90">لە Chrome مینیوی سێ خاڵەکە (⋮) بکەرەوە، <b>Install app</b> یان <b>Add to Home screen</b> هەڵبژێرە و دامەزراندن پشتڕاست بکەرەوە.</p>
                 <div className="mt-3 inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-black text-emerald-800"><MoreVertical size={17}/> Chrome <span>←</span> Install app</div>
+                {installPrompt ? (
+                  <button type="button" onClick={() => void install()} className="mt-4 min-h-11 w-full rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white">ئێستا Shakh دابمەزرێنە <Download size={16} className="mr-2 inline"/></button>
+                ) : isAndroidInAppBrowser ? (
+                  <button type="button" onClick={openInChrome} className="mt-4 min-h-11 w-full rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white">کردنەوەی Shakh لە Chrome <Smartphone size={16} className="mr-2 inline"/></button>
+                ) : (
+                  <p className="mt-3 text-xs leading-6 text-emerald-900/80">ئەگەر دوگمەی دامەزراندن لەم براوزەرەدا نەردەکەوێت، لە Chrome ئەم لینکە بکەرەوە؛ Chrome پەنجەرەی Install app پیشان دەدات کاتێک دامەزراندن بەردەست بێت.</p>
+                )}
               </div>
             ) : platform === "desktop" ? (
               <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50 p-4">
