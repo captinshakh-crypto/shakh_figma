@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ckb_IQ",
     url: siteUrl,
-    siteName: "شاخ ستۆر",
-    title: "شاخ ستۆر | بازاڕی ئۆنلاین و گەیاندن",
+    siteName: "Shakh",
+    title: "Shakh | بازاڕی ئۆنلاین و گەیاندن",
     description: siteDescription,
     images: [{
       url: "/opengraph-image",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "شاخ ستۆر | بازاڕی ئۆنلاین و گەیاندن",
+    title: "Shakh | بازاڕی ئۆنلاین و گەیاندن",
     description: siteDescription,
     images: ["/opengraph-image"],
   },
