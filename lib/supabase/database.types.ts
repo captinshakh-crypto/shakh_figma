@@ -1748,6 +1748,14 @@ export type Database = {
         Args: { p_captain_user_id: string; p_order_id: string }
         Returns: undefined
       }
+      admin_update_user_role: {
+        Args: {
+          p_business_name?: string
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       admin_commission_trend: {
         Args: { p_days?: number }
         Returns: {

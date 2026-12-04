@@ -1,44 +1,85 @@
-const CACHE = "shakh-shell-v7";
-const BRAND_ICON = "/icon?brand=delivery-20261124-1";
-const SHELL = ["/", "/manifest.webmanifest", BRAND_ICON, "/icon.svg?v=delivery-20261124-1"];
+const CACHE_NAME = "shakh-pwa-v8";
+const APP_ICON = "/icon-192";
+const PRECACHE_URLS = [
+  "/offline.html",
+  "/manifest.webmanifest",
+  "/icon-192",
+  "/icon",
+  "/apple-icon",
+];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key.startsWith("shakh-") && key !== CACHE).map((key) => caches.delete(key)))
-    )
+    caches.keys().then((keys) => Promise.all(
+      keys.filter((key) => key.startsWith("shakh-") && key !== CACHE_NAME).map((key) => caches.delete(key))
+    )).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  // Do not cache personalized pages, APIs, or authenticated responses.
-  event.respondWith(fetch(request).catch(async () => {
-    if (request.mode === "navigate") {
-      const shell = await caches.match("/");
-      if (shell) return shell;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Network-first for every navigation. Even private pages get the offline guide
+  // when disconnected, but their HTML and session data are never cached.
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        return await fetch(request);
+      } catch {
+        return (await caches.match("/offline.html")) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Never intercept/cache API, authentication, private account, wallet, order or cart data.
+  const privatePrefixes = [
+    "/api/", "/auth/", "/rest/v1/", "/storage/v1/", "/functions/v1/",
+    "/dashboard", "/cart", "/login", "/forgot-password", "/reset-password",
+  ];
+  if (privatePrefixes.some((prefix) => url.pathname === prefix.replace(/\/$/, "") || url.pathname.startsWith(prefix))) return;
+
+  const isStaticAsset =
+    url.pathname.startsWith("/_next/static/") ||
+    /\.(?:avif|css|gif|ico|jpe?g|js|mjs|png|svg|webmanifest|webp|woff2?|ttf|otf)$/i.test(url.pathname);
+  if (!isStaticAsset || url.pathname === "/sw.js") return;
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    try {
+      const response = await fetch(request);
+      const cacheControl = response.headers.get("Cache-Control") || "";
+      if (response.ok && response.type === "basic" && !/\b(?:no-store|private)\b/i.test(cacheControl)) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch {
+      return cached || Response.error();
     }
-    return Response.error();
-  }));
+  })());
 });
 
 self.addEventListener("push", (event) => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; }
   catch { payload = { body: event.data ? event.data.text() : "" }; }
-
-  const title = typeof payload.title === "string" && payload.title ? payload.title : "شاخ ستۆر";
+  const title = typeof payload.title === "string" && payload.title ? payload.title : "Shakh";
   const options = {
     body: typeof payload.body === "string" ? payload.body : "ئاگادارییەکی نوێت هەیە",
-    icon: BRAND_ICON,
-    badge: BRAND_ICON,
+    icon: APP_ICON,
+    badge: APP_ICON,
     tag: typeof payload.tag === "string" ? payload.tag :
       (typeof payload.notification_id === "string" ? "shakh-" + payload.notification_id : "shakh-notification"),
     renotify: true,
