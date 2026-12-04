@@ -41,8 +41,13 @@ begin
     end if;
   else
     -- Keep merchant data, products, order history and service-zone references intact.
-    update public.merchant_profiles set approval_status = 'inactive'
-    where user_id = p_user_id and approval_status is distinct from 'inactive';
+    update public.merchant_profiles
+    set approval_status = case
+      when approval_status = 'pending' then 'rejected'::public.record_status
+      else 'inactive'::public.record_status
+    end
+    where user_id = p_user_id
+      and approval_status in ('pending','approved','active');
   end if;
 
   if p_role = 'captain' then
@@ -56,6 +61,14 @@ begin
     update public.captain_profiles set is_active = false
     where user_id = p_user_id and is_active = true;
   end if;
+
+  -- Close pending applications that no longer match the explicitly assigned role.
+  update public.captain_applications
+  set status = 'rejected',
+      reviewed_by = auth.uid(),
+      reviewed_at = now()
+  where user_id = p_user_id
+    and status = 'pending';
 
   update public.profiles set role = p_role, updated_at = now() where id = p_user_id;
 
