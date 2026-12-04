@@ -11,6 +11,15 @@ type InstallPromptEvent = Event & {
 };
 type InstallPlatform = "ios-safari" | "ios-other" | "mac-safari" | "android" | "desktop" | "other";
 type NavigatorWithStandalone = Navigator & { standalone?: boolean };
+const INSTALLED_STORAGE_KEY = "shakh:pwa:installed:v1";
+
+function markInstalled() {
+  try { window.localStorage.setItem(INSTALLED_STORAGE_KEY, "yes"); } catch { /* Storage may be unavailable. */ }
+}
+
+function wasMarkedInstalled() {
+  try { return window.localStorage.getItem(INSTALLED_STORAGE_KEY) === "yes"; } catch { return false; }
+}
 
 function detectPlatform(): InstallPlatform {
   const ua = navigator.userAgent;
@@ -29,7 +38,7 @@ function detectPlatform(): InstallPlatform {
 
 function isInstalled() {
   const nav = navigator as NavigatorWithStandalone;
-  return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true;
+  return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true || wasMarkedInstalled();
 }
 
 export default function PwaInstallCta({ compact = false }: { compact?: boolean }) {
@@ -48,6 +57,7 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
       setInstallPrompt(event as InstallPromptEvent);
     };
     const onAppInstalled = () => {
+      markInstalled();
       setInstalled(true);
       setInstallPrompt(null);
       setShowGuide(false);
@@ -79,6 +89,7 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
       const choice = await installPrompt.userChoice;
       setInstallPrompt(null);
       if (choice.outcome === "accepted") {
+        markInstalled();
         setInstalled(true);
         setShowGuide(false);
       } else {
@@ -143,6 +154,7 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
                   </ol>
                 </div>
                 <div className="mt-3 flex items-center justify-center gap-3 rounded-xl border border-blue-100 bg-white p-3 text-xs font-black text-[#1769aa]"><Share size={20}/> Share <span className="text-slate-300">←</span> <PlusSquare size={20}/> Add to Home Screen</div>
+                <button type="button" onClick={() => { markInstalled(); setInstalled(true); setShowGuide(false); }} className="mt-4 min-h-11 w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-black text-white">Shakh زیاد کردم · تەواو</button>
               </>
             ) : platform === "ios-other" ? (
               <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
