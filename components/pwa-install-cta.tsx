@@ -11,6 +11,7 @@ type InstallPromptEvent = Event & {
 };
 type InstallPlatform = "ios-safari" | "ios-other" | "mac-safari" | "android" | "desktop" | "other";
 type NavigatorWithStandalone = Navigator & { standalone?: boolean };
+type WindowWithInstallPrompt = Window & { __shakhInstallPrompt?: InstallPromptEvent };
 const INSTALLED_STORAGE_KEY = "shakh:pwa:installed:v1";
 
 function markInstalled() {
@@ -49,6 +50,15 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    const installWindow = window as WindowWithInstallPrompt;
+    if (installWindow.__shakhInstallPrompt) {
+      setInstallPrompt(installWindow.__shakhInstallPrompt);
+    }
+    const onEarlyInstallPrompt = () => {
+      if (installWindow.__shakhInstallPrompt) setInstallPrompt(installWindow.__shakhInstallPrompt);
+    };
+    window.addEventListener("shakh:installprompt", onEarlyInstallPrompt);
+
     setPlatform(detectPlatform());
     setInstalled(isInstalled());
     if (new URLSearchParams(window.location.search).get("shakh_share") === "1" && !isInstalled()) {
@@ -57,12 +67,15 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
 
     const onBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
-      setInstallPrompt(event as InstallPromptEvent);
+      const installEvent = event as InstallPromptEvent;
+      installWindow.__shakhInstallPrompt = installEvent;
+      setInstallPrompt(installEvent);
     };
     const onAppInstalled = () => {
       markInstalled();
       setInstalled(true);
       setInstallPrompt(null);
+      installWindow.__shakhInstallPrompt = undefined;
       setShowGuide(false);
     };
     const media = window.matchMedia("(display-mode: standalone)");
@@ -75,6 +88,7 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
     media.addEventListener?.("change", onDisplayModeChange);
     return () => {
       window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt);
+      window.removeEventListener("shakh:installprompt", onEarlyInstallPrompt);
       window.removeEventListener("appinstalled", onAppInstalled);
       media.removeEventListener?.("change", onDisplayModeChange);
     };
@@ -91,6 +105,10 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
 
   async function install() {
     if (busy || installed) return;
+    if (platform === "android" && !installPrompt && isAndroidInAppBrowser) {
+      openInChrome();
+      return;
+    }
     if (platform === "ios-safari" || platform === "ios-other" || platform === "mac-safari" || !installPrompt) {
       setShowGuide(true);
       return;
