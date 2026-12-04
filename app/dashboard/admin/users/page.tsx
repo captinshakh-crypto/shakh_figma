@@ -17,6 +17,7 @@ const roleOptions: { value: Role; label: string; group: "base" | "merchant" | "a
   { value: "restaurant", label: "چێشتخانە", group: "merchant" },
   { value: "butcher_poultry", label: "گۆشت و سپیاتی", group: "merchant" },
   { value: "grocery", label: "بەقالی", group: "merchant" },
+  { value: "admin", label: "ئەدمین", group: "admin" },
   { value: "super_admin", label: "سوپەر ئەدمین", group: "admin" },
 ];
 const roleLabels: Record<Role, string> = {
@@ -26,6 +27,7 @@ const roleLabels: Record<Role, string> = {
   restaurant: "چێشتخانە",
   butcher_poultry: "گۆشت و سپیاتی",
   grocery: "بەقالی",
+  admin: "ئەدمین",
   super_admin: "سوپەر ئەدمین",
 };
 const merchantRoles = new Set<Role>(["supermarket", "restaurant", "butcher_poultry", "grocery"]);
@@ -122,7 +124,7 @@ export default function AdminUsersPage() {
               <h1 className="mt-1 text-2xl font-black sm:text-3xl">بەکارهێنەران و گۆڕینی ڕۆڵ</h1>
             </div>
           </div>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-blue-50">سوپەر ئەدمین دەتوانێت هەژمارەکان بگۆڕێت بۆ کڕیار، کاپتنی شاخ، هەر جۆرە دوکاندار، یان سوپەر ئەدمین.</p>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-blue-50">سوپەر ئەدمین دەتوانێت هەژمارەکان بگۆڕێت بۆ کڕیار، کاپتنی شاخ، ئەدمین، هەر جۆرە دوکاندار، یان سوپەر ئەدمین.</p>
         </header>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -161,7 +163,7 @@ export default function AdminUsersPage() {
                       <p className="mt-1 font-mono text-[10px] text-slate-400">{row.id.slice(0, 8)}</p>
                       <span className="mt-2 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700">ڕۆڵی ئێستا: {roleLabels[row.role]}</span>
                     </div>
-                    {protectedAdmin && <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-800">پارێزراوی ئەدمین</span>}
+                    {protectedAdmin && <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-800">پارێزراوی سوپەر ئەدمین</span>}
                   </div>
 
                   {!protectedAdmin && (

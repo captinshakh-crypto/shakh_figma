@@ -9,6 +9,7 @@ import { Headset } from "lucide-react";
 
 const labels: Record<string, string> = {
   super_admin: "سوپەر ئەدمین",
+  admin: "ئەدمین",
   captain: "کاپتن",
   customer: "کڕیار",
   supermarket: "سوپەرمارکێت",
@@ -97,7 +98,7 @@ export default function DashboardPage() {
 
         {error && <p className="mt-5 rounded-xl bg-red-50 p-4 text-red-700">{error}</p>}
 
-        {profile && profile.role !== "customer" && profile.role !== "super_admin" && balance <= 0 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت؛ بۆ کاپتنیش کۆمسیۆنی ٢٠٪ی گەیاندن پێشتر لە جزدان کەم دەکرێتەوە. باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع. <Link href="/dashboard/wallet" className="font-black underline">پڕکردنەوەی جزدان</Link></div>}
+        {profile && profile.role !== "customer" && profile.role !== "super_admin" && profile.role !== "admin" && balance <= 0 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت؛ بۆ کاپتنیش کۆمسیۆنی ٢٠٪ی گەیاندن پێشتر لە جزدان کەم دەکرێتەوە. باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع. <Link href="/dashboard/wallet" className="font-black underline">پڕکردنەوەی جزدان</Link></div>}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {profile?.role === "super_admin" && (
@@ -110,6 +111,17 @@ export default function DashboardPage() {
                 </span>
               </div>
             </Link>
+          )}
+          {profile?.role === "admin" && (
+            <section className="rounded-2xl border border-indigo-100 bg-indigo-50 p-5 shadow-soft sm:col-span-2 lg:col-span-3">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-indigo-700"><ShieldCheck size={23}/></span>
+                <div>
+                  <b className="block text-lg text-indigo-950">هەژماری ئەدمین</b>
+                  <p className="mt-1 text-sm leading-6 text-indigo-900/80">ئەم ڕۆڵە جیاوازە لە سوپەر ئەدمین. دەسەڵاتەکانی بەڕێوەبردن تەنها بە ڕێگەپێدانی تایبەت زیاد دەکرێن.</p>
+                </div>
+              </div>
+            </section>
           )}
           {profile && ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(profile.role) && (
             <Link href="/dashboard/store/zones" className="rounded-2xl border border-blue-100 bg-blue-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
