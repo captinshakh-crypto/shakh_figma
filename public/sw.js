@@ -30,14 +30,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept/cache API, authentication, private account, wallet, order or cart data.
-  const privatePrefixes = [
-    "/api/", "/auth/", "/rest/v1/", "/storage/v1/", "/functions/v1/",
-    "/dashboard", "/cart", "/login", "/forgot-password", "/reset-password",
-  ];
-  if (privatePrefixes.some((prefix) => url.pathname === prefix.replace(/\/$/, "") || url.pathname.startsWith(prefix))) return;
-
-  // Network-first navigation. Do not write HTML or authenticated pages to Cache Storage.
+  // Network-first for every navigation. Even private pages get the offline guide
+  // when disconnected, but their HTML and session data are never cached.
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -48,6 +42,13 @@ self.addEventListener("fetch", (event) => {
     })());
     return;
   }
+
+  // Never intercept/cache API, authentication, private account, wallet, order or cart data.
+  const privatePrefixes = [
+    "/api/", "/auth/", "/rest/v1/", "/storage/v1/", "/functions/v1/",
+    "/dashboard", "/cart", "/login", "/forgot-password", "/reset-password",
+  ];
+  if (privatePrefixes.some((prefix) => url.pathname === prefix.replace(/\/$/, "") || url.pathname.startsWith(prefix))) return;
 
   const isStaticAsset =
     url.pathname.startsWith("/_next/static/") ||
