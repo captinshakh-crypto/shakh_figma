@@ -19,28 +19,56 @@ concurrency:
 
 jobs:
   build-apk:
-    name: Build and publish Shakh APK
+    name: Build and publish signed Shakh APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Verify permanent signing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing repository Actions secret: $name. Add all four signing secrets before running this workflow."
+              exit 1
+            fi
+          done
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
+
       - name: Install Android SDK packages
         run: |
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Prepare Shakh app icon from the shared brand asset
+      - name: Prepare permanent signing key
+        working-directory: android/app
+        run: |
+          set -euo pipefail
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.keystore
+          test -s release.keystore
+          keytool -list -keystore release.keystore -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "ANDROID_KEYSTORE_FILE=$GITHUB_WORKSPACE/android/app/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Prepare Shakh app icon from shared brand asset
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
@@ -59,20 +87,38 @@ jobs:
             cp "android/app/src/main/res/$folder/ic_launcher.png" "android/app/src/main/res/$folder/ic_launcher_round.png"
           done
 
-      - name: Build debug APK
+      - name: Build signed release APK
         working-directory: android
-        run: gradle --no-daemon assembleDebug
-      - name: Prepare APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Shakh.apk
+        run: gradle --no-daemon assembleRelease
+
+      - name: Prepare and verify APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Shakh.apk
+          apksigner verify --verbose Shakh.apk
+          jarsigner -verify -verbose -certs Shakh.apk >/dev/null
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shakh-Android-Signed-APK
+          path: Shakh.apk
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: shakh-android-${{ github.run_number }}
           name: Shakh Android APK ${{ github.run_number }}
           body: |
-            Shakh Android app installer.
-            Install the APK on Android. If prompted, allow your browser or file manager to install unknown apps.
+            Signed Shakh Android release.
+            This APK is signed with the permanent Shakh release keystore.
+            Future updates must use the same signing key.
           files: Shakh.apk
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Remove signing key from runner
+        if: always()
+        run: rm -f android/app/release.keystore
