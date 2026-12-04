@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import OrderLiveMap from "@/components/order-live-map";
+import DeliveryDestinationMap from "@/components/delivery-destination-map";
 import { createClient } from "@/lib/supabase/client";
 import { MapPin, Phone, Package, Clock3, Wallet, CheckCircle2, RefreshCw, Navigation, NavigationOff } from "lucide-react";
 
@@ -17,6 +18,8 @@ type Order = {
   delivery_address: string | null;
   delivery_phone: string | null;
   delivery_notes: string | null;
+  delivery_latitude: number | null;
+  delivery_longitude: number | null;
   total_iqd: number | null;
   settled_at: string | null;
 };
@@ -60,7 +63,7 @@ export default function DeliveriesPage() {
     if (profile?.role !== "captain") { window.location.href = "/dashboard"; return; }
 
     const { data, error } = await supabase.from("orders")
-      .select("id,merchant_id,status,delivery_fee_iqd,platform_delivery_share_iqd,captain_delivery_share_iqd,placed_at,delivery_address,delivery_phone,delivery_notes,total_iqd,settled_at")
+      .select("id,merchant_id,status,delivery_fee_iqd,platform_delivery_share_iqd,captain_delivery_share_iqd,placed_at,delivery_address,delivery_phone,delivery_notes,delivery_latitude,delivery_longitude,total_iqd,settled_at")
       .or(`captain_user_id.eq.${user.id},and(status.eq.ready_for_pickup,captain_user_id.is.null)`)
       .order("placed_at", { ascending: false }).limit(100);
     if (error) throw error;
@@ -268,6 +271,17 @@ export default function DeliveriesPage() {
                         {order.delivery_phone && <p className="mt-3 flex items-center gap-2 text-sm"><Phone size={16} className="text-shakh-blue"/><a href={`tel:${order.delivery_phone}`} dir="ltr" className="font-bold">{order.delivery_phone}</a></p>}
                         {order.delivery_notes && <p className="mt-3 text-sm text-slate-600">تێبینی کڕیار: {order.delivery_notes}</p>}
                       </div>
+                      {order.delivery_latitude !== null && order.delivery_longitude !== null ? (
+                        <div className="mt-4">
+                          <DeliveryDestinationMap
+                            latitude={Number(order.delivery_latitude)}
+                            longitude={Number(order.delivery_longitude)}
+                            address={order.delivery_address}
+                          />
+                        </div>
+                      ) : (
+                        <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-xs leading-6 text-slate-500">شوێنی GPS بۆ ئەم ئۆردەرە تۆمار نەکراوە.</p>
+                      )}
                       <h2 className="mt-4 flex items-center gap-2 font-black"><Package size={17}/> کاڵاکان</h2>
                       <div className="mt-2 divide-y rounded-xl border">
                         {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><div className="text-right"><b>{item.line_total_iqd.toLocaleString("en-US")} د.ع</b>{item.merchant_commission_line_snapshot_iqd>0&&<p className="mt-1 text-xs text-orange-700">کۆمسیۆن: {item.merchant_commission_line_snapshot_iqd.toLocaleString("en-US")} د.ع</p>}</div></div>)}

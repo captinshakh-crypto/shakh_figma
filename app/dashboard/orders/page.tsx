@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import OrderLiveMap from "@/components/order-live-map";
+import DeliveryDestinationMap from "@/components/delivery-destination-map";
 import { createClient } from "@/lib/supabase/client";
 import { MapPin, Phone, Package, Clock3, CheckCircle2, XCircle, Truck, RefreshCw, ChevronDown, ChevronUp, MessageCircle } from "lucide-react";
 
@@ -376,6 +377,15 @@ export default function OrdersPage() {
                         {order.delivery_phone && <div className="flex items-center gap-2"><Phone size={16} className="text-shakh-blue"/><a href={`tel:${order.delivery_phone}`} dir="ltr">{order.delivery_phone}</a></div>}
                         {order.delivery_notes && <p className="text-slate-600">تێبینی: {order.delivery_notes}</p>}
                       </div>
+                      {role !== "customer" && order.delivery_latitude !== null && order.delivery_longitude !== null && (
+                        <div className="mt-4">
+                          <DeliveryDestinationMap
+                            latitude={Number(order.delivery_latitude)}
+                            longitude={Number(order.delivery_longitude)}
+                            address={order.delivery_address}
+                          />
+                        </div>
+                      )}
                       {["assigned", "picked_up"].includes(order.status) && (
                         <div className="mt-4">
                           {liveLocations[order.id] ? (
