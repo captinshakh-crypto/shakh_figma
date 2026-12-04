@@ -411,13 +411,14 @@ export default function CartPage() {
         : "هەژماری چالاکی کڕیار بۆ ئەم بەکارهێنەرە نەدۆزرایەوە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە.");
       return;
     }
-    if (!items.length || !allGroupsCovered || !cartVerified) return;
+    if (!items.length || !cartVerified || (deliveryCoordinates !== null && !allGroupsCovered)) return;
     if (storeGroups.length > 2) { setMessage("لە یەک Checkout ـدا تەنها دەتوانیت لە دوو فرۆشگا بکڕیت."); return; }
     if (mixedReferrals) { setMessage("کاڵاکانی سەبەتەکەت بە چەند لینکی شێر و خەڵات زیاد کراون؛ تکایە تەنها یەک لینکی شێر و خەڵات بەکاربهێنە."); return; }
     if (deliveryAddress.trim().length < 8) { setMessage("ناونیشانی تەواوی گەیاندن بنووسە."); return; }
     if (deliveryPhone.replace(/\D/g, "").length < 7) { setMessage("ژمارەی تەلەفۆنی دروست بنووسە."); return; }
     if (!deliveryCoordinates) {
-      setMessage("پێویستە سەرەتا شوێنی گەیاندن بە GPS دیاری بکەیت.");
+      setMessage("بۆ ناردنی ئۆردەر پێویستە شوێنی گەیاندنت دیاری بکرێت. لە پەنجەرەی وێبگەڕ «ڕێگە بدە / Allow» هەڵبژێرە.");
+      captureDeliveryLocation();
       return;
     }
     const invalidGroup = storeGroups.find((group) => {
@@ -552,7 +553,7 @@ export default function CartPage() {
                     <span className="mt-0.5 rounded-lg bg-orange-100 p-2 text-shakh-orange"><MapPin size={18}/></span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold">شوێنی وردی گەیاندن لەسەر نەخشە</p>
-                      <p className="mt-1 text-xs leading-6 text-slate-500">لە شوێنی گەیاندن بوەستە و GPS چالاک بکە؛ ئەم خاڵە بۆ ڕێگای کاپتن و Waze بەکاردێت.</p>
+                      <p className="mt-1 text-xs leading-6 text-slate-500">لە شوێنی گەیاندن بوەستە. کاتێک «ناردنی ئۆردەر» دابگرێیت، داوای مۆڵەتی GPS دەکرێت؛ ئەم خاڵە بۆ کاپتن و دوکانداری پەیوەندیدار پیشان دەدرێت.</p>
                       {deliveryCoordinates && <p className="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 size={14}/> GPS ±{Math.round(deliveryCoordinates.accuracy)} مەتر · {deliveryCoordinates.latitude.toFixed(5)}, {deliveryCoordinates.longitude.toFixed(5)}</p>}
                     </div>
                   </div>
@@ -615,9 +616,9 @@ export default function CartPage() {
                   </div>
                 )}
                 <button type="submit"
-                  disabled={busy || isAuthenticated === null || !accountRoleLoaded || checkoutRoleBlocked || !allGroupsCovered || storeGroups.length > 2 || mixedReferrals || !cartVerified}
+                  disabled={busy || isAuthenticated === null || !accountRoleLoaded || checkoutRoleBlocked || (deliveryCoordinates !== null && !allGroupsCovered) || storeGroups.length > 2 || mixedReferrals || !cartVerified}
                   className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
-                  {busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : checkoutRoleBlocked ? "تەنها هەژماری کڕیار ڕێگەی هەیە" : isAuthenticated === null ? "پشکنینی هەژمار..." : "پشتڕاستکردنەوە و ناردنی داواکاری"}
+                  {busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : checkoutRoleBlocked ? "تەنها هەژماری کڕیار ڕێگەی هەیە" : isAuthenticated === null ? "پشکنینی هەژمار..." : !deliveryCoordinates ? "دیاریکردنی شوێن بە GPS و ناردنی ئۆردەر" : "پشتڕاستکردنەوە و ناردنی داواکاری"}
                 </button>
               </section>
             </form>
