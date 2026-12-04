@@ -235,8 +235,10 @@ export default function HomePage() {
                   className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-105"
                 />
               ) : (
-                <div className="absolute inset-0 grid place-items-center">
-                  <ShakhBrand size="lg" onDark/>
+                <div dir="rtl" className="absolute inset-0 flex flex-col items-center justify-center text-center text-white">
+                  <span className="grid h-20 w-20 place-items-center rounded-3xl border border-white/25 bg-white/10 text-4xl font-black shadow-2xl backdrop-blur-sm">ش</span>
+                  <span className="mt-3 text-2xl font-black tracking-wide">شاخ ستۆر</span>
+                  <span className="mt-1 text-[10px] font-extrabold tracking-[.28em] text-orange-100">SHAKH STORE</span>
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-l from-[#082b58]/55 via-transparent to-[#f47721]/10"/>
