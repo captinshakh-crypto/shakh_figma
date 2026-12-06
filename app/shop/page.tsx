@@ -771,11 +771,14 @@ export default function ShopPage() {
           </div>
         )}
         {loading ? (
-          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4" aria-label="بارکردنی کاڵاکان">
+          <div className="shakh-market-product-list shakh-market-product-loading-list mt-6" aria-label="بارکردنی کاڵاکان">
             {Array.from({ length: 8 }).map((_, index) => (
-              <div key={index} className="animate-pulse overflow-hidden rounded-2xl bg-white shadow-soft">
-                <div className="aspect-square bg-slate-200"/>
-                <div className="space-y-2 p-3"><div className="h-3 w-2/3 rounded bg-slate-200"/><div className="h-4 w-full rounded bg-slate-200"/><div className="h-5 w-1/3 rounded bg-slate-200"/></div>
+              <div key={index} className="shakh-market-product-row animate-pulse">
+                <div className="shakh-market-product-row-main">
+                  <div className="aspect-square rounded-xl bg-slate-200"/>
+                  <div className="space-y-2"><div className="h-3 w-2/5 rounded bg-slate-200"/><div className="h-4 w-4/5 rounded bg-slate-200"/><div className="h-5 w-1/3 rounded bg-slate-200"/></div>
+                  <div className="h-10 rounded-xl bg-slate-200"/>
+                </div>
               </div>
             ))}
           </div>
@@ -785,7 +788,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="shakh-market-product-grid mt-6">
+          <div className="shakh-market-product-list mt-6" dir="rtl">
             {filtered.map((product) => {
               const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
               const storeName = product.is_shakh_store ? "شاخ ستۆر" : merchant?.business_name || "فرۆشگا";
@@ -803,111 +806,102 @@ export default function ShopPage() {
               const detailsOpen = expandedProductIds.includes(product.id);
 
               return (
-                <article key={product.id} className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
-                  <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
-                    {imageUrl ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          registerProductView(product.id);
-                          setImagePreviewProduct(product);
-                        }}
-                        aria-label={`کردنەوەی وێنە و زانیاری ${product.title}`}
-                        className="h-full w-full cursor-zoom-in p-2 transition hover:bg-white/40 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-shakh-blue sm:p-3"
-                      >
-                        <img src={imageUrl} alt={product.title} loading="lazy" className="h-full w-full object-contain"/>
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          registerProductView(product.id);
-                          setImagePreviewProduct(product);
-                        }}
-                        className="grid h-full w-full place-items-center"
-                        aria-label={`کردنەوەی زانیاری ${product.title}`}
-                      >
-                        <Store size={36}/>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => add(product)}
-                      disabled={outOfStock || Boolean(loadingVariantProductId)}
-                      aria-label={outOfStock ? "ئەم کاڵایە لە کۆگا نەماوە" : loadingVariantProductId === product.id ? "بارکردنی جۆرەکان..." : "زیادکردن بۆ سەبەتە"}
-                      title={outOfStock ? "لە کۆگا نەماوە" : loadingVariantProductId === product.id ? "بارکردنی جۆرەکان..." : "زیادکردن بۆ سەبەتە"}
-                      className="absolute right-2.5 top-2.5 z-10 grid h-8 w-8 place-items-center rounded-full bg-shakh-blue text-white shadow-md ring-2 ring-white/90 transition hover:scale-105 hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:opacity-75"
-                    >
-                      <ShoppingBasket size={16} strokeWidth={2.3}/>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => shareProduct(product)}
-                      aria-label="شێرکردنی کاڵا"
-                      title="شێرکردن"
-                      className="absolute right-2.5 top-[2.9rem] z-10 grid h-8 w-8 place-items-center rounded-full bg-shakh-orange text-white shadow-md ring-2 ring-white/90 transition hover:scale-105 hover:bg-orange-600"
-                    >
-                      <Share2 size={15}/>
-                    </button>
-                  </div>
-                  <div className="flex flex-col gap-2 p-3 sm:p-4">
-                    <p className="truncate text-sm font-black text-[#0a2d50]">{storeName}</p>
-                    {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
-                    <p className="text-xs text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
-                    <p className="font-black text-lg text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
-                    <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500" aria-label={`بینراوە ${product.views_count.toLocaleString("en-US")} جار`}>
-                      <Eye size={14} className="text-slate-400" />
-                      {Number(product.views_count || 0).toLocaleString("en-US")} بینین
-                    </p>
+                <article key={product.id} className="shakh-market-product-row group">
+                  <div className="shakh-market-product-row-main">
                     <button
                       type="button"
                       onClick={() => {
-                        if (!detailsOpen) registerProductView(product.id);
-                        setExpandedProductIds((current) => detailsOpen ? current.filter((id) => id !== product.id) : [...current, product.id]);
+                        registerProductView(product.id);
+                        setImagePreviewProduct(product);
                       }}
-                      aria-expanded={detailsOpen}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-shakh-blue transition hover:bg-slate-100"
+                      aria-label={`کردنەوەی وێنە و زانیاری ${product.title}`}
+                      className="shakh-market-product-row-thumb"
                     >
-                      {detailsOpen ? "داخستنی زانیاری" : "زانیاری زیاتر"}
-                      <span aria-hidden="true" className={`text-base transition-transform ${detailsOpen ? "rotate-180" : ""}`}>⌄</span>
+                      {imageUrl ? (
+                        <img src={imageUrl} alt={product.title} loading="lazy" className="h-full w-full object-contain"/>
+                      ) : (
+                        <Store size={34} className="text-shakh-blue"/>
+                      )}
                     </button>
-                    {detailsOpen && (
-                      <div className="flex flex-col gap-2 border-t border-slate-100 pt-3 text-sm">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold text-shakh-orange">{storeLabel}</span>
-                          <span className="text-xs text-slate-400">{categoryName}{subcategoryName ? " / " + subcategoryName : ""}</span>
-                        </div>
-                        <h2 className="font-bold leading-6 text-slate-800">{product.title}</h2>
-                        {product.description && <p className="text-xs leading-5 text-slate-500">{product.description}</p>}
-                        {storeAddress && <p className="flex items-start gap-1 text-xs text-slate-500"><span aria-hidden="true">📍</span><span>شوێنی دوکان: {storeAddress}</span></p>}
-                        {product.variants.length > 0 ? (
-                          <div className="rounded-xl bg-blue-50 p-2.5 text-xs text-blue-900">
-                            {product.variants.length} جۆری جیاواز هەیە · نرخ و کۆگای هەر جۆرێک جیاوازە
-                          </div>
-                        ) : <>
-                          <p className="text-xs text-slate-500">یەکە: {unitLabels[product.unit] || product.unit}</p>
-                          <p className={`text-xs ${outOfStock ? "text-red-600" : "text-green-700"}`}>
-                            {outOfStock ? "کۆگا تەواو بووە" : product.stock_quantity === null ? "بەردەست" : `ماوە: ${product.stock_quantity.toLocaleString("en-US")} ${unitLabels[product.unit] || product.unit}`}
-                          </p>
-                        </>}
-                        {product.referral_commission_iqd > 0 && (
-                          <div className="w-full rounded-xl border border-purple-100 bg-gradient-to-l from-purple-50 to-orange-50 px-2.5 py-2 text-xs font-black leading-5 text-purple-800">
-                            <span className="mr-1 inline-block">🎁</span>
-                            شێر بکە و {product.referral_commission_iqd.toLocaleString("en-US")} د.ع خەڵات وەربگرە / هەر دانە
-                          </div>
-                        )}
+
+                    <div className="shakh-market-product-row-info">
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                        <p className="truncate text-xs font-black text-[#0a2d50]">{storeName}</p>
+                        {storeAddress && <p className="flex min-w-0 items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={11} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
                       </div>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => void add(product)}
-                      disabled={outOfStock || Boolean(loadingVariantProductId)}
-                      className="mt-1 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#f47721] to-[#e76618] px-3 py-2.5 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-45"
-                    >
-                      <ShoppingBasket size={16}/>
-                      {outOfStock ? "لە کۆگا نەماوە" : "زیادکردن بۆ سەبەتە"}
-                    </button>
+                      <p className="text-[11px] font-semibold text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
+                      <h2 className="line-clamp-2 text-sm font-black leading-6 text-[#0a2d50] sm:text-base">{product.title}</h2>
+                      <p className="text-base font-black text-shakh-orange sm:text-lg">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <p className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500" aria-label={`بینراوە ${product.views_count.toLocaleString("en-US")} جار`}>
+                          <Eye size={13} className="text-slate-400" />
+                          {Number(product.views_count || 0).toLocaleString("en-US")} بینین
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!detailsOpen) registerProductView(product.id);
+                            setExpandedProductIds((current) => detailsOpen ? current.filter((id) => id !== product.id) : [...current, product.id]);
+                          }}
+                          aria-expanded={detailsOpen}
+                          className="text-[11px] font-black text-shakh-blue underline decoration-slate-300 underline-offset-4 transition hover:text-shakh-orange"
+                        >
+                          {detailsOpen ? "داخستنی زانیاری" : "زانیاری زیاتر"}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="shakh-market-product-row-actions">
+                      <button
+                        type="button"
+                        onClick={() => void add(product)}
+                        disabled={outOfStock || Boolean(loadingVariantProductId)}
+                        aria-label={outOfStock ? "ئەم کاڵایە لە کۆگا نەماوە" : loadingVariantProductId === product.id ? "بارکردنی جۆرەکان..." : "زیادکردن بۆ سەبەتە"}
+                        className="shakh-market-product-row-add"
+                      >
+                        <ShoppingBasket size={17}/>
+                        <span>{outOfStock ? "لە کۆگا نەماوە" : "زیادکردن"}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => shareProduct(product)}
+                        aria-label="شێرکردنی کاڵا"
+                        title="شێرکردن"
+                        className="grid h-8 w-8 place-items-center rounded-full border border-orange-100 bg-orange-50 text-shakh-orange transition hover:bg-orange-100"
+                      >
+                        <Share2 size={15}/>
+                      </button>
+                    </div>
                   </div>
+
+                  {detailsOpen && (
+                    <div className="shakh-market-product-row-expanded">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-bold text-shakh-orange">{storeLabel}</span>
+                        <span className="text-xs text-slate-400">{categoryName}{subcategoryName ? " / " + subcategoryName : ""}</span>
+                      </div>
+                      {product.description && <p className="text-xs leading-6 text-slate-600">{product.description}</p>}
+                      {storeAddress && <p className="flex items-start gap-1 text-xs text-slate-500"><span aria-hidden="true">📍</span><span>شوێنی دوکان: {storeAddress}</span></p>}
+                      {product.variants.length > 0 ? (
+                        <div className="rounded-xl bg-blue-50 p-2.5 text-xs text-blue-900">
+                          {product.variants.length} جۆری جیاواز هەیە · نرخ و کۆگای هەر جۆرێک جیاوازە
+                        </div>
+                      ) : (
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+                          <span className="text-slate-500">یەکە: {unitLabels[product.unit] || product.unit}</span>
+                          <span className={outOfStock ? "text-red-600" : "text-green-700"}>
+                            {outOfStock ? "کۆگا تەواو بووە" : product.stock_quantity === null ? "بەردەست" : `ماوە: ${product.stock_quantity.toLocaleString("en-US")} ${unitLabels[product.unit] || product.unit}`}
+                          </span>
+                        </div>
+                      )}
+                      {product.referral_commission_iqd > 0 && (
+                        <div className="w-full rounded-xl border border-purple-100 bg-gradient-to-l from-purple-50 to-orange-50 px-2.5 py-2 text-xs font-black leading-5 text-purple-800">
+                          <span className="mr-1 inline-block">🎁</span>
+                          شێر بکە و {product.referral_commission_iqd.toLocaleString("en-US")} د.ع خەڵات وەربگرە / هەر دانە
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </article>
               );
             })}
