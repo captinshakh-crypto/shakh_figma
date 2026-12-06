@@ -84,7 +84,7 @@ export default function AdminAccountDeletionPage() {
   }
 
   return (
-    <main className="shakh-route-admin-account-deletions min-h-screen px-4 py-8">
+    <main dir="rtl" className="shakh-route-admin-account-deletions min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← داشبۆردی سوپەر ئەدمین</Link>
         <h1 className="mt-6 text-3xl font-black text-shakh-ink">داواکارییەکانی سڕینەوەی هەژمار</h1>
