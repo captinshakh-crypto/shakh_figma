@@ -1249,3 +1249,32 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   .shakh-store-type-chips { flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding-bottom:.45rem; scrollbar-width:thin; }
   .shakh-store-type-chips > button { flex:none; white-space:nowrap; }
 }
+
+
+/* Super Admin post moderation: clear, compact cards that keep all existing
+   commission, reward, approval and deletion controls intact. */
+.shakh-admin-posts-page { background:linear-gradient(180deg,#f5f8fc 0%,#fff 340px); }
+.shakh-admin-posts-heading { border:1px solid #e4edf5; border-radius:1.5rem; padding:1.25rem; background:linear-gradient(110deg,#fff 0%,#f5f9fd 70%,#fff4e9 100%); box-shadow:0 12px 30px rgba(8,43,88,.055); }
+.shakh-admin-posts-stats > div { border:1px solid rgba(10,45,80,.07); border-radius:1.1rem; box-shadow:0 8px 22px rgba(8,43,88,.045); }
+.shakh-admin-posts-filters { padding:.5rem; border:1px solid #e6edf3; border-radius:1rem; background:#fff; }
+.shakh-admin-posts-filters button { min-height:40px; }
+.shakh-admin-posts-page > div > input { min-height:46px; border-color:#dce6ef; border-radius:1rem; outline:none; }
+.shakh-admin-posts-page > div > input:focus { border-color:#f47721; box-shadow:0 0 0 3px rgba(244,119,33,.12); }
+.shakh-admin-post-card { display:flex; flex-direction:column; border-radius:1.35rem; box-shadow:0 10px 26px rgba(8,43,88,.07); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+.shakh-admin-post-card:hover { transform:translateY(-3px); border-color:#f4c69e; box-shadow:0 18px 38px rgba(8,43,88,.12); }
+.shakh-admin-post-image { height:190px; background:#edf3f8; }
+.shakh-admin-post-card > div:nth-of-type(2) { margin-top:auto; }
+@media(max-width:639px) {
+ .shakh-admin-posts-page { padding-top:1rem; }
+ .shakh-admin-posts-heading { padding:1rem; border-radius:1.1rem; }
+ .shakh-admin-posts-heading h1 { font-size:1.45rem; line-height:1.5; }
+ .shakh-admin-posts-filters { flex-wrap:nowrap; overflow-x:auto; }
+ .shakh-admin-posts-filters button { flex:none; white-space:nowrap; }
+ .shakh-admin-posts-grid { grid-template-columns:minmax(0,1fr); }
+ .shakh-admin-post-card { display:grid; grid-template-columns:112px minmax(0,1fr); grid-template-rows:auto auto; direction:rtl; border-radius:1.1rem; }
+ .shakh-admin-post-card > img,.shakh-admin-post-card > div:first-child { grid-column:1; grid-row:1; width:112px; height:100%; min-height:145px; object-fit:cover; }
+ .shakh-admin-post-card > div:nth-of-type(1) { grid-column:2; grid-row:1; min-width:0; padding:.8rem; }
+ .shakh-admin-post-card > div:nth-of-type(2) { grid-column:1 / -1; grid-row:2; border-top:1px solid #edf1f5; }
+ .shakh-admin-post-card > div:nth-of-type(1) .rounded-xl { padding:.6rem; }
+ .shakh-admin-post-card > div:nth-of-type(1) input { min-height:38px; }
+}
