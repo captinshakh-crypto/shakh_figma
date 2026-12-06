@@ -253,7 +253,7 @@ async function deleteZone(zone: Zone) {
   const activeCount = useMemo(() => zones.filter((zone) => zone.is_active).length, [zones]);
 
   return (
-    <main className="min-h-screen px-4 py-8">
+    <main className="shakh-route-merchant-zones min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard/store" className="font-bold text-shakh-blue">← بەشی فرۆشگا</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
