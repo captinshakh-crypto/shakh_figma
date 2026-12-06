@@ -789,7 +789,7 @@ export default function StorePage() {
   const recentOrderMax = Math.max(1, ...recentOrders.map((order) => Number(order.total_iqd || 0)));
 
   return (
-    <main className="shakh-merchant-v3 min-h-screen px-3 py-5 sm:px-5 sm:py-8">
+    <main className="shakh-route-merchant-store shakh-merchant-v3 min-h-screen px-3 py-5 sm:px-5 sm:py-8">
       <div className="mx-auto grid max-w-[1600px] gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="shakh-merchant-sidebar hidden h-fit flex-col rounded-[1.8rem] bg-[#082b58] p-5 text-white shadow-[0_20px_45px_rgba(8,43,88,.18)] lg:sticky lg:top-5 lg:flex">
           <div className="rounded-2xl bg-gradient-to-br from-[#f47721] to-[#e45b15] px-3 py-3">

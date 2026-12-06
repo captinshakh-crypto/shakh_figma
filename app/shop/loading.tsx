@@ -1,6 +1,6 @@
 export default function ShopLoading() {
   return (
-    <main className="min-h-screen px-4 py-8">
+    <main className="shakh-shop-loading min-h-screen px-4 py-8">
       <div className="mx-auto max-w-7xl">
         <header className="flex items-center justify-between gap-3">
           <div className="h-10 w-32 animate-pulse rounded-xl bg-slate-200"/>

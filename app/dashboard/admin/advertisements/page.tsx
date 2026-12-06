@@ -319,7 +319,7 @@ export default function AdminHeroAdvertisementsPage() {
     return createClient().storage.from("hero-ad-images").getPublicUrl(path).data.publicUrl;
   }
 
-  if (loading) return <main className="min-h-screen px-4 py-10"><div className="mx-auto max-w-6xl rounded-2xl bg-white p-8 text-center text-slate-500">بارکردنی بەشی ڕیکلام...</div></main>;
+  if (loading) return <main className="shakh-route-admin-advertisements min-h-screen px-4 py-10"><div className="mx-auto max-w-6xl rounded-2xl bg-white p-8 text-center text-slate-500">بارکردنی بەشی ڕیکلام...</div></main>;
   if (!authorized) return <main className="min-h-screen px-4 py-10"><div className="mx-auto max-w-6xl rounded-2xl bg-white p-8 text-center text-slate-500">{error || "پشکنینی دەسەڵات..."}</div></main>;
 
   return (

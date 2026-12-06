@@ -151,7 +151,7 @@ export default function RewardsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f5f8fc] px-4 py-8">
+    <main className="shakh-route-rewards min-h-screen bg-[#f5f8fc] px-4 py-8">
       <div className="mx-auto max-w-4xl">
         <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <div className="mt-6 overflow-hidden rounded-3xl bg-gradient-to-l from-[#4c1d95] via-[#7e22ce] to-[#f47721] p-6 text-white shadow-xl sm:p-8">
