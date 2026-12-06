@@ -1,6 +1,6 @@
 export default function RouteLoading() {
   return (
-    <main className="min-h-screen bg-[#f5f8fc] px-4 py-8" aria-label="بارکردنی لاپەڕە">
+    <main className="shakh-loading-page min-h-screen bg-[#f5f8fc] px-4 py-8 aria-label="بارکردنی لاپەڕە">
       <div className="mx-auto max-w-7xl">
         <header className="flex items-center justify-between gap-3 rounded-2xl bg-[#0a2d50] px-4 py-4">
           <div className="h-9 w-32 animate-pulse rounded-lg bg-white/20"/>
