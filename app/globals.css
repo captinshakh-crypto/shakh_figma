@@ -2046,3 +2046,139 @@ img { max-width: 100%; }
   .shakh-home-location { width: 40px; padding: 0; }
   .shakh-home-location span { display: none; }
 }
+
+
+/* Marketplace product catalogue: one compact RTL row per post. */
+.shakh-market-product-list {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 11px;
+}
+.shakh-market-product-row {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5ebf0;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(9,43,75,.045);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.shakh-market-product-row:hover {
+  border-color: #f6c9a9;
+  box-shadow: 0 10px 25px rgba(9,43,75,.08);
+}
+.shakh-market-product-row-main {
+  display: grid;
+  grid-template-columns: 104px minmax(0,1fr) 132px;
+  direction: rtl;
+  align-items: center;
+  gap: 14px;
+  padding: 11px;
+}
+.shakh-market-product-row-thumb {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #edf1f5;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#fbfcfd,#edf3f8);
+  cursor: zoom-in;
+}
+.shakh-market-product-row-thumb img {
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+.shakh-market-product-row-thumb:hover img { transform: scale(1.045); }
+.shakh-market-product-row-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: right;
+}
+.shakh-market-product-row-info > * { max-width: 100%; }
+.shakh-market-product-row-actions {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  direction: rtl;
+}
+.shakh-market-product-row-add {
+  display: inline-flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(105deg,#f47721,#e76618);
+  box-shadow: 0 5px 13px rgba(244,119,33,.19);
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: filter .2s ease,transform .2s ease;
+}
+.shakh-market-product-row-add:hover:not(:disabled) { filter: brightness(.97); transform: translateY(-1px); }
+.shakh-market-product-row-add:disabled {
+  cursor: not-allowed;
+  background: #94a3b8;
+  box-shadow: none;
+  opacity: .78;
+}
+.shakh-market-product-row-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 11px 11px;
+  padding: 12px 4px 2px;
+  border-top: 1px solid #edf1f5;
+  text-align: right;
+}
+.shakh-market-product-loading-list .shakh-market-product-row-main > div:first-child {
+  aspect-ratio: 1;
+}
+@media (max-width: 767px) {
+  .shakh-market-product-list { gap: 9px; }
+  .shakh-market-product-row { border-radius: 14px; }
+  .shakh-market-product-row-main {
+    grid-template-columns: 78px minmax(0,1fr) 88px;
+    gap: 9px;
+    padding: 9px;
+  }
+  .shakh-market-product-row-thumb { border-radius: 11px; }
+  .shakh-market-product-row-add {
+    min-height: 39px;
+    gap: 4px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+  .shakh-market-product-row-add svg { width: 15px; height: 15px; }
+  .shakh-market-product-row-expanded { margin: 0 9px 9px; padding-top: 10px; }
+}
+@media (max-width: 360px) {
+  .shakh-market-product-row-main {
+    grid-template-columns: 68px minmax(0,1fr) 75px;
+    gap: 6px;
+    padding: 7px;
+  }
+  .shakh-market-product-row-info h2 { font-size: 12px; line-height: 1.5; }
+  .shakh-market-product-row-add { gap: 3px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-market-product-row,
+  .shakh-market-product-row-thumb img,
+  .shakh-market-product-row-add { transition: none !important; }
+}
