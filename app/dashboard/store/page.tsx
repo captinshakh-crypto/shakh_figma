@@ -1214,7 +1214,7 @@ export default function StorePage() {
               {loading ? <p className="mt-5 text-slate-500">بارکردن...</p> : filteredProducts.length === 0 ? (
                 <div className="mt-5 rounded-2xl bg-white p-8 text-center text-slate-500">{products.length === 0 ? "هێشتا هیچ کاڵایەک زیاد نەکراوە." : "هیچ کاڵایەک لەگەڵ ئەم گەڕانەدا نەدۆزرایەوە."}</div>
               ) : (
-                <div className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3" aria-label="پۆستەکانی بەرهەم بە شێوەی ئاسۆیی">
+                <div className="mt-5 grid gap-3 sm:grid-cols-2" aria-label="پۆستەکانی بەرهەم">
                   {filteredProducts.map((product) => {
                     const publicImage = product.image_path
                       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
@@ -1224,37 +1224,37 @@ export default function StorePage() {
                        ? Math.min(...product.variants.map((variant) => variant.price_iqd))
                        : product.price_iqd;
                     return (
-                      <article key={product.id} className="w-[min(82vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft sm:w-[310px]">
-                        <div className="flex gap-3 p-3">
-                          <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-shakh-mist text-shakh-blue">
+                      <article key={product.id} className="flex min-w-0 items-stretch overflow-hidden rounded-[1.45rem] border border-[#3d392b] bg-[#151613] text-white shadow-[0_12px_32px_rgba(0,0,0,.22)] transition hover:border-[#d9b943]/60 hover:bg-[#191a16]">
+                        <div className="flex min-w-0 flex-1 items-stretch gap-3 p-3">
+                          <div className="grid min-h-[116px] w-24 shrink-0 place-items-center overflow-hidden rounded-2xl border border-[#3d392b] bg-[#20211c] text-[#d9bd4e] sm:w-28">
                             {publicImage ? <img src={publicImage} alt={product.title} className="h-full w-full object-cover"/> : <Store size={30}/>}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="line-clamp-1 text-sm font-black">{product.title}</h3>
+                              <h3 className="line-clamp-2 text-sm font-black leading-6 text-white">{product.title}</h3>
                               <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${product.approval_status === "pending" ? "bg-amber-50 text-amber-800" : product.approval_status === "rejected" ? "bg-red-50 text-red-700" : product.is_available && !outOfStock ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>{product.approval_status === "pending" ? "چاوەڕوانی پەسەندکردن" : product.approval_status === "rejected" ? "ڕەفزکراو" : outOfStock ? "کۆگا تەواو بووە" : product.is_available ? "بەردەست" : "ناچالاک"}</span>
                             </div>
-                            {isAdmin && <p className="mt-1 text-xs font-semibold text-slate-500">{product.variants.length > 0
+                            {isAdmin && <p className="mt-1 text-[11px] font-semibold leading-5 text-[#b2b0a5]">{product.variants.length > 0
                                ? `${product.variants.length} ڕەنگی جیاواز · تێچوو و قازانج بەپێی نرخی کڕینی هەر ڕەنگ تۆمار دەکرێت`
                                : `نرخی کڕین: ${product.cost_price_iqd === null ? "تۆمار نەکراوە" : formatIQD(product.cost_price_iqd)} · قازانجی هەر دانە: ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd)}`}</p>}
-                            {isAdmin && !product.is_shakh_store && <p className="mt-1 rounded-lg bg-blue-50 px-2 py-1 text-xs font-bold text-blue-800">خاوەنی پۆست: {merchantNames[product.merchant_id || ""] || "دوکانداری نەناسراو"}</p>}
+                            {isAdmin && !product.is_shakh_store && <p className="mt-1 rounded-lg border border-[#263c50] bg-[#172532] px-2 py-1 text-[11px] font-bold text-[#b7d8f0]">خاوەنی پۆست: {merchantNames[product.merchant_id || ""] || "دوکانداری نەناسراو"}</p>}
                             {product.referral_commission_iqd > 0
-                              ? <p className="mt-1 rounded-lg bg-purple-50 px-2 py-1 text-xs font-black text-purple-800">خەڵاتی شێر بۆ هەر دانە: {formatIQD(product.referral_commission_iqd)}</p>
-                              : <p className="mt-1 rounded-lg bg-slate-50 px-2 py-1 text-xs font-medium text-slate-500">ئەم کاڵایە بە شێوەی ئاسایی دەفرۆشرێت؛ شێر و خەڵاتی نییە.</p>}
-                            <p className="mt-1 text-base font-black text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{formatIQD(lowestVariantPrice)} <small className="text-xs font-medium text-slate-500">/ {units.find((unit) => unit.value === product.unit)?.label || product.unit}</small></p>
-                             <p className="mt-1 text-xs text-slate-500">کۆگای هاوبەش: {product.stock_quantity === null ? "بێ سنوور" : product.stock_quantity.toLocaleString("en-US") + " " + (units.find((unit) => unit.value === product.unit)?.label || product.unit)}</p>
-                            {product.description && <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">{product.description}</p>}{product.rejection_reason && <p className="mt-2 rounded-lg bg-red-50 p-2 text-xs text-red-700">هۆکاری ڕەفز: {product.rejection_reason}</p>}
+                              ? <p className="mt-1 rounded-lg border border-purple-900/60 bg-[#281b32] px-2 py-1 text-[11px] font-black text-[#e3c0f1]">خەڵاتی شێر بۆ هەر دانە: {formatIQD(product.referral_commission_iqd)}</p>
+                              : <p className="mt-1 rounded-lg border border-white/5 bg-[#20211c] px-2 py-1 text-[11px] font-medium text-[#aaa99f]">ئەم کاڵایە بە شێوەی ئاسایی دەفرۆشرێت؛ شێر و خەڵاتی نییە.</p>}
+                            <p className="mt-1 text-lg font-black text-[#e5c54f]">{product.variants.length > 0 ? "لە " : ""}{formatIQD(lowestVariantPrice)} <small className="text-[10px] font-medium text-[#aaa99f]">/ {units.find((unit) => unit.value === product.unit)?.label || product.unit}</small></p>
+                             <p className="mt-1 text-[11px] text-[#aaa99f]">کۆگای هاوبەش: {product.stock_quantity === null ? "بێ سنوور" : product.stock_quantity.toLocaleString("en-US") + " " + (units.find((unit) => unit.value === product.unit)?.label || product.unit)}</p>
+                            {product.description && <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-[#b7b5aa]">{product.description}</p>}{product.rejection_reason && <p className="mt-2 rounded-lg bg-red-50 p-2 text-xs text-red-700">هۆکاری ڕەفز: {product.rejection_reason}</p>}
                           </div>
                         </div>
-                        <div className="flex flex-wrap gap-1.5 border-t border-slate-100 p-2">
+                        <div className="flex w-[6.8rem] shrink-0 flex-col justify-center gap-1.5 border-r border-[#3d392b] p-2">
                           {(!isAdmin || product.is_shakh_store) && product.referral_commission_iqd > 0 && product.approval_status === "approved" && product.is_available && !outOfStock && (
-                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="inline-flex items-center gap-1 rounded-lg bg-purple-50 px-2 py-1.5 text-xs font-bold text-purple-800 disabled:opacity-50"><Share2 size={15}/> شێرکردنی پۆست و وەرگرتنی خەڵات</button>
+                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-lg border border-purple-900/60 bg-[#281b32] px-1.5 py-1.5 text-[10px] font-bold text-[#e3c0f1] disabled:opacity-50"><Share2 size={15}/> شێرکردنی پۆست و وەرگرتنی خەڵات</button>
                           )}
                           {(!isAdmin || product.is_shakh_store) && <>
-                            <button disabled={saving} onClick={() => startEditing(product)} className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1.5 text-xs font-bold text-blue-700 disabled:opacity-50"><Pencil size={15}/> دەستکاری</button>
-                            <button disabled={saving || (!product.is_available && product.stock_quantity === 0)} onClick={() => void toggleAvailability(product)} title={!product.is_available && product.stock_quantity === 0 ? "سەرەتا کۆگا زیاد بکە" : undefined} className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1.5 text-xs font-bold text-slate-700 disabled:opacity-50">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? "خستنە بەردەست نەبوون" : product.stock_quantity === 0 ? "کۆگا تەواوە" : "گەڕاندنەوە بۆ بەردەست"}</button>
+                            <button disabled={saving} onClick={() => startEditing(product)} className="inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-lg border border-[#28435a] bg-[#172532] px-1.5 py-1.5 text-[10px] font-bold text-[#b7d8f0] disabled:opacity-50"><Pencil size={15}/> دەستکاری</button>
+                            <button disabled={saving || (!product.is_available && product.stock_quantity === 0)} onClick={() => void toggleAvailability(product)} title={!product.is_available && product.stock_quantity === 0 ? "سەرەتا کۆگا زیاد بکە" : undefined} className="inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-lg border border-white/10 bg-[#24251f] px-1.5 py-1.5 text-[10px] font-bold text-[#d2d0c5] disabled:opacity-50">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? "خستنە بەردەست نەبوون" : product.stock_quantity === 0 ? "کۆگا تەواوە" : "گەڕاندنەوە بۆ بەردەست"}</button>
                           </>}
-                          <button disabled={saving} onClick={() => void removeProduct(product)} className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-2 py-1.5 text-xs font-bold text-red-700 disabled:opacity-50"><Trash2 size={15}/> سڕینەوەی یەکجاری</button>
+                          <button disabled={saving} onClick={() => void removeProduct(product)} className="inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-lg border border-red-900/50 bg-[#321b1a] px-1.5 py-1.5 text-[10px] font-bold text-[#ffb4aa] disabled:opacity-50"><Trash2 size={15}/> سڕینەوەی یەکجاری</button>
                         </div>
                       </article>
                     );
