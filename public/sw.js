@@ -1,4 +1,6 @@
-const BUILD_VERSION = new URL(self.location.href).searchParams.get("v") || "v10";
+// A dynamically generated imported script changes with each deployment.
+importScripts("/sw-version.js");
+const BUILD_VERSION = self.__SHAKH_BUILD_VERSION__ || "v10";
 const CACHE_NAME = `shakh-pwa-${BUILD_VERSION}`;
 const APP_ICON = "/icon-192";
 const PRECACHE_URLS = [
