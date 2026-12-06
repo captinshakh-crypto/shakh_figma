@@ -197,6 +197,20 @@ export default function ShopPage() {
       setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
     } catch { setCartCount(0); setProductCartQuantities({}); }
 
+    const syncCartState = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("shakh-cart") || "[]") as CartItem[];
+        const cart = Array.isArray(saved) ? saved : [];
+        setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+        setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
+      } catch {
+        setCartCount(0);
+        setProductCartQuantities({});
+      }
+    };
+    window.addEventListener("shakh:cart-updated", syncCartState);
+    window.addEventListener("storage", syncCartState);
+
     const channel = supabase.channel("shakh-shop-catalog-visibility")
       .on("postgres_changes", { event: "*", schema: "public", table: "products" }, scheduleCatalogRefresh)
       .on("postgres_changes", { event: "*", schema: "public", table: "product_variants" }, scheduleCatalogRefresh)
@@ -213,6 +227,8 @@ export default function ShopPage() {
       active = false;
       if (refreshTimer !== null) window.clearTimeout(refreshTimer);
       window.removeEventListener("pageshow", refreshOnPageShow);
+      window.removeEventListener("shakh:cart-updated", syncCartState);
+      window.removeEventListener("storage", syncCartState);
       void supabase.removeChannel(channel);
     };
   }, []);
