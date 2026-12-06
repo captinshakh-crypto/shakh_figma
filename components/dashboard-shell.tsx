@@ -179,7 +179,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   }
 
   return (
-    <div className="shakh-dashboard-shell" dir="rtl">
+    <div className={"shakh-dashboard-shell shakh-dashboard-role-" + role} data-role={role} dir="rtl">
       <button
         type="button"
         aria-label="داخستنی مینۆ"
