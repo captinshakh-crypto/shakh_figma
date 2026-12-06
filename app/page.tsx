@@ -266,7 +266,7 @@ export default function HomePage() {
               لە ئێستادا دوکانی هاوبەشی پەسەندکراو بۆ پیشاندان نییە.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="shakh-home-store-rail flex gap-3 overflow-x-auto pb-4 sm:gap-4">
               {merchants.map((merchant) => {
                 const Icon = merchant.merchant_type === "restaurant" ? Utensils
                   : merchant.merchant_type === "butcher_poultry" ? Beef
