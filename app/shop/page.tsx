@@ -761,6 +761,16 @@ export default function ShopPage() {
                   />
                 ) : <Store size={52} className="text-slate-300"/>}
               </div>
+              {!imagePreviewProduct.is_shakh_store && (
+                <p className="mt-3 flex items-center gap-2 text-xs font-bold text-slate-600">
+                  <Store size={14} className="text-shakh-orange"/>
+                  {merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.business_name || "دوکان"}
+                  <span className="text-slate-400">· {typeLabels[merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.merchant_type || ""] || "فرۆشگا"}</span>
+                </p>
+              )}
+              {!imagePreviewProduct.is_shakh_store && merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.address && (
+                <p className="mt-1 flex items-center gap-1 text-xs text-slate-500"><MapPin size={13} className="text-shakh-orange"/>{merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.address}</p>
+              )}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs text-slate-500">
@@ -794,7 +804,7 @@ export default function ShopPage() {
                 }}
                 className="mt-5 min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-50"
               >
-                داواکردن و زیادکردن بۆ سەبەتە
+                <ShoppingBasket size={18} className="ml-2 inline-block"/> داواکردن و زیادکردن بۆ سەبەتە
               </button>
             </section>
           </div>
