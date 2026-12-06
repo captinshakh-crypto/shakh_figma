@@ -192,12 +192,20 @@ export default function StorePage() {
   const [address, setAddress] = useState("");
   const [form, setForm] = useState(emptyProduct);
   const [image, setImage] = useState<File | null>(null);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
   const [editing, setEditing] = useState<Product | null>(null);
   const [search, setSearch] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState<"all" | "available" | "unavailable">("all");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!image) { setImagePreviewUrl(null); return; }
+    const url = URL.createObjectURL(image);
+    setImagePreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [image]);
 
   const isAdmin = role === "super_admin";
   const formCategories = catalogCategories.filter((item) => item.store_type === formStoreType && item.is_active);
@@ -1189,6 +1197,19 @@ export default function StorePage() {
                     </label>
                   </div>
                   {image && <p className="mt-3 flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 text-xs font-bold text-green-800"><ImagePlus size={15}/> وێنە هەڵبژێردرا: <span className="min-w-0 truncate" dir="auto">{image.name}</span></p>}
+                  {(imagePreviewUrl || (editing?.image_path && !image)) && (
+                    <div className="mt-4 rounded-2xl border border-orange-100 bg-gradient-to-l from-orange-50 to-blue-50 p-3">
+                      <div className="mb-2 flex items-center justify-between gap-2"><b className="text-sm text-shakh-blue">پێشبینینی کارتی پۆست پێش بڵاوکردنەوە</b><span className="rounded-full bg-white px-2 py-1 text-[10px] font-bold text-green-700">Preview</span></div>
+                      <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-2.5">
+                        <img src={imagePreviewUrl || createClient().storage.from("product-images").getPublicUrl(editing?.image_path || "").data.publicUrl} alt="پێشبینینی وێنەی بەرهەم" className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover"/>
+                        <div className="min-w-0 flex-1 text-right" dir="rtl">
+                          <b className="block truncate text-sm text-shakh-blue">{form.title || "ناوی بەرهەم"}</b>
+                          <span className="mt-1 block text-xs text-slate-500">{form.category || "کاتەگۆری"}</span>
+                          <strong className="mt-2 block text-lg text-shakh-orange">{form.price ? Number(form.price).toLocaleString("en-US") : "—"} د.ع</strong>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   {editing?.image_path && !image && <small className="mt-2 block text-xs font-medium text-slate-500">وێنەی ئێستا دەمێنێتەوە؛ بۆ گۆڕینی، یەکێک لە دوو هەڵبژاردەکە بەکاربهێنە.</small>}
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -1224,7 +1245,7 @@ export default function StorePage() {
                        ? Math.min(...product.variants.map((variant) => variant.price_iqd))
                        : product.price_iqd;
                     return (
-                      <article key={product.id} className="w-[min(82vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft sm:w-[310px]">
+                      <article key={product.id} className="shakh-admin-product-card w-[min(82vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft sm:w-[310px]">
                         <div className="flex gap-3 p-3">
                           <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-shakh-mist text-shakh-blue">
                             {publicImage ? <img src={publicImage} alt={product.title} className="h-full w-full object-cover"/> : <Store size={30}/>}
