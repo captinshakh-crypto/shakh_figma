@@ -113,7 +113,7 @@ export default function AdminUsersPage() {
   }, [query, users]);
 
   return (
-    <main dir="rtl" className="min-h-screen bg-[#f5f8fc] px-4 py-8 text-[#102f49]">
+    <main className="shakh-route-admin-users min-h-screen bg-[#f5f8fc] px-4 py-8 text-[#102f49]">
       <div className="mx-auto max-w-6xl">
         <Link href="/dashboard/admin" className="inline-flex items-center gap-2 font-bold text-[#1769aa]"><ArrowRight size={17}/> گەڕانەوە بۆ سوپەر ئەدمین</Link>
         <header className="mt-6 overflow-hidden rounded-[1.75rem] bg-gradient-to-l from-[#082b58] via-[#104674] to-[#f47721] p-6 text-white shadow-xl sm:p-8">
