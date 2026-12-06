@@ -1536,7 +1536,8 @@ a.shakh-dashboard-card:hover { transform:translateY(-3px); border-color:#f3c49b;
   color: #718096;
   font-size: 11px;
 }
-.shakh-market-product-info > p:nth-of-type(3) {
+.shakh-market-product-info > p.font-black.text-shakh-orange {
+  grid-column: 1;
   color: var(--shakh-orange);
   font-size: clamp(16px, 1.5vw, 21px);
   line-height: 1.45;
@@ -1726,7 +1727,7 @@ a.shakh-dashboard-card:hover { transform:translateY(-3px); border-color:#f3c49b;
   .shakh-market-product-info > p:nth-of-type(1),
   .shakh-market-product-info > .shakh-product-address,
   .shakh-market-product-info > p:nth-of-type(2) { font-size: 9px; }
-  .shakh-market-product-info > p:nth-of-type(3) { font-size: 15px; }
+  .shakh-market-product-info > p.font-black.text-shakh-orange { font-size: 15px; }
   .shakh-product-quantity-control { gap: 4px !important; padding: 4px !important; border-radius: 12px !important; }
   .shakh-product-quantity-control button { height: 31px; border-radius: 9px; font-size: 19px; }
   .shakh-product-quantity-control span { font-size: 12px; }
