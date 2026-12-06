@@ -84,6 +84,7 @@ export default function ShopPage() {
   const [variantCartQuantities, setVariantCartQuantities] = useState<Record<string, number>>({});
   const [variantCartProductQuantity, setVariantCartProductQuantity] = useState(0);
   const [cartCount, setCartCount] = useState(0);
+  const [productCartQuantities, setProductCartQuantities] = useState<Record<string, number>>({});
   const [search, setSearch] = useState("");
   const [searchInitialized, setSearchInitialized] = useState(false);
   const [storeType, setStoreType] = useState("all");
@@ -193,7 +194,22 @@ export default function ShopPage() {
     try {
       const cart = JSON.parse(localStorage.getItem("shakh-cart") || "[]") as CartItem[];
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-    } catch { setCartCount(0); }
+      setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
+    } catch { setCartCount(0); setProductCartQuantities({}); }
+
+    const syncCartState = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("shakh-cart") || "[]") as CartItem[];
+        const cart = Array.isArray(saved) ? saved : [];
+        setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+        setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
+      } catch {
+        setCartCount(0);
+        setProductCartQuantities({});
+      }
+    };
+    window.addEventListener("shakh:cart-updated", syncCartState);
+    window.addEventListener("storage", syncCartState);
 
     const channel = supabase.channel("shakh-shop-catalog-visibility")
       .on("postgres_changes", { event: "*", schema: "public", table: "products" }, scheduleCatalogRefresh)
@@ -211,6 +227,8 @@ export default function ShopPage() {
       active = false;
       if (refreshTimer !== null) window.clearTimeout(refreshTimer);
       window.removeEventListener("pageshow", refreshOnPageShow);
+      window.removeEventListener("shakh:cart-updated", syncCartState);
+      window.removeEventListener("storage", syncCartState);
       void supabase.removeChannel(channel);
     };
   }, []);
@@ -350,6 +368,7 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+      setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
       setMessage(variant ? `جۆری «${variant.variant_label}» زیاد کرا بۆ سەبەتە.` : "کاڵا زیاد کرا بۆ سەبەتە.");
     } catch {
       setMessage("نەتوانرا کاڵا زیاد بکرێت بۆ سەبەتە.");
@@ -427,6 +446,7 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+      setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
       setMessage(`${selections.length} جۆری جیاواز زیاد کران بۆ سەبەتە.`);
       return true;
     } catch {
@@ -466,6 +486,20 @@ export default function ShopPage() {
       return next;
     });
     setMessage("");
+  }
+
+  function removeFromCart(product: Product) {
+    const cart = readCartItems();
+    const index = [...cart].map((item, i) => ({ item, i })).reverse()
+      .find(({ item }) => item.product_id === product.id)?.i;
+    if (index === undefined) return;
+    if (cart[index].quantity > 1) cart[index].quantity -= 1;
+    else cart.splice(index, 1);
+    localStorage.setItem("shakh-cart", JSON.stringify(cart));
+    window.dispatchEvent(new Event("shakh:cart-updated"));
+    setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+    setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
+    setMessage("ژمارەی کاڵا لە سەبەتە کەم کرایەوە.");
   }
 
   async function add(product: Product) {
@@ -570,9 +604,9 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-8">
-      <div className="mx-auto max-w-7xl">
-        <header className="flex flex-wrap items-center justify-between gap-3">
+    <main className="shakh-shop-page min-h-screen px-4 py-8">
+      <div className="shakh-shop-shell mx-auto max-w-7xl">
+        <header className="shakh-shop-toolbar flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#1769aa] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
@@ -588,13 +622,13 @@ export default function ShopPage() {
         <p className="mt-3 text-sm leading-6 text-slate-500">هەموو کەس دەتوانێت کاڵاکان ببینێت و بیانخاتە سەبەتە؛ بۆ ناردنی داواکاری، هەژمارێکی بەکارهێنەر پێویستە.</p>
 
         {referralCampaignId && <p className="mt-5 rounded-xl bg-purple-50 p-3 text-sm font-bold text-purple-800">لینکی شێر و خەڵات چالاکە؛ ئەگەر لەم لینکەوە بکڕیت، خەڵاتی دیاریکراوی کاڵا بۆ خاوەن لینک تۆمار دەکرێت.</p>}
-        <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="shakh-shop-heading mt-8 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
             <p className="font-bold text-shakh-orange">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
             <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : "کاڵاکان و فرۆشگاکان"}</h1>
             {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
           </div>
-          <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
+          <label className="shakh-shop-search flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
             <Search size={18} className="text-slate-400"/>
             <input aria-label="گەڕان بە ناوی کاڵا یان دوکان" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="گەڕان بە ناوی کاڵا یان دوکان..." className="w-full bg-transparent p-3 outline-none"/>
           </label>
@@ -614,9 +648,9 @@ export default function ShopPage() {
         )}
 
         {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
-        <section className="mt-6 rounded-2xl bg-white p-4 shadow-soft">
+        <section className="shakh-shop-filters mt-6 rounded-2xl bg-white p-4 shadow-soft">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><SlidersHorizontal size={16}/> جۆری دوکان</div>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="shakh-store-type-chips mt-3 flex flex-wrap gap-2">
             {storeTypes.map((type) => (
               <button key={type.value} onClick={() => { setStoreType(type.value); setCategory("all"); setSubcategory("all"); }}
                 className={`rounded-full px-4 py-2 text-sm font-bold transition ${storeType === type.value ? "bg-shakh-blue text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
@@ -785,7 +819,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          <div className="shakh-shop-product-grid mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {filtered.map((product) => {
               const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
               const storeName = product.is_shakh_store ? "شاخ ستۆر" : merchant?.business_name || "فرۆشگا";
@@ -803,8 +837,8 @@ export default function ShopPage() {
               const detailsOpen = expandedProductIds.includes(product.id);
 
               return (
-                <article key={product.id} className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
-                  <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
+                <article key={product.id} className="shakh-market-product-card group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
+                  <div className="shakh-market-product-media relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
                     {imageUrl ? (
                       <button
                         type="button"
@@ -850,11 +884,17 @@ export default function ShopPage() {
                       <Share2 size={15}/>
                     </button>
                   </div>
-                  <div className="flex flex-col gap-2 p-3 sm:p-4">
-                    <p className="truncate text-sm font-black text-[#0a2d50]">{storeName}</p>
-                    {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
+                  <div className="shakh-market-product-info flex flex-col gap-2 p-3 sm:p-4">
+                    <h3 className="shakh-product-title line-clamp-2 text-base font-black leading-7 text-[#0a2d50]">{product.title}</h3>
+                    <p className="truncate text-xs font-bold text-slate-500">{storeName}</p>
+                    {storeAddress && <p className="shakh-product-address flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
                     <p className="text-xs text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
                     <p className="font-black text-lg text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
+                    <div className="shakh-product-quantity-control flex items-center justify-between gap-2 rounded-xl bg-[#f5f8fc] p-1.5">
+                      <button type="button" onClick={() => removeFromCart(product)} disabled={!productCartQuantities[product.id]} aria-label="کەمکردنەوەی ژمارە" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-[#0a2d50] disabled:opacity-35">−</button>
+                      <span className="min-w-8 text-center text-sm font-black text-[#0a2d50]">{productCartQuantities[product.id] || 0}</span>
+                      <button type="button" onClick={() => void add(product)} disabled={outOfStock || Boolean(loadingVariantProductId)} aria-label="زیادکردن بۆ سەبەتە" className="grid h-9 w-9 place-items-center rounded-lg bg-[#f47721] text-xl font-black text-white disabled:opacity-40">+</button>
+                    </div>
                     <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500" aria-label={`بینراوە ${product.views_count.toLocaleString("en-US")} جار`}>
                       <Eye size={14} className="text-slate-400" />
                       {Number(product.views_count || 0).toLocaleString("en-US")} بینین

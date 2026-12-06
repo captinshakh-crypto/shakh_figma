@@ -179,7 +179,7 @@ export default function HomePage() {
   const accountLabel = authLoading ? "..." : profile ? profile.full_name : "چوونەژوورەوە";
 
   return (
-    <main className="shakh-landing-v3 min-h-screen overflow-hidden bg-[#f5f8fc] text-[#102f49]">
+    <main className="shakh-landing-v3 shakh-home-redesign min-h-screen overflow-hidden bg-[#f5f8fc] text-[#102f49]">
       <div className="bg-[#f47721] px-4 py-2 text-center text-[11px] font-black text-white sm:text-xs">
         شاخ ستۆر · بازاڕی ئۆنلاین و خزمەتی گەیاندن لە یەک شوێن
       </div>
@@ -210,7 +210,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1480px]">
           <Link
             href="/shop?store=shakh_store"
-            className="group grid overflow-hidden rounded-[1.75rem] border border-orange-100 bg-gradient-to-br from-[#fff6eb] via-white to-[#e9f3fb] shadow-[0_18px_48px_rgba(8,43,88,.1)] transition hover:-translate-y-1 hover:shadow-[0_24px_58px_rgba(8,43,88,.14)] md:grid-cols-[1.2fr_.8fr]"
+            className="shakh-home-official-store group grid overflow-hidden rounded-[1.75rem] border border-orange-100 bg-gradient-to-br from-[#fff6eb] via-white to-[#e9f3fb] shadow-[0_18px_48px_rgba(8,43,88,.1)] transition hover:-translate-y-1 hover:shadow-[0_24px_58px_rgba(8,43,88,.14)] md:grid-cols-[1.2fr_.8fr]"
           >
             <div dir="rtl" className="flex flex-col items-start justify-center p-5 text-right sm:p-8 lg:p-10">
               <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/85 px-3 py-1.5 text-[11px] font-black text-[#d95e12] shadow-sm">
@@ -249,7 +249,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="partner-stores" className="bg-white px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
+      <section id="partner-stores" className="shakh-home-partner-stores bg-white px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
         <div className="mx-auto max-w-[1480px]">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div dir="rtl" className="text-right">
@@ -266,7 +266,7 @@ export default function HomePage() {
               لە ئێستادا دوکانی هاوبەشی پەسەندکراو بۆ پیشاندان نییە.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="shakh-home-store-rail flex gap-3 overflow-x-auto pb-4 sm:gap-4">
               {merchants.map((merchant) => {
                 const Icon = merchant.merchant_type === "restaurant" ? Utensils
                   : merchant.merchant_type === "butcher_poultry" ? Beef
@@ -278,7 +278,7 @@ export default function HomePage() {
                   <Link
                     key={merchant.id}
                     href={"/shop?store=" + encodeURIComponent(merchant.id)}
-                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_26px_rgba(8,43,88,.07)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_18px_38px_rgba(8,43,88,.13)] sm:rounded-3xl"
+                    className="shakh-home-store-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_26px_rgba(8,43,88,.07)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_18px_38px_rgba(8,43,88,.13)] sm:rounded-3xl"
                   >
                     <div className="relative aspect-[5/3] overflow-hidden bg-gradient-to-br from-[#0a2d50] via-[#1769aa] to-[#f47721]">
                       {coverUrl ? (
@@ -345,7 +345,7 @@ export default function HomePage() {
         </div>
       </HeroAdvertisementBanner>
 
-      <section id="categories" className="mx-auto max-w-[1480px] px-4 pb-12 pt-7 sm:px-7 lg:px-10 lg:pb-16 lg:pt-10">
+      <section id="categories" className="shakh-home-categories mx-auto max-w-[1480px] px-4 pb-12 pt-7 sm:px-7 lg:px-10 lg:pb-16 lg:pt-10">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
             <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">بەشەکانی شاخ ستۆر</p>
