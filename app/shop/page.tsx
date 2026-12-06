@@ -634,7 +634,7 @@ export default function ShopPage() {
         {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
         <section className="mt-6 rounded-2xl bg-white p-4 shadow-soft">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><SlidersHorizontal size={16}/> جۆری دوکان</div>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="shakh-store-type-chips mt-3 flex flex-wrap gap-2">
             {storeTypes.map((type) => (
               <button key={type.value} onClick={() => { setStoreType(type.value); setCategory("all"); setSubcategory("all"); }}
                 className={`rounded-full px-4 py-2 text-sm font-bold transition ${storeType === type.value ? "bg-shakh-blue text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
