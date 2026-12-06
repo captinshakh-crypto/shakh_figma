@@ -22,11 +22,11 @@ export function SupportContactSection() {
           <p className="mt-4 text-xs font-black tracking-wider text-[#e96916] sm:text-sm">SHAKH STORE · SUPPORT</p>
           <h2 id="support-contact-title" className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">پێویستت بە یارمەتییە؟</h2>
           <p className="mt-3 text-sm leading-8 text-slate-600 sm:text-base">
-            بۆ پرسیار، ڕاپۆرتکردنی کێشە یان یارمەتی لە داواکارییەکان، لە ڕێگەی تەلەفۆن یان واتسئاپەوە پەیوەندیمان پێوە بکە.
+            بۆ پرسیار و یارمەتی لە داواکارییەکان، لە ڕێگەی تەلەفۆن و واتسئاپەوە پەیوەندیمان پێوە بکە؛ بۆ کردنەوەی Shakh ـیش کۆدی QR سکان بکە.
           </p>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <a
             href={telephoneHref}
             className="group flex min-h-36 items-center gap-4 rounded-3xl border border-blue-100 bg-white p-5 shadow-[0_12px_34px_rgba(12,44,75,.07)] transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-6"
@@ -59,6 +59,25 @@ export function SupportContactSection() {
               <span className="mt-1 block text-xs font-semibold text-slate-500">چاتی واتسئاپ بکەرەوە</span>
             </span>
             <ArrowUpLeft size={18} className="mr-auto shrink-0 text-slate-300 transition group-hover:text-emerald-600"/>
+          </a>
+
+          <a
+            href="https://www.daim-post.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex min-h-36 flex-col items-center justify-center gap-3 rounded-3xl border border-orange-100 bg-white p-5 text-center shadow-[0_12px_34px_rgba(12,44,75,.07)] transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg sm:p-6"
+            aria-label="سکانکردنی QR بۆ کردنەوەی وێبسایتی شاخ"
+          >
+            <span className="block text-base font-black text-[#0a2d50]">دامەزراندنی ئەپی Shakh</span>
+            <img
+              src="/shakh-install-qr.svg"
+              alt="کۆدی QR ـی شاخ؛ بۆ کردنەوەی daim-post.online سکان بکە"
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full max-w-[172px] rounded-xl border border-orange-100 bg-white"
+            />
+            <span className="text-xs font-bold text-[#e96916]">بە مۆبایلەکەت سکان بکە</span>
+            <span dir="ltr" className="text-[11px] font-semibold text-slate-500">daim-post.online</span>
           </a>
         </div>
         <p className="mt-5 text-center text-xs font-medium text-slate-500">
