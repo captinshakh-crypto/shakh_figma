@@ -49,10 +49,16 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
   const [platform, setPlatform] = useState<InstallPlatform>("other");
   const [installed, setInstalled] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
+  const [showUpdate, setShowUpdate] = useState(false);
+  const [updating, setUpdating] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const installWindow = window as WindowWithInstallPrompt;
+    let updateAvailable = false;
+    let installPromptTimer: number | undefined;
+
     if (installWindow.__shakhInstallPrompt) {
       setInstallPrompt(installWindow.__shakhInstallPrompt);
     }
@@ -61,10 +67,40 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
     };
     window.addEventListener("shakh:installprompt", onEarlyInstallPrompt);
 
-    setPlatform(detectPlatform());
-    setInstalled(isInstalled());
-    if (new URLSearchParams(window.location.search).get("shakh_share") === "1" && !isInstalled()) {
-      setShowGuide(true);
+    const currentPlatform = detectPlatform();
+    const currentlyInstalled = isInstalled();
+    setPlatform(currentPlatform);
+    setInstalled(currentlyInstalled);
+
+    if (!currentlyInstalled) {
+      // Ask on every fresh app/page opening or browser refresh. Dismissing the
+      // dialog closes it only for this page load; the next opening asks again.
+      installPromptTimer = window.setTimeout(() => {
+        if (!updateAvailable) setShowGuide(true);
+      }, 900);
+    }
+
+    const onServiceWorkerUpdate = (event: Event) => {
+      const worker = (event as CustomEvent<ServiceWorker>).detail;
+      if (!worker) return;
+      updateAvailable = true;
+      setWaitingWorker(worker);
+      setShowUpdate(true);
+      setShowGuide(false);
+    };
+    window.addEventListener("shakh:sw-update", onServiceWorkerUpdate);
+
+    // Covers the case where the new service worker was already waiting before
+    // this component attached its event listeners.
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.getRegistration("/").then((registration) => {
+        if (registration?.waiting && navigator.serviceWorker.controller) {
+          updateAvailable = true;
+          setWaitingWorker(registration.waiting);
+          setShowUpdate(true);
+          setShowGuide(false);
+        }
+      }).catch(() => undefined);
     }
 
     const onBeforeInstallPrompt = (event: Event) => {
@@ -82,15 +118,20 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
     };
     const media = window.matchMedia("(display-mode: standalone)");
     const onDisplayModeChange = () => {
-      if (isInstalled()) setInstalled(true);
+      if (isInstalled()) {
+        setInstalled(true);
+        setShowGuide(false);
+      }
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstallPrompt);
     window.addEventListener("appinstalled", onAppInstalled);
     media.addEventListener?.("change", onDisplayModeChange);
     return () => {
+      if (installPromptTimer !== undefined) window.clearTimeout(installPromptTimer);
       window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt);
       window.removeEventListener("shakh:installprompt", onEarlyInstallPrompt);
+      window.removeEventListener("shakh:sw-update", onServiceWorkerUpdate);
       window.removeEventListener("appinstalled", onAppInstalled);
       media.removeEventListener?.("change", onDisplayModeChange);
     };
@@ -125,6 +166,14 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
     }
   }
 
+  function updateApp() {
+    if (!waitingWorker || updating || !("serviceWorker" in navigator)) return;
+    setUpdating(true);
+    const reloadAfterControllerChange = () => window.location.reload();
+    navigator.serviceWorker.addEventListener("controllerchange", reloadAfterControllerChange, { once: true });
+    waitingWorker.postMessage({ type: "SHAKH_SKIP_WAITING" });
+  }
+
   const label = platform === "android"
     ? "دابەزاندنی ئەپی Shakh (APK)"
     : platform === "ios-safari" || platform === "ios-other"
@@ -150,6 +199,31 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
           {platform === "android" ? <Smartphone size={16}/> : <Download size={16}/>}
           <span>{busy ? "چاوەڕێ بکە..." : label}</span>
         </button>
+      )}
+
+      {showUpdate && waitingWorker && (
+        <div className="fixed inset-0 z-[210] grid place-items-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-6" dir="rtl">
+          <section role="dialog" aria-modal="true" aria-labelledby="shakh-pwa-update-title"
+            className="w-full max-w-md rounded-[1.75rem] border border-white/70 bg-white p-5 text-right text-slate-800 shadow-2xl sm:p-7">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1.5 text-[11px] font-black text-[#c45b12]"><Download size={14}/> SHAKH · UPDATE</span>
+                <h2 id="shakh-pwa-update-title" className="mt-3 text-xl font-black text-[#082b58] sm:text-2xl">وەشانی نوێی Shakh ئامادەیە</h2>
+                <p className="mt-2 text-sm leading-7 text-slate-600">ئەپەکە نوێ کراوەتەوە. بۆ وەرگرتنی دوا وەشان و چاکسازییەکان، Shakh ئێستا نوێ بکەرەوە.</p>
+              </div>
+              <button type="button" onClick={() => setShowUpdate(false)} aria-label="داخستن" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200"><X size={18}/></button>
+            </div>
+            <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-xs leading-6 text-emerald-900">
+              <Check size={17} className="shrink-0"/> نوێکردنەوەکە زانیاری هەژمار و داواکارییەکانت ناسڕێتەوە.
+            </div>
+            <button type="button" onClick={updateApp} disabled={updating}
+              className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#ff9a38] to-[#f47721] px-5 py-3 text-sm font-black text-white shadow-lg shadow-orange-200/50 disabled:cursor-wait disabled:opacity-65">
+              <Download size={17}/>{updating ? "نوێکردنەوە و کردنەوەی Shakh..." : "نوێکردنەوەی Shakh"}
+            </button>
+            <button type="button" onClick={() => setShowUpdate(false)} disabled={updating}
+              className="mt-2 min-h-10 w-full rounded-xl px-4 py-2 text-sm font-bold text-slate-500 hover:bg-slate-50 disabled:opacity-50">دواتر</button>
+          </section>
+        </div>
       )}
 
       {showGuide && !installed && (
@@ -207,6 +281,13 @@ export default function PwaInstallCta({ compact = false }: { compact?: boolean }
                 <p className="font-black text-slate-800">دامەزراندن لە وێبگەڕی تر</p>
                 <p className="mt-2 text-sm leading-7 text-slate-600">Shakh لە Chrome یان Edge بکەرەوە و لە مینیوەکەدا Install app هەڵبژێرە، ئەگەر ئەم هەڵبژاردەیە بەردەست بوو.</p>
               </div>
+            )}
+
+            {installPrompt && platform !== "android" && (
+              <button type="button" onClick={() => void install()} disabled={busy}
+                className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#ff9a38] to-[#f47721] px-5 py-3 text-sm font-black text-white shadow-lg shadow-orange-200/50 disabled:opacity-60">
+                <Download size={17}/>{busy ? "چاوەڕێ بکە..." : "دامەزراندنی Shakh"}
+              </button>
             )}
 
             <div className="mt-5 flex items-center gap-2 rounded-xl bg-slate-50 p-3 text-[11px] leading-6 text-slate-500"><Check size={16} className="shrink-0 text-emerald-600"/> هەژمار، داواکاری و زانیارییەکانت لە وێبگەڕدا دەمێننەوە؛ دامەزراندن هیچ داتایەک ناسڕێتەوە.</div>
