@@ -165,7 +165,7 @@ export default function AdminCategoriesPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-8">
+    <main className="shakh-route-admin-categories min-h-screen px-4 py-8">
       <div className="mx-auto max-w-6xl">
         <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← داشبۆردی سوپەر ئەدمین</Link>
         <header className="mt-6">
