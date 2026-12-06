@@ -6,7 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   ArrowLeft, Beef, Carrot, ChevronLeft, Clock3, Gift, LayoutDashboard,
   PackageCheck, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
-  UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket,
+  UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Search, MapPin,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
@@ -269,7 +269,15 @@ export default function HomePage() {
             <Link href="#benefits" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">تایبەتمەندییەکان</Link>
             <Link href="/support" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">پشتگیری</Link>
           </nav>
+          <form action="/shop" role="search" className="shakh-home-search">
+            <Search size={18} className="shrink-0 text-[#7c8da0]"/>
+            <input type="search" name="q" aria-label="گەڕان بە ناوی کاڵا یان دوکان" placeholder="گەڕان بە ناوی کاڵا یان دوکان..." />
+            <button type="submit">گەڕان</button>
+          </form>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link href="/cart" aria-label="دیاریکردنی شوێنی گەیاندن" title="شوێنی گەیاندن لە کاتی داواکاری" className="shakh-home-location">
+              <MapPin size={17}/><span>شوێنی گەیاندن</span>
+            </Link>
             <NotificationsHeaderBell />
 
             <Link href="/cart" aria-label="سەبەتە" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 transition hover:bg-white/20"><ShoppingBasket size={19}/></Link>
