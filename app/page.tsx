@@ -249,67 +249,60 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="partner-stores" className="bg-white px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
-        <div className="mx-auto max-w-[1480px]">
+      <section id="partner-stores" className="shakh-store-section">
+        <div className="mx-auto max-w-[1480px] px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div dir="rtl" className="text-right">
               <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">دوکانە هاوبەشەکان</p>
               <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">دوکانەکانی بەردەست</h2>
-              <p className="mt-2 text-sm leading-7 text-slate-500">وێنە، جۆر و شوێنی دوکان ببینە؛ پاشان هەموو پۆستەکانی ئەو دوکانە بکەرەوە.</p>
+              <p className="mt-2 text-sm leading-7 text-slate-500">دوکانەکەت هەڵبژێرە بۆ بینینی هەموو کاڵا و پۆستەکانی.</p>
             </div>
             <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-sm font-black text-[#1769aa] transition hover:bg-blue-100">
               هەموو کاڵاکان <ArrowLeft size={15}/>
             </Link>
           </div>
-          {merchants.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-[#f8fafc] p-8 text-center text-sm font-semibold text-slate-500">
-              لە ئێستادا دوکانی هاوبەشی پەسەندکراو بۆ پیشاندان نییە.
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-              {merchants.map((merchant) => {
-                const Icon = merchant.merchant_type === "restaurant" ? Utensils
-                  : merchant.merchant_type === "butcher_poultry" ? Beef
-                  : merchant.merchant_type === "grocery" ? Carrot
-                  : Store;
-                const coverPath = merchantCoverImages[merchant.id];
-                const coverUrl = coverPath ? publicProductImage(coverPath) : null;
-                return (
-                  <Link
-                    key={merchant.id}
-                    href={"/shop?store=" + encodeURIComponent(merchant.id)}
-                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_26px_rgba(8,43,88,.07)] transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_18px_38px_rgba(8,43,88,.13)] sm:rounded-3xl"
-                  >
-                    <div className="relative aspect-[5/3] overflow-hidden bg-gradient-to-br from-[#0a2d50] via-[#1769aa] to-[#f47721]">
-                      {coverUrl ? (
-                        <img src={coverUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
-                      ) : (
-                        <div className="grid h-full place-items-center text-white">
-                          <span className="grid h-16 w-16 place-items-center rounded-2xl border border-white/25 bg-white/10 shadow-lg backdrop-blur-sm">
-                            <Icon size={31}/>
-                          </span>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#061f42]/85 via-transparent to-transparent"/>
-                      <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-[#082b58]/70 px-3 py-1 text-[10px] font-black text-white backdrop-blur-sm">
-                        {roleLabels[merchant.merchant_type] || "دوکان"}
-                      </span>
-                    </div>
-                    <div dir="rtl" className="p-3 text-right sm:p-4">
-                      <h3 className="truncate text-sm font-black text-[#0a2d50] sm:text-base">{merchant.business_name}</h3>
-                      <p className="mt-2 flex min-h-9 items-start gap-1.5 text-[11px] font-semibold leading-5 text-slate-500">
-                        <MapPin size={14} className="mt-1 shrink-0 text-[#f47721]"/>
-                        <span className="line-clamp-2">{merchant.address?.trim() || "شوێنی دوکان دیاری نەکراوە"}</span>
-                      </p>
-                      {merchant.description && <p className="mt-1 line-clamp-1 text-[10px] text-slate-400">{merchant.description}</p>}
-                      <span className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fff0e2] px-3 py-2.5 text-xs font-black text-[#d95e12] transition group-hover:bg-[#f47721] group-hover:text-white">
-                        بینینی دوکان <ArrowLeft size={14}/>
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+          <div className="shakh-store-rail" dir="rtl" aria-label="دوکانە بەردەستەکان">
+            <Link
+              href="/shop?store=shakh_store"
+              className="shakh-store-orbit shakh-store-orbit-featured"
+              aria-label="کردنەوەی شاخ ستۆر"
+            >
+              <span className="shakh-store-orbit-image shakh-store-orbit-brand">
+                <span className="shakh-store-brand-mark">ش</span>
+                <span className="shakh-store-brand-en">SHAKH</span>
+              </span>
+              <b>شاخ ستۆر</b>
+              <small>دوکانی فەرمی</small>
+            </Link>
+            {merchants.map((merchant) => {
+              const Icon = merchant.merchant_type === "restaurant" ? Utensils
+                : merchant.merchant_type === "butcher_poultry" ? Beef
+                : merchant.merchant_type === "grocery" ? Carrot
+                : Store;
+              const coverPath = merchantCoverImages[merchant.id];
+              const coverUrl = coverPath ? publicProductImage(coverPath) : null;
+              return (
+                <Link
+                  key={merchant.id}
+                  href={"/shop?store=" + encodeURIComponent(merchant.id)}
+                  className="shakh-store-orbit"
+                  aria-label={"کردنەوەی دوکانی " + merchant.business_name}
+                >
+                  <span className="shakh-store-orbit-image">
+                    {coverUrl ? (
+                      <img src={coverUrl} alt={merchant.business_name} loading="lazy"/>
+                    ) : (
+                      <span className="shakh-store-orbit-fallback" aria-hidden="true"><Icon size={34} strokeWidth={1.7}/></span>
+                    )}
+                  </span>
+                  <b>{merchant.business_name}</b>
+                  <small>{roleLabels[merchant.merchant_type] || "دوکان"}</small>
+                </Link>
+              );
+            })}
+          </div>
+          {merchants.length === 0 && (
+            <p className="mt-4 text-center text-xs font-medium text-slate-400">لە ئێستادا دوکانی هاوبەشی پەسەندکراو بۆ پیشاندان نییە.</p>
           )}
         </div>
       </section>
@@ -354,23 +347,18 @@ export default function HomePage() {
           </div>
           <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-black text-[#1769aa] transition hover:text-[#f47721]">بینینی هەموو بازاڕ <ArrowLeft size={16}/></Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8">
+        <div className="shakh-category-rail" dir="rtl">
           {categories.map((category) => {
             const Icon = category.icon;
             const product = products.find((item) => category.keys.includes(item.category_key) && item.image_path);
             const imageSrc = product?.image_path ? publicProductImage(product.image_path) : category.cover;
             return (
-              <Link key={category.key} href={category.href} className="shakh-category-photo group relative min-h-[168px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(10,45,80,.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_rgba(10,45,80,.14)] sm:min-h-[188px]">
-                {imageSrc ? (
-                  <img src={imageSrc} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
-                ) : (
-                  <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[#fff0df] via-white to-[#e7f3fc] text-[#f47721]"><Icon size={48} strokeWidth={1.6}/></div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061f42]/95 via-[#062b59]/10 to-transparent"/>
-                <div dir="rtl" className="absolute inset-x-0 bottom-0 p-3 text-right text-white">
-                  <b className="block text-sm font-black leading-6">{category.label}</b>
-                  <span className="mt-1 block text-[10px] font-semibold text-white/80">{category.detail}</span>
-                </div>
+              <Link key={category.key} href={category.href} className="shakh-category-orbit group">
+                <span className="shakh-category-orbit-image">
+                  {imageSrc ? <img src={imageSrc} alt="" loading="lazy"/> : <Icon size={34} strokeWidth={1.7}/>}
+                </span>
+                <b>{category.label}</b>
+                <small>{category.detail}</small>
               </Link>
             );
           })}
@@ -388,7 +376,7 @@ export default function HomePage() {
             <Link href="/shop?store=shakh_store" className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-sm font-black text-[#1769aa] transition hover:bg-blue-100">هەموو پۆستەکان <ArrowLeft size={15}/></Link>
           </div>
           {loading ? (
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="shakh-product-rail mt-7" dir="rtl">
               {Array.from({ length: 4 }).map((_, index) => <div key={index} className="animate-pulse overflow-hidden rounded-2xl bg-slate-100"><div className="aspect-[4/3] bg-slate-200"/><div className="space-y-2 p-4"><div className="h-4 w-3/4 rounded bg-slate-200"/><div className="h-4 w-1/3 rounded bg-slate-200"/></div></div>)}
             </div>
           ) : error ? (
@@ -400,9 +388,9 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-slate-500">کاتێک فرۆشیارەکان کاڵای بەردەست زیاد بکەن، لێرە دەردەکەون.</p>
             </div>
           ) : (
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+            <div className="shakh-product-rail mt-7" dir="rtl">
               {products.map((product) => (
-                <article key={product.id} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl">
+                <article key={product.id} className="shakh-home-product-card group">
                   <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-[#edf3f8]">
                     {product.image_path ? <img src={publicProductImage(product.image_path)} alt={product.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105"/> : <ShoppingBag size={34} className="text-[#1769aa]/40"/>}
                     <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black text-[#1769aa] shadow-sm">بەردەست</span>
