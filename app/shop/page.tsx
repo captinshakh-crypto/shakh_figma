@@ -91,10 +91,15 @@ const categoryCoverImages: Record<string, string> = {
 };
 
 const categoryEmojis: Record<string, string> = {
-  baby_care: "🍼", personal_care: "🧴", frozen: "🧊", household: "🏠", bread_bakery: "🍞",
-  sweets: "🍫", grills: "🍢", desserts: "🍰", rice: "🍚", oil: "🫗", legumes: "🫘",
-  soft_drinks: "🥤", water: "💧", tea_coffee: "☕", dairy: "🥛", cleaning: "🧽",
-  biscuits: "🍪", laundry: "🧺", dishwashing: "🫧", pasta: "🍝", grains: "🌾",
+  baby_care: "🍼", diapers: "🍼", formula: "🍼", personal_care: "🧴", frozen: "🧊",
+  household: "🏠", bread_bakery: "🍞", sweets: "🍫", grills: "🍢", desserts: "🍰",
+  meals: "🍲", breakfast: "🍳", fast_food: "🍔", sides: "🍟", drinks: "🥤", extras: "🧀",
+  rice: "🍚", rice_dishes: "🍚", oil: "🫗", legumes: "🫘", soft_drinks: "🥤", water: "💧",
+  juice: "🧃", tea_coffee: "☕", dairy: "🥛", cleaning: "🧽", biscuits: "🍪", wafers: "🍪",
+  chips: "🍟", laundry: "🧺", dishwashing: "🫧", floor: "🧹", bathroom: "🧼",
+  pasta: "🍝", grains: "🌾", dolma: "🍃", local_food: "🍛", burger: "🍔", pizza: "🍕",
+  shawarma: "🌯", fries: "🍟", salad: "🥗", soup: "🥣", cakes: "🍰", chocolate: "🍫",
+  bread: "🥖", pastries: "🥐", milk: "🥛", yogurt: "🥣", cheese: "🧀", eggs: "🥚",
 };
 
 export default function ShopPage() {
@@ -273,7 +278,34 @@ export default function ShopPage() {
     () => category === "all" ? [] : catalogSubcategories.filter((item) => item.category_id === category && item.is_active),
     [catalogSubcategories, category]
   );
-  const selectedCategory = categories.find((item) => item.id === category) || null;
+  const storeCategoryTiles = useMemo(
+    () => categories.flatMap((categoryItem) => {
+      const children = catalogSubcategories.filter(
+        (item) => item.category_id === categoryItem.id && item.is_active
+      );
+      return [
+        {
+          id: `category-${categoryItem.id}`,
+          categoryId: categoryItem.id,
+          subcategoryId: null as string | null,
+          categoryKey: categoryItem.category_key,
+          name: categoryItem.name,
+          parentName: categoryItem.name,
+          isParent: true,
+        },
+        ...children.map((item) => ({
+          id: `subcategory-${item.id}`,
+          categoryId: categoryItem.id,
+          subcategoryId: item.id,
+          categoryKey: item.subcategory_key,
+          name: item.name,
+          parentName: categoryItem.name,
+          isParent: false,
+        })),
+      ];
+    }),
+    [categories, catalogSubcategories]
+  );
 
   const selectedStoreName = selectedStoreId === "shakh_store"
     ? "شاخ ستۆر"
@@ -658,54 +690,33 @@ export default function ShopPage() {
                 className={`shakh-market-category-card ${category === "all" ? "is-active" : ""}`}
               >
                 <span className="shakh-market-category-circle"><span className="text-2xl">🛍️</span></span>
-                <span className="shakh-market-category-label">هەموو</span>
+                <span className="shakh-market-category-label">هەموو کاڵاکان</span>
               </button>
-              {categories.map((item) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  onClick={() => { setCategory(item.id); setSubcategory("all"); }}
-                  aria-pressed={category === item.id}
-                  className={`shakh-market-category-card ${category === item.id ? "is-active" : ""}`}
-                >
-                  <span className="shakh-market-category-circle">
-                    {categoryCoverImages[item.category_key] ? (
-                      <img src={categoryCoverImages[item.category_key]} alt="" loading="lazy"/>
-                    ) : (
-                      <span className="text-2xl" aria-hidden="true">{categoryEmojis[item.category_key] || "🧺"}</span>
-                    )}
-                  </span>
-                  <span className="shakh-market-category-label">{item.name}</span>
-                </button>
-              ))}
-            </div>
-            {category !== "all" && subcategories.length > 0 && (
-              <div className="mt-4 border-t border-slate-100 pt-3">
-                <p className="mb-2 text-xs font-black text-slate-500">ژێرکاتەگۆرییەکانی {selectedCategory?.name || "ئەم بەشە"}</p>
-                <div className="shakh-market-subcategory-rail">
+              {storeCategoryTiles.map((item) => {
+                const active = category === item.categoryId &&
+                  (item.subcategoryId ? subcategory === item.subcategoryId : subcategory === "all");
+                return (
                   <button
                     type="button"
-                    onClick={() => setSubcategory("all")}
-                    aria-pressed={subcategory === "all"}
-                    className={`shakh-market-subcategory-chip ${subcategory === "all" ? "is-active" : ""}`}
+                    key={item.id}
+                    onClick={() => { setCategory(item.categoryId); setSubcategory(item.subcategoryId || "all"); }}
+                    aria-pressed={active}
+                    className={`shakh-market-category-card ${active ? "is-active" : ""}`}
+                    title={item.isParent ? `هەموو: ${item.name}` : item.parentName}
                   >
-                    هەموویان
+                    <span className="shakh-market-category-circle">
+                      {categoryCoverImages[item.categoryKey] ? (
+                        <img src={categoryCoverImages[item.categoryKey]} alt="" loading="lazy"/>
+                      ) : (
+                        <span className="text-2xl" aria-hidden="true">{categoryEmojis[item.categoryKey] || "🧺"}</span>
+                      )}
+                    </span>
+                    <span className="shakh-market-category-label">{item.name}</span>
+                    <span className="text-[9px] font-semibold text-slate-400">{item.isParent ? "هەموو بەشەکە" : item.parentName}</span>
                   </button>
-                  {subcategories.map((item) => (
-                    <button
-                      type="button"
-                      key={item.id}
-                      onClick={() => setSubcategory(item.id)}
-                      aria-pressed={subcategory === item.id}
-                      className={`shakh-market-subcategory-chip ${subcategory === item.id ? "is-active" : ""}`}
-                    >
-                      <span aria-hidden="true">{categoryEmojis[item.subcategory_key] || "•"}</span>
-                      {item.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+                );
+              })}
+            </div>
           </section>
         ) : (
           <section className="mt-6 rounded-2xl bg-white p-4 shadow-soft">
