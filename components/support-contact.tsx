@@ -8,6 +8,7 @@ const whatsappHref = "https://wa.me/9647504796924";
 
 export function SupportContactSection() {
   return (
+    <>
     <section
       aria-labelledby="support-contact-title"
       dir="rtl"
@@ -68,6 +69,7 @@ export function SupportContactSection() {
       </div>
     </section>
     <PublicSocialLinks/>
+    </>
   );
 }
 
