@@ -12,7 +12,7 @@ export default function PublicSocialLinks() {
     let active = true;
     createClient().from("platform_settings").select("value").eq("key", "social_links").maybeSingle().then(({ data }) => {
       if (active && data?.value && typeof data.value === "object" && !Array.isArray(data.value)) setLinks(data.value as Links);
-    }).catch(() => {});
+    }, () => {});
     return () => { active = false; };
   }, []);
   const items = [
