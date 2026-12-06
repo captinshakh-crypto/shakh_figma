@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Eye, MapPin } from "lucide-react";
+import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Eye, MapPin, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
@@ -570,67 +570,67 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-8">
+    <main className="min-h-screen bg-[#090a09] px-4 py-8 text-white">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#1769aa] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
+            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-[#3d392b] bg-[#171813] px-3 py-2 text-sm font-bold text-[#e4c34c] transition hover:bg-[#22231c]"><Headset size={16}/> پشتگیری</Link>
             <button type="button" onClick={shareAllProducts}
-              className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-bold text-orange-800 transition hover:bg-orange-100">
+              className="inline-flex items-center gap-2 rounded-xl border border-[#6c5924] bg-[#1b1b15] px-3 py-2 text-sm font-bold text-[#e4c34c] transition hover:bg-[#2a281a]">
               <Share2 size={17}/> شێرکردنی هەموو کاڵاکان
             </button>
-            <Link href="/cart" className="flex items-center gap-2 rounded-xl bg-shakh-orange px-4 py-2 font-bold text-white">
+            <Link href="/cart" className="flex items-center gap-2 rounded-xl bg-[#dfbd3d] px-4 py-2 font-bold text-[#17140a]">
               <ShoppingCart size={18}/> سەبەتە ({cartCount})
             </Link>
           </div>
         </header>
-        <p className="mt-3 text-sm leading-6 text-slate-500">هەموو کەس دەتوانێت کاڵاکان ببینێت و بیانخاتە سەبەتە؛ بۆ ناردنی داواکاری، هەژمارێکی بەکارهێنەر پێویستە.</p>
+        <p className="mt-3 text-sm leading-6 text-[#aaa99f]">هەموو کەس دەتوانێت کاڵاکان ببینێت و بیانخاتە سەبەتە؛ بۆ ناردنی داواکاری، هەژمارێکی بەکارهێنەر پێویستە.</p>
 
-        {referralCampaignId && <p className="mt-5 rounded-xl bg-purple-50 p-3 text-sm font-bold text-purple-800">لینکی شێر و خەڵات چالاکە؛ ئەگەر لەم لینکەوە بکڕیت، خەڵاتی دیاریکراوی کاڵا بۆ خاوەن لینک تۆمار دەکرێت.</p>}
+        {referralCampaignId && <p className="mt-5 rounded-xl border border-purple-900/60 bg-[#281b32] p-3 text-sm font-bold text-[#e3c0f1]">لینکی شێر و خەڵات چالاکە؛ ئەگەر لەم لینکەوە بکڕیت، خەڵاتی دیاریکراوی کاڵا بۆ خاوەن لینک تۆمار دەکرێت.</p>}
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
-            <p className="font-bold text-shakh-orange">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
-            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : "کاڵاکان و فرۆشگاکان"}</h1>
-            {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
+            <p className="font-bold text-[#e5c54f]">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
+            <h1 className="mt-2 text-3xl font-black text-white">{selectedStoreId ? selectedStoreName : "کاڵاکان و فرۆشگاکان"}</h1>
+            {selectedStoreId && <p className="mt-2 text-xs font-semibold text-[#aaa99f]">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
           </div>
-          <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
+          <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border border-[#3d392b] bg-[#171813] px-3 text-white">
             <Search size={18} className="text-slate-400"/>
-            <input aria-label="گەڕان بە ناوی کاڵا یان دوکان" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="گەڕان بە ناوی کاڵا یان دوکان..." className="w-full bg-transparent p-3 outline-none"/>
+            <input aria-label="گەڕان بە ناوی کاڵا یان دوکان" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="گەڕان بە ناوی کاڵا یان دوکان..." className="w-full bg-transparent p-3 text-white outline-none placeholder:text-[#77766e]"/>
           </label>
         </div>
 
         {selectedStoreId && (
-          <section dir="rtl" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-gradient-to-l from-[#fff5e9] via-white to-[#edf5fb] p-4 shadow-[0_10px_28px_rgba(8,43,88,.06)]">
+          <section dir="rtl" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#4b432a] bg-[#171813] p-4 shadow-[0_10px_28px_rgba(0,0,0,.18)]">
             <div>
-              <p className="text-xs font-black text-[#d95e12]">{selectedStoreId === "shakh_store" ? "SHAKH STORE" : "دوکانی هاوبەش"}</p>
-              <h2 className="mt-1 text-lg font-black text-[#0a2d50]">{selectedStoreName}</h2>
-              <p className="mt-1 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "هەموو پۆست و کاڵاکانی دوکانی فەرمی شاخ" : selectedStoreAddress || "هەموو پۆست و کاڵاکانی ئەم دوکانە"}</p>
+              <p className="text-xs font-black text-[#e5c54f]">{selectedStoreId === "shakh_store" ? "SHAKH STORE" : "دوکانی هاوبەش"}</p>
+              <h2 className="mt-1 text-lg font-black text-white">{selectedStoreName}</h2>
+              <p className="mt-1 text-xs font-semibold text-[#aaa99f]">{selectedStoreId === "shakh_store" ? "هەموو پۆست و کاڵاکانی دوکانی فەرمی شاخ" : selectedStoreAddress || "هەموو پۆست و کاڵاکانی ئەم دوکانە"}</p>
             </div>
-            <Link href="/" className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-black text-[#d95e12] transition hover:bg-orange-50">
+            <Link href="/" className="inline-flex items-center gap-2 rounded-xl border border-[#6c5924] bg-[#22231c] px-4 py-2.5 text-xs font-black text-[#e5c54f] transition hover:bg-[#302d1d]">
               گەڕانەوە بۆ دوکانەکان <ArrowLeft size={14}/>
             </Link>
           </section>
         )}
 
-        {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
-        <section className="mt-6 rounded-2xl bg-white p-4 shadow-soft">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><SlidersHorizontal size={16}/> جۆری دوکان</div>
+        {sharedProductId && <p className="mt-5 rounded-xl border border-purple-900/60 bg-[#281b32] p-3 text-sm font-bold text-[#e3c0f1]">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
+        <section className="mt-6 rounded-2xl border border-[#3d392b] bg-[#151613] p-4 shadow-soft">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#d4c47d]"><SlidersHorizontal size={16}/> جۆری دوکان</div>
           <div className="mt-3 flex flex-wrap gap-2">
             {storeTypes.map((type) => (
               <button key={type.value} onClick={() => { setStoreType(type.value); setCategory("all"); setSubcategory("all"); }}
-                className={`rounded-full px-4 py-2 text-sm font-bold transition ${storeType === type.value ? "bg-shakh-blue text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
+                className={`rounded-full border px-4 py-2 text-sm font-bold transition ${storeType === type.value ? "border-[#e5c54f] bg-[#dfbd3d] text-[#17140a]" : "border-[#3d392b] bg-[#20211c] text-[#c4c1b5] hover:bg-[#2c2d26]"}`}>
                 {type.label}
               </button>
             ))}
           </div>
           <div className="mt-3">
             <div className="flex flex-wrap gap-3">
-              <select aria-label="کاتەگۆری سەرەکی" value={category} onChange={(event) => { setCategory(event.target.value); setSubcategory("all"); }} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm">
+              <select aria-label="کاتەگۆری سەرەکی" value={category} onChange={(event) => { setCategory(event.target.value); setSubcategory("all"); }} className="w-full max-w-xs rounded-xl border border-[#3d392b] bg-[#20211c] p-3 text-sm text-white">
                 <option value="all">هەموو بەشەکانی کاڵا</option>
                 {categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
-              <select aria-label="ژێرکاتەگۆری کاڵا" value={subcategory} onChange={(event) => setSubcategory(event.target.value)} disabled={category === "all" || subcategories.length === 0} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm disabled:bg-slate-50 disabled:text-slate-400">
+              <select aria-label="ژێرکاتەگۆری کاڵا" value={subcategory} onChange={(event) => setSubcategory(event.target.value)} disabled={category === "all" || subcategories.length === 0} className="w-full max-w-xs rounded-xl border border-[#3d392b] bg-[#20211c] p-3 text-sm text-white disabled:bg-[#171813] disabled:text-[#77766e]">
                 <option value="all">{category === "all" ? "سەرەتا کاتەگۆری هەڵبژێرە" : "هەموو ژێرکاتەگۆرییەکان"}</option>
                 {subcategories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
@@ -638,7 +638,7 @@ export default function ShopPage() {
           </div>
         </section>
 
-        {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
+        {message && <p role="status" className="mt-4 rounded-xl border border-[#28435a] bg-[#172532] p-3 text-sm text-[#b7d8f0]">{message}</p>}
 
         {imagePreviewProduct && (
           <div
@@ -785,7 +785,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          <div className="mt-6 flex flex-col gap-3">
             {filtered.map((product) => {
               const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
               const storeName = product.is_shakh_store ? "شاخ ستۆر" : merchant?.business_name || "فرۆشگا";
@@ -803,8 +803,8 @@ export default function ShopPage() {
               const detailsOpen = expandedProductIds.includes(product.id);
 
               return (
-                <article key={product.id} className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
-                  <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
+                <article key={product.id} className="group relative flex min-w-0 items-stretch gap-3 overflow-hidden rounded-[1.4rem] border border-[#3d392b] bg-[#151613] text-white shadow-[0_10px_28px_rgba(0,0,0,.2)] transition duration-300 hover:border-[#d9b943]/70 hover:bg-[#1b1c17]">
+                  <div className="relative grid min-h-[132px] w-28 shrink-0 place-items-center overflow-hidden bg-[#20211c] text-[#d9bd4e] sm:w-32">
                     {imageUrl ? (
                       <button
                         type="button"
@@ -836,7 +836,7 @@ export default function ShopPage() {
                       disabled={outOfStock || Boolean(loadingVariantProductId)}
                       aria-label={outOfStock ? "ئەم کاڵایە لە کۆگا نەماوە" : loadingVariantProductId === product.id ? "بارکردنی جۆرەکان..." : "زیادکردن بۆ سەبەتە"}
                       title={outOfStock ? "لە کۆگا نەماوە" : loadingVariantProductId === product.id ? "بارکردنی جۆرەکان..." : "زیادکردن بۆ سەبەتە"}
-                      className="absolute right-2.5 top-2.5 z-10 grid h-8 w-8 place-items-center rounded-full bg-shakh-blue text-white shadow-md ring-2 ring-white/90 transition hover:scale-105 hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:opacity-75"
+                      className="absolute bottom-2 right-2 z-10 grid h-8 w-8 place-items-center rounded-full border border-[#e5c54f] bg-[#dfbd3d] text-[#17140a] shadow-md transition hover:scale-105 disabled:cursor-not-allowed disabled:bg-slate-500 disabled:opacity-75"
                     >
                       <ShoppingBasket size={16} strokeWidth={2.3}/>
                     </button>
@@ -845,18 +845,18 @@ export default function ShopPage() {
                       onClick={() => shareProduct(product)}
                       aria-label="شێرکردنی کاڵا"
                       title="شێرکردن"
-                      className="absolute right-2.5 top-[2.9rem] z-10 grid h-8 w-8 place-items-center rounded-full bg-shakh-orange text-white shadow-md ring-2 ring-white/90 transition hover:scale-105 hover:bg-orange-600"
+                      className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full border border-[#6c5924] bg-[#171813] text-[#e5c54f] shadow-md transition hover:scale-105 hover:bg-[#302d1d]"
                     >
                       <Share2 size={15}/>
                     </button>
                   </div>
-                  <div className="flex flex-col gap-2 p-3 sm:p-4">
-                    <p className="truncate text-sm font-black text-[#0a2d50]">{storeName}</p>
-                    {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
-                    <p className="text-xs text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
-                    <p className="font-black text-lg text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
-                    <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500" aria-label={`بینراوە ${product.views_count.toLocaleString("en-US")} جار`}>
-                      <Eye size={14} className="text-slate-400" />
+                  <div className="flex min-w-0 flex-1 flex-col gap-2 py-3 pl-1 pr-0 sm:py-4">
+                    <h3 className="line-clamp-2 text-sm font-black leading-6 text-white">{product.title}</h3><p className="truncate text-xs font-bold text-[#d8c36b]">{storeName}</p>
+                    {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-[#aaa99f]"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
+                    <p className="text-[11px] text-[#aaa99f]">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
+                    <p className="font-black text-lg text-[#e5c54f]">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
+                    <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#aaa99f]" aria-label={`بینراوە ${product.views_count.toLocaleString("en-US")} جار`}>
+                      <Eye size={14} className="text-[#aaa99f]" />
                       {Number(product.views_count || 0).toLocaleString("en-US")} بینین
                     </p>
                     <button
@@ -866,7 +866,7 @@ export default function ShopPage() {
                         setExpandedProductIds((current) => detailsOpen ? current.filter((id) => id !== product.id) : [...current, product.id]);
                       }}
                       aria-expanded={detailsOpen}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-shakh-blue transition hover:bg-slate-100"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#3d392b] bg-[#20211c] px-3 py-2 text-xs font-bold text-[#e5c54f] transition hover:bg-[#2a2b23]"
                     >
                       {detailsOpen ? "داخستنی زانیاری" : "زانیاری زیاتر"}
                       <span aria-hidden="true" className={`text-base transition-transform ${detailsOpen ? "rotate-180" : ""}`}>⌄</span>
@@ -877,21 +877,21 @@ export default function ShopPage() {
                           <span className="font-bold text-shakh-orange">{storeLabel}</span>
                           <span className="text-xs text-slate-400">{categoryName}{subcategoryName ? " / " + subcategoryName : ""}</span>
                         </div>
-                        <h2 className="font-bold leading-6 text-slate-800">{product.title}</h2>
-                        {product.description && <p className="text-xs leading-5 text-slate-500">{product.description}</p>}
-                        {storeAddress && <p className="flex items-start gap-1 text-xs text-slate-500"><span aria-hidden="true">📍</span><span>شوێنی دوکان: {storeAddress}</span></p>}
+                        <h2 className="font-bold leading-6 text-white">{product.title}</h2>
+                        {product.description && <p className="text-xs leading-5 text-[#c0bfb4]">{product.description}</p>}
+                        {storeAddress && <p className="flex items-start gap-1 text-xs text-[#c0bfb4]"><span aria-hidden="true">📍</span><span>شوێنی دوکان: {storeAddress}</span></p>}
                         {product.variants.length > 0 ? (
-                          <div className="rounded-xl bg-blue-50 p-2.5 text-xs text-blue-900">
+                          <div className="rounded-xl border border-[#28435a] bg-[#172532] p-2.5 text-xs text-[#b7d8f0]">
                             {product.variants.length} جۆری جیاواز هەیە · نرخ و کۆگای هەر جۆرێک جیاوازە
                           </div>
                         ) : <>
-                          <p className="text-xs text-slate-500">یەکە: {unitLabels[product.unit] || product.unit}</p>
-                          <p className={`text-xs ${outOfStock ? "text-red-600" : "text-green-700"}`}>
+                          <p className="text-xs text-[#aaa99f]">یەکە: {unitLabels[product.unit] || product.unit}</p>
+                          <p className={`text-xs ${outOfStock ? "text-red-400" : "text-green-400"}`}>
                             {outOfStock ? "کۆگا تەواو بووە" : product.stock_quantity === null ? "بەردەست" : `ماوە: ${product.stock_quantity.toLocaleString("en-US")} ${unitLabels[product.unit] || product.unit}`}
                           </p>
                         </>}
                         {product.referral_commission_iqd > 0 && (
-                          <div className="w-full rounded-xl border border-purple-100 bg-gradient-to-l from-purple-50 to-orange-50 px-2.5 py-2 text-xs font-black leading-5 text-purple-800">
+                          <div className="w-full rounded-xl border border-purple-900/60 bg-[#281b32] px-2.5 py-2 text-xs font-black leading-5 text-[#e3c0f1]">
                             <span className="mr-1 inline-block">🎁</span>
                             شێر بکە و {product.referral_commission_iqd.toLocaleString("en-US")} د.ع خەڵات وەربگرە / هەر دانە
                           </div>
@@ -902,7 +902,7 @@ export default function ShopPage() {
                       type="button"
                       onClick={() => void add(product)}
                       disabled={outOfStock || Boolean(loadingVariantProductId)}
-                      className="mt-1 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#f47721] to-[#e76618] px-3 py-2.5 text-xs font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-45"
+                      className="mt-auto inline-flex min-h-11 w-11 shrink-0 items-center justify-center self-end rounded-xl border border-[#6c5924] bg-[#dfbd3d] p-0 text-[#17140a] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#f0d45c] disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-white disabled:opacity-50"
                     >
                       <ShoppingBasket size={16}/>
                       {outOfStock ? "لە کۆگا نەماوە" : "زیادکردن بۆ سەبەتە"}
