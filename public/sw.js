@@ -1,4 +1,5 @@
-const CACHE_NAME = "shakh-pwa-v10";
+const BUILD_VERSION = new URL(self.location.href).searchParams.get("v") || "v10";
+const CACHE_NAME = `shakh-pwa-${BUILD_VERSION}`;
 const APP_ICON = "/icon-192";
 const PRECACHE_URLS = [
   "/offline.html",
