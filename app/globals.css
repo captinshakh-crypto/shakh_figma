@@ -1580,3 +1580,123 @@ img { max-width: 100%; }
   .shakh-home-product-card,
   .shakh-market-product-grid > article { transition: none !important; }
 }
+
+
+
+/* Route-specific composition for account, cart and content screens. */
+.shakh-auth-page {
+  padding: 28px 16px;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(244,119,33,.13),transparent 22rem),
+    radial-gradient(circle at 90% 88%,rgba(23,105,170,.1),transparent 24rem),
+    linear-gradient(140deg,#f8fafc,#eef3f8);
+}
+.shakh-auth-page > :is(div,section) {
+  border: 1px solid rgba(225,232,239,.96);
+  border-radius: 24px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 24px 70px rgba(9,43,75,.12);
+}
+.shakh-auth-page h1 { color: var(--shakh-navy); letter-spacing: -.04em; }
+.shakh-auth-page p { line-height: 1.8; }
+.shakh-auth-page label { color: #29455e; }
+.shakh-auth-page input {
+  min-height: 48px;
+  border: 1px solid #dce5ed;
+  border-radius: 12px;
+  background: #fbfcfd;
+}
+.shakh-auth-page input:focus {
+  border-color: var(--shakh-orange);
+  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+  outline: none;
+}
+.shakh-auth-page form button,
+.shakh-auth-page > :is(div,section) > button:not([type="button"]) {
+  min-height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(105deg,#fa8128,#e96116);
+  box-shadow: 0 9px 20px rgba(244,119,33,.19);
+  font-weight: 900;
+}
+.shakh-auth-page form button:hover { filter: brightness(.98); }
+.shakh-cart-page {
+  padding-block: clamp(18px,3vw,38px);
+  background:
+    radial-gradient(circle at 3% 0,rgba(244,119,33,.06),transparent 23rem),
+    #f4f6f9;
+}
+.shakh-cart-page > div { max-width: 820px; }
+.shakh-cart-page h1 { color: var(--shakh-navy); letter-spacing: -.04em; }
+.shakh-cart-page :is(section,form > div,form > section) {
+  border: 1px solid #e5ebf0;
+  border-radius: 18px;
+  background-color: #fff;
+  box-shadow: 0 7px 24px rgba(9,43,75,.05);
+}
+.shakh-cart-page :is(input,textarea,select) {
+  min-height: 46px;
+  border: 1px solid #dfe6ed;
+  border-radius: 12px;
+  background: #fbfcfd;
+}
+.shakh-cart-page :is(input,textarea,select):focus {
+  border-color: var(--shakh-orange);
+  box-shadow: 0 0 0 3px rgba(244,119,33,.12);
+  outline: none;
+}
+.shakh-cart-page form > button[type="submit"] {
+  min-height: 50px;
+  border-radius: 13px;
+  background: linear-gradient(105deg,#fb8128,#e96116);
+  box-shadow: 0 10px 24px rgba(244,119,33,.18);
+  font-weight: 900;
+}
+.shakh-content-page { background: #f4f6f9 !important; }
+.shakh-content-page > header {
+  position: sticky;
+  z-index: 35;
+  top: 0;
+  border-bottom-color: #e5ebf0;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(14px);
+}
+.shakh-content-page > header a { border-radius: 12px; }
+.shakh-content-page h1 { letter-spacing: -.04em; }
+.shakh-content-page > div > :is(div,section) { box-shadow: 0 10px 30px rgba(9,43,75,.06); }
+.shakh-content-page > div > div:first-child {
+  border-radius: 22px;
+  background: linear-gradient(120deg,#092b4b,#124b78) !important;
+}
+.shakh-content-page > div > div:first-child h1 { color: #fff; }
+
+/* Role tinting keeps the same brand system while differentiating workflows. */
+.shakh-dashboard-role-super_admin { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
+.shakh-dashboard-role-admin { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
+.shakh-dashboard-role-captain { --role-accent: #39a1c8; --role-accent-soft: rgba(57,161,200,.16); }
+.shakh-dashboard-role-customer { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
+.shakh-dashboard-role-restaurant,
+.shakh-dashboard-role-supermarket,
+.shakh-dashboard-role-butcher_poultry,
+.shakh-dashboard-role-grocery { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
+.shakh-dashboard-shell[class*="shakh-dashboard-role-"] .shakh-dashboard-nav-link.is-active {
+  border-color: color-mix(in srgb,var(--role-accent) 28%,transparent);
+  background: linear-gradient(100deg,var(--role-accent-soft),rgba(255,255,255,.075));
+}
+.shakh-dashboard-shell[class*="shakh-dashboard-role-"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  color: #fff;
+  background: var(--role-accent,#f47721);
+}
+.shakh-dashboard-role-captain .shakh-dashboard-account-mark {
+  color: #bdeeff;
+  background: rgba(57,161,200,.2);
+}
+.shakh-dashboard-role-captain .shakh-dashboard-brand {
+  background: linear-gradient(120deg,#176b97,#0d456f);
+}
+@media (max-width: 767px) {
+  .shakh-auth-page { padding: 18px 12px; }
+  .shakh-auth-page > :is(div,section) { padding: 22px !important; border-radius: 19px; }
+  .shakh-cart-page { padding-inline: 10px; }
+  .shakh-content-page > div > div:first-child { border-radius: 17px; }
+}
