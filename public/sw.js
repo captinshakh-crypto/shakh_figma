@@ -1,4 +1,4 @@
-const CACHE_NAME = "shakh-pwa-v9";
+const CACHE_NAME = "shakh-pwa-v10";
 const APP_ICON = "/icon-192";
 const PRECACHE_URLS = [
   "/offline.html",
@@ -9,11 +9,18 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener("install", (event) => {
+  // First install activates normally. Updates remain waiting until the user
+  // accepts the in-app update prompt.
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SHAKH_SKIP_WAITING") {
+    event.waitUntil(self.skipWaiting());
+  }
 });
 
 self.addEventListener("activate", (event) => {
