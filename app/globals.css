@@ -1846,3 +1846,74 @@ img { max-width: 100%; }
   .shakh-loading-page .animate-pulse,
   .shakh-shop-loading .animate-pulse { animation: none; }
 }
+
+
+
+/* Final cascade layer: route classes take precedence over inherited legacy utilities. */
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > h1,
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-10"] > div > h1 {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  border-inline-start: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #092b4b;
+  font-size: clamp(1.5rem,2.4vw,2.2rem);
+  font-weight: 950;
+  letter-spacing: -.04em;
+}
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-2xl,
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-3xl,
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] article.rounded-2xl,
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] article.rounded-3xl {
+  border-color: #e5ebf0;
+  border-radius: 17px;
+  box-shadow: 0 6px 22px rgba(9,43,75,.05);
+}
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > section,
+.shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > article {
+  animation: none;
+}
+.shakh-cart-page[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > h1 {
+  display: block;
+  width: auto;
+  margin: 18px 0 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  border-inline-start: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #092b4b;
+  font-size: clamp(1.55rem,3vw,2.2rem);
+}
+.shakh-cart-page[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-2xl,
+.shakh-cart-page[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-3xl {
+  border: 1px solid #e5ebf0;
+  border-radius: 17px;
+  box-shadow: 0 6px 22px rgba(9,43,75,.05);
+}
+.shakh-home-catalog-section {
+  border-block: 1px solid #edf0f4;
+  background: #fff;
+}
+.shakh-home-catalog-section:nth-of-type(even) { background: #f8fafc; }
+.shakh-home-catalog-section .shakh-product-rail > article { flex-basis: 236px; }
+.shakh-home-catalog-section .shakh-home-product-card {
+  border-color: #e6ebf0;
+  border-radius: 18px;
+  box-shadow: 0 7px 22px rgba(9,43,75,.055);
+}
+@media (max-width: 767px) {
+  .shakh-home-catalog-section .shakh-product-rail > article { flex-basis: min(72vw,220px); }
+  .shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > h1,
+  .shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-10"] > div > h1 {
+    margin-bottom: 20px;
+    font-size: clamp(1.35rem,5.7vw,1.9rem);
+  }
+}
