@@ -490,7 +490,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-8">
+    <main className="shakh-cart-page min-h-screen px-4 py-8">
       <div className="mx-auto max-w-3xl">
         <div className="mb-5"><ShakhBrand size="sm" /></div>
         <Link href="/shop" className="font-bold text-shakh-blue">← گەڕانەوە بۆ بازاڕ</Link>
