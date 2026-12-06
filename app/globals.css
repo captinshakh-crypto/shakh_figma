@@ -1700,3 +1700,80 @@ img { max-width: 100%; }
   .shakh-cart-page { padding-inline: 10px; }
   .shakh-content-page > div > div:first-child { border-radius: 17px; }
 }
+
+
+
+/* Explicit route contexts: each role page receives a tuned content rhythm. */
+.shakh-route-admin-overview { --route-accent: #f47721; }
+.shakh-route-admin-account-deletions,
+.shakh-route-admin-captain-applications,
+.shakh-route-admin-captains,
+.shakh-route-admin-users { --route-accent: #1769aa; }
+.shakh-route-admin-advertisements,
+.shakh-route-admin-categories,
+.shakh-route-admin-products { --route-accent: #f47721; }
+.shakh-route-admin-orders,
+.shakh-route-admin-zones { --route-accent: #1769aa; }
+.shakh-route-admin-system-ops { --route-accent: #0e7490; }
+.shakh-route-captain-deliveries { --route-accent: #1686a8; }
+.shakh-route-merchant-store,
+.shakh-route-merchant-zones { --route-accent: #f47721; }
+.shakh-route-orders,
+.shakh-route-wallet { --route-accent: #1769aa; }
+.shakh-route-dashboard-home,
+.shakh-route-profile { --route-accent: #f47721; }
+.shakh-route-rewards { --route-accent: #d97706; }
+.shakh-dashboard-shell main[class*="shakh-route-"] > div > h1 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding-inline-end: 12px;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] > div > h1::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -8px;
+  width: 54px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--route-accent,var(--shakh-orange));
+}
+.shakh-dashboard-shell main[class*="shakh-route-admin-"] table,
+.shakh-dashboard-shell main.shakh-route-orders table,
+.shakh-dashboard-shell main.shakh-route-wallet table {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e5ebf0;
+  border-radius: 14px;
+  background: #fff;
+}
+.shakh-dashboard-shell main[class*="shakh-route-admin-"] thead,
+.shakh-dashboard-shell main.shakh-route-orders thead,
+.shakh-dashboard-shell main.shakh-route-wallet thead { background: #f2f6fa; }
+.shakh-dashboard-shell main.shakh-route-admin-overview article,
+.shakh-dashboard-shell main.shakh-route-dashboard-home article,
+.shakh-dashboard-shell main.shakh-route-wallet article {
+  border-radius: 17px;
+}
+.shakh-dashboard-shell main.shakh-route-captain-deliveries :is(section,article) {
+  border-inline-start: 3px solid rgba(22,134,168,.2);
+}
+.shakh-dashboard-shell main.shakh-route-merchant-store .shakh-store-stat,
+.shakh-dashboard-shell main.shakh-route-merchant-store .shakh-store-panel {
+  border-radius: 17px;
+}
+.shakh-dashboard-shell main.shakh-route-rewards :is(section,article) {
+  border-color: rgba(217,119,6,.15);
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-shell main[class*="shakh-route-"] > div > h1::after { bottom: -6px; }
+  .shakh-dashboard-shell main[class*="shakh-route-admin-"] table,
+  .shakh-dashboard-shell main.shakh-route-orders table,
+  .shakh-dashboard-shell main.shakh-route-wallet table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
