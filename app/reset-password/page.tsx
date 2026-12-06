@@ -91,7 +91,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center px-4 py-10">
+    <main className="shakh-auth-page grid min-h-screen place-items-center px-4 py-10">
       <section className="w-full max-w-md rounded-3xl bg-white p-7 shadow-soft">
         <Link href="/login" className="font-bold text-shakh-blue">← گەڕانەوە بۆ چوونەژوورەوە</Link>
         <h1 className="mt-7 text-2xl font-black">دانانی وشەی نهێنیی نوێ</h1>
