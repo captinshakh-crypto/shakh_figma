@@ -1369,3 +1369,386 @@ a.shakh-dashboard-card:hover { transform:translateY(-3px); border-color:#f3c49b;
 @media(min-width:1024px) {
  .shakh-shop-product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+
+/* SHAKH responsive storefront + platform-wide visual alignment.
+   Existing orange / blue / white brand and the current logo remain unchanged. */
+:root {
+  --shakh-orange: #f47721;
+  --shakh-blue: #1769aa;
+  --shakh-navy: #082b58;
+  --shakh-ink: #0a2d50;
+  --shakh-page: #f4f8fc;
+  --shakh-line: #e3ebf3;
+}
+
+/* Store rail: SHAKH STORE remains the first featured store above this row. */
+.shakh-home-store-rail {
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 2px 15px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23,105,170,.35) transparent;
+}
+.shakh-home-store-rail > .shakh-home-store-card {
+  flex: 0 0 clamp(250px, 28vw, 326px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.shakh-home-store-card {
+  border-color: var(--shakh-line);
+  box-shadow: 0 12px 30px rgba(8,43,88,.075);
+}
+.shakh-home-store-card > div:first-child { min-height: 164px; }
+.shakh-home-store-card > div:nth-child(2) { min-height: 132px; }
+.shakh-home-store-card:focus-visible,
+.shakh-home-redesign a:focus-visible,
+.shakh-shop-page button:focus-visible,
+.shakh-dashboard-shell a:focus-visible,
+.shakh-dashboard-shell button:focus-visible {
+  outline: 3px solid rgba(244,119,33,.55);
+  outline-offset: 3px;
+}
+.shakh-home-redesign > header {
+  box-shadow: 0 12px 32px rgba(8,43,88,.16);
+}
+.shakh-home-redesign > footer {
+  border-top: 3px solid var(--shakh-orange);
+  background: linear-gradient(145deg, #082b58 0%, #0b3b6a 58%, #082644 100%);
+  color: #fff;
+}
+.shakh-home-redesign > footer p,
+.shakh-home-redesign > footer a { color: rgba(255,255,255,.78); }
+.shakh-home-redesign > footer a:hover { color: #ffb36f; }
+.shakh-home-redesign > footer :is(.shakh-brand, [class*="shakh-brand"]) { color: #fff; }
+
+/* Shop toolbar, selected-store header and filters share one component language. */
+.shakh-shop-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 100% 0, rgba(244,119,33,.08), transparent 26rem),
+    linear-gradient(180deg, #f3f7fb 0%, #fff 380px);
+}
+.shakh-shop-toolbar {
+  border-color: var(--shakh-line);
+  background: rgba(255,255,255,.96);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.shakh-shop-page > section[dir="rtl"] {
+  border-color: rgba(244,119,33,.2);
+  box-shadow: 0 12px 32px rgba(8,43,88,.075);
+}
+.shakh-shop-product-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: stretch;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+/* Product cards are horizontal at every viewport size:
+   image on the right, product details in the middle, quantity control on the left. */
+.shakh-market-product-card {
+  display: grid !important;
+  grid-template-columns: clamp(112px, 18vw, 208px) minmax(0, 1fr);
+  direction: rtl;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 174px;
+  border: 1px solid var(--shakh-line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(8,43,88,.07);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.shakh-market-product-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244,119,33,.35);
+  box-shadow: 0 16px 36px rgba(8,43,88,.11);
+}
+.shakh-market-product-card > .shakh-market-product-media {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 174px;
+  aspect-ratio: auto !important;
+  align-self: stretch;
+  border-radius: 0 20px 20px 0;
+  background: linear-gradient(145deg,#f8fafc,#eaf2f9);
+}
+.shakh-market-product-media > button:first-child {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  padding: 0;
+}
+.shakh-market-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 0 !important;
+  transition: transform .35s ease;
+}
+.shakh-market-product-card:hover .shakh-market-product-media img { transform: scale(1.035); }
+.shakh-market-product-card > .shakh-market-product-info {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 76px;
+  grid-auto-rows: min-content;
+  align-content: center;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+.shakh-market-product-info > .shakh-product-title {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(14px, 1.25vw, 19px);
+  line-height: 1.65;
+  color: var(--shakh-ink);
+}
+.shakh-market-product-info > p {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+}
+.shakh-market-product-info > p:nth-of-type(1),
+.shakh-market-product-info > .shakh-product-address {
+  color: #718096;
+  font-size: 11px;
+}
+.shakh-market-product-info > p:nth-of-type(2) {
+  color: #718096;
+  font-size: 11px;
+}
+.shakh-market-product-info > p.font-black.text-shakh-orange {
+  grid-column: 1;
+  color: var(--shakh-orange);
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.45;
+  font-weight: 950;
+}
+.shakh-market-product-info > .shakh-product-quantity-control {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid #e8edf3;
+  border-radius: 15px;
+  background: #f7f9fc;
+}
+.shakh-product-quantity-control button {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 21px;
+  line-height: 1;
+}
+.shakh-product-quantity-control button:last-child {
+  border-color: var(--shakh-orange);
+  background: var(--shakh-orange);
+  color: #fff;
+}
+.shakh-product-quantity-control button:first-child {
+  border-color: #e0e7ef;
+  background: #fff;
+  color: var(--shakh-navy);
+}
+.shakh-product-quantity-control span {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 950;
+}
+.shakh-market-product-info > p[aria-label^="بینراوە"] {
+  grid-column: 1;
+  color: #8390a0;
+  font-size: 10px;
+}
+.shakh-market-product-info > button[aria-expanded] {
+  grid-column: 1 / -1;
+  min-height: 36px;
+  margin-top: 2px;
+  border-color: #e5edf4;
+  border-radius: 11px;
+  background: #f7f9fc;
+  color: var(--shakh-blue);
+}
+.shakh-market-product-info > button[aria-expanded]:hover {
+  border-color: rgba(244,119,33,.3);
+  background: #fff5ec;
+}
+.shakh-market-product-info > div:not(.shakh-product-quantity-control) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.shakh-shop-page .shakh-shop-product-grid + div { min-width: 0; }
+
+/* One consistent form language for publishing, editing, dashboard filters and settings. */
+.shakh-dashboard-shell main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  min-height: 42px;
+  border: 1px solid #dce6ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #102f49;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.shakh-dashboard-shell main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):focus {
+  border-color: var(--shakh-orange);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13);
+}
+.shakh-dashboard-shell main textarea { min-height: 112px; }
+.shakh-dashboard-shell main label {
+  color: #213c55;
+  font-weight: 800;
+}
+.shakh-dashboard-shell main table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--shakh-line);
+  border-radius: 16px;
+  background: #fff;
+}
+.shakh-dashboard-shell main th {
+  background: #f2f6fa;
+  color: #23425e;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.shakh-dashboard-shell main :is(th,td) {
+  padding: 11px 13px;
+  border-bottom: 1px solid #edf1f5;
+}
+.shakh-dashboard-shell main tr:last-child td { border-bottom: 0; }
+.shakh-dashboard-sidebar {
+  border-inline-end: 3px solid var(--shakh-orange);
+}
+.shakh-dashboard-nav-link {
+  min-height: 44px;
+  border-radius: 13px;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.shakh-dashboard-nav-link:hover { transform: translateX(-2px); }
+.shakh-dashboard-nav-link.is-active {
+  border-color: rgba(255,255,255,.16);
+  background: linear-gradient(105deg, rgba(244,119,33,.96), rgba(238,102,25,.84));
+  color: #fff;
+  box-shadow: 0 9px 22px rgba(244,119,33,.2);
+}
+.shakh-dashboard-mobilebar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  min-height: 66px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--shakh-line);
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 7px 22px rgba(8,43,88,.055);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.shakh-dashboard-home { background: var(--shakh-page); }
+.shakh-dashboard-hero {
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 18px 42px rgba(8,43,88,.16);
+}
+.shakh-dashboard-card {
+  border-color: var(--shakh-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(8,43,88,.065);
+}
+.shakh-mobile-nav {
+  border-top: 1px solid rgba(8,43,88,.1);
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 -10px 32px rgba(8,43,88,.12);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.shakh-mobile-nav a[aria-current="page"] { color: var(--shakh-orange); }
+.shakh-mobile-nav button:hover,
+.shakh-mobile-nav a:hover { color: var(--shakh-orange); }
+
+@media (max-width: 639px) {
+  .shakh-home-store-rail {
+    gap: 11px;
+    margin-inline: -2px;
+    padding-inline: 2px;
+    scroll-padding-inline: 2px;
+  }
+  .shakh-home-store-rail > .shakh-home-store-card {
+    flex-basis: min(82vw, 292px);
+  }
+  .shakh-home-store-card > div:first-child { min-height: 150px; }
+  .shakh-shop-product-grid { gap: 10px; margin-top: 14px; }
+  .shakh-market-product-card {
+    grid-template-columns: 108px minmax(0,1fr);
+    min-height: 148px;
+    border-radius: 17px;
+  }
+  .shakh-market-product-card > .shakh-market-product-media {
+    min-height: 148px;
+    border-radius: 0 16px 16px 0;
+  }
+  .shakh-market-product-card > .shakh-market-product-info {
+    grid-template-columns: minmax(0,1fr) 62px;
+    gap: 4px 7px;
+    padding: 9px 9px;
+  }
+  .shakh-market-product-info > .shakh-product-title {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .shakh-market-product-info > p:nth-of-type(1),
+  .shakh-market-product-info > .shakh-product-address,
+  .shakh-market-product-info > p:nth-of-type(2) { font-size: 9px; }
+  .shakh-market-product-info > p.font-black.text-shakh-orange { font-size: 15px; }
+  .shakh-product-quantity-control { gap: 4px !important; padding: 4px !important; border-radius: 12px !important; }
+  .shakh-product-quantity-control button { height: 31px; border-radius: 9px; font-size: 19px; }
+  .shakh-product-quantity-control span { font-size: 12px; }
+  .shakh-market-product-info > p[aria-label^="بینراوە"] { font-size: 9px; }
+  .shakh-market-product-info > button[aria-expanded] { min-height: 32px; font-size: 10px; }
+  .shakh-dashboard-mobilebar { min-height: 58px; padding: 8px 12px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .shakh-market-product-card { grid-template-columns: 154px minmax(0,1fr); min-height: 164px; }
+  .shakh-market-product-card > .shakh-market-product-media { min-height: 164px; }
+}
+@media (min-width: 1024px) {
+  .shakh-shop-shell { max-width: 1240px; }
+  .shakh-market-product-card { min-height: 188px; }
+  .shakh-market-product-card > .shakh-market-product-media { min-height: 188px; }
+}
+@media (max-width: 767px) {
+  .shakh-home-redesign > footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .shakh-dashboard-sidebar { border-inline-end-width: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-home-store-rail { scroll-behavior: auto; }
+  .shakh-market-product-card { transition: none; }
+}
