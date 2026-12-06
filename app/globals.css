@@ -1383,28 +1383,84 @@ img { max-width: 100%; }
   -webkit-line-clamp: 2;
 }
 
-/* Product rails are separate rectangular product cards, not store chips. */
+/* Homepage product rails use the same circular product-photo language as store cards. */
 .shakh-product-rail { gap: 14px; padding-bottom: 18px; }
 .shakh-product-rail > article,
 .shakh-product-rail > div {
-  flex: 0 0 224px;
+  flex: 0 0 194px;
   min-width: 0;
 }
 .shakh-home-product-card {
   overflow: hidden;
   border: 1px solid var(--shakh-line);
-  border-radius: 18px;
+  border-radius: 21px;
   background: #fff;
   box-shadow: var(--shakh-shadow-card);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.shakh-home-product-card > a {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 .shakh-home-product-card:hover {
   transform: translateY(-4px);
   border-color: rgba(244,119,33,.35);
   box-shadow: 0 16px 34px rgba(9,43,75,.12);
 }
-.shakh-home-product-card > div:first-child { aspect-ratio: 1.12 / 1; }
-.shakh-home-product-card > div:last-child { padding: 14px; }
+.shakh-home-product-image-wrap {
+  position: relative;
+  display: grid;
+  width: 126px;
+  height: 126px;
+  margin: 15px auto 0;
+  flex: 0 0 126px;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%,#fff 0%,#f5f8fb 72%,#edf2f7 100%);
+  box-shadow: 0 0 0 1px #e5ebf1, 0 7px 19px rgba(9,43,75,.09);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.shakh-home-product-card:hover .shakh-home-product-image-wrap {
+  border-color: #fff3e9;
+  box-shadow: 0 0 0 2px rgba(244,119,33,.28), 0 11px 24px rgba(9,43,75,.12);
+}
+.shakh-home-product-image-wrap > img,
+.shakh-home-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.shakh-home-product-stock {
+  position: absolute;
+  right: 3px;
+  bottom: 5px;
+  left: 3px;
+  display: block;
+  padding: 3px 4px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: #0f8a53;
+  font-size: 9px;
+  font-weight: 950;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 2px 7px rgba(9,43,75,.08);
+}
+.shakh-home-product-card > a > div:last-child { padding: 12px 13px 15px; }
+.shakh-home-product-card h3 {
+  min-height: 2.8rem;
+  text-align: right;
+}
+.shakh-home-product-card p { text-align: right; }
+.shakh-home-product-card .text-\[10px\] { letter-spacing: 0; }
 
 /* Marketplace product page. */
 .shakh-marketplace {
@@ -1563,7 +1619,9 @@ img { max-width: 100%; }
   .shakh-category-orbit { flex-basis: 94px; }
   .shakh-category-orbit-image { width: 74px; height: 74px; }
   .shakh-product-rail > article,
-  .shakh-product-rail > div { flex-basis: min(72vw,218px); }
+  .shakh-product-rail > div { flex-basis: min(62vw,178px); }
+  .shakh-home-product-image-wrap { width: 112px; height: 112px; flex-basis: 112px; }
+  .shakh-home-product-card > a > div:last-child { padding: 10px 11px 13px; }
   .shakh-dashboard-shell main[class*="min-h-screen"] {
     min-height: calc(100dvh - 64px);
     padding: 16px 12px 28px;
@@ -1903,14 +1961,14 @@ img { max-width: 100%; }
   background: #fff;
 }
 .shakh-home-catalog-section:nth-of-type(even) { background: #f8fafc; }
-.shakh-home-catalog-section .shakh-product-rail > article { flex-basis: 236px; }
+.shakh-home-catalog-section .shakh-product-rail > article { flex-basis: 194px; }
 .shakh-home-catalog-section .shakh-home-product-card {
   border-color: #e6ebf0;
   border-radius: 18px;
   box-shadow: 0 7px 22px rgba(9,43,75,.055);
 }
 @media (max-width: 767px) {
-  .shakh-home-catalog-section .shakh-product-rail > article { flex-basis: min(72vw,220px); }
+  .shakh-home-catalog-section .shakh-product-rail > article { flex-basis: min(62vw,178px); }
   .shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > h1,
   .shakh-dashboard-shell main[class*="min-h-screen"][class*="px-4"][class*="py-10"] > div > h1 {
     margin-bottom: 20px;
