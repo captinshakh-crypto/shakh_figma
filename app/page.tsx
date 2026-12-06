@@ -373,8 +373,8 @@ export default function HomePage() {
               aria-label="کردنەوەی شاخ ستۆر"
             >
               <span className="shakh-store-orbit-image shakh-store-orbit-brand">
-                <span className="shakh-store-brand-mark">ش</span>
-                <span className="shakh-store-brand-en">SHAKH</span>
+                <img src="/shakh-app-icon.png" alt="لۆگۆی شاخ ستۆر" loading="eager"/>
+                <span className="shakh-store-brand-en">SHAKH STORE</span>
               </span>
               <b>شاخ ستۆر</b>
               <small>دوکانی فەرمی</small>
