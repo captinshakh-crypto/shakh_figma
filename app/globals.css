@@ -1777,3 +1777,35 @@ img { max-width: 100%; }
     white-space: nowrap;
   }
 }
+
+
+
+.shakh-share-reward-section {
+  background: linear-gradient(180deg,#fff 0%,#f4f7fa 100%);
+}
+.shakh-share-reward-section > div {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(circle at 4% 0,rgba(244,119,33,.23),transparent 18rem),
+    linear-gradient(112deg,#082b4b,#0e456f);
+  box-shadow: 0 18px 46px rgba(9,43,75,.14);
+}
+.shakh-share-reward-section > div::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -56px;
+  inset-block-end: -90px;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02);
+  pointer-events: none;
+}
+.shakh-share-reward-section > div > * { position: relative; z-index: 1; }
+.shakh-share-reward-section a { white-space: nowrap; }
+@media (max-width: 767px) {
+  .shakh-share-reward-section > div { padding: 20px; border-radius: 20px; }
+}
