@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpLeft, Headset, MessageCircle, PhoneCall } from "lucide-react";
+import PublicSocialLinks from "@/components/public-social-links";
 
 const supportNumber = "07504796924";
 const telephoneHref = "tel:+9647504796924";
@@ -66,6 +67,7 @@ export function SupportContactSection() {
         </p>
       </div>
     </section>
+    <PublicSocialLinks/>
   );
 }
 
