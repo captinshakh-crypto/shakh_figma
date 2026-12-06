@@ -80,9 +80,9 @@ export default function DashboardPage() {
     : profile ? labels[profile.role] || profile.role : "بارکردن...";
 
   return (
-    <main className="min-h-screen px-4 py-8">
+    <main className="shakh-dashboard-home min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
-        <header className="flex items-center justify-between gap-3">
+        <header className="shakh-dashboard-topbar flex items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex items-center gap-2">
           <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2 text-sm font-bold text-[#1769aa] hover:bg-blue-50"><Headset size={16}/> پشتگیری</Link>
@@ -90,7 +90,7 @@ export default function DashboardPage() {
           </div>
         </header>
 
-        <section className="mt-8 rounded-3xl bg-gradient-to-l from-shakh-blue to-[#0e477b] p-8 text-white">
+        <section className="shakh-dashboard-hero mt-8 rounded-3xl bg-gradient-to-l from-shakh-blue to-[#0e477b] p-8 text-white">
           <p className="text-blue-100">داشبۆردی شاخ</p>
           <h1 className="mt-2 text-3xl font-black">{profile?.full_name || "بەکارهێنەر"}</h1>
           <p className="mt-2">{roleLabel}</p>
@@ -100,9 +100,9 @@ export default function DashboardPage() {
 
         {profile && profile.role !== "customer" && profile.role !== "super_admin" && profile.role !== "admin" && balance <= 0 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت؛ بۆ کاپتنیش کۆمسیۆنی ٢٠٪ی گەیاندن پێشتر لە جزدان کەم دەکرێتەوە. باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع. <Link href="/dashboard/wallet" className="font-black underline">پڕکردنەوەی جزدان</Link></div>}
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="shakh-dashboard-cards mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {profile?.role === "super_admin" && (
-            <Link href="/dashboard/admin" className="order-first rounded-2xl border border-orange-200 bg-orange-50 p-5 shadow-soft sm:col-span-2 lg:col-span-3">
+            <Link href="/dashboard/admin" className="shakh-dashboard-card shakh-dashboard-admin-card order-first rounded-2xl border border-orange-200 bg-orange-50 p-5 shadow-soft sm:col-span-2 lg:col-span-3">
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-shakh-orange"><ShieldCheck size={23}/></span>
                 <span className="min-w-0">
@@ -124,23 +124,23 @@ export default function DashboardPage() {
             </section>
           )}
           {profile && ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(profile.role) && (
-            <Link href="/dashboard/store/zones" className="rounded-2xl border border-blue-100 bg-blue-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
+            <Link href="/dashboard/store/zones" className="shakh-dashboard-card rounded-2xl border border-blue-100 bg-blue-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
               <MapPin className="text-shakh-blue"/>
               <b className="mt-4 block">زۆنەکانی گەیاندنی دوکان</b>
               <p className="mt-1 text-sm leading-6 text-slate-600">ناوچە و کرێی گەیاندنی تایبەت بە دوکانەکەت دیاری بکە.</p>
             </Link>
           )}
-          <Link href="/dashboard/profile" className="rounded-2xl border border-orange-100 bg-orange-50 p-6 shadow-soft">
+          <Link href="/dashboard/profile" className="shakh-dashboard-card rounded-2xl border border-orange-100 bg-orange-50 p-6 shadow-soft">
             <UserRound className="text-shakh-orange"/>
             <b className="mt-4 block">پڕۆفایل و ڕۆڵ</b>
             <p className="mt-1 text-sm text-slate-500">زانیاری کەسی و داواکاری ڕۆڵ</p>
           </Link>
-          <Link href="/dashboard/wallet" className="rounded-2xl bg-white p-6 shadow-soft">
+          <Link href="/dashboard/wallet" className="shakh-dashboard-card rounded-2xl bg-white p-6 shadow-soft">
             <Wallet className="text-shakh-orange"/>
             <b className="mt-4 block">جزدان</b>
             <p className="mt-1 text-xl font-black">{balance.toLocaleString("en-US")} د.ع</p>
           </Link>
-          <Link href="/dashboard/rewards" className="rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 via-white to-orange-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
+          <Link href="/dashboard/rewards" className="shakh-dashboard-card rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 via-white to-orange-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
             <Gift className="text-purple-700"/>
             <b className="mt-4 block">شێر بکە و خەڵات وەربگرە</b>
             <p className="mt-1 text-sm leading-6 text-slate-500">لینکی تایبەتی دروست بکە، لە TikTok و سۆشیال میدیا شێری بکە و لە کڕینە تەواوبووەکان خەڵات وەربگرە.</p>
