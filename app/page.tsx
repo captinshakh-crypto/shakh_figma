@@ -258,7 +258,7 @@ export default function HomePage() {
       </div>
 
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#082b58] text-white shadow-[0_12px_35px_rgba(4,29,61,.2)]">
-        <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-3 px-3 py-2 sm:px-6 lg:px-8">
+        <div className="shakh-home-header-content mx-auto flex flex-wrap max-w-[1480px] items-center justify-between gap-3 px-3 py-2 sm:px-6 lg:px-8">
           <div className="rounded-b-2xl rounded-t-lg bg-gradient-to-br from-[#ff9b21] to-[#ed5b16] px-3 py-2 shadow-lg sm:px-4">
             <ShakhBrand size="md" onDark />
           </div>
