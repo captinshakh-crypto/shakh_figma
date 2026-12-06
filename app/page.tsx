@@ -206,6 +206,38 @@ export default function HomePage() {
         <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
       </header>
 
+      <HeroAdvertisementBanner>
+        <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
+          <div dir="rtl" className="w-full max-w-5xl text-right">
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
+              <Sparkles size={15}/> شاخ ستۆر · هەموو پێویستییەکانت
+            </div>
+            <h1 id="home-hero-title" className="mt-5 text-4xl font-black leading-[1.35] tracking-tight text-white sm:text-5xl md:text-[2.65rem] md:leading-[1.25] lg:text-[3.65rem] lg:leading-[1.35]">
+              بازاڕەکەت
+              <span className="block text-[#ff9a38]">لە یەک شوێن</span>
+              <span className="block">بە گەیاندنی خێرا</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-sm font-medium leading-8 text-blue-100 sm:text-base sm:leading-9">
+              لە چێشتخانە و سوپەرمارکێت تا گۆشت و بەقالی، کاڵای دڵخوازت هەڵبژێرە و بە ئاسانی داواکارییەکەت بگەیەنە ماڵەوە.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-[0_12px_30px_rgba(244,119,33,.28)] transition hover:-translate-y-1 hover:bg-[#e76416] sm:text-base">
+                دەستپێکردنی بازاڕ <ArrowLeft size={18}/>
+              </Link>
+              <Link href={accountHref} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-black text-white transition hover:bg-white/20 sm:text-base">
+                {profile ? "چوونە داشبۆرد" : "دروستکردنی هەژمار"} <ChevronLeft size={17}/>
+              </Link>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-bold text-blue-100 sm:text-sm">
+              <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-[#ff9a38]"/> پارێزراو</span>
+              <span className="inline-flex items-center gap-2"><Truck size={16} className="text-[#ff9a38]"/> گەیاندن</span>
+              <span className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#ff9a38]"/> بەدواداچوون</span>
+            </div>
+          </div>
+        </div>
+      </HeroAdvertisementBanner>
+
+
       <section className="bg-[#f5f8fc] px-4 pb-6 pt-5 sm:px-7 lg:px-10">
         <div className="mx-auto max-w-[1480px]">
           <Link
@@ -307,36 +339,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HeroAdvertisementBanner>
-        <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
-          <div dir="rtl" className="w-full max-w-5xl text-right">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
-              <Sparkles size={15}/> شاخ ستۆر · هەموو پێویستییەکانت
-            </div>
-            <h1 id="home-hero-title" className="mt-5 text-4xl font-black leading-[1.35] tracking-tight text-white sm:text-5xl md:text-[2.65rem] md:leading-[1.25] lg:text-[3.65rem] lg:leading-[1.35]">
-              بازاڕەکەت
-              <span className="block text-[#ff9a38]">لە یەک شوێن</span>
-              <span className="block">بە گەیاندنی خێرا</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-sm font-medium leading-8 text-blue-100 sm:text-base sm:leading-9">
-              لە چێشتخانە و سوپەرمارکێت تا گۆشت و بەقالی، کاڵای دڵخوازت هەڵبژێرە و بە ئاسانی داواکارییەکەت بگەیەنە ماڵەوە.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-[0_12px_30px_rgba(244,119,33,.28)] transition hover:-translate-y-1 hover:bg-[#e76416] sm:text-base">
-                دەستپێکردنی بازاڕ <ArrowLeft size={18}/>
-              </Link>
-              <Link href={accountHref} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-black text-white transition hover:bg-white/20 sm:text-base">
-                {profile ? "چوونە داشبۆرد" : "دروستکردنی هەژمار"} <ChevronLeft size={17}/>
-              </Link>
-            </div>
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-bold text-blue-100 sm:text-sm">
-              <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-[#ff9a38]"/> پارێزراو</span>
-              <span className="inline-flex items-center gap-2"><Truck size={16} className="text-[#ff9a38]"/> گەیاندن</span>
-              <span className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#ff9a38]"/> بەدواداچوون</span>
-            </div>
-          </div>
-        </div>
-      </HeroAdvertisementBanner>
+
 
       <section id="categories" className="mx-auto max-w-[1480px] px-4 pb-12 pt-7 sm:px-7 lg:px-10 lg:pb-16 lg:pt-10">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -397,6 +400,7 @@ export default function HomePage() {
                   </div>
                   <div dir="rtl" className="p-3 text-right sm:p-4">
                     <h3 className="line-clamp-2 min-h-10 text-sm font-black leading-6 text-[#102f49] sm:text-base">{product.title}</h3>
+                    <p className="mt-1 text-[10px] font-extrabold tracking-wide text-[#1769aa]">SHAKH STORE · شاخ ستۆر</p>
                     {product.description && <p className="mt-1 line-clamp-1 text-xs text-slate-500">{product.description}</p>}
                     <div className="mt-3 flex items-center justify-between gap-2">
                       <b className="text-sm font-black text-[#f47721] sm:text-base">{Number(product.price_iqd).toLocaleString("en-US")} <span className="text-[10px]">د.ع</span></b>
