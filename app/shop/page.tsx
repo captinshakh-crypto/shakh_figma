@@ -832,16 +832,6 @@ export default function ShopPage() {
                     )}
                     <button
                       type="button"
-                      onClick={() => add(product)}
-                      disabled={outOfStock || Boolean(loadingVariantProductId)}
-                      aria-label={outOfStock ? "ئەم کاڵایە لە کۆگا نەماوە" : loadingVariantProductId === product.id ? "بارکردنی جۆرەکان..." : "زیادکردن بۆ سەبەتە"}
-                      title={outOfStock ? "لە کۆگا نەماوە" : loadingVariantProductId === product.id ? "بارکردنی جۆرەکان..." : "زیادکردن بۆ سەبەتە"}
-                      className="absolute bottom-2 right-2 z-10 grid h-8 w-8 place-items-center rounded-full border border-[#e5c54f] bg-[#dfbd3d] text-[#17140a] shadow-md transition hover:scale-105 disabled:cursor-not-allowed disabled:bg-slate-500 disabled:opacity-75"
-                    >
-                      <ShoppingBasket size={16} strokeWidth={2.3}/>
-                    </button>
-                    <button
-                      type="button"
                       onClick={() => shareProduct(product)}
                       aria-label="شێرکردنی کاڵا"
                       title="شێرکردن"
@@ -902,10 +892,11 @@ export default function ShopPage() {
                       type="button"
                       onClick={() => void add(product)}
                       disabled={outOfStock || Boolean(loadingVariantProductId)}
+                      aria-label={outOfStock ? "ئەم کاڵایە لە کۆگا نەماوە" : "زیادکردن بۆ سەبەتە"}
+                      title={outOfStock ? "لە کۆگا نەماوە" : "زیادکردن بۆ سەبەتە"}
                       className="mt-auto inline-flex min-h-11 w-11 shrink-0 items-center justify-center self-end rounded-xl border border-[#6c5924] bg-[#dfbd3d] p-0 text-[#17140a] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#f0d45c] disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-white disabled:opacity-50"
                     >
-                      <ShoppingBasket size={16}/>
-                      {outOfStock ? "لە کۆگا نەماوە" : "زیادکردن بۆ سەبەتە"}
+                      <Plus size={22} strokeWidth={2.8}/>
                     </button>
                   </div>
                 </article>
