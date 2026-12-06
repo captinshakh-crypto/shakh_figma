@@ -604,9 +604,9 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-8">
-      <div className="mx-auto max-w-7xl">
-        <header className="flex flex-wrap items-center justify-between gap-3">
+    <main className="shakh-shop-page min-h-screen px-4 py-8">
+      <div className="shakh-shop-shell mx-auto max-w-7xl">
+        <header className="shakh-shop-toolbar flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#1769aa] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
@@ -622,13 +622,13 @@ export default function ShopPage() {
         <p className="mt-3 text-sm leading-6 text-slate-500">هەموو کەس دەتوانێت کاڵاکان ببینێت و بیانخاتە سەبەتە؛ بۆ ناردنی داواکاری، هەژمارێکی بەکارهێنەر پێویستە.</p>
 
         {referralCampaignId && <p className="mt-5 rounded-xl bg-purple-50 p-3 text-sm font-bold text-purple-800">لینکی شێر و خەڵات چالاکە؛ ئەگەر لەم لینکەوە بکڕیت، خەڵاتی دیاریکراوی کاڵا بۆ خاوەن لینک تۆمار دەکرێت.</p>}
-        <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="shakh-shop-heading mt-8 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
             <p className="font-bold text-shakh-orange">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
             <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : "کاڵاکان و فرۆشگاکان"}</h1>
             {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
           </div>
-          <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
+          <label className="shakh-shop-search flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
             <Search size={18} className="text-slate-400"/>
             <input aria-label="گەڕان بە ناوی کاڵا یان دوکان" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="گەڕان بە ناوی کاڵا یان دوکان..." className="w-full bg-transparent p-3 outline-none"/>
           </label>
@@ -648,7 +648,7 @@ export default function ShopPage() {
         )}
 
         {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
-        <section className="mt-6 rounded-2xl bg-white p-4 shadow-soft">
+        <section className="shakh-shop-filters mt-6 rounded-2xl bg-white p-4 shadow-soft">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><SlidersHorizontal size={16}/> جۆری دوکان</div>
           <div className="shakh-store-type-chips mt-3 flex flex-wrap gap-2">
             {storeTypes.map((type) => (
@@ -819,7 +819,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          <div className="shakh-shop-product-grid mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {filtered.map((product) => {
               const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
               const storeName = product.is_shakh_store ? "شاخ ستۆر" : merchant?.business_name || "فرۆشگا";
