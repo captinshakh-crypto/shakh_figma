@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Eye, MapPin, Plus } from "lucide-react";
+import { ArrowLeft, ShoppingCart, Store, Search, Package, SlidersHorizontal, Share2, Eye, MapPin, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
@@ -773,14 +773,14 @@ export default function ShopPage() {
         {loading ? (
           <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4" aria-label="بارکردنی کاڵاکان">
             {Array.from({ length: 8 }).map((_, index) => (
-              <div key={index} className="animate-pulse overflow-hidden rounded-2xl bg-white shadow-soft">
+              <div key={index} className="animate-pulse overflow-hidden rounded-2xl border border-[#3d392b] bg-[#151613] shadow-soft">
                 <div className="aspect-square bg-slate-200"/>
                 <div className="space-y-2 p-3"><div className="h-3 w-2/3 rounded bg-slate-200"/><div className="h-4 w-full rounded bg-slate-200"/><div className="h-5 w-1/3 rounded bg-slate-200"/></div>
               </div>
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="mt-8 rounded-2xl bg-white p-10 text-center text-slate-500">
+          <div className="mt-8 rounded-2xl border border-[#3d392b] bg-[#151613] p-10 text-center text-[#aaa99f]">
             <Package size={32} className="mx-auto mb-3 text-slate-300"/>
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
@@ -862,10 +862,10 @@ export default function ShopPage() {
                       <span aria-hidden="true" className={`text-base transition-transform ${detailsOpen ? "rotate-180" : ""}`}>⌄</span>
                     </button>
                     {detailsOpen && (
-                      <div className="flex flex-col gap-2 border-t border-slate-100 pt-3 text-sm">
+                      <div className="flex flex-col gap-2 border-t border-[#3d392b] pt-3 text-sm">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-bold text-shakh-orange">{storeLabel}</span>
-                          <span className="text-xs text-slate-400">{categoryName}{subcategoryName ? " / " + subcategoryName : ""}</span>
+                          <span className="font-bold text-[#e5c54f]">{storeLabel}</span>
+                          <span className="text-xs text-[#aaa99f]">{categoryName}{subcategoryName ? " / " + subcategoryName : ""}</span>
                         </div>
                         <h2 className="font-bold leading-6 text-white">{product.title}</h2>
                         {product.description && <p className="text-xs leading-5 text-[#c0bfb4]">{product.description}</p>}
