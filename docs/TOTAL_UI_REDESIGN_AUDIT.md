@@ -57,3 +57,25 @@
 ## Completion protocol
 For each route record: actual components/files changed, existing data/actions preserved, responsive review, RTL review, action tests, and result. Mark complete only after all checks pass.
 Final gates: zero unreviewed UI pages, zero intentional old-design pages, typecheck passes, production build passes, and functional smoke tests pass. Never state production-ready without recorded test evidence.
+
+
+## First implementation wave — 2026-12-06
+The following files have received real route-connected UI changes. All remain **in progress** until responsive review, action smoke tests, typecheck and production build are recorded.
+
+| Scope | Files | Status |
+|---|---|---|
+| Homepage store carousel | `app/page.tsx` | Implemented: first featured Shakh Store circle, equal circular partner images/fallbacks, centered names below, horizontal scrolling |
+| Homepage category rail | `app/page.tsx` | Implemented: circular category imagery and horizontal scroll |
+| Homepage product rail | `app/page.tsx` | Implemented: independent product card style and horizontal rail |
+| Marketplace | `app/shop/page.tsx` | In progress: refreshed page wrapper and responsive product-card grid |
+| Dashboard shell | `components/dashboard-shell.tsx`, `app/globals.css` | In progress: role-aware shell presentation and shared responsive dashboard styling |
+| Cart | `app/cart/page.tsx`, `app/globals.css` | In progress: dedicated cart page styling |
+| Login / recovery | `app/login/page.tsx`, `app/forgot-password/page.tsx`, `app/reset-password/page.tsx`, `app/globals.css` | In progress: new account screen composition and field/button styling |
+| Support / privacy / account deletion | `app/support/page.tsx`, `app/privacy/page.tsx`, `app/delete-account/page.tsx`, `app/globals.css` | In progress: dedicated content-page styling |
+
+### Verification state
+- Route inventory created from the recursive repository tree.
+- Database and business logic files intentionally untouched.
+- No routes have been marked fully verified.
+- Production typecheck/build and browser-level mobile/desktop action checks are still outstanding.
+- Remaining admin subroutes, order/profile/rewards/wallet/delivery/store workflows, and any additional pages found in the final scan still require route-by-route visual review and implementation.
