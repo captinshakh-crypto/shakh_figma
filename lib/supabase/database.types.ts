@@ -1744,7 +1744,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_public_social_links: { Args: never; Returns: Json }
       admin_assign_captain: {
         Args: { p_captain_user_id: string; p_order_id: string }
         Returns: undefined
