@@ -84,6 +84,7 @@ export default function ShopPage() {
   const [variantCartQuantities, setVariantCartQuantities] = useState<Record<string, number>>({});
   const [variantCartProductQuantity, setVariantCartProductQuantity] = useState(0);
   const [cartCount, setCartCount] = useState(0);
+  const [productCartQuantities, setProductCartQuantities] = useState<Record<string, number>>({});
   const [search, setSearch] = useState("");
   const [searchInitialized, setSearchInitialized] = useState(false);
   const [storeType, setStoreType] = useState("all");
@@ -193,7 +194,8 @@ export default function ShopPage() {
     try {
       const cart = JSON.parse(localStorage.getItem("shakh-cart") || "[]") as CartItem[];
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-    } catch { setCartCount(0); }
+      setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
+    } catch { setCartCount(0); setProductCartQuantities({}); }
 
     const channel = supabase.channel("shakh-shop-catalog-visibility")
       .on("postgres_changes", { event: "*", schema: "public", table: "products" }, scheduleCatalogRefresh)
@@ -350,6 +352,7 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+      setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
       setMessage(variant ? `جۆری «${variant.variant_label}» زیاد کرا بۆ سەبەتە.` : "کاڵا زیاد کرا بۆ سەبەتە.");
     } catch {
       setMessage("نەتوانرا کاڵا زیاد بکرێت بۆ سەبەتە.");
@@ -427,6 +430,7 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+      setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
       setMessage(`${selections.length} جۆری جیاواز زیاد کران بۆ سەبەتە.`);
       return true;
     } catch {
@@ -466,6 +470,20 @@ export default function ShopPage() {
       return next;
     });
     setMessage("");
+  }
+
+  function removeFromCart(product: Product) {
+    const cart = readCartItems();
+    const index = [...cart].map((item, i) => ({ item, i })).reverse()
+      .find(({ item }) => item.product_id === product.id)?.i;
+    if (index === undefined) return;
+    if (cart[index].quantity > 1) cart[index].quantity -= 1;
+    else cart.splice(index, 1);
+    localStorage.setItem("shakh-cart", JSON.stringify(cart));
+    window.dispatchEvent(new Event("shakh:cart-updated"));
+    setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+    setProductCartQuantities(cart.reduce((map, item) => { map[item.product_id] = (map[item.product_id] || 0) + item.quantity; return map; }, {} as Record<string, number>));
+    setMessage("ژمارەی کاڵا لە سەبەتە کەم کرایەوە.");
   }
 
   async function add(product: Product) {
@@ -803,7 +821,7 @@ export default function ShopPage() {
               const detailsOpen = expandedProductIds.includes(product.id);
 
               return (
-                <article key={product.id} className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
+                <article key={product.id} className="shakh-market-product-card group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
                   <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
                     {imageUrl ? (
                       <button
@@ -855,6 +873,11 @@ export default function ShopPage() {
                     {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
                     <p className="text-xs text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
                     <p className="font-black text-lg text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
+                    <div className="shakh-product-quantity-control flex items-center justify-between gap-2 rounded-xl bg-[#f5f8fc] p-1.5">
+                      <button type="button" onClick={() => removeFromCart(product)} disabled={!productCartQuantities[product.id]} aria-label="کەمکردنەوەی ژمارە" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-[#0a2d50] disabled:opacity-35">−</button>
+                      <span className="min-w-8 text-center text-sm font-black text-[#0a2d50]">{productCartQuantities[product.id] || 0}</span>
+                      <button type="button" onClick={() => void add(product)} disabled={outOfStock || Boolean(loadingVariantProductId)} aria-label="زیادکردن بۆ سەبەتە" className="grid h-9 w-9 place-items-center rounded-lg bg-[#f47721] text-xl font-black text-white disabled:opacity-40">+</button>
+                    </div>
                     <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500" aria-label={`بینراوە ${product.views_count.toLocaleString("en-US")} جار`}>
                       <Eye size={14} className="text-slate-400" />
                       {Number(product.views_count || 0).toLocaleString("en-US")} بینین
