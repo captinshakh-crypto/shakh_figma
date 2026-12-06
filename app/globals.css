@@ -1202,3 +1202,40 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
     background: rgba(255,255,255,.97);
   }
 }
+
+
+/* Marketplace cards: reference-inspired horizontal RTL cards on phones,
+   preserving the existing Shakh orange/blue/white brand palette. */
+.shakh-market-product-grid { align-items: stretch; }
+.shakh-market-product-card { min-width: 0; }
+.shakh-market-product-card > div:first-child img { border-radius: 1rem; }
+.shakh-product-quantity-control { border: 1px solid #e5edf4; }
+@media (max-width: 639px) {
+  .shakh-market-product-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .shakh-market-product-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    direction: rtl;
+    align-items: stretch;
+    border-radius: 19px;
+    min-height: 146px;
+  }
+  .shakh-market-product-card > div:first-child {
+    aspect-ratio: auto;
+    min-height: 146px;
+    height: 100%;
+    align-self: stretch;
+  }
+  .shakh-market-product-card > div:first-child > button:first-child { padding: 5px; }
+  .shakh-market-product-card > div:first-child img { object-fit: cover; }
+  .shakh-market-product-card > div:last-child { min-width: 0; padding: 11px 10px; gap: 7px; }
+  .shakh-market-product-card > div:last-child > p:first-child { font-size: 12px; }
+  .shakh-market-product-card > div:last-child > p:nth-of-type(2) { font-size: 10px; line-height: 1.45; }
+  .shakh-market-product-card > div:last-child > p:nth-of-type(3) { font-size: 17px; }
+  .shakh-product-quantity-control { margin-top: 2px; }
+  .shakh-market-product-card > div:first-child > button[aria-label="زیادکردن بۆ سەبەتە"] { right: 8px; top: 8px; }
+  .shakh-market-product-card > div:first-child > button[aria-label="شێرکردنی کاڵا"] { right: 8px; top: 2.65rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .shakh-market-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
