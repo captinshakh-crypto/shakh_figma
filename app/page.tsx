@@ -82,8 +82,66 @@ function publicProductImage(path: string) {
   return createClient().storage.from("product-images").getPublicUrl(path).data.publicUrl;
 }
 
+function HomeProductRail({
+  eyebrow, title, description, href, products, merchants,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  href: string;
+  products: Product[];
+  merchants: Merchant[];
+}) {
+  if (!products.length) return null;
+  return (
+    <section className="shakh-home-catalog-section">
+      <div className="mx-auto max-w-[1480px] px-4 py-9 sm:px-7 sm:py-12 lg:px-10">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div dir="rtl" className="text-right">
+            <p className="text-xs font-black tracking-widest text-[#f47721]">{eyebrow}</p>
+            <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">{title}</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-500">{description}</p>
+          </div>
+          <Link href={href} className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-xs font-black text-[#1769aa] transition hover:bg-blue-100">
+            هەموو کاڵاکان <ArrowLeft size={14}/>
+          </Link>
+        </div>
+        <div className="shakh-product-rail" dir="rtl">
+          {products.map((product) => {
+            const merchant = product.merchant_id ? merchants.find((item) => item.id === product.merchant_id) : null;
+            const storeName = product.is_shakh_store ? "شاخ ستۆر" : merchant?.business_name || "دوکان";
+            return (
+              <article key={product.id} className="shakh-home-product-card group">
+                <Link href={"/shop?product=" + encodeURIComponent(product.id)} aria-label={"بینینی " + product.title} className="block">
+                  <div className="relative grid aspect-[1.12/1] place-items-center overflow-hidden bg-[#f0f4f7]">
+                    {product.image_path
+                      ? <img src={publicProductImage(product.image_path)} alt={product.title} loading="lazy" className="h-full w-full object-contain transition duration-500 group-hover:scale-105"/>
+                      : <ShoppingBag size={34} className="text-[#1769aa]/40"/>}
+                    <span className="absolute right-2 top-2 rounded-full border border-white/80 bg-white/90 px-2.5 py-1 text-[10px] font-black text-emerald-700">بەردەست</span>
+                  </div>
+                  <div dir="rtl" className="p-3 text-right sm:p-4">
+                    <span className="block truncate text-[10px] font-extrabold text-[#1769aa]">{storeName}</span>
+                    <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-black leading-6 text-[#102f49]">{product.title}</h3>
+                    {product.description && <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">{product.description}</p>}
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <b className="text-sm font-black text-[#f47721]">{Number(product.price_iqd).toLocaleString("en-US")} <span className="text-[10px]">د.ع</span></b>
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-[#edf4fa] px-2.5 py-2 text-[10px] font-black text-[#1769aa]">بینین <ArrowLeft size={11}/></span>
+                    </div>
+                  </div>
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [latestProducts, setLatestProducts] = useState<Product[]>([]);
+  const [popularProducts, setPopularProducts] = useState<Product[]>([]);
   const [merchants, setMerchants] = useState<Merchant[]>([]);
   const [merchantCoverImages, setMerchantCoverImages] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -96,7 +154,7 @@ export default function HomePage() {
     async function loadProducts() {
       try {
         const supabase = createClient();
-        const [productResult, merchantResult, coverResult] = await Promise.all([
+        const [productResult, merchantResult, coverResult, latestResult, popularResult] = await Promise.all([
           supabase.from("products")
             .select("id,title,description,price_iqd,image_path,category_key,is_shakh_store,merchant_id")
             .eq("is_shakh_store", true)
@@ -116,6 +174,19 @@ export default function HomePage() {
             .not("image_path", "is", null)
             .order("created_at", { ascending: false })
             .limit(500),
+          supabase.from("products")
+            .select("id,title,description,price_iqd,image_path,category_key,is_shakh_store,merchant_id")
+            .eq("is_available", true)
+            .eq("approval_status", "approved")
+            .order("created_at", { ascending: false })
+            .limit(10),
+          supabase.from("products")
+            .select("id,title,description,price_iqd,image_path,category_key,is_shakh_store,merchant_id")
+            .eq("is_available", true)
+            .eq("approval_status", "approved")
+            .order("views_count", { ascending: false })
+            .order("created_at", { ascending: false })
+            .limit(10),
         ]);
         if (!active) return;
         if (productResult.error) {
@@ -124,6 +195,8 @@ export default function HomePage() {
           setProducts((productResult.data || []) as Product[]);
         }
         if (!merchantResult.error) setMerchants((merchantResult.data || []) as Merchant[]);
+        if (!latestResult.error) setLatestProducts((latestResult.data || []) as Product[]);
+        if (!popularResult.error) setPopularProducts((popularResult.data || []) as Product[]);
         if (!coverResult.error) {
           const covers: Record<string, string> = {};
           for (const row of coverResult.data || []) {
@@ -413,6 +486,23 @@ export default function HomePage() {
           )}
         </div>
       </section>
+
+      <HomeProductRail
+        eyebrow="تازەترین زیادکراوەکان"
+        title="نوێترین کاڵاکان"
+        description="تازەترین بەرهەمە بەردەستەکان لە شاخ و دوکانە هاوبەشەکان."
+        href="/shop"
+        products={latestProducts}
+        merchants={merchants}
+      />
+      <HomeProductRail
+        eyebrow="هەڵبژاردەکانی کڕیاران"
+        title="زۆرترین بینراو و پێشنیارکراو"
+        description="کاڵاکان بەپێی ژمارەی بینین لە سەرەوەوە ڕیزکراون."
+        href="/shop"
+        products={popularProducts}
+        merchants={merchants}
+      />
 
       <section className="shakh-share-reward-section px-4 py-8 sm:px-7 lg:px-10">
         <div className="mx-auto flex max-w-[1480px] flex-col items-start justify-between gap-5 rounded-[1.7rem] p-6 sm:flex-row sm:items-center sm:p-8" dir="rtl">
