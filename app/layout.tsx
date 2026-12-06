@@ -110,7 +110,7 @@ export default function RootLayout({
             __html: 'window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__shakhInstallPrompt=event;window.dispatchEvent(new Event("shakh:installprompt"));});',
           }}
         />
-        <PwaRegister />
+        <PwaRegister buildVersion={process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || "local"} />
         <NotificationsCenter />
         <script
           type="application/ld+json"
