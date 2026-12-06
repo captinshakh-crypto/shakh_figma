@@ -1278,3 +1278,25 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
  .shakh-admin-post-card > div:nth-of-type(1) .rounded-xl { padding:.6rem; }
  .shakh-admin-post-card > div:nth-of-type(1) input { min-height:38px; }
 }
+
+
+/* Shared role dashboard visual refresh; keeps role visibility and destinations unchanged. */
+.shakh-dashboard-home { background:linear-gradient(180deg,#f3f7fb 0%,#fff 420px); }
+.shakh-dashboard-topbar { min-height:52px; }
+.shakh-dashboard-hero { position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.12); box-shadow:0 18px 42px rgba(8,43,88,.16); }
+.shakh-dashboard-hero:after { content:""; position:absolute; width:240px; height:240px; left:-75px; top:-125px; border-radius:50%; border:1px solid rgba(255,255,255,.12); box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025); pointer-events:none; }
+.shakh-dashboard-cards { align-items:stretch; }
+.shakh-dashboard-card { position:relative; display:block; min-width:0; overflow:hidden; border:1px solid #e5edf4; border-radius:1.35rem; background-color:#fff; box-shadow:0 9px 25px rgba(8,43,88,.055); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+a.shakh-dashboard-card:hover { transform:translateY(-3px); border-color:#f3c49b; box-shadow:0 17px 34px rgba(8,43,88,.11); }
+.shakh-dashboard-admin-card { background:linear-gradient(110deg,#fff8ef 0%,#fff 65%,#eef6fd 100%); border-color:#f3d4b8; }
+@media(max-width:639px) {
+ .shakh-dashboard-home { padding-top:1rem; }
+ .shakh-dashboard-topbar { align-items:flex-start; }
+ .shakh-dashboard-hero { margin-top:1.15rem; padding:1.35rem; border-radius:1.35rem; }
+ .shakh-dashboard-hero h1 { font-size:1.55rem; line-height:1.45; }
+ .shakh-dashboard-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
+ .shakh-dashboard-card { padding:1rem; border-radius:1.05rem; }
+ .shakh-dashboard-card b { font-size:.9rem; line-height:1.5; }
+ .shakh-dashboard-card p { font-size:.72rem; line-height:1.65; }
+ .shakh-dashboard-admin-card { grid-column:1 / -1; }
+}
