@@ -113,11 +113,11 @@ function HomeProductRail({
             return (
               <article key={product.id} className="shakh-home-product-card group">
                 <Link href={"/shop?product=" + encodeURIComponent(product.id)} aria-label={"بینینی " + product.title} className="block">
-                  <div className="relative grid aspect-[1.12/1] place-items-center overflow-hidden bg-[#f0f4f7]">
+                  <div className="shakh-home-product-image-wrap">
                     {product.image_path
-                      ? <img src={publicProductImage(product.image_path)} alt={product.title} loading="lazy" className="h-full w-full object-contain transition duration-500 group-hover:scale-105"/>
+                      ? <img src={publicProductImage(product.image_path)} alt={product.title} loading="lazy" className="shakh-home-product-image transition duration-500 group-hover:scale-105"/>
                       : <ShoppingBag size={34} className="text-[#1769aa]/40"/>}
-                    <span className="absolute right-2 top-2 rounded-full border border-white/80 bg-white/90 px-2.5 py-1 text-[10px] font-black text-emerald-700">بەردەست</span>
+                    <span className="shakh-home-product-stock">بەردەست</span>
                   </div>
                   <div dir="rtl" className="p-3 text-right sm:p-4">
                     <span className="block truncate text-[10px] font-extrabold text-[#1769aa]">{storeName}</span>
@@ -461,7 +461,7 @@ export default function HomePage() {
           </div>
           {loading ? (
             <div className="shakh-product-rail mt-7" dir="rtl">
-              {Array.from({ length: 4 }).map((_, index) => <div key={index} className="animate-pulse overflow-hidden rounded-2xl bg-slate-100"><div className="aspect-[4/3] bg-slate-200"/><div className="space-y-2 p-4"><div className="h-4 w-3/4 rounded bg-slate-200"/><div className="h-4 w-1/3 rounded bg-slate-200"/></div></div>)}
+              {Array.from({ length: 4 }).map((_, index) => <div key={index} className="shakh-home-product-card animate-pulse p-4"><div className="shakh-home-product-image-wrap bg-slate-200"/><div className="mt-4 space-y-2"><div className="mx-auto h-4 w-3/4 rounded bg-slate-200"/><div className="mx-auto h-4 w-1/3 rounded bg-slate-200"/></div></div>)}
             </div>
           ) : error ? (
             <p role="status" className="mt-7 rounded-2xl bg-amber-50 p-6 text-center text-sm text-amber-900">{error}</p>
@@ -475,19 +475,23 @@ export default function HomePage() {
             <div className="shakh-product-rail mt-7" dir="rtl">
               {products.map((product) => (
                 <article key={product.id} className="shakh-home-product-card group">
-                  <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-[#edf3f8]">
-                    {product.image_path ? <img src={publicProductImage(product.image_path)} alt={product.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105"/> : <ShoppingBag size={34} className="text-[#1769aa]/40"/>}
-                    <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black text-[#1769aa] shadow-sm">بەردەست</span>
-                  </div>
-                  <div dir="rtl" className="p-3 text-right sm:p-4">
-                    <h3 className="line-clamp-2 min-h-10 text-sm font-black leading-6 text-[#102f49] sm:text-base">{product.title}</h3>
-                    <p className="mt-1 text-[10px] font-extrabold tracking-wide text-[#1769aa]">SHAKH STORE · شاخ ستۆر</p>
-                    {product.description && <p className="mt-1 line-clamp-1 text-xs text-slate-500">{product.description}</p>}
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <b className="text-sm font-black text-[#f47721] sm:text-base">{Number(product.price_iqd).toLocaleString("en-US")} <span className="text-[10px]">د.ع</span></b>
-                      <Link href={"/shop?store=shakh_store&product=" + encodeURIComponent(product.id)} className="inline-flex items-center gap-1 rounded-lg bg-[#edf4fa] px-2.5 py-2 text-[10px] font-black text-[#1769aa] transition hover:bg-blue-100 sm:text-xs">بینین <ArrowLeft size={12}/></Link>
+                  <Link href={"/shop?store=shakh_store&product=" + encodeURIComponent(product.id)} aria-label={"بینینی " + product.title} className="block">
+                    <div className="shakh-home-product-image-wrap">
+                      {product.image_path
+                        ? <img src={publicProductImage(product.image_path)} alt={product.title} loading="lazy" className="shakh-home-product-image transition duration-500 group-hover:scale-105"/>
+                        : <ShoppingBag size={34} className="text-[#1769aa]/40"/>}
+                      <span className="shakh-home-product-stock">بەردەست</span>
                     </div>
-                  </div>
+                    <div dir="rtl" className="p-3 text-right sm:p-4">
+                      <span className="block truncate text-[10px] font-extrabold text-[#1769aa]">SHAKH STORE · شاخ ستۆر</span>
+                      <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-black leading-6 text-[#102f49] sm:text-base">{product.title}</h3>
+                      {product.description && <p className="mt-1 line-clamp-1 text-xs text-slate-500">{product.description}</p>}
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <b className="text-sm font-black text-[#f47721] sm:text-base">{Number(product.price_iqd).toLocaleString("en-US")} <span className="text-[10px]">د.ع</span></b>
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-[#edf4fa] px-2.5 py-2 text-[10px] font-black text-[#1769aa] transition group-hover:bg-blue-100 sm:text-xs">بینین <ArrowLeft size={12}/></span>
+                      </div>
+                    </div>
+                  </Link>
                 </article>
               ))}
             </div>
