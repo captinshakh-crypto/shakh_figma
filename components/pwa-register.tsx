@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-export function PwaRegister({ buildVersion }: { buildVersion: string }) {
+export function PwaRegister() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
 
@@ -37,10 +37,7 @@ export function PwaRegister({ buildVersion }: { buildVersion: string }) {
       }
     };
 
-    const serviceWorkerUrl = new URL("/sw.js", window.location.origin);
-    serviceWorkerUrl.searchParams.set("v", buildVersion);
-
-    void navigator.serviceWorker.register(serviceWorkerUrl.toString(), { scope: "/", updateViaCache: "none" })
+    void navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" })
       .then((value) => {
         if (!active) return;
         registration = value;
@@ -68,7 +65,7 @@ export function PwaRegister({ buildVersion }: { buildVersion: string }) {
         installingWorker.removeEventListener("statechange", onInstallingStateChange);
       }
     };
-  }, [buildVersion]);
+  }, []);
 
   return null;
 }
