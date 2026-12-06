@@ -570,7 +570,7 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-8">
+    <main className="shakh-marketplace min-h-screen">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
@@ -785,7 +785,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          <div className="shakh-market-product-grid mt-6">
             {filtered.map((product) => {
               const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
               const storeName = product.is_shakh_store ? "شاخ ستۆر" : merchant?.business_name || "فرۆشگا";
