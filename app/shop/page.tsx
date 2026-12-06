@@ -838,7 +838,7 @@ export default function ShopPage() {
 
               return (
                 <article key={product.id} className="shakh-market-product-card group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-slate-100 bg-white shadow-[0_10px_28px_rgba(8,43,88,.08)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-[0_20px_40px_rgba(8,43,88,.14)]">
-                  <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
+                  <div className="shakh-market-product-media relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eaf2f9] text-shakh-blue">
                     {imageUrl ? (
                       <button
                         type="button"
@@ -884,9 +884,10 @@ export default function ShopPage() {
                       <Share2 size={15}/>
                     </button>
                   </div>
-                  <div className="flex flex-col gap-2 p-3 sm:p-4">
-                    <p className="truncate text-sm font-black text-[#0a2d50]">{storeName}</p>
-                    {storeAddress && <p className="flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
+                  <div className="shakh-market-product-info flex flex-col gap-2 p-3 sm:p-4">
+                    <h3 className="shakh-product-title line-clamp-2 text-base font-black leading-7 text-[#0a2d50]">{product.title}</h3>
+                    <p className="truncate text-xs font-bold text-slate-500">{storeName}</p>
+                    {storeAddress && <p className="shakh-product-address flex items-center gap-1 truncate text-[10px] font-semibold text-slate-400"><MapPin size={12} className="shrink-0 text-[#f47721]"/>{storeAddress}</p>}
                     <p className="text-xs text-slate-500">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</p>
                     <p className="font-black text-lg text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</p>
                     <div className="shakh-product-quantity-control flex items-center justify-between gap-2 rounded-xl bg-[#f5f8fc] p-1.5">
