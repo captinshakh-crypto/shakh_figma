@@ -1809,3 +1809,40 @@ img { max-width: 100%; }
 @media (max-width: 767px) {
   .shakh-share-reward-section > div { padding: 20px; border-radius: 20px; }
 }
+
+
+/* Loading states now preserve the new design language during navigation. */
+.shakh-loading-page,
+.shakh-shop-loading {
+  min-height: 100vh;
+  padding: clamp(16px,3vw,36px);
+  background: radial-gradient(circle at 5% 0,rgba(244,119,33,.07),transparent 22rem),#f5f7fa;
+}
+.shakh-loading-page > div,
+.shakh-shop-loading > div { max-width: 1440px; }
+.shakh-loading-page header,
+.shakh-shop-loading header {
+  min-height: 62px;
+  border: 1px solid #e5ebf0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(9,43,75,.055);
+}
+.shakh-loading-page .animate-pulse,
+.shakh-shop-loading .animate-pulse {
+  animation: shakh-skeleton-breathe 1.5s ease-in-out infinite;
+}
+.shakh-loading-page .rounded-2xl,
+.shakh-shop-loading .rounded-2xl { border: 1px solid #e5ebf0; border-radius: 17px; }
+@keyframes shakh-skeleton-breathe {
+  0%,100% { opacity: .52; }
+  50% { opacity: .95; }
+}
+@media (max-width: 767px) {
+  .shakh-loading-page,
+  .shakh-shop-loading { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-loading-page .animate-pulse,
+  .shakh-shop-loading .animate-pulse { animation: none; }
+}
