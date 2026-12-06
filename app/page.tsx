@@ -6,7 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   ArrowLeft, ArrowUpLeft, Beef, Carrot, ChevronLeft, Clock3, LayoutDashboard,
   PackageCheck, Search, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
-  UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Headset, MapPin,
+  UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Headset, MapPin, Gift,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
@@ -411,6 +411,23 @@ export default function HomePage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="shakh-share-reward-section px-4 py-8 sm:px-7 lg:px-10">
+        <div className="mx-auto flex max-w-[1480px] flex-col items-start justify-between gap-5 rounded-[1.7rem] p-6 sm:flex-row sm:items-center sm:p-8" dir="rtl">
+          <div className="flex items-start gap-4">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15 text-white"><Gift size={27}/></span>
+            <div className="text-right">
+              <p className="text-xs font-black tracking-widest text-orange-100">SHARE & REWARD</p>
+              <h2 className="mt-1 text-xl font-black text-white sm:text-2xl">شێر بکە و خەڵات وەربگرە</h2>
+              <p className="mt-2 max-w-2xl text-sm font-medium leading-7 text-blue-100">لینکی ئەو کاڵایانە شێر بکە کە خەڵاتی شێرکردنیان هەیە؛ دۆخی خەڵات و مامەڵەکانت لە هەژماری خۆتدا ببینە.</p>
+            </div>
+          </div>
+          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+            <Link href="/shop" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#f47721] px-5 py-3 text-sm font-black text-white transition hover:bg-[#e96316] sm:flex-none">بینینی کاڵاکان <ArrowLeft size={15}/></Link>
+            <Link href="/dashboard/rewards" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:bg-white/20 sm:flex-none">هەژماری خەڵات <Gift size={15}/></Link>
+          </div>
         </div>
       </section>
 
