@@ -10,8 +10,8 @@ export default function PublicSocialLinks() {
   const [links, setLinks] = useState<Links>({});
   useEffect(() => {
     let active = true;
-    createClient().rpc("get_public_social_links").then(({ data }) => {
-      if (active && data && typeof data === "object" && !Array.isArray(data)) setLinks(data as Links);
+    createClient().from("platform_settings").select("value").eq("key", "social_links").maybeSingle().then(({ data }) => {
+      if (active && data?.value && typeof data.value === "object" && !Array.isArray(data.value)) setLinks(data.value as Links);
     }).catch(() => {});
     return () => { active = false; };
   }, []);
