@@ -2182,3 +2182,243 @@ img { max-width: 100%; }
   .shakh-market-product-row-thumb img,
   .shakh-market-product-row-add { transition: none !important; }
 }
+
+
+/* Store category galleries and circular post cards. */
+.shakh-market-category-rail {
+  display: flex;
+  gap: 13px;
+  overflow-x: auto;
+  padding: 5px 2px 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #f3b17f transparent;
+}
+.shakh-market-category-card {
+  display: flex;
+  flex: 0 0 86px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 2px 5px;
+  color: #34465b;
+  scroll-snap-align: start;
+}
+.shakh-market-category-circle {
+  position: relative;
+  display: grid;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid #edf1f5;
+  border-radius: 999px;
+  background: linear-gradient(145deg,#fffaf5,#edf4fa);
+  box-shadow: 0 4px 12px rgba(10,45,80,.06);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.shakh-market-category-circle img {
+  width: 100%;
+  height: 100%;
+  padding: 9px;
+  object-fit: contain;
+}
+.shakh-market-category-card.is-active .shakh-market-category-circle {
+  border: 3px solid #f47721;
+  box-shadow: 0 0 0 4px rgba(244,119,33,.12), 0 7px 16px rgba(10,45,80,.10);
+  transform: translateY(-2px);
+}
+.shakh-market-category-label {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.55;
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.shakh-market-category-card.is-active .shakh-market-category-label { color: #d95e12; }
+.shakh-market-subcategory-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 1px 5px;
+  scrollbar-width: thin;
+}
+.shakh-market-subcategory-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid #e7edf3;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.shakh-market-subcategory-chip.is-active {
+  border-color: #0a4777;
+  background: #0a4777;
+  color: #fff;
+}
+.shakh-market-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  align-items: stretch;
+  gap: 13px;
+}
+.shakh-market-product-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8edf2;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(9,43,75,.045);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.shakh-market-product-card:hover {
+  transform: translateY(-2px);
+  border-color: #f5c49f;
+  box-shadow: 0 12px 24px rgba(9,43,75,.09);
+}
+.shakh-market-product-card-open {
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 11px 13px;
+  text-align: center;
+}
+.shakh-market-product-circle {
+  position: relative;
+  display: grid;
+  width: min(100%, 122px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #edf1f5;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 25%,#fff,#f4f7fa 75%);
+}
+.shakh-market-product-circle > img {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  object-fit: contain;
+  transition: transform .22s ease;
+}
+.shakh-market-product-card:hover .shakh-market-product-circle > img { transform: scale(1.06); }
+.shakh-market-product-stock-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 5px;
+  left: 2px;
+  padding: 4px 3px;
+  border-radius: 999px;
+  background: rgba(153,27,27,.92);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+}
+.shakh-market-product-card-info {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 11px;
+}
+.shakh-market-product-card-title {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  color: #0a2d50;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.6;
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.shakh-market-product-card-category {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  color: #8491a1;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.shakh-market-product-card-price {
+  margin-top: auto;
+  padding-top: 3px;
+  color: #e96d1e;
+  font-size: 14px;
+  font-weight: 950;
+  line-height: 1.5;
+}
+.shakh-market-product-card-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #9aa5b1;
+  font-size: 9px;
+  font-weight: 700;
+}
+.shakh-market-product-share {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #ffe1cf;
+  border-radius: 999px;
+  background: rgba(255,247,240,.96);
+  color: #e96d1e;
+  transition: background .18s ease, transform .18s ease;
+}
+.shakh-market-product-share:hover { transform: scale(1.05); background: #ffeadb; }
+@media (max-width: 767px) {
+  .shakh-market-category-rail { gap: 9px; }
+  .shakh-market-category-card { flex-basis: 78px; }
+  .shakh-market-category-circle { width: 60px; height: 60px; flex-basis: 60px; }
+  .shakh-market-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 9px;
+  }
+  .shakh-market-product-card { border-radius: 17px; }
+  .shakh-market-product-card-open { padding: 11px 7px 10px; }
+  .shakh-market-product-circle { width: min(100%, 104px); }
+  .shakh-market-product-card-title { font-size: 12px; }
+  .shakh-market-product-card-price { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .shakh-market-product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-market-category-circle,
+  .shakh-market-product-card,
+  .shakh-market-product-circle > img,
+  .shakh-market-product-share { transition: none !important; }
+}
