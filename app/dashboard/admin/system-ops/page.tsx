@@ -271,7 +271,7 @@ export default function SystemOperationsPage() {
     }
   }
 
-  if (loading) return <main className="min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-slate-500">بارکردنی ناوەندی کۆنترۆڵ...</div></main>;
+  if (loading) return <main className="shakh-route-admin-system-ops min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-slate-500">بارکردنی ناوەندی کۆنترۆڵ...</div></main>;
   if (!authorized) return <main className="min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-red-700">{error || "دەسەڵات پشتڕاست دەکرێتەوە..."}</div></main>;
 
   return (
