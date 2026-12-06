@@ -1214,7 +1214,7 @@ export default function StorePage() {
               {loading ? <p className="mt-5 text-slate-500">بارکردن...</p> : filteredProducts.length === 0 ? (
                 <div className="mt-5 rounded-2xl bg-white p-8 text-center text-slate-500">{products.length === 0 ? "هێشتا هیچ کاڵایەک زیاد نەکراوە." : "هیچ کاڵایەک لەگەڵ ئەم گەڕانەدا نەدۆزرایەوە."}</div>
               ) : (
-                <div className="mt-5 grid gap-3 sm:grid-cols-2" aria-label="پۆستەکانی بەرهەم">
+                <div className="mt-5 grid gap-3 xl:grid-cols-2" aria-label="پۆستەکانی بەرهەم">
                   {filteredProducts.map((product) => {
                     const publicImage = product.image_path
                       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
