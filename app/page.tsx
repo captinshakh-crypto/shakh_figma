@@ -133,38 +133,6 @@ export default function HomePage() {
         <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
       </header>
 
-      <HeroAdvertisementBanner>
-        <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
-          <div dir="rtl" className="w-full max-w-5xl text-right">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
-              <Sparkles size={15}/> شاخ ستۆر · هەموو پێویستییەکانت
-            </div>
-            <h1 id="home-hero-title" className="mt-5 text-4xl font-black leading-[1.35] tracking-tight text-white sm:text-5xl md:text-[2.65rem] md:leading-[1.25] lg:text-[3.65rem] lg:leading-[1.35]">
-              بازاڕەکەت
-              <span className="block text-[#ff9a38]">لە یەک شوێن</span>
-              <span className="block">بە گەیاندنی خێرا</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-sm font-medium leading-8 text-blue-100 sm:text-base sm:leading-9">
-              لە چێشتخانە و سوپەرمارکێت تا گۆشت و بەقالی، کاڵای دڵخوازت هەڵبژێرە و بە ئاسانی داواکارییەکەت بگەیەنە ماڵەوە.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-[0_12px_30px_rgba(244,119,33,.28)] transition hover:-translate-y-1 hover:bg-[#e76416] sm:text-base">
-                دەستپێکردنی بازاڕ <ArrowLeft size={18}/>
-              </Link>
-              <Link href={accountHref} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-black text-white transition hover:bg-white/20 sm:text-base">
-                {profile ? "چوونە داشبۆرد" : "دروستکردنی هەژمار"} <ChevronLeft size={17}/>
-              </Link>
-            </div>
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-bold text-blue-100 sm:text-sm">
-              <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-[#ff9a38]"/> پارێزراو</span>
-              <span className="inline-flex items-center gap-2"><Truck size={16} className="text-[#ff9a38]"/> گەیاندن</span>
-              <span className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#ff9a38]"/> بەدواداچوون</span>
-            </div>
-          </div>
-        </div>
-      </HeroAdvertisementBanner>
-
-
       <section id="partner-stores" className="shakh-store-section">
         <div className="mx-auto max-w-[1480px] px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -205,6 +173,37 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HeroAdvertisementBanner>
+        <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
+          <div dir="rtl" className="w-full max-w-5xl text-right">
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
+              <Sparkles size={15}/> شاخ ستۆر · هەموو پێویستییەکانت
+            </div>
+            <h1 id="home-hero-title" className="mt-5 text-4xl font-black leading-[1.35] tracking-tight text-white sm:text-5xl md:text-[2.65rem] md:leading-[1.25] lg:text-[3.65rem] lg:leading-[1.35]">
+              بازاڕەکەت
+              <span className="block text-[#ff9a38]">لە یەک شوێن</span>
+              <span className="block">بە گەیاندنی خێرا</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-sm font-medium leading-8 text-blue-100 sm:text-base sm:leading-9">
+              لە چێشتخانە و سوپەرمارکێت تا گۆشت و بەقالی، کاڵای دڵخوازت هەڵبژێرە و بە ئاسانی داواکارییەکەت بگەیەنە ماڵەوە.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-[0_12px_30px_rgba(244,119,33,.28)] transition hover:-translate-y-1 hover:bg-[#e76416] sm:text-base">
+                دەستپێکردنی بازاڕ <ArrowLeft size={18}/>
+              </Link>
+              <Link href={accountHref} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-black text-white transition hover:bg-white/20 sm:text-base">
+                {profile ? "چوونە داشبۆرد" : "دروستکردنی هەژمار"} <ChevronLeft size={17}/>
+              </Link>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-bold text-blue-100 sm:text-sm">
+              <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-[#ff9a38]"/> پارێزراو</span>
+              <span className="inline-flex items-center gap-2"><Truck size={16} className="text-[#ff9a38]"/> گەیاندن</span>
+              <span className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#ff9a38]"/> بەدواداچوون</span>
+            </div>
+          </div>
+        </div>
+      </HeroAdvertisementBanner>
 
       <section className="shakh-share-reward-section px-4 py-8 sm:px-7 lg:px-10">
         <div className="mx-auto flex max-w-[1480px] flex-col items-start justify-between gap-5 rounded-[1.7rem] p-6 sm:flex-row sm:items-center sm:p-8" dir="rtl">
@@ -248,7 +247,7 @@ export default function HomePage() {
           <div dir="rtl" className="text-right">
             <p className="inline-flex items-center gap-2 rounded-full bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffb276]"><LayoutDashboard size={15}/> داشبۆردی تایبەتی شاخ</p>
             <h2 className="mt-5 text-3xl font-black leading-[1.5] sm:text-4xl">هەموو کارەکانت<br/><span className="text-[#ff9a38]">لە ژێر چاودێریی تۆدا</span></h2>
-            <p className="mt-4 max-w-lg text-sm leading-8 text-blue-100">بەپێی ڕۆڵی خۆت بەشی تایبەتت هەیە؛ دوکاندار، کاپتن، کڕیار و سوپەر ئەدمین هەموویان داشبۆرد و ئامرازەکانی خۆیان بەکاردەهێنن.</p>
+            <p className="mt-4 max-w-lg text-sm leading-8 text-blue-100">داشبۆردی شاخ هەموو بەشە گرنگەکان لە یەک شوێن ڕێکدەخات؛ داواکاری، پۆست، جزدان و گەیاندن بە شێوەیەکی ئاسان ببینە و بەڕێوەببە.</p>
             <Link href={accountHref} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-1 hover:bg-[#e76517]">
               چوونە ناو داشبۆرد <ArrowLeft size={17}/>
             </Link>
