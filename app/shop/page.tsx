@@ -166,8 +166,13 @@ export default function ShopPage() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const urlReferral = urlParams.get("ref");
+    const requestedStoreType = urlParams.get("type") || "";
+    const requestedCategoryKey = urlParams.get("categoryKey") || "";
     setSelectedStoreId(urlParams.get("store") || "");
     setSharedProductId(urlParams.get("product") || "");
+    if (storeTypes.some((item) => item.value === requestedStoreType && item.value !== "all")) {
+      setStoreType(requestedStoreType);
+    }
     const savedReferral = urlReferral || localStorage.getItem("shakh-referral-campaign") || "";
     if (urlReferral) localStorage.setItem("shakh-referral-campaign", urlReferral);
     setReferralCampaignId(savedReferral);
@@ -231,7 +236,19 @@ export default function ShopPage() {
         } else {
           setMerchantOwnersLoaded(false);
         }
-        if (!categoryResult.error) setCatalogCategories((categoryResult.data || []) as ProductCategory[]);
+        if (!categoryResult.error) {
+          const nextCategories = (categoryResult.data || []) as ProductCategory[];
+          setCatalogCategories(nextCategories);
+          if (!urlParams.get("store") && requestedStoreType && requestedCategoryKey) {
+            const requestedCategory = nextCategories.find((item) =>
+              item.store_type === requestedStoreType && item.category_key === requestedCategoryKey
+            );
+            if (requestedCategory) {
+              setCategory(requestedCategory.id);
+              setSubcategory("all");
+            }
+          }
+        }
         if (!subcategoryResult.error) setCatalogSubcategories((subcategoryResult.data || []) as ProductSubcategory[]);
 
         if (merchantResult.error || categoryResult.error || subcategoryResult.error) {
@@ -305,7 +322,7 @@ export default function ShopPage() {
     ? merchants.find((merchant) => merchant.id === selectedStoreId) || null
     : null;
   const selectedStoreType = selectedStoreId
-    ? selectedStoreId === "shakh_store" ? "shakh_store" : selectedMerchant?.merchant_type || storeType
+    ? selectedStoreId === "shakh_store" ? "shakh_store" : selectedMerchant?.merchant_type || ""
     : storeType;
   const categories = useMemo(
     () => catalogCategories.filter((item) => selectedStoreType === "all" || item.store_type === selectedStoreType),
@@ -346,7 +363,7 @@ export default function ShopPage() {
 
   const selectedStoreName = selectedStoreId === "shakh_store"
     ? "شاخ ستۆر"
-    : selectedMerchant?.business_name || "دوکان";
+    : selectedMerchant?.business_name || (selectedStoreType === "all" ? "دوکان" : typeLabels[selectedStoreType] || "دوکان");
   const selectedStoreAddress = selectedMerchant?.address?.trim() || "";
 
   const filtered = useMemo(() => products.filter((product) => {
@@ -719,7 +736,7 @@ export default function ShopPage() {
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
             <p className="font-bold text-shakh-orange">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
-            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : "کاڵاکان و فرۆشگاکان"}</h1>
+            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : storeType !== "all" ? typeLabels[storeType] : "کاڵاکان و فرۆشگاکان"}</h1>
             {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
           </div>
           <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
@@ -742,16 +759,21 @@ export default function ShopPage() {
         )}
 
         {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
-        {selectedStoreId ? (
+        {selectedStoreId || storeType !== "all" ? (
           <section dir="rtl" className="mt-6 rounded-3xl border border-orange-100 bg-white p-4 shadow-[0_12px_30px_rgba(10,45,80,.06)]">
-            <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-black text-shakh-orange">پۆلێنی تایبەت بە دوکان</p>
-                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">کاتەگۆرییەکان</h2>
+                <p className="text-xs font-black text-shakh-orange">
+                  {selectedStoreId ? "پۆلێنی تایبەت بە دوکان" : "پۆلێنی تایبەت بە جۆری دوکان"}
+                </p>
+                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">
+                  کاتەگۆرییەکانی {selectedStoreId ? selectedStoreName : typeLabels[storeType]}
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">تەنها بەشە پەیوەندیدارەکانی ئەم جۆرە دوکانە پیشان دەدرێن.</p>
               </div>
               <span className="text-xs font-semibold text-slate-400">{categories.length.toLocaleString("en-US")} بەش</span>
             </div>
-            <div className="shakh-market-category-rail" aria-label="کاتەگۆرییەکانی دوکان">
+            <div className="shakh-market-category-rail" aria-label="کاتەگۆرییە تایبەتەکان">
               <button
                 type="button"
                 onClick={() => { setCategory("all"); setSubcategory("all"); }}
@@ -785,6 +807,14 @@ export default function ShopPage() {
                   </button>
                 );
               })}
+            </div>
+            <div className="mt-4 flex justify-end">
+              <Link
+                href={selectedStoreId ? "/" : "/shop"}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50"
+              >
+                {selectedStoreId ? "گەڕانەوە بۆ دوکانەکان" : "گەڕانەوە بۆ هەموو جۆرەکانی دوکان"} <ArrowLeft size={13}/>
+              </Link>
             </div>
           </section>
         ) : (
