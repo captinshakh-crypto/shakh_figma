@@ -36,7 +36,7 @@ type Product = {
   variants_loaded: boolean;
 };
 
-type Merchant = { id: string; business_name: string; merchant_type: string; address: string | null };
+type Merchant = { id: string; user_id: string; business_name: string; merchant_type: string; address: string | null };
 type CartItem = {
   product_id: string;
   variant_id?: string;
@@ -124,6 +124,38 @@ export default function ShopPage() {
   const [loadingVariantProductId, setLoadingVariantProductId] = useState<string | null>(null);
   const [referralCampaignId, setReferralCampaignId] = useState("");
   const [sharedProductId, setSharedProductId] = useState("");
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [currentUserRole, setCurrentUserRole] = useState<string | null>(null);
+  const [identityLoaded, setIdentityLoaded] = useState(false);
+  const [merchantOwnersLoaded, setMerchantOwnersLoaded] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    async function loadCurrentIdentity() {
+      const supabase = createClient();
+      const { data: { user }, error } = await supabase.auth.getUser();
+      if (error) throw error;
+      if (!active) return;
+      setCurrentUserId(user?.id || null);
+      if (user) {
+        const { data: profile, error: profileError } = await supabase
+          .from("profiles").select("role").eq("id", user.id).maybeSingle();
+        if (profileError) throw profileError;
+        if (!active) return;
+        setCurrentUserRole(profile?.role || null);
+      } else {
+        setCurrentUserRole(null);
+      }
+      setIdentityLoaded(true);
+    }
+    void loadCurrentIdentity().catch(() => {
+      if (!active) return;
+      setCurrentUserId(null);
+      setCurrentUserRole(null);
+      setIdentityLoaded(true);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const supabase = createClient();
@@ -185,7 +217,7 @@ export default function ShopPage() {
 
         const [merchantResult, categoryResult, subcategoryResult] = await Promise.all([
           supabase.from("merchant_profiles")
-            .select("id,business_name,merchant_type,address").eq("approval_status", "approved"),
+            .select("id,user_id,business_name,merchant_type,address").eq("approval_status", "approved"),
           supabase.from("product_categories")
             .select("id,store_type,category_key,name,is_active").eq("is_active", true).order("sort_order").order("name"),
           supabase.from("product_subcategories")
@@ -193,7 +225,12 @@ export default function ShopPage() {
         ]);
         if (!active) return;
 
-        if (!merchantResult.error) setMerchants(merchantResult.data || []);
+        if (!merchantResult.error) {
+          setMerchants(merchantResult.data || []);
+          setMerchantOwnersLoaded(true);
+        } else {
+          setMerchantOwnersLoaded(false);
+        }
         if (!categoryResult.error) setCatalogCategories((categoryResult.data || []) as ProductCategory[]);
         if (!subcategoryResult.error) setCatalogSubcategories((subcategoryResult.data || []) as ProductSubcategory[]);
 
@@ -358,7 +395,23 @@ export default function ShopPage() {
     }
   }
 
+  function isOwnProduct(product: Product) {
+    if (!currentUserId) return false;
+    if (product.is_shakh_store) return currentUserRole === "super_admin";
+    return Boolean(product.merchant_id && merchants.some(
+      (merchant) => merchant.id === product.merchant_id && merchant.user_id === currentUserId
+    ));
+  }
+
   function addToCart(product: Product, quantity = 1, variant?: ProductVariant) {
+    if (!identityLoaded || !merchantOwnersLoaded) {
+      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      return;
+    }
+    if (isOwnProduct(product)) {
+      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      return;
+    }
     const sharedStock = variant ? product.stock_quantity : null;
     const availableStock = product.stock_quantity ?? variant?.stock_quantity ?? null;
     if (availableStock === 0 || (availableStock !== null && quantity > availableStock)) {
@@ -416,6 +469,14 @@ export default function ShopPage() {
   }
 
   function addSelectedVariantsToCart(product: Product, selections: { variant: ProductVariant; quantity: number }[]) {
+    if (!identityLoaded || !merchantOwnersLoaded) {
+      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      return false;
+    }
+    if (isOwnProduct(product)) {
+      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      return false;
+    }
     if (selections.length === 0) {
       setMessage("تکایە لانیکەم یەک جۆر هەڵبژێرە.");
       return false;
@@ -528,6 +589,14 @@ export default function ShopPage() {
   }
 
   async function add(product: Product) {
+    if (!identityLoaded || !merchantOwnersLoaded) {
+      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      return;
+    }
+    if (isOwnProduct(product)) {
+      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      return;
+    }
     if (loadingVariantProductId) return;
     setLoadingVariantProductId(product.id);
     try {
@@ -804,10 +873,15 @@ export default function ShopPage() {
                 {imagePreviewProduct.variants.length > 0 && <span className="rounded-full bg-blue-50 px-3 py-2 font-bold text-blue-800">{imagePreviewProduct.variants.length} جۆری بەردەست</span>}
               </div>
               {imagePreviewProduct.description && <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">{imagePreviewProduct.description}</p>}
+              {isOwnProduct(imagePreviewProduct) && (
+                <p role="alert" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-bold leading-6 text-amber-900">
+                  ئەم پۆستە هی تۆیە؛ دەتوانیت دەستکاری و بەڕێوەبردنی بکەیت، بەڵام ناتوانیت وەک کڕیار داوای بکەیت.
+                </p>
+              )}
               {imagePreviewProduct.variants.length > 0 && <p className="mt-3 rounded-xl bg-blue-50 p-3 text-xs leading-6 text-blue-900">ئەم کاڵایە چەند جۆرێکی هەیە؛ دوای کلیک لە داواکردن دەتوانیت جۆر و بڕی خۆت هەڵبژێریت.</p>}
               <button
                 type="button"
-                disabled={imagePreviewProduct.stock_quantity === 0 || Boolean(loadingVariantProductId)}
+                disabled={!identityLoaded || !merchantOwnersLoaded || isOwnProduct(imagePreviewProduct) || imagePreviewProduct.stock_quantity === 0 || Boolean(loadingVariantProductId)}
                 onClick={() => {
                   const selectedProduct = imagePreviewProduct;
                   setImagePreviewProduct(null);
@@ -815,7 +889,12 @@ export default function ShopPage() {
                 }}
                 className="mt-5 min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-50"
               >
-                <ShoppingBasket size={18} className="ml-2 inline-block"/> داواکردن و زیادکردن بۆ سەبەتە
+                <ShoppingBasket size={18} className="ml-2 inline-block"/>
+                {isOwnProduct(imagePreviewProduct)
+                  ? "ناتوانیت داوای پۆستی خۆت بکەیت"
+                  : !identityLoaded || !merchantOwnersLoaded
+                    ? "پشکنینی خاوەن دوکان..."
+                    : "داواکردن و زیادکردن بۆ سەبەتە"}
               </button>
             </section>
           </div>
@@ -876,7 +955,7 @@ export default function ShopPage() {
                 </div>
               )}
               <button type="button"
-                disabled={!Object.values(selectedVariantQuantities).some((quantity) => quantity > 0)}
+                disabled={!identityLoaded || !merchantOwnersLoaded || isOwnProduct(variantProduct) || !Object.values(selectedVariantQuantities).some((quantity) => quantity > 0)}
                 onClick={() => {
                   const selections = variantProduct.variants
                     .filter((variant) => (selectedVariantQuantities[variant.id] || 0) > 0)
@@ -887,7 +966,7 @@ export default function ShopPage() {
                   }
                 }}
                 className="mt-4 min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-40">
-                زیادکردنی جۆرە هەڵبژێردراوەکان بۆ سەبەتە
+                {isOwnProduct(variantProduct) ? "ناتوانیت داوای کاڵای خۆت بکەیت" : "زیادکردنی جۆرە هەڵبژێردراوەکان بۆ سەبەتە"}
               </button>
             </section>
           </div>
@@ -945,6 +1024,7 @@ export default function ShopPage() {
                       <span className="shakh-market-product-card-title">{product.title}</span>
                       <span className="shakh-market-product-card-category">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</span>
                       <span className="shakh-market-product-card-price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
+                      {isOwnProduct(product) && <span className="mt-1 inline-flex w-fit rounded-full bg-amber-50 px-2 py-1 text-[10px] font-black text-amber-800">پۆستی خۆتە</span>}
                       <span className="shakh-market-product-card-views"><Eye size={12}/>{Number(product.views_count || 0).toLocaleString("en-US")} بینین</span>
                     </span>
                   </button>
