@@ -281,7 +281,15 @@ export default function HomePage() {
             <NotificationsHeaderBell />
 
             <Link href="/cart" aria-label="سەبەتە" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 transition hover:bg-white/20"><ShoppingBasket size={19}/></Link>
-            <Link href={accountHref} aria-label={accountLabel} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 transition hover:bg-white/20"><UserRound size={19}/></Link>
+            <Link
+              href={accountHref}
+              aria-label={profile ? "داشبۆرد" : accountLabel}
+              title={profile ? "چوونە ناو داشبۆرد" : accountLabel}
+              className="inline-flex h-10 min-h-10 items-center justify-center gap-2 rounded-xl border border-[#ffb37c]/50 bg-[#f47721] px-3 text-white shadow-md shadow-orange-950/10 transition hover:-translate-y-0.5 hover:bg-[#e96316]"
+            >
+              {profile ? <LayoutDashboard size={17}/> : <UserRound size={17}/>}
+              <span className="whitespace-nowrap text-xs font-black">{profile ? "داشبۆرد" : "چوونەژوورەوە"}</span>
+            </Link>
           </div>
         </div>
         <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
