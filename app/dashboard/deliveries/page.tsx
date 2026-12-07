@@ -27,6 +27,17 @@ type Order = {
 type Item = { id: string; order_id: string; product_title_snapshot: string; quantity: number; line_total_iqd: number; merchant_commission_per_unit_snapshot_iqd: number; merchant_commission_line_snapshot_iqd: number };
 type Event = { id: string; order_id: string; to_status: string; created_at: string };
 type LiveLocation = { order_id: string; latitude: number; longitude: number; accuracy_m: number | null; updated_at: string };
+type RouteMapLocation = {
+  order_id: string;
+  order_status: string;
+  shop_name: string | null;
+  shop_address: string | null;
+  shop_latitude: number | null;
+  shop_longitude: number | null;
+  customer_address: string;
+  customer_latitude: number | null;
+  customer_longitude: number | null;
+};
 
 const labels: Record<string, string> = {
   assigned: "داواکاری بۆ تۆ دیاریکرا",
@@ -43,6 +54,7 @@ export default function DeliveriesPage() {
   const [items, setItems] = useState<Item[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
   const [liveLocations, setLiveLocations] = useState<Record<string, LiveLocation>>({});
+  const [routeLocations, setRouteLocations] = useState<Record<string, RouteMapLocation>>({});
   const [merchantAddresses, setMerchantAddresses] = useState<Record<string, string>>({});
   const [trackingOrderId, setTrackingOrderId] = useState<string | null>(null);
   const [trackingMessage, setTrackingMessage] = useState("");
@@ -71,7 +83,7 @@ export default function DeliveriesPage() {
     setOrders(rows);
     const merchantIds = [...new Set(rows.map((row) => row.merchant_id).filter((id): id is string => !!id))];
     const ids = rows.map((row) => row.id);
-    if (!ids.length) { setItems([]); setEvents([]); setLiveLocations({}); setLoading(false); return; }
+    if (!ids.length) { setItems([]); setEvents([]); setLiveLocations({}); setRouteLocations({}); setLoading(false); return; }
 
     const [itemResult, eventResult, locationResult, merchantResult] = await Promise.all([
       supabase.from("order_items").select("id,order_id,product_title_snapshot,quantity,line_total_iqd,merchant_commission_per_unit_snapshot_iqd,merchant_commission_line_snapshot_iqd").in("order_id", ids),
@@ -83,6 +95,17 @@ export default function DeliveriesPage() {
     if (eventResult.error) throw eventResult.error;
     if (locationResult.error) throw locationResult.error;
     if (merchantResult.error) throw merchantResult.error;
+    const routeRequests = await Promise.all(rows
+      .filter((order) => ["assigned", "picked_up"].includes(order.status))
+      .map(async (order) => {
+        const { data, error } = await supabase.rpc("get_order_route_map", { p_order_id: order.id });
+        if (error) return null;
+        const route = data?.[0] as RouteMapLocation | undefined;
+        return route ? [order.id, route] as const : null;
+      }));
+    setRouteLocations(Object.fromEntries(routeRequests.filter(
+      (entry): entry is readonly [string, RouteMapLocation] => entry !== null
+    )));
     setMerchantAddresses(Object.fromEntries((merchantResult.data || []).map((merchant) => [merchant.id, merchant.address || ""])));
     setItems(itemResult.data || []);
     setEvents(eventResult.data || []);
@@ -271,16 +294,18 @@ export default function DeliveriesPage() {
                         {order.delivery_phone && <p className="mt-3 flex items-center gap-2 text-sm"><Phone size={16} className="text-shakh-blue"/><a href={`tel:${order.delivery_phone}`} dir="ltr" className="font-bold">{order.delivery_phone}</a></p>}
                         {order.delivery_notes && <p className="mt-3 text-sm text-slate-600">تێبینی کڕیار: {order.delivery_notes}</p>}
                       </div>
-                      {order.delivery_latitude !== null && order.delivery_longitude !== null ? (
-                        <div className="mt-4">
-                          <DeliveryDestinationMap
-                            latitude={Number(order.delivery_latitude)}
-                            longitude={Number(order.delivery_longitude)}
-                            address={order.delivery_address}
-                          />
-                        </div>
-                      ) : (
-                        <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-xs leading-6 text-slate-500">شوێنی GPS بۆ ئەم ئۆردەرە تۆمار نەکراوە.</p>
+                      {!["assigned", "picked_up"].includes(order.status) && (
+                        order.delivery_latitude !== null && order.delivery_longitude !== null ? (
+                          <div className="mt-4">
+                            <DeliveryDestinationMap
+                              latitude={Number(order.delivery_latitude)}
+                              longitude={Number(order.delivery_longitude)}
+                              address={order.delivery_address}
+                            />
+                          </div>
+                        ) : (
+                          <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-xs leading-6 text-slate-500">شوێنی GPS بۆ ئەم ئۆردەرە تۆمار نەکراوە.</p>
+                        )
                       )}
                       <h2 className="mt-4 flex items-center gap-2 font-black"><Package size={17}/> کاڵاکان</h2>
                       <div className="mt-2 divide-y rounded-xl border">
@@ -311,7 +336,25 @@ export default function DeliveriesPage() {
                           ) : (
                             <button onClick={() => void startTracking(order.id)} className="w-full rounded-xl bg-shakh-blue p-3 text-sm font-bold text-white"><Navigation size={16} className="mr-1 inline"/> دەستپێکردنی نیشاندانی شوێن</button>
                           )}
-                          {liveLocations[order.id] && <OrderLiveMap latitude={liveLocations[order.id].latitude} longitude={liveLocations[order.id].longitude} accuracyM={liveLocations[order.id].accuracy_m} updatedAt={liveLocations[order.id].updated_at}/>}
+                          {(routeLocations[order.id] || liveLocations[order.id]) && (
+                            <OrderLiveMap
+                              latitude={liveLocations[order.id]?.latitude ?? null}
+                              longitude={liveLocations[order.id]?.longitude ?? null}
+                              accuracyM={liveLocations[order.id]?.accuracy_m ?? null}
+                              updatedAt={liveLocations[order.id]?.updated_at ?? null}
+                              pickupName={routeLocations[order.id]?.shop_name || (order.merchant_id ? "دوکان" : "SHAKH STORE")}
+                              pickupAddress={routeLocations[order.id]?.shop_address || merchantAddresses[order.merchant_id || ""] || null}
+                              pickupLatitude={routeLocations[order.id]?.shop_latitude ?? null}
+                              pickupLongitude={routeLocations[order.id]?.shop_longitude ?? null}
+                              deliveryAddress={routeLocations[order.id]?.customer_address || order.delivery_address}
+                              deliveryLatitude={routeLocations[order.id]?.customer_latitude ?? order.delivery_latitude}
+                              deliveryLongitude={routeLocations[order.id]?.customer_longitude ?? order.delivery_longitude}
+                              routeStage={order.status === "assigned" ? "pickup" : "delivery"}
+                            />
+                          )}
+                          {!routeLocations[order.id] && !liveLocations[order.id] && (
+                            <p className="rounded-xl border border-dashed border-slate-300 p-3 text-xs text-slate-500">شوێنی دوکان یان کڕیار بۆ نەخشە بەردەست نییە؛ GPS ـی کاپتن چالاک بکە بۆ نیشاندانی خاڵی زیندوو.</p>
+                          )}
                         </div>
                       )}
                       {order.status === "delivered" && !order.settled_at && <button disabled={busyId === order.id} onClick={() => void settle(order.id)} className="mt-5 w-full rounded-xl bg-shakh-orange p-3 text-sm font-bold text-white disabled:opacity-50"><Wallet size={16} className="mr-1 inline"/>{busyId === order.id ? "تکایە چاوەڕێ بکە..." : "داخستنی حساب"}</button>}
