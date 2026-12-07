@@ -88,8 +88,8 @@ export default function OrderLiveMap({
       ? { latitude: pickupLatitude!, longitude: pickupLongitude! }
       : null;
   const routeEnd = hasCaptain
-    ? routeStage === "pickup" && hasPickup
-      ? { latitude: pickupLatitude!, longitude: pickupLongitude! }
+    ? routeStage === "pickup"
+      ? hasPickup ? { latitude: pickupLatitude!, longitude: pickupLongitude! } : null
       : hasDelivery
         ? { latitude: deliveryLatitude!, longitude: deliveryLongitude! }
         : hasPickup
@@ -98,10 +98,13 @@ export default function OrderLiveMap({
     : hasPickup && hasDelivery
       ? { latitude: deliveryLatitude!, longitude: deliveryLongitude! }
       : null;
-  const hasRoute = Boolean(routeStart && routeEnd && (
-    Math.abs(routeStart.latitude - routeEnd.latitude) > 0.000001
-    || Math.abs(routeStart.longitude - routeEnd.longitude) > 0.000001
-  ));
+  const targetLatitude = routeStage === "pickup"
+    ? hasPickup ? pickupLatitude! : null
+    : hasDelivery ? deliveryLatitude! : hasPickup ? pickupLatitude! : null;
+  const targetLongitude = routeStage === "pickup"
+    ? hasPickup ? pickupLongitude! : null
+    : hasDelivery ? deliveryLongitude! : hasPickup ? pickupLongitude! : null;
+  const targetAddress = routeStage === "pickup" ? pickupAddress : deliveryAddress;
 
   useEffect(() => {
     const updateStale = () => {
@@ -165,15 +168,8 @@ export default function OrderLiveMap({
 </body>
 </html>` : null;
 
-  const targetLatitude = routeEnd?.latitude ?? (hasDelivery ? deliveryLatitude! : hasPickup ? pickupLatitude! : null);
-  const targetLongitude = routeEnd?.longitude ?? (hasDelivery ? deliveryLongitude! : hasPickup ? pickupLongitude! : null);
-  const targetAddress = routeStage === "pickup" ? pickupAddress : deliveryAddress;
-  const startLatitude = routeStart?.latitude ?? (hasPickup ? pickupLatitude! : null);
-  const startLongitude = routeStart?.longitude ?? (hasPickup ? pickupLongitude! : null);
-  const openUrl = startLatitude !== null && startLatitude !== undefined
-    && startLongitude !== null && startLongitude !== undefined
-    && targetLatitude !== null && targetLongitude !== null
-    ? `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${startLatitude},${startLongitude};${targetLatitude},${targetLongitude}`
+  const openUrl = hasCaptain && targetLatitude !== null && targetLongitude !== null
+    ? `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${latitude},${longitude};${targetLatitude},${targetLongitude}`
     : targetLatitude !== null && targetLongitude !== null
       ? `https://www.openstreetmap.org/?mlat=${targetLatitude}&mlon=${targetLongitude}#map=16/${targetLatitude}/${targetLongitude}`
       : null;
