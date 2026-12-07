@@ -1976,6 +1976,58 @@ export type Database = {
         }[]
       }
       is_super_admin: { Args: never; Returns: boolean }
+      admin_get_shakh_store_location: {
+        Args: never
+        Returns: {
+          accuracy_m: number | null
+          captured_at: string
+          latitude: number
+          longitude: number
+          updated_at: string
+        }[]
+      }
+      admin_save_shakh_store_location: {
+        Args: {
+          p_accuracy_m?: number | null
+          p_latitude: number
+          p_longitude: number
+        }
+        Returns: undefined
+      }
+      get_order_route_map: {
+        Args: { p_order_id: string }
+        Returns: {
+          customer_address: string
+          customer_latitude: number | null
+          customer_longitude: number | null
+          order_id: string
+          order_status: string
+          shop_address: string | null
+          shop_latitude: number | null
+          shop_longitude: number | null
+          shop_name: string | null
+        }[]
+      }
+      merchant_get_shop_location: {
+        Args: never
+        Returns: {
+          accuracy_m: number | null
+          business_name: string
+          captured_at: string | null
+          merchant_id: string
+          shop_latitude: number | null
+          shop_longitude: number | null
+          updated_at: string | null
+        }[]
+      }
+      merchant_save_shop_location: {
+        Args: {
+          p_accuracy_m?: number | null
+          p_latitude: number
+          p_longitude: number
+        }
+        Returns: undefined
+      }
       merchant_delete_service_zone: {
         Args: { p_zone_id: string }
         Returns: undefined

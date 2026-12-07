@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/client";
 import type { Enums } from "@/lib/supabase/database.types";
 import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
+import MerchantShopLocationControl from "@/components/merchant-shop-location-control";
+import ShakhStoreLocationControl from "@/components/shakh-store-location-control";
 
 const merchantTypes: { value: Enums<"app_role">; label: string }[] = [
   { value: "supermarket", label: "سوپەرمارکێت" },
@@ -901,6 +903,12 @@ export default function StorePage() {
                 <span className="mt-1 block text-[10px] font-semibold text-slate-400">{isAdmin ? "ئۆردەرەکانی هەموو دوکانەکان" : "داواکارییەکانی دوکان"}</span>
               </article>
             </section>
+
+            {isAdmin ? (
+              <ShakhStoreLocationControl/>
+            ) : merchant && merchant.approval_status === "approved" ? (
+              <MerchantShopLocationControl merchantId={merchant.id} businessName={merchant.business_name}/>
+            ) : null}
 
             {!isAdmin ? (
             <section className="mt-5 grid gap-4 xl:grid-cols-[1.15fr_.85fr]">
