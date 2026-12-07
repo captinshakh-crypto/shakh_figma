@@ -26,6 +26,13 @@ type Point = {
   color: string;
 };
 
+function safeScriptJson(value: unknown) {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026");
+}
+
 function validPoint(latitude?: number | null, longitude?: number | null): latitude is number {
   return Number.isFinite(latitude) && Number.isFinite(longitude)
     && latitude! >= -90 && latitude! <= 90
@@ -132,9 +139,9 @@ export default function OrderLiveMap({
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
-  const points=${JSON.stringify(points)};
-  const start=${JSON.stringify(routeStart ? [routeStart.latitude, routeStart.longitude] : null)};
-  const end=${JSON.stringify(routeEnd ? [routeEnd.latitude, routeEnd.longitude] : null)};
+  const points=${safeScriptJson(points)};
+  const start=${safeScriptJson(routeStart ? [routeStart.latitude, routeStart.longitude] : null)};
+  const end=${safeScriptJson(routeEnd ? [routeEnd.latitude, routeEnd.longitude] : null)};
   const map=L.map('map',{scrollWheelZoom:false});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   points.forEach(point=>{
@@ -157,8 +164,9 @@ export default function OrderLiveMap({
       const line=L.geoJSON(data.routes[0].geometry,{style:{color:'#f47721',weight:6,opacity:.92}}).addTo(map);
       map.fitBounds(line.getBounds(),{padding:[30,30]});
     }).catch(()=>{
+      L.polyline([start,end],{color:'#f47721',weight:5,opacity:.8,dashArray:'8 8'}).addTo(map);
       const notice=document.createElement('div');
-      notice.textContent='Road route is temporarily unavailable; all saved map pins are still shown.';
+      notice.textContent='Road route is temporarily unavailable; a direct line is shown.';
       notice.style.cssText='position:absolute;z-index:1000;bottom:12px;left:12px;max-width:85%;background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 1px 5px #0003;font:12px system-ui';
       document.body.appendChild(notice);
     });
