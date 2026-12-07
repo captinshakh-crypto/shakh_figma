@@ -200,11 +200,118 @@ export default function StorePage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraReady, setCameraReady] = useState(false);
+  const [cameraError, setCameraError] = useState("");
+  const cameraVideoRef = useRef<HTMLVideoElement | null>(null);
+  const cameraStreamRef = useRef<MediaStream | null>(null);
 
   const isAdmin = role === "super_admin";
   const formCategories = catalogCategories.filter((item) => item.store_type === formStoreType && item.is_active);
   const formSubcategories = catalogSubcategories.filter((item) => item.category_id === form.categoryId && item.is_active);
   const formUnits = getUnitsForCategory(formStoreType);
+
+  useEffect(() => {
+    if (!cameraOpen) return;
+    let cancelled = false;
+
+    async function startCamera() {
+      try {
+        if (!navigator.mediaDevices?.getUserMedia) {
+          throw new Error("ئەم وێبگەڕە پشتگیری کامێرای ڕاستەوخۆ ناکات. لە Chrome نوێ و بە بەستەری HTTPS هەوڵ بدە.");
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            facingMode: { ideal: "environment" },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+          },
+        });
+
+        if (cancelled) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+
+        cameraStreamRef.current = stream;
+        const video = cameraVideoRef.current;
+        if (!video) throw new Error("کامێرا ئامادە نەبوو. تکایە دووبارە هەوڵ بدە.");
+        video.srcObject = stream;
+        await video.play();
+        if (!cancelled) setCameraReady(true);
+      } catch (error) {
+        cameraStreamRef.current?.getTracks().forEach((track) => track.stop());
+        cameraStreamRef.current = null;
+        if (cancelled) return;
+
+        const errorName = error instanceof DOMException ? error.name : "";
+        if (errorName === "NotAllowedError" || errorName === "SecurityError") {
+          setCameraError("مۆڵەتی بەکارهێنانی کامێرا نەدراوە. لە ڕێکخستنەکانی وێبگەڕدا مۆڵەتی کامێرا بۆ Shakh چالاک بکە.");
+        } else if (errorName === "NotFoundError") {
+          setCameraError("هیچ کامێرایەک لەم ئامێرەدا نەدۆزرایەوە.");
+        } else if (errorName === "NotReadableError") {
+          setCameraError("کامێرا لەلایەن ئەپێکی ترەوە بەکاردەهێنرێت. ئەو ئەپە دابخە و دووبارە هەوڵ بدە.");
+        } else {
+          setCameraError(error instanceof Error ? error.message : "کردنەوەی کامێرا سەرکەوتوو نەبوو. مۆڵەتی کامێرا بپشکنە و دووبارە هەوڵ بدە.");
+        }
+      }
+    }
+
+    setCameraReady(false);
+    setCameraError("");
+    void startCamera();
+
+    return () => {
+      cancelled = true;
+      cameraStreamRef.current?.getTracks().forEach((track) => track.stop());
+      cameraStreamRef.current = null;
+    };
+  }, [cameraOpen]);
+
+  async function captureProductPhoto() {
+    const video = cameraVideoRef.current;
+    if (!video || video.videoWidth <= 0 || video.videoHeight <= 0) {
+      setCameraError("وێنەی کامێرا هێشتا ئامادە نییە. چەند چرکەیەک چاوەڕێ بکە و دووبارە هەوڵ بدە.");
+      return;
+    }
+
+    try {
+      const maxDimension = 1800;
+      const scale = Math.min(1, maxDimension / Math.max(video.videoWidth, video.videoHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+      canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("نەتوانرا وێنەی کامێرا ئامادە بکرێت.");
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const toJpeg = (quality: number) => new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (blob) => blob ? resolve(blob) : reject(new Error("گرتنی وێنە سەرکەوتوو نەبوو.")),
+          "image/jpeg",
+          quality
+        );
+      });
+
+      let blob = await toJpeg(0.88);
+      if (blob.size > 10 * 1024 * 1024) blob = await toJpeg(0.72);
+      if (blob.size > 10 * 1024 * 1024) {
+        throw new Error("قەبارەی وێنەکە زیاترە لە ١٠MB. تکایە لە دوورییەکی نزیکتر وێنە بگرە.");
+      }
+
+      const file = new File([blob], `shakh-product-${Date.now()}.jpg`, {
+        type: "image/jpeg",
+        lastModified: Date.now(),
+      });
+      setImage(file);
+      setCameraReady(false);
+      setCameraOpen(false);
+      setCameraError("");
+    } catch (error) {
+      setCameraError(error instanceof Error ? error.message : "پاشەکەوتکردنی وێنەی کامێرا سەرکەوتوو نەبوو.");
+    }
+  }
 
   async function load() {
     const supabase = createClient();
@@ -1180,21 +1287,18 @@ export default function StorePage() {
                       <span className="text-sm font-black text-shakh-blue">هەڵبژاردنی وێنە</span>
                       <span className="text-[11px] font-medium text-slate-500">گەلەری مۆبایل / فایلەکان</span>
                     </label>
-                    <label className="group relative flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-shakh-orange/40 bg-orange-50 px-3 py-4 text-center transition hover:border-shakh-orange hover:bg-orange-100 focus-within:ring-2 focus-within:ring-shakh-orange">
-                      <input
-                        type="file"
-                        accept="image/*"
-                        capture="environment"
-                        onChange={(event) => setImage(event.target.files?.[0] || null)}
-                        className="sr-only"
-                        aria-label="کردنەوەی کامێرا بۆ وێنگرتن"
-                      />
+                    <button
+                      type="button"
+                      onClick={() => { setCameraError(""); setCameraReady(false); setCameraOpen(true); }}
+                      className="group relative flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-shakh-orange/40 bg-orange-50 px-3 py-4 text-center transition hover:border-shakh-orange hover:bg-orange-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shakh-orange"
+                      aria-label="کردنەوەی کامێرای پشتەوە بۆ وێنگرتنی کاڵا"
+                    >
                       <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-shakh-orange shadow-sm transition group-hover:scale-105">
                         <Camera size={23} strokeWidth={2.2}/>
                       </span>
                       <span className="text-sm font-black text-shakh-orange">وێنگرتن بە کامێرا</span>
-                      <span className="text-[11px] font-medium text-slate-500">کامێرای پێشەوە / دواوە</span>
-                    </label>
+                      <span className="text-[11px] font-medium text-slate-500">گرتنی وێنەی نوێ بە کامێرای پشتەوە</span>
+                    </button>
                   </div>
                   {image && <p className="mt-3 flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 text-xs font-bold text-green-800"><ImagePlus size={15}/> وێنە هەڵبژێردرا: <span className="min-w-0 truncate" dir="auto">{image.name}</span></p>}
                   {editing?.image_path && !image && <small className="mt-2 block text-xs font-medium text-slate-500">وێنەی ئێستا دەمێنێتەوە؛ بۆ گۆڕینی، یەکێک لە دوو هەڵبژاردەکە بەکاربهێنە.</small>}
@@ -1280,6 +1384,72 @@ export default function StorePage() {
         )}
         </div>
       </div>
+
+      {cameraOpen && (
+        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-slate-950/90 p-3 sm:p-6">
+          <section role="dialog" aria-modal="true" aria-labelledby="shakh-camera-title" className="w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-4">
+              <div>
+                <h2 id="shakh-camera-title" className="font-black text-slate-900">وێنگرتنی کاڵا</h2>
+                <p className="mt-1 text-xs text-slate-500">کامێرای پشتەوەی مۆبایل بەکاربهێنە بۆ وێنەی ڕوون</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => { setCameraReady(false); setCameraOpen(false); setCameraError(""); }}
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700"
+                aria-label="داخستنی کامێرا"
+              >
+                <X size={20}/>
+              </button>
+            </div>
+
+            <div className="relative grid min-h-[260px] place-items-center bg-black">
+              <video
+                ref={cameraVideoRef}
+                autoPlay
+                playsInline
+                muted
+                aria-label="پێشبینینی کامێرا"
+                className="max-h-[65vh] w-full bg-black object-contain"
+              />
+              {!cameraReady && !cameraError && (
+                <div className="absolute inset-0 grid place-items-center bg-black/75 px-6 text-center text-sm font-bold text-white">
+                  <div>
+                    <Camera className="mx-auto mb-3" size={34}/>
+                    کامێرا دەکرێتەوە؛ مۆڵەت بدە و چاوەڕێ بکە...
+                  </div>
+                </div>
+              )}
+              {cameraError && (
+                <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-slate-950/90 px-6 text-center">
+                  <Camera className="text-orange-400" size={38}/>
+                  <p className="text-sm font-bold leading-7 text-white">{cameraError}</p>
+                  <p className="text-xs leading-6 text-slate-300">دڵنیابە لەوەی سایت بە HTTPS کراوەتەوە و مۆڵەتی کامێرا بۆ وێبگەڕ چالاکە.</p>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 p-4">
+              <button
+                type="button"
+                onClick={() => { setCameraReady(false); setCameraOpen(false); setCameraError(""); }}
+                className="min-h-12 rounded-xl border border-slate-200 px-4 font-bold text-slate-700"
+              >
+                داخستن
+              </button>
+              <button
+                type="button"
+                disabled={!cameraReady}
+                onClick={() => void captureProductPhoto()}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-shakh-orange px-4 font-black text-white shadow-md shadow-orange-200/60 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <Camera size={19}/>
+                وێنە بگرە
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   );
 }
