@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import {
   ArrowLeft, Beef, Carrot, ChevronLeft, Clock3, Gift, LayoutDashboard,
-  PackageCheck, ShieldCheck, Store, Truck, Utensils,
+  PackageCheck, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
   UserRound, WalletCards, Sparkles, ShoppingBasket, Search, MapPin,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
