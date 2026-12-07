@@ -982,7 +982,7 @@ export default function ShopPage() {
 
         {imagePreviewProduct && (
           <div
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/75 p-3 sm:p-6"
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/75 p-3 sm:p-6"
             role="presentation"
             onClick={(event) => { if (event.target === event.currentTarget) setImagePreviewProduct(null); }}
           >
@@ -1046,23 +1046,25 @@ export default function ShopPage() {
                 </p>
               )}
               {imagePreviewProduct.variants.length > 0 && <p className="mt-3 rounded-xl bg-blue-50 p-3 text-xs leading-6 text-blue-900">ئەم کاڵایە چەند جۆرێکی هەیە؛ دوای کلیک لە داواکردن دەتوانیت جۆر و بڕی خۆت هەڵبژێریت.</p>}
-              <button
-                type="button"
-                disabled={!identityLoaded || !merchantOwnersLoaded || isOwnProduct(imagePreviewProduct) || imagePreviewProduct.stock_quantity === 0 || Boolean(loadingVariantProductId)}
-                onClick={() => {
-                  const selectedProduct = imagePreviewProduct;
-                  setImagePreviewProduct(null);
-                  void add(selectedProduct);
-                }}
-                className="mt-5 min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-50"
-              >
-                <ShoppingBasket size={18} className="ml-2 inline-block"/>
-                {isOwnProduct(imagePreviewProduct)
-                  ? "ناتوانیت داوای پۆستی خۆت بکەیت"
-                  : !identityLoaded || !merchantOwnersLoaded
-                    ? "پشکنینی خاوەن دوکان..."
-                    : "داواکردن و زیادکردن بۆ سەبەتە"}
-              </button>
+              <div className="sticky bottom-0 z-20 -mx-4 mt-5 border-t border-slate-100 bg-white/95 px-4 pt-3 pb-2 backdrop-blur sm:-mx-6 sm:px-6">
+                <button
+                  type="button"
+                  disabled={!identityLoaded || !merchantOwnersLoaded || isOwnProduct(imagePreviewProduct) || imagePreviewProduct.stock_quantity === 0 || Boolean(loadingVariantProductId)}
+                  onClick={() => {
+                    const selectedProduct = imagePreviewProduct;
+                    setImagePreviewProduct(null);
+                    void add(selectedProduct);
+                  }}
+                  className="min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white shadow-md shadow-orange-200/60 disabled:opacity-50"
+                >
+                  <ShoppingBasket size={18} className="ml-2 inline-block"/>
+                  {isOwnProduct(imagePreviewProduct)
+                    ? "ناتوانیت داوای پۆستی خۆت بکەیت"
+                    : !identityLoaded || !merchantOwnersLoaded
+                      ? "پشکنینی خاوەن دوکان..."
+                      : "داواکردن و زیادکردن بۆ سەبەتە"}
+                </button>
+              </div>
             </section>
           </div>
         )}
