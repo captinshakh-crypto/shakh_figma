@@ -1976,6 +1976,24 @@ export type Database = {
         }[]
       }
       is_super_admin: { Args: never; Returns: boolean }
+      admin_get_shakh_store_location: {
+        Args: never
+        Returns: {
+          accuracy_m: number | null
+          captured_at: string
+          latitude: number
+          longitude: number
+          updated_at: string
+        }[]
+      }
+      admin_save_shakh_store_location: {
+        Args: {
+          p_accuracy_m?: number | null
+          p_latitude: number
+          p_longitude: number
+        }
+        Returns: undefined
+      }
       get_order_route_map: {
         Args: { p_order_id: string }
         Returns: {
