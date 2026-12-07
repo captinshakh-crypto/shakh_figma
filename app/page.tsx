@@ -6,7 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   ArrowLeft, Beef, Carrot, ChevronLeft, Clock3, Gift, LayoutDashboard,
   PackageCheck, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
-  UserRound, WalletCards, Sparkles, CircleCheck, ShoppingBasket, Search, MapPin,
+  UserRound, WalletCards, Sparkles, ShoppingBasket, Search, MapPin,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
@@ -75,6 +75,10 @@ const storeCategoryGroups = [
 ];
 
 const categoryArtwork: Record<string, { emoji: string; image?: string }> = {
+  supermarket: { emoji: "🛒" },
+  restaurant: { emoji: "🍽️" },
+  grocery: { emoji: "🥬" },
+  butcher_poultry: { emoji: "🥩" },
   groceries: { emoji: "🌾", image: "/category-covers/groceries.svg" },
   cleaning: { emoji: "🧴", image: "/category-covers/cleaning.svg" },
   biscuits_snacks: { emoji: "🍪", image: "/category-covers/biscuits-snacks.svg" },
