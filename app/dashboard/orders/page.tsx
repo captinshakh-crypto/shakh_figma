@@ -43,6 +43,17 @@ type OrderItem = {
 };
 
 type LiveLocation = { order_id: string; latitude: number; longitude: number; accuracy_m: number | null; updated_at: string };
+type RouteMapLocation = {
+  order_id: string;
+  order_status: string;
+  shop_name: string | null;
+  shop_address: string | null;
+  shop_latitude: number | null;
+  shop_longitude: number | null;
+  customer_address: string;
+  customer_latitude: number | null;
+  customer_longitude: number | null;
+};
 type MerchantInfo = { business_name: string; address: string | null; phone: string | null };
 
 type History = {
@@ -85,6 +96,7 @@ export default function OrdersPage() {
   const [items, setItems] = useState<OrderItem[]>([]);
   const [history, setHistory] = useState<History[]>([]);
   const [liveLocations, setLiveLocations] = useState<Record<string, LiveLocation>>({});
+  const [routeLocations, setRouteLocations] = useState<Record<string, RouteMapLocation>>({});
   const [merchantInfo, setMerchantInfo] = useState<Record<string, MerchantInfo>>({});
   const [customerNames, setCustomerNames] = useState<Record<string, string>>({});
   const [zoneNames, setZoneNames] = useState<Record<string, string>>({});
@@ -146,7 +158,7 @@ export default function OrdersPage() {
     const zoneIds = [...new Set(rows.map((order) => order.service_zone_id).filter((id): id is string => !!id))];
 
     if (orderIds.length === 0) {
-      setItems([]); setHistory([]); setLiveLocations({}); setMerchantInfo({}); setZoneNames({}); setLoading(false); return;
+      setItems([]); setHistory([]); setLiveLocations({}); setRouteLocations({}); setMerchantInfo({}); setZoneNames({}); setLoading(false); return;
     }
 
     const [itemResult, historyResult, merchantResult, zoneResult, locationResult] = await Promise.all([
@@ -161,6 +173,18 @@ export default function OrdersPage() {
     if (merchantResult.error) throw merchantResult.error;
     if (zoneResult.error) throw zoneResult.error;
     if (locationResult.error) throw locationResult.error;
+
+    const routeRequests = await Promise.all(rows
+      .filter((order) => ["assigned", "picked_up"].includes(order.status))
+      .map(async (order) => {
+        const { data, error } = await supabase.rpc("get_order_route_map", { p_order_id: order.id });
+        if (error) return null;
+        const route = data?.[0] as RouteMapLocation | undefined;
+        return route ? [order.id, route] as const : null;
+      }));
+    setRouteLocations(Object.fromEntries(routeRequests.filter(
+      (entry): entry is readonly [string, RouteMapLocation] => entry !== null
+    )));
 
     const merchantRows = merchantResult.data || [];
     const merchantUserIds = [...new Set(merchantRows.map((merchant) => merchant.user_id).filter((id): id is string => !!id))];
@@ -377,7 +401,28 @@ export default function OrdersPage() {
                         {order.delivery_phone && <div className="flex items-center gap-2"><Phone size={16} className="text-shakh-blue"/><a href={`tel:${order.delivery_phone}`} dir="ltr">{order.delivery_phone}</a></div>}
                         {order.delivery_notes && <p className="text-slate-600">تێبینی: {order.delivery_notes}</p>}
                       </div>
-                      {role !== "customer" && order.delivery_latitude !== null && order.delivery_longitude !== null && (
+                      {["assigned", "picked_up"].includes(order.status) ? (
+                        <div className="mt-4">
+                          {routeLocations[order.id] || liveLocations[order.id] ? (
+                            <OrderLiveMap
+                              latitude={liveLocations[order.id]?.latitude ?? null}
+                              longitude={liveLocations[order.id]?.longitude ?? null}
+                              accuracyM={liveLocations[order.id]?.accuracy_m ?? null}
+                              updatedAt={liveLocations[order.id]?.updated_at ?? null}
+                              pickupName={routeLocations[order.id]?.shop_name || (order.merchant_id ? merchantInfo[order.merchant_id]?.business_name : "SHAKH STORE")}
+                              pickupAddress={routeLocations[order.id]?.shop_address || (order.merchant_id ? merchantInfo[order.merchant_id]?.address : null)}
+                              pickupLatitude={routeLocations[order.id]?.shop_latitude ?? null}
+                              pickupLongitude={routeLocations[order.id]?.shop_longitude ?? null}
+                              deliveryAddress={routeLocations[order.id]?.customer_address || order.delivery_address}
+                              deliveryLatitude={routeLocations[order.id]?.customer_latitude ?? order.delivery_latitude}
+                              deliveryLongitude={routeLocations[order.id]?.customer_longitude ?? order.delivery_longitude}
+                              routeStage={order.status === "assigned" ? "pickup" : "delivery"}
+                            />
+                          ) : (
+                            <p className="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500">زانیاری GPS ـی دوکان یان کڕیار بۆ نەخشە بەردەست نییە.</p>
+                          )}
+                        </div>
+                      ) : role !== "customer" && order.delivery_latitude !== null && order.delivery_longitude !== null ? (
                         <div className="mt-4">
                           <DeliveryDestinationMap
                             latitude={Number(order.delivery_latitude)}
@@ -385,16 +430,7 @@ export default function OrdersPage() {
                             address={order.delivery_address}
                           />
                         </div>
-                      )}
-                      {["assigned", "picked_up"].includes(order.status) && (
-                        <div className="mt-4">
-                          {liveLocations[order.id] ? (
-                            <OrderLiveMap latitude={liveLocations[order.id].latitude} longitude={liveLocations[order.id].longitude} accuracyM={liveLocations[order.id].accuracy_m} updatedAt={liveLocations[order.id].updated_at} deliveryAddress={order.delivery_address} deliveryLatitude={order.delivery_latitude} deliveryLongitude={order.delivery_longitude}/>
-                          ) : (
-                            <p className="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500">کاپتن هێشتا شوێنکەوتنی GPS چالاک نەکردووە.</p>
-                          )}
-                        </div>
-                      )}
+                      ) : null}
 
                       <h3 className="mt-5 flex items-center gap-2 font-black"><Clock3 size={17}/> مێژووی داواکاری</h3>
                       <div className="mt-3 overflow-hidden rounded-xl border border-slate-100 divide-y divide-slate-100">
