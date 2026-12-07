@@ -59,16 +59,62 @@ function getUserName(user: User) {
   return user.email?.split("@")[0] || "بەکارهێنەر";
 }
 
-const categories = [
-  { key: "restaurant", keys: ["restaurant", "meals", "fast_food", "grills"], label: "چێشتخانە", detail: "خواردنی ئامادە و خواردنەوە", icon: Utensils, cover: "/category-covers/main-meals.svg", href: "/shop" },
-  { key: "supermarket", keys: ["supermarket", "groceries"], label: "سوپەرمارکێت", detail: "پێداویستییەکانی ماڵەوە", icon: Store, cover: "/category-covers/groceries.svg", href: "/shop" },
-  { key: "butcher_poultry", keys: ["butcher_poultry", "beef", "chicken", "spices"], label: "گۆشت و سپیاتی", detail: "گۆشت و بەرهەمی تازە", icon: Beef, href: "/shop" },
-  { key: "grocery", keys: ["grocery", "vegetables", "fruits"], label: "بەقالی", detail: "کاڵای ڕۆژانە و سەوزەوات", icon: Carrot, cover: "/category-covers/groceries.svg", href: "/shop" },
-  { key: "dairy", keys: ["dairy"], label: "بەرهەمی شیر", detail: "شیر، ماست و پەنیر", icon: ShoppingBag, cover: "/category-covers/dairy.svg", href: "/shop" },
-  { key: "beverages", keys: ["beverages", "drinks"], label: "خواردنەوە", detail: "ئاو و خواردنەوەی جۆراوجۆر", icon: CircleCheck, cover: "/category-covers/beverages.svg", href: "/shop" },
-  { key: "cleaning", keys: ["cleaning", "household"], label: "پاککەرەوە", detail: "پێداویستی پاکوخاوێنی", icon: ShieldCheck, cover: "/category-covers/cleaning.svg", href: "/shop" },
-  { key: "biscuits_snacks", keys: ["biscuits_snacks", "sweets"], label: "بسکویت و شیرینی", detail: "خواردنی سووک و شیرینی", icon: Sparkles, cover: "/category-covers/biscuits-snacks.svg", href: "/shop" },
+type ProductCategory = {
+  id: string;
+  store_type: string;
+  category_key: string;
+  name: string;
+};
+
+const storeCategoryGroups = [
+  { value: "supermarket", label: "سوپەرمارکێت", detail: "خواردەمەنی و پێداویستییەکانی ماڵ", icon: Store },
+  { value: "restaurant", label: "چێشتخانە", detail: "خواردن، گریل، خواردنەوە و شیرینی", icon: Utensils },
+  { value: "butcher_poultry", label: "گۆشت و سپیاتی", detail: "جۆرەکانی گۆشت، مریشک و بەهارات", icon: Beef },
+  { value: "grocery", label: "بەقالی", detail: "سەوزەوات، میوە و پێداویستیی ڕۆژانە", icon: Carrot },
+  { value: "shakh_store", label: "شاخ ستۆر", detail: "بەرهەم و پێداویستییە تایبەتەکانی شاخ ستۆر", icon: ShoppingBag },
 ];
+
+const categoryArtwork: Record<string, { emoji: string; image?: string }> = {
+  groceries: { emoji: "🌾", image: "/category-covers/groceries.svg" },
+  cleaning: { emoji: "🧴", image: "/category-covers/cleaning.svg" },
+  biscuits_snacks: { emoji: "🍪", image: "/category-covers/biscuits-snacks.svg" },
+  beverages: { emoji: "🧃", image: "/category-covers/beverages.svg" },
+  dairy: { emoji: "🥛", image: "/category-covers/dairy.svg" },
+  personal_care: { emoji: "🧼" },
+  frozen: { emoji: "🧊" },
+  sweets: { emoji: "🍫" },
+  bread_bakery: { emoji: "🥖" },
+  baby_care: { emoji: "🍼" },
+  household: { emoji: "🏠" },
+  tea_coffee: { emoji: "☕" },
+  breakfast: { emoji: "🍳" },
+  meals: { emoji: "🍛", image: "/category-covers/main-meals.svg" },
+  grills: { emoji: "🍢" },
+  fast_food: { emoji: "🌯", image: "/category-covers/fast-food.svg" },
+  sides: { emoji: "🍟", image: "/category-covers/fried-foods.svg" },
+  drinks: { emoji: "🥤", image: "/category-covers/beverages.svg" },
+  desserts: { emoji: "🍰" },
+  extras: { emoji: "🧀" },
+  beef: { emoji: "🥩" },
+  lamb: { emoji: "🐑" },
+  chicken: { emoji: "🍗" },
+  poultry: { emoji: "🦃" },
+  ground_meat: { emoji: "🥩" },
+  prepared_meat: { emoji: "🍖" },
+  spices: { emoji: "🌶️" },
+  herbs: { emoji: "🌿" },
+  vegetables: { emoji: "🥬" },
+  fruits: { emoji: "🍎" },
+  leafy_greens: { emoji: "🥗" },
+  potatoes_onions: { emoji: "🥔" },
+  staples: { emoji: "🌾" },
+  dairy_eggs: { emoji: "🥚" },
+  pickles: { emoji: "🫙" },
+  general: { emoji: "📦" },
+  electronics: { emoji: "💻" },
+  accessories: { emoji: "🎧" },
+  kitchen_tools: { emoji: "🍳" },
+};
 
 const benefits = [
   { icon: PackageCheck, title: "داواکاری لە یەک شوێن", description: "خواردن و پێداویستییەکانت لە چەندین دوکانەوە بە سەبەتەیەکی یەکگرتوو داوا بکە." },
@@ -143,6 +189,7 @@ export default function HomePage() {
   const [latestProducts, setLatestProducts] = useState<Product[]>([]);
   const [popularProducts, setPopularProducts] = useState<Product[]>([]);
   const [merchants, setMerchants] = useState<Merchant[]>([]);
+  const [catalogCategories, setCatalogCategories] = useState<ProductCategory[]>([]);
   const [merchantCoverImages, setMerchantCoverImages] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -154,7 +201,7 @@ export default function HomePage() {
     async function loadProducts() {
       try {
         const supabase = createClient();
-        const [productResult, merchantResult, coverResult, latestResult, popularResult] = await Promise.all([
+        const [productResult, merchantResult, coverResult, latestResult, popularResult, categoryResult] = await Promise.all([
           supabase.from("products")
             .select("id,title,description,price_iqd,image_path,category_key,is_shakh_store,merchant_id")
             .eq("is_shakh_store", true)
@@ -187,8 +234,14 @@ export default function HomePage() {
             .order("views_count", { ascending: false })
             .order("created_at", { ascending: false })
             .limit(10),
+          supabase.from("product_categories")
+            .select("id,store_type,category_key,name")
+            .eq("is_active", true)
+            .order("sort_order")
+            .order("name"),
         ]);
         if (!active) return;
+        if (!categoryResult.error) setCatalogCategories((categoryResult.data || []) as ProductCategory[]);
         if (productResult.error) {
           setError("لە ئێستادا نەتوانرا کاڵاکانی شاخ ستۆر باربکرێن. تکایە دواتر هەوڵ بدەرەوە.");
         } else {
@@ -431,27 +484,50 @@ export default function HomePage() {
 
 
       <section id="categories" className="mx-auto max-w-[1480px] px-4 pb-12 pt-7 sm:px-7 lg:px-10 lg:pb-16 lg:pt-10">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
-            <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">بەشەکانی شاخ ستۆر</p>
-            <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">چی پێویستتە؟</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-500">بەشەکەت هەڵبژێرە و لە دوکانە چالاکەکان بگەڕێ.</p>
+            <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">پۆلێنی کاتەگۆرییەکان</p>
+            <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">هەر دوکانێک بە بەشە تایبەتەکانی خۆی</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-500">کاتەگۆرییەکانی سوپەرمارکێت، چێشتخانە، گۆشت و بەقالی لە یەکتر جیاکراونەتەوە.</p>
           </div>
           <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-black text-[#1769aa] transition hover:text-[#f47721]">بینینی هەموو بازاڕ <ArrowLeft size={16}/></Link>
         </div>
-        <div className="shakh-category-rail" dir="rtl">
-          {categories.map((category) => {
-            const Icon = category.icon;
-            const product = products.find((item) => category.keys.includes(item.category_key) && item.image_path);
-            const imageSrc = product?.image_path ? publicProductImage(product.image_path) : category.cover;
+
+        <div className="space-y-6">
+          {storeCategoryGroups.map((group) => {
+            const Icon = group.icon;
+            const groupCategories = catalogCategories.filter((item) => item.store_type === group.value);
+            if (groupCategories.length === 0) return null;
             return (
-              <Link key={category.key} href={category.href} className="shakh-category-orbit group">
-                <span className="shakh-category-orbit-image">
-                  {imageSrc ? <img src={imageSrc} alt="" loading="lazy"/> : <Icon size={34} strokeWidth={1.7}/>}
-                </span>
-                <b>{category.label}</b>
-                <small>{category.detail}</small>
-              </Link>
+              <section key={group.value} className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3" dir="rtl">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-orange-50 text-[#f47721]"><Icon size={23}/></span>
+                    <div className="text-right">
+                      <h3 className="text-base font-black text-[#0a2d50] sm:text-lg">{group.label}</h3>
+                      <p className="mt-1 text-xs text-slate-500">{group.detail}</p>
+                    </div>
+                  </div>
+                  <Link href={"/shop?type=" + encodeURIComponent(group.value)} className="inline-flex items-center gap-1 rounded-xl bg-[#edf4fa] px-3 py-2 text-xs font-black text-[#1769aa] transition hover:bg-blue-100">
+                    هەموو کاڵاکان <ArrowLeft size={13}/>
+                  </Link>
+                </div>
+                <div className="shakh-category-rail" dir="rtl">
+                  {groupCategories.map((category) => {
+                    const art = categoryArtwork[category.category_key] || { emoji: "🧺" };
+                    const href = "/shop?type=" + encodeURIComponent(group.value) + "&categoryKey=" + encodeURIComponent(category.category_key);
+                    return (
+                      <Link key={category.id} href={href} className="shakh-category-orbit group">
+                        <span className="shakh-category-orbit-image">
+                          {art.image ? <img src={art.image} alt="" loading="lazy"/> : <span aria-hidden="true" className="text-3xl">{art.emoji}</span>}
+                        </span>
+                        <b>{category.name}</b>
+                        <small>{group.label}</small>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
             );
           })}
         </div>
