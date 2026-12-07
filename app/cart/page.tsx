@@ -480,7 +480,11 @@ export default function CartPage() {
       setMessage("هەموو داواکارییەکان بە سەرکەوتوویی تۆمار کران: " +
         orderIds.map((orderId, index) => storeGroups[index]?.storeName + ": " + orderId).join(" · "));
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : "";
+      const errorMessage = error instanceof Error
+        ? error.message
+        : error && typeof error === "object" && "message" in error && typeof error.message === "string"
+          ? error.message
+          : "";
       setMessage(/Store owners cannot order their own products/i.test(errorMessage)
         ? "ناتوانیت داوای پۆست و کاڵای خۆت بکەیت؛ تکایە کاڵای دوکانێکی تر هەڵبژێرە."
         : /Only customers can checkout/i.test(errorMessage)
