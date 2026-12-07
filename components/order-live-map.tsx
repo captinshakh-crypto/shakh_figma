@@ -97,20 +97,16 @@ export default function OrderLiveMap({
   const routeEnd = hasCaptain
     ? routeStage === "pickup"
       ? hasPickup ? { latitude: pickupLatitude!, longitude: pickupLongitude! } : null
-      : hasDelivery
-        ? { latitude: deliveryLatitude!, longitude: deliveryLongitude! }
-        : hasPickup
-          ? { latitude: pickupLatitude!, longitude: pickupLongitude! }
-          : null
+      : hasDelivery ? { latitude: deliveryLatitude!, longitude: deliveryLongitude! } : null
     : hasPickup && hasDelivery
       ? { latitude: deliveryLatitude!, longitude: deliveryLongitude! }
       : null;
   const targetLatitude = routeStage === "pickup"
     ? hasPickup ? pickupLatitude! : null
-    : hasDelivery ? deliveryLatitude! : hasPickup ? pickupLatitude! : null;
+    : hasDelivery ? deliveryLatitude! : null;
   const targetLongitude = routeStage === "pickup"
     ? hasPickup ? pickupLongitude! : null
-    : hasDelivery ? deliveryLongitude! : hasPickup ? pickupLongitude! : null;
+    : hasDelivery ? deliveryLongitude! : null;
   const targetAddress = routeStage === "pickup" ? pickupAddress : deliveryAddress;
 
   useEffect(() => {
