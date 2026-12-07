@@ -93,7 +93,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   }, [mobileOpen]);
 
   const primaryItems: DashboardItem[] = [
-    { href: "/dashboard", label: "سەرەکی", Icon: LayoutDashboard },
+    { href: "/dashboard", label: "داشبۆرد", Icon: LayoutDashboard },
     ...(role === "super_admin" ? [
       { href: "/dashboard/admin", label: "پوختەی سوپەر ئەدمین", Icon: ShieldCheck },
     ] : []),
