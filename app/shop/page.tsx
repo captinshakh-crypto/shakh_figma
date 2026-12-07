@@ -322,7 +322,7 @@ export default function ShopPage() {
     ? merchants.find((merchant) => merchant.id === selectedStoreId) || null
     : null;
   const selectedStoreType = selectedStoreId
-    ? selectedStoreId === "shakh_store" ? "shakh_store" : selectedMerchant?.merchant_type || storeType
+    ? selectedStoreId === "shakh_store" ? "shakh_store" : selectedMerchant?.merchant_type || ""
     : storeType;
   const categories = useMemo(
     () => catalogCategories.filter((item) => selectedStoreType === "all" || item.store_type === selectedStoreType),
