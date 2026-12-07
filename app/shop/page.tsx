@@ -168,9 +168,9 @@ export default function ShopPage() {
     const urlReferral = urlParams.get("ref");
     const requestedStoreType = urlParams.get("type") || "";
     const requestedCategoryKey = urlParams.get("categoryKey") || "";
-    setSelectedStoreId(urlParams.get("store") || "");
+    setSelectedStoreId(urlParams.get("store") || (requestedStoreType === "shakh_store" ? "shakh_store" : ""));
     setSharedProductId(urlParams.get("product") || "");
-    if (storeTypes.some((item) => item.value === requestedStoreType && item.value !== "all")) {
+    if (storeTypes.some((item) => item.value === requestedStoreType && item.value !== "all" && item.value !== "shakh_store")) {
       setStoreType(requestedStoreType);
     }
     const savedReferral = urlReferral || localStorage.getItem("shakh-referral-campaign") || "";
@@ -928,7 +928,7 @@ export default function ShopPage() {
             <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><SlidersHorizontal size={16}/> جۆری دوکان</div>
             <div className="mt-3 flex flex-wrap gap-2">
               {storeTypes.map((type) => (
-                <button key={type.value} onClick={() => { setStoreType(type.value); setSelectedStoreId(""); setCategory("all"); setSubcategory("all"); }}
+                <button key={type.value} onClick={() => { setSelectedStoreId(type.value === "shakh_store" ? "shakh_store" : ""); setStoreType(type.value === "shakh_store" ? "all" : type.value); setCategory("all"); setSubcategory("all"); }}
                   className={`rounded-full px-4 py-2 text-sm font-bold transition ${storeType === type.value ? "bg-shakh-blue text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
                   {type.label}
                 </button>
