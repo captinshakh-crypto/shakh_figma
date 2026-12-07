@@ -360,22 +360,41 @@ export default function ShopPage() {
       .filter((item) => !selectedStoreId || postedSubcategoryIds.has(item.id)),
     [catalogSubcategories, category, selectedStoreId, postedSubcategoryIds]
   );
-  const storeCategoryTiles = useMemo(
-    () => categories.flatMap((categoryItem) => {
+  const storeCategoryTiles = useMemo(() => {
+    // Shakh Store first opens its active departments. Selecting one department
+    // then reveals only the posted subcategories inside that department.
+    if (selectedStoreId === "shakh_store" && category !== "all") {
+      const selectedDepartment = categories.find((item) => item.id === category);
+      if (!selectedDepartment) return [];
+      return catalogSubcategories
+        .filter((item) => item.category_id === selectedDepartment.id && item.is_active && postedSubcategoryIds.has(item.id))
+        .map((item) => ({
+          id: `subcategory-${item.id}`,
+          categoryId: selectedDepartment.id,
+          subcategoryId: item.id,
+          categoryKey: item.subcategory_key,
+          name: item.name,
+          parentName: selectedDepartment.name,
+          isParent: false,
+        }));
+    }
+
+    return categories.flatMap((categoryItem) => {
       const children = catalogSubcategories.filter(
         (item) => item.category_id === categoryItem.id && item.is_active &&
-          (!selectedStoreId || postedSubcategoryIds.has(item.id))
+          (!selectedStoreId || selectedStoreId !== "shakh_store") && postedSubcategoryIds.has(item.id)
       );
-      return [
-        {
-          id: `category-${categoryItem.id}`,
-          categoryId: categoryItem.id,
-          subcategoryId: null as string | null,
-          categoryKey: categoryItem.category_key,
-          name: categoryItem.name,
-          parentName: categoryItem.name,
-          isParent: true,
-        },
+      const parentTile = {
+        id: `category-${categoryItem.id}`,
+        categoryId: categoryItem.id,
+        subcategoryId: null as string | null,
+        categoryKey: categoryItem.category_key,
+        name: categoryItem.name,
+        parentName: categoryItem.name,
+        isParent: true,
+      };
+      return selectedStoreId === "shakh_store" ? [parentTile] : [
+        parentTile,
         ...children.map((item) => ({
           id: `subcategory-${item.id}`,
           categoryId: categoryItem.id,
@@ -386,9 +405,8 @@ export default function ShopPage() {
           isParent: false,
         })),
       ];
-    }),
-    [categories, catalogSubcategories, selectedStoreId, postedSubcategoryIds]
-  );
+    });
+  }, [categories, catalogSubcategories, selectedStoreId, category, postedSubcategoryIds]);
 
   const merchantDirectory = useMemo(() => {
     if (storeType === "all" || selectedStoreId) return [];
@@ -866,7 +884,11 @@ export default function ShopPage() {
                 <h2 className="mt-1 text-lg font-black text-[#0a2d50]">
                   {selectedStoreId === "shakh_store" ? "دوکان و بەشە بەردەستەکانی شاخ ستۆر" : "کاتەگۆرییەکانی " + selectedStoreName}
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">تەنها ئەو بەشانە دەردەکەون کە لانیکەم یەک پۆستی پەسەندکراو و چالاکیان هەیە.</p>
+                <p className="mt-1 text-xs text-slate-500">
+                  {selectedStoreId === "shakh_store" && category !== "all"
+                    ? "ئێستا تەنها کاتەگۆرییەکانی ئەم بەشە پیشان دەدرێن کە پۆستی چالاکیان هەیە."
+                    : "تەنها ئەو بەشانە دەردەکەون کە لانیکەم یەک پۆستی پەسەندکراو و چالاکیان هەیە."}
+                </p>
               </div>
               <span className="text-xs font-semibold text-slate-400">{categories.length.toLocaleString("en-US")} بەش</span>
             </div>
@@ -915,6 +937,15 @@ export default function ShopPage() {
               </div>
             )}
             <div className="mt-4 flex justify-end">
+              {selectedStoreId === "shakh_store" && category !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => { setCategory("all"); setSubcategory("all"); }}
+                  className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-black text-orange-800 transition hover:bg-orange-100"
+                >
+                  گەڕانەوە بۆ بەشەکانی شاخ ستۆر <ArrowLeft size={13}/>
+                </button>
+              )}
               <Link
                 href={selectedStoreBackHref}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50"
