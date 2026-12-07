@@ -736,7 +736,7 @@ export default function ShopPage() {
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
             <p className="font-bold text-shakh-orange">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
-            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : "کاڵاکان و فرۆشگاکان"}</h1>
+            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : storeType !== "all" ? typeLabels[storeType] : "کاڵاکان و فرۆشگاکان"}</h1>
             {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
           </div>
           <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
