@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Crosshair, ExternalLink, MapPin, Navigation, RefreshCw, Store } from "lucide-react";
 
@@ -39,7 +39,7 @@ export default function ShakhStoreLocationControl() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
-  async function loadLocation() {
+  const loadLocation = useCallback(async () => {
     setLoading(true);
     const { data, error } = await createClient().rpc("admin_get_shakh_store_location");
     if (error) {
@@ -48,13 +48,14 @@ export default function ShakhStoreLocationControl() {
       setLoading(false);
       return;
     }
-    setLocation((data || [])[0] as StoreLocation | undefined || null);
+    const saved = data?.[0] as StoreLocation | undefined;
+    setLocation(saved || null);
     setLoading(false);
-  }
+  }, []);
 
   useEffect(() => {
     void loadLocation();
-  }, []);
+  }, [loadLocation]);
 
   async function captureAndSave() {
     setSaving(true);
