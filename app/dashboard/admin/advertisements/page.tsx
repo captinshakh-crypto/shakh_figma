@@ -44,31 +44,28 @@ function fromLocalDateTime(value: string) {
 }
 
 function normalizeTarget(value: string): string | null {
-  const target = value.trim();
+  // Accept browser URLs, bare domains, and links copied with surrounding punctuation.
+  let target = value.trim().replace(/^<|>$/g, "").replace(/[),.;]+$/g, "");
   if (!target) return null;
+  if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(?:[/:?#]|$)/i.test(target)) target = "https://" + target;
 
   if (/^https?:\/\//i.test(target)) {
     try {
       const parsed = new URL(target);
-      if (!["https:", "http:"].includes(parsed.protocol) || !parsed.hostname) return null;
+      if (!["https:", "http:"].includes(parsed.protocol) || !parsed.hostname || parsed.username || parsed.password) return null;
       return parsed.toString();
-    } catch {
-      return null;
-    }
+    } catch { return null; }
   }
 
   if (!target.startsWith("/") || target.startsWith("//") || target.includes("://")) return null;
   try {
     const parsed = new URL(target, "https://shakh.invalid");
     const route = parsed.pathname.toLowerCase().replace(/\/+$/, "") || "/";
-    const allowedRoutes = new Set(["/", "/shop", "/cart", "/support", "/login"]);
+    const allowedRoutes = new Set(["/", "/shop", "/cart", "/support", "/login", "/dashboard/profile", "/dashboard/store"]);
     if (!allowedRoutes.has(route)) return null;
     return route + parsed.search + parsed.hash;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
-
 function displayDate(value: string | null) {
   if (!value) return "دیاری نەکراوە";
   return new Date(value).toLocaleString("ckb-IQ", { dateStyle: "medium", timeStyle: "short" });
@@ -360,9 +357,21 @@ export default function AdminHeroAdvertisementsPage() {
               <label className="text-sm font-bold text-[#173954]">دەقی دوگمە
                 <input maxLength={40} value={form.cta_label} onChange={(e) => setForm({ ...form, cta_label: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
               </label>
-              <label className="shakh-required-label text-sm font-bold text-[#173954]">لینکی دوگمە *
-                <input required value={form.cta_url} onChange={(e) => setForm({ ...form, cta_url: e.target.value })} placeholder="https://www.govdeals.com/... یان /shop" className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-900" dir="ltr"/>
-              </label>
+              <div className="sm:col-span-2">
+                <label className="shakh-required-label block text-sm font-bold text-[#173954]">لینکی دوگمە *
+                  <input required value={form.cta_url} onChange={(e) => setForm({ ...form, cta_url: e.target.value })} placeholder="https://www.daim-post.online یان /shop" className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-900" dir="ltr"/>
+                </label>
+                <p className="mt-2 text-xs leading-6 text-slate-500">لینکی کۆپی‌کراو ڕاستەوخۆ پێست بکە؛ ئەگەر تەنها www.daim-post.online بنووسیتیش، خۆکارانە https:// زیاد دەکرێت.</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {[
+                    { label: "بازاڕ", href: "/shop" },
+                    { label: "ببە بە کاپتنی شاخ", href: "/dashboard/profile" },
+                    { label: "ببە دوکاندار لە شاخ", href: "/support" },
+                  ].map((item) => (
+                    <button key={item.href} type="button" onClick={() => setForm((current) => ({ ...current, cta_url: item.href }))} className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-xs font-black text-blue-800 transition hover:bg-blue-100">{item.label}</button>
+                  ))}
+                </div>
+              </div>
               <label className="text-sm font-bold text-[#173954]">ڕیزبەندی پیشاندان
                 <input type="number" min="0" step="1" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: e.target.value })} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
               </label>

@@ -55,7 +55,7 @@ export default function ProfilePage() {
   async function load() {
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { window.location.href = "/login"; return; }
+    if (!user) { window.location.href = "/login?next=/dashboard/profile"; return; }
 
     const [p, c, a, m, roleResult] = await Promise.all([
       supabase.from("profiles").select("email,full_name,phone,role").eq("id", user.id).single(),
