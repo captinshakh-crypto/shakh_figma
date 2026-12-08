@@ -150,7 +150,7 @@ function statusClass(status: string) {
 export default function AdminFinancePage() {
   // Cast only this page's newly introduced database API until the generated
   // Supabase types are refreshed by the next schema type-generation step.
-  const db = createClient() as any;
+  const db = createClient();
 
   const [month, setMonth] = useState(getBaghdadMonth);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
