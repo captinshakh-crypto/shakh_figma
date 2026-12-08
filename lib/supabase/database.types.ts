@@ -1744,9 +1744,11 @@ export type Database = {
           created_by: string | null
           due_on: string
           id: string
+          last_reminder_sent_on: string | null
           member_kind: string
           note: string | null
           period_start: string
+          reminder_count: number
           role_key: string
           status: string
           updated_at: string
@@ -1759,9 +1761,11 @@ export type Database = {
           created_by?: string | null
           due_on: string
           id?: string
+          last_reminder_sent_on?: string | null
           member_kind: string
           note?: string | null
           period_start: string
+          reminder_count?: number
           role_key: string
           status?: string
           updated_at?: string
@@ -1773,9 +1777,11 @@ export type Database = {
           created_by?: string | null
           due_on?: string
           id?: string
+          last_reminder_sent_on?: string | null
           member_kind?: string
           note?: string | null
           period_start?: string
+          reminder_count?: number
           role_key?: string
           status?: string
           updated_at?: string
