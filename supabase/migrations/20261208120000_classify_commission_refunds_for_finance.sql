@@ -90,8 +90,7 @@ begin
   where p_entity_kind = 'all' or e.entity_kind = p_entity_kind
   order by e.entity_kind, e.entity_label, d.day;
 end;
-$function$
-
+$function$;
 
 CREATE OR REPLACE FUNCTION public.admin_finance_reconciliation(p_period_start date)
  RETURNS TABLE(category text, label text, wallet_debits_iqd bigint, platform_ledger_iqd bigint, refunds_iqd bigint, difference_iqd bigint, transactions_count bigint)
@@ -195,5 +194,4 @@ begin
     it.assessed_iqd - (tt.paid_iqd - tt.refund_iqd), it.invoice_count
   from invoice_totals it cross join transaction_totals tt;
 end;
-$function$
-
+$function$;
