@@ -267,7 +267,7 @@ export default function AdminFinancePage() {
 
   const commissionRevenue = reconciliation
     .filter((row) => row.category === "merchant_commission" || row.category === "captain_commission")
-    .reduce((sum, row) => sum + Number(row.platform_ledger_iqd), 0);
+    .reduce((sum, row) => sum + Math.max(0, Number(row.platform_ledger_iqd) - Number(row.refunds_iqd)), 0);
   const subscriptionRevenue = invoices.reduce(
     (sum, invoice) => sum + Number(invoice.paid_iqd) - Number(invoice.refunded_iqd), 0
   );
