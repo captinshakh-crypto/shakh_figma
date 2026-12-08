@@ -99,6 +99,50 @@ select cron.unschedule(jobid)
 from cron.job
 where jobname = 'shakh-subscription-due-reminders';
 
+
+
+create or replace function private.notify_subscription_transaction_created()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_period_start date;
+begin
+  select period_start into v_period_start
+  from public.subscription_invoices
+  where id = new.invoice_id;
+
+  insert into public.notifications (user_id, title, body, kind)
+  values (
+    new.user_id,
+    case when new.transaction_type = 'refund'
+      then 'گەڕاندنەوەی پارەی ئابونە تۆمار کرا'
+      else 'پارەدانی ئابونە تۆمار کرا'
+    end,
+    case when new.transaction_type = 'refund'
+      then 'بڕی ' || new.amount_iqd::text || ' دینار لە ئابونەی مانگی ' ||
+        to_char(v_period_start, 'YYYY-MM') || ' گەڕێندرایەوە.'
+      else 'پارەدانی ' || new.amount_iqd::text || ' دینار بۆ ئابونەی مانگی ' ||
+        to_char(v_period_start, 'YYYY-MM') || ' تۆمار کرا.'
+    end,
+    case when new.transaction_type = 'refund'
+      then 'subscription_refund'
+      else 'subscription_payment'
+    end
+  );
+  return new;
+end;
+$function$;
+
+revoke all on function private.notify_subscription_transaction_created() from public, anon, authenticated;
+
+drop trigger if exists subscription_transaction_notification on public.subscription_transactions;
+create trigger subscription_transaction_notification
+after insert on public.subscription_transactions
+for each row execute function private.notify_subscription_transaction_created();
+
 select cron.schedule(
   'shakh-subscription-due-reminders',
   '0 6 * * *',
