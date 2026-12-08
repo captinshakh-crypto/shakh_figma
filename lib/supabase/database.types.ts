@@ -30,6 +30,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account_email?: string | null
           account_full_name?: string | null
@@ -67,7 +68,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
-          }
+          },
         ]
       }
       audit_logs: {
@@ -75,16 +76,17 @@ export type Database = {
           action: string
           actor_user_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity_id: string | null
           entity_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_type: string
           id?: string
@@ -93,7 +95,7 @@ export type Database = {
           action?: string
           actor_user_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_type?: string
           id?: string
@@ -120,6 +122,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           captain_type: Database["public"]["Enums"]["captain_type"]
           created_at?: string
@@ -176,6 +179,7 @@ export type Database = {
           merchant_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string
           approved_by?: string | null
@@ -227,6 +231,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           commission_rate_bps?: number
           fixed_commission_per_unit_iqd?: number
@@ -271,6 +276,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -334,6 +340,7 @@ export type Database = {
           service_zone_ids: string[] | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           approval_status?: Database["public"]["Enums"]["record_status"]
@@ -366,6 +373,52 @@ export type Database = {
           },
         ]
       }
+      merchant_shop_locations: {
+        Row: {
+          captured_at: string
+          merchant_id: string
+          shop_latitude: number
+          shop_location_accuracy_m: number | null
+          shop_longitude: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          captured_at?: string
+          merchant_id: string
+          shop_latitude: number
+          shop_location_accuracy_m?: number | null
+          shop_longitude: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          captured_at?: string
+          merchant_id?: string
+          shop_latitude?: number
+          shop_location_accuracy_m?: number | null
+          shop_longitude?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "merchant_shop_locations_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: true
+            referencedRelation: "merchant_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "merchant_shop_locations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string
@@ -376,6 +429,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -413,12 +467,13 @@ export type Database = {
           completed_at: string | null
           id: string
           incident_id: string | null
-          safe_result: Json
+          safe_result: NonNullable<Json>
           service_key: string | null
           started_at: string
           status: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           action_key: string
           action_type: string
@@ -427,7 +482,7 @@ export type Database = {
           completed_at?: string | null
           id?: string
           incident_id?: string | null
-          safe_result?: Json
+          safe_result?: NonNullable<Json>
           service_key?: string | null
           started_at?: string
           status: string
@@ -441,7 +496,7 @@ export type Database = {
           completed_at?: string | null
           id?: string
           incident_id?: string | null
-          safe_result?: Json
+          safe_result?: NonNullable<Json>
           service_key?: string | null
           started_at?: string
           status?: string
@@ -485,6 +540,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_repair_enabled?: boolean
           check_interval_seconds?: number
@@ -534,7 +590,7 @@ export type Database = {
           recommended_action: string | null
           resolved_at: string | null
           resolved_by: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           severity: string
           state: string
@@ -542,6 +598,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -554,7 +611,7 @@ export type Database = {
           recommended_action?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key: string
           severity: string
           state?: string
@@ -574,7 +631,7 @@ export type Database = {
           recommended_action?: string | null
           resolved_at?: string | null
           resolved_by?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key?: string
           severity?: string
           state?: string
@@ -627,10 +684,11 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approved_at?: string | null
@@ -651,7 +709,7 @@ export type Database = {
           rejected_at?: string | null
           rejected_by?: string | null
           request_reference?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -675,7 +733,7 @@ export type Database = {
           rejected_at?: string | null
           rejected_by?: string | null
           request_reference?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -717,11 +775,12 @@ export type Database = {
           last_failure_at: string | null
           last_http_status: number | null
           last_success_at: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           check_interval_seconds?: number
@@ -735,7 +794,7 @@ export type Database = {
           last_failure_at?: string | null
           last_http_status?: number | null
           last_success_at?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key: string
           status?: string
           updated_at?: string
@@ -753,7 +812,7 @@ export type Database = {
           last_failure_at?: string | null
           last_http_status?: number | null
           last_success_at?: string | null
-          safe_details?: Json
+          safe_details?: NonNullable<Json>
           service_key?: string
           status?: string
           updated_at?: string
@@ -774,8 +833,9 @@ export type Database = {
           referral_commission_snapshot_iqd: number
           unit_price_iqd: number
           variant_id: string | null
-          variant_snapshot: Json
+          variant_snapshot: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           cost_price_snapshot_iqd?: number | null
           id?: string
@@ -789,7 +849,7 @@ export type Database = {
           referral_commission_snapshot_iqd?: number
           unit_price_iqd: number
           variant_id?: string | null
-          variant_snapshot?: Json
+          variant_snapshot?: NonNullable<Json>
         }
         Update: {
           cost_price_snapshot_iqd?: number | null
@@ -804,7 +864,7 @@ export type Database = {
           referral_commission_snapshot_iqd?: number
           unit_price_iqd?: number
           variant_id?: string | null
-          variant_snapshot?: Json
+          variant_snapshot?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -839,6 +899,7 @@ export type Database = {
           order_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accuracy_m?: number | null
           captain_user_id: string
@@ -883,6 +944,7 @@ export type Database = {
           order_id: string
           to_status: string
         }
+        ComputedFields: never
         Insert: {
           actor_role: Database["public"]["Enums"]["app_role"]
           changed_by?: string | null
@@ -950,6 +1012,7 @@ export type Database = {
           subtotal_iqd: number
           total_iqd: number | null
         }
+        ComputedFields: never
         Insert: {
           captain_delivery_share_iqd?: number
           captain_user_id?: string | null
@@ -1068,6 +1131,7 @@ export type Database = {
           reviewed_by: string | null
           status: Database["public"]["Enums"]["record_status"]
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount_iqd: number
@@ -1123,6 +1187,7 @@ export type Database = {
           revenue_type: string
           source_ledger_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_iqd: number
           created_at?: string
@@ -1163,19 +1228,20 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
           updated_by?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -1198,6 +1264,7 @@ export type Database = {
           store_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_key: string
           created_at?: string
@@ -1231,6 +1298,7 @@ export type Database = {
           subcategory_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -1281,6 +1349,7 @@ export type Database = {
           updated_at: string
           variant_label: string
         }
+        ComputedFields: never
         Insert: {
           color_hex?: string | null
           color_name?: string | null
@@ -1355,6 +1424,7 @@ export type Database = {
           updated_at: string
           views_count: number
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string
           category_id?: string | null
@@ -1447,6 +1517,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -1480,6 +1551,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -1512,6 +1584,7 @@ export type Database = {
           reward_amount_iqd: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1558,6 +1631,7 @@ export type Database = {
           shakh_delivery_share_iqd: number
           zone_type: string
         }
+        ComputedFields: never
         Insert: {
           boundary_geojson?: Json | null
           captain_delivery_share_iqd: number
@@ -1602,6 +1676,281 @@ export type Database = {
           },
         ]
       }
+      shakh_store_locations: {
+        Row: {
+          accuracy_m: number | null
+          captured_at: string
+          latitude: number
+          longitude: number
+          singleton: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accuracy_m?: number | null
+          captured_at?: string
+          latitude: number
+          longitude: number
+          singleton?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          accuracy_m?: number | null
+          captured_at?: string
+          latitude?: number
+          longitude?: number
+          singleton?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shakh_store_locations_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_display_settings: {
+        Row: {
+          hero_enabled: boolean
+          id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          hero_enabled?: boolean
+          id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          hero_enabled?: boolean
+          id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      subscription_invoices: {
+        Row: {
+          amount_iqd: number
+          created_at: string
+          created_by: string | null
+          due_on: string
+          id: string
+          last_reminder_sent_on: string | null
+          member_kind: string
+          note: string | null
+          period_start: string
+          reminder_count: number
+          role_key: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_iqd: number
+          created_at?: string
+          created_by?: string | null
+          due_on: string
+          id?: string
+          last_reminder_sent_on?: string | null
+          member_kind: string
+          note?: string | null
+          period_start: string
+          reminder_count?: number
+          role_key: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_iqd?: number
+          created_at?: string
+          created_by?: string | null
+          due_on?: string
+          id?: string
+          last_reminder_sent_on?: string | null
+          member_kind?: string
+          note?: string | null
+          period_start?: string
+          reminder_count?: number
+          role_key?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_invoices_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_invoices_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscription_plan_changes: {
+        Row: {
+          changed_at: string
+          changed_by: string
+          id: string
+          new_fee_iqd: number
+          plan_id: string
+          previous_fee_iqd: number
+        }
+        ComputedFields: never
+        Insert: {
+          changed_at?: string
+          changed_by: string
+          id?: string
+          new_fee_iqd: number
+          plan_id: string
+          previous_fee_iqd: number
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string
+          id?: string
+          new_fee_iqd?: number
+          plan_id?: string
+          previous_fee_iqd?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_plan_changes_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_plan_changes_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscription_plans: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          label: string
+          member_kind: string
+          monthly_fee_iqd: number
+          role_key: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label: string
+          member_kind: string
+          monthly_fee_iqd?: number
+          role_key: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label?: string
+          member_kind?: string
+          monthly_fee_iqd?: number
+          role_key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_plans_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscription_transactions: {
+        Row: {
+          amount_iqd: number
+          created_at: string
+          created_by: string | null
+          id: string
+          invoice_id: string
+          note: string | null
+          payment_method: string
+          transaction_type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_iqd: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          invoice_id: string
+          note?: string | null
+          payment_method: string
+          transaction_type: string
+          user_id: string
+        }
+        Update: {
+          amount_iqd?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          invoice_id?: string
+          note?: string | null
+          payment_method?: string
+          transaction_type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_transactions_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_transactions_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_transactions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wallet_ledger: {
         Row: {
           amount_iqd: number
@@ -1616,6 +1965,7 @@ export type Database = {
           reference_type: string | null
           wallet_user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_iqd: number
           created_at?: string
@@ -1671,6 +2021,7 @@ export type Database = {
           status: Database["public"]["Enums"]["record_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_iqd: number
           created_at?: string
@@ -1717,6 +2068,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_iqd?: number
           referral_balance_iqd?: number
@@ -1748,14 +2100,6 @@ export type Database = {
         Args: { p_captain_user_id: string; p_order_id: string }
         Returns: undefined
       }
-      admin_update_user_role: {
-        Args: {
-          p_business_name?: string
-          p_role: Database["public"]["Enums"]["app_role"]
-          p_user_id: string
-        }
-        Returns: undefined
-      }
       admin_commission_trend: {
         Args: { p_days?: number }
         Returns: {
@@ -1776,12 +2120,64 @@ export type Database = {
         Args: { p_zone_id: string }
         Returns: undefined
       }
+      admin_finance_market_trend: {
+        Args: {
+          p_entity_kind?: string
+          p_metric: string
+          p_period_start: string
+        }
+        Returns: {
+          day: string
+          entity_id: string
+          entity_kind: string
+          entity_label: string
+          value_iqd: number
+        }[]
+      }
+      admin_finance_reconciliation: {
+        Args: { p_period_start: string }
+        Returns: {
+          category: string
+          difference_iqd: number
+          label: string
+          platform_ledger_iqd: number
+          refunds_iqd: number
+          transactions_count: number
+          wallet_debits_iqd: number
+        }[]
+      }
+      admin_generate_monthly_subscription_invoices: {
+        Args: { p_period_start: string }
+        Returns: number
+      }
+      admin_get_shakh_store_location: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          accuracy_m: number
+          captured_at: string
+          latitude: number
+          longitude: number
+          updated_at: string
+        }[]
+      }
       admin_mark_payout_paid: {
         Args: { p_admin_note?: string; p_request_id: string }
         Returns: undefined
       }
+      admin_merchant_sales_summary: {
+        Args: { p_period?: string }
+        Returns: {
+          business_name: string
+          delivered_orders: number
+          merchant_commission_iqd: number
+          merchant_id: string
+          merchant_type: string
+          sales_iqd: number
+          units_sold: number
+        }[]
+      }
       admin_platform_revenue_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           revenue_type: string
           total_iqd: number
@@ -1790,6 +2186,16 @@ export type Database = {
       }
       admin_record_order_receipt_share: {
         Args: { p_order_id: string; p_status: string }
+        Returns: undefined
+      }
+      admin_record_subscription_transaction: {
+        Args: {
+          p_amount_iqd: number
+          p_invoice_id: string
+          p_note?: string
+          p_payment_method: string
+          p_transaction_type: string
+        }
         Returns: undefined
       }
       admin_review_merchant: {
@@ -1846,12 +2252,24 @@ export type Database = {
         }
         Returns: string
       }
+      admin_save_shakh_store_location: {
+        Args: { p_accuracy_m?: number; p_latitude: number; p_longitude: number }
+        Returns: undefined
+      }
       admin_set_product_commission: {
         Args: { p_amount_iqd: number; p_product_id: string }
         Returns: undefined
       }
       admin_set_product_referral_reward: {
         Args: { p_product_id: string; p_reward_iqd: number }
+        Returns: undefined
+      }
+      admin_set_subscription_plan: {
+        Args: {
+          p_member_kind: string
+          p_monthly_fee_iqd: number
+          p_role_key: string
+        }
         Returns: undefined
       }
       admin_set_user_role: {
@@ -1862,13 +2280,72 @@ export type Database = {
         Returns: undefined
       }
       admin_shakh_store_profit: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           delivered_orders: number
           gross_profit_iqd: number
           purchase_cost_iqd: number
           sales_iqd: number
           units_sold: number
+        }[]
+      }
+      admin_subscription_report: {
+        Args: { p_period_start: string }
+        Returns: {
+          amount_iqd: number
+          balance_iqd: number
+          display_name: string
+          due_on: string
+          invoice_id: string
+          member_kind: string
+          paid_iqd: number
+          period_start: string
+          refunded_iqd: number
+          role_key: string
+          status: string
+          user_id: string
+        }[]
+      }
+      admin_subscription_transaction_report: {
+        Args: { p_period_start: string }
+        Returns: {
+          amount_iqd: number
+          created_at: string
+          created_by_name: string
+          display_name: string
+          invoice_id: string
+          member_kind: string
+          note: string
+          payment_method: string
+          transaction_id: string
+          transaction_type: string
+          user_id: string
+        }[]
+      }
+      admin_update_account_deletion_request: {
+        Args: { p_admin_note?: string; p_request_id: string; p_status: string }
+        Returns: undefined
+      }
+      admin_update_user_role: {
+        Args: {
+          p_business_name?: string
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_user_id: string
+        }
+        Returns: undefined
+      }
+      captain_get_order_route: {
+        Args: { p_order_id: string }
+        Returns: {
+          customer_address: string
+          customer_latitude: number
+          customer_longitude: number
+          order_id: string
+          order_status: string
+          shop_address: string
+          shop_latitude: number
+          shop_longitude: number
+          shop_name: string
         }[]
       }
       claim_available_delivery: {
@@ -1965,8 +2442,22 @@ export type Database = {
         Returns: string
       }
       current_app_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]
+      }
+      get_order_route_map: {
+        Args: { p_order_id: string }
+        Returns: {
+          customer_address: string
+          customer_latitude: number
+          customer_longitude: number
+          order_id: string
+          order_status: string
+          shop_address: string
+          shop_latitude: number
+          shop_longitude: number
+          shop_name: string
+        }[]
       }
       increment_product_views: {
         Args: { p_product_ids: string[] }
@@ -1975,62 +2466,33 @@ export type Database = {
           views_count: number
         }[]
       }
-      is_super_admin: { Args: never; Returns: boolean }
-      admin_get_shakh_store_location: {
-        Args: never
-        Returns: {
-          accuracy_m: number | null
-          captured_at: string
-          latitude: number
-          longitude: number
-          updated_at: string
-        }[]
-      }
-      admin_save_shakh_store_location: {
-        Args: {
-          p_accuracy_m?: number | null
-          p_latitude: number
-          p_longitude: number
-        }
-        Returns: undefined
-      }
-      get_order_route_map: {
-        Args: { p_order_id: string }
-        Returns: {
-          customer_address: string
-          customer_latitude: number | null
-          customer_longitude: number | null
-          order_id: string
-          order_status: string
-          shop_address: string | null
-          shop_latitude: number | null
-          shop_longitude: number | null
-          shop_name: string | null
-        }[]
-      }
-      merchant_get_shop_location: {
-        Args: never
-        Returns: {
-          accuracy_m: number | null
-          business_name: string
-          captured_at: string | null
-          merchant_id: string
-          shop_latitude: number | null
-          shop_longitude: number | null
-          updated_at: string | null
-        }[]
-      }
-      merchant_save_shop_location: {
-        Args: {
-          p_accuracy_m?: number | null
-          p_latitude: number
-          p_longitude: number
-        }
-        Returns: undefined
-      }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       merchant_delete_service_zone: {
         Args: { p_zone_id: string }
         Returns: undefined
+      }
+      merchant_get_shop_location: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          accuracy_m: number
+          business_name: string
+          captured_at: string
+          merchant_id: string
+          shop_latitude: number
+          shop_longitude: number
+          updated_at: string
+        }[]
+      }
+      merchant_sales_chart: {
+        Args: { p_period?: string }
+        Returns: {
+          bucket_start: string
+          delivered_count: number
+          merchant_commission_iqd: number
+          orders_count: number
+          sales_iqd: number
+          units_sold: number
+        }[]
       }
       merchant_save_service_zone: {
         Args: {
@@ -2056,6 +2518,10 @@ export type Database = {
         }
         Returns: string
       }
+      merchant_save_shop_location: {
+        Args: { p_accuracy_m?: number; p_latitude: number; p_longitude: number }
+        Returns: undefined
+      }
       merchant_set_service_zone_active: {
         Args: { p_is_active: boolean; p_zone_id: string }
         Returns: undefined
@@ -2074,7 +2540,7 @@ export type Database = {
           recommended_action: string | null
           resolved_at: string | null
           resolved_by: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           severity: string
           state: string
@@ -2111,7 +2577,7 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
@@ -2155,7 +2621,7 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
@@ -2188,7 +2654,7 @@ export type Database = {
           rejected_at: string | null
           rejected_by: string | null
           request_reference: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           status: string
           updated_at: string
         }
@@ -2213,7 +2679,7 @@ export type Database = {
           recommended_action: string | null
           resolved_at: string | null
           resolved_by: string | null
-          safe_details: Json
+          safe_details: NonNullable<Json>
           service_key: string
           severity: string
           state: string
@@ -2250,18 +2716,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      request_account_deletion: {
-        Args: { p_note?: string | null }
-        Returns: string
-      }
-      admin_update_account_deletion_request: {
-        Args: {
-          p_admin_note?: string | null
-          p_request_id: string
-          p_status: string
-        }
-        Returns: undefined
-      }
+      request_account_deletion: { Args: { p_note?: string }; Returns: string }
       request_captain_application: {
         Args: {
           p_captain_type: Database["public"]["Enums"]["captain_type"]
@@ -2511,6 +2966,7 @@ export const Constants = {
         "super_admin",
         "captain",
         "customer",
+        "admin",
         "supermarket",
         "restaurant",
         "butcher_poultry",

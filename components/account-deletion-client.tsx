@@ -80,7 +80,7 @@ export default function AccountDeletionClient() {
     setMessage("");
     try {
       const { error } = await createClient().rpc("request_account_deletion", {
-        p_note: note.trim() || null,
+        p_note: note.trim() || undefined,
       });
       if (error) throw error;
       setNote("");
