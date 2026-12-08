@@ -80,8 +80,8 @@ export default function DashboardPage() {
     : profile ? labels[profile.role] || profile.role : "بارکردن...";
 
   return (
-    <main className="shakh-route-dashboard-home min-h-screen px-4 py-8">
-      <div className="mx-auto max-w-5xl">
+    <main className="shakh-route-dashboard-home shakh-dashboard-overview min-h-screen px-4 py-8">
+      <div className="mx-auto max-w-6xl">
         <header className="flex items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex items-center gap-2">
@@ -90,7 +90,7 @@ export default function DashboardPage() {
           </div>
         </header>
 
-        <section className="mt-8 rounded-3xl bg-gradient-to-l from-shakh-blue to-[#0e477b] p-8 text-white">
+        <section className="relative mt-6 overflow-hidden rounded-[30px] border border-white/10 bg-gradient-to-l from-[#082b50] via-[#0b3b68] to-[#14558a] p-6 text-white shadow-[0_20px_50px_rgba(8,43,80,.16)] sm:p-9">
           <p className="text-blue-100">داشبۆردی شاخ</p>
           <h1 className="mt-2 text-3xl font-black">{profile?.full_name || "بەکارهێنەر"}</h1>
           <p className="mt-2">{roleLabel}</p>
@@ -100,7 +100,7 @@ export default function DashboardPage() {
 
         {profile && profile.role !== "customer" && profile.role !== "super_admin" && profile.role !== "admin" && balance <= 0 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت؛ بۆ کاپتنیش کۆمسیۆنی ٢٠٪ی گەیاندن پێشتر لە جزدان کەم دەکرێتەوە. باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع. <Link href="/dashboard/wallet" className="font-black underline">پڕکردنەوەی جزدان</Link></div>}
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid dashboard-home-grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {profile?.role === "super_admin" && (
             <Link href="/dashboard/admin" className="order-first rounded-2xl border border-orange-200 bg-orange-50 p-5 shadow-soft sm:col-span-2 lg:col-span-3">
               <div className="flex items-center gap-3">
