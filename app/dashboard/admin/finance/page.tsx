@@ -546,7 +546,7 @@ export default function AdminFinancePage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-black">فاکتۆر و دۆخی ئابونە</h2>
-              <p className="mt-1 text-sm text-slate-500">دواکەوتوو: {overdueCount} · چاوەڕوان یان بەشێک پارەدراو: {unpaidCount}</p>
+              <p className="mt-1 text-sm text-slate-500">دواکەوتوو: {overdueCount} · چاوەڕوان یان بەشێک پارەدراو: {unpaidCount}</p><p className="mt-2 text-xs leading-6 text-slate-500">یادەوەری ئۆتۆماتیکی: دوو ڕۆژ پێش دوا بەروار، لە ڕۆژی دوا بەروار، و پاشان هەموو ٧ ڕۆژ جارێک تا پارەدان تەواو دەبێت. کاتژمێر: ٩ی بەیانی بە کاتی عێراق.</p>
             </div>
             <div className="flex gap-2 print:hidden">
               <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700"><FileSpreadsheet size={16}/> CSV / Excel</button>
