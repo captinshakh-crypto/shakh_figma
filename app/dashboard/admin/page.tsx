@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Activity, Bike, CalendarDays, ChartNoAxesCombined, ClipboardList, FileDown, Bell, ShieldCheck, Store, Wallet, TrendingUp, Users, Package, Settings, UserPlus } from "lucide-react";
+import { Activity, Bike, CalendarDays, ChartNoAxesCombined, ClipboardList, FileDown, Bell, MapPin, ShieldCheck, Store, Wallet, TrendingUp, Users, Package, Settings, UserPlus } from "lucide-react";
 import { useEffect,useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Enums } from "@/lib/supabase/database.types";
