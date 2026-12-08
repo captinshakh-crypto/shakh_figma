@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
-  Activity, ArrowDownLeft, ArrowUpRight, Bike, CalendarDays, CheckCircle2,
-  CircleAlert, Download, FileSpreadsheet, FileText, RefreshCw, Store,
-  Wallet, X, ChartLine, History, ShieldCheck
+  Activity, Bike, CalendarDays, FileSpreadsheet, FileText, RefreshCw, Store,
+  Wallet, X, History, ShieldCheck
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
