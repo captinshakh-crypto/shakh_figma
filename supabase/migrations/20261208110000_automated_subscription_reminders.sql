@@ -39,7 +39,6 @@ begin
     ) t on true
     where i.status in ('unpaid','partial')
       and i.due_on <= v_today + 2
-      and i.due_on <= v_today + 2
       and (
         i.due_on = v_today + 2
         or i.due_on = v_today
