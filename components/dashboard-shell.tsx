@@ -140,6 +140,20 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     { href: "/dashboard/profile", label: "پڕۆفایل و هەژمار", Icon: UserRound },
   ];
 
+  const pageTitle = useMemo(() => {
+    if (pathname === "/dashboard") return "پوختەی داشبۆرد";
+    if (pathname === "/dashboard/admin") return "کۆنترۆڵی گشتی شاخ";
+    if (pathname.startsWith("/dashboard/admin/")) return "بەڕێوەبردنی سیستەم";
+    if (pathname === "/dashboard/store") return "بەڕێوەبردنی دوکان و پۆستەکان";
+    if (pathname.startsWith("/dashboard/store/")) return "ڕێکخستنەکانی دوکان";
+    if (pathname === "/dashboard/deliveries") return "گەیاندن و ئۆردەرەکان";
+    if (pathname === "/dashboard/orders") return "داواکارییەکان";
+    if (pathname === "/dashboard/wallet") return "جزدان و مامەڵەکان";
+    if (pathname === "/dashboard/rewards") return "شێر و خەڵات";
+    if (pathname === "/dashboard/profile") return "پڕۆفایل و هەژمار";
+    return "داشبۆردی شاخ";
+  }, [pathname]);
+
   const allItems = [...primaryItems, ...managementItems, ...accountItems];
   const activeHref = allItems
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
@@ -251,6 +265,17 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               <Menu size={21} />
               <span>مینۆ</span>
             </button>
+          </div>
+        </header>
+        <header className="shakh-dashboard-topbar">
+          <div className="min-w-0">
+            <span className="shakh-dashboard-topbar-kicker">SHAKH · {roleLabels[role] || "داشبۆرد"}</span>
+            <h1>{pageTitle}</h1>
+            <p>بەخێربێیت، {fullName || "بەکارهێنەر"} · بەڕێوەبردنی ئاسان و ڕوون</p>
+          </div>
+          <div className="shakh-dashboard-topbar-actions">
+            <Link href="/support" className="shakh-dashboard-topbar-support"><Headset size={17}/><span>پشتگیری</span></Link>
+            <Link href="/dashboard/profile" aria-label="پڕۆفایل" className="shakh-dashboard-topbar-profile"><UserRound size={19}/></Link>
           </div>
         </header>
         <div className="shakh-dashboard-page">{children}</div>
