@@ -373,7 +373,7 @@ export default function AdminFinancePage() {
       p_transaction_type: transactionType,
       p_amount_iqd: Math.round(Number(transactionAmount)),
       p_payment_method: paymentMethod,
-      p_note: transactionNote.trim() || null,
+      p_note: transactionNote.trim() || undefined,
     });
     if (error) {
       setMessage("تۆمارکردنی مامەڵە سەرکەوتوو نەبوو: " + error.message);
