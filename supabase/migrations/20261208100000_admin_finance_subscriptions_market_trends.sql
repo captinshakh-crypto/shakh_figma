@@ -484,7 +484,7 @@ begin
   select 'merchant_commission'::text,
     'کۆمسیۆنی دوکانداران: کەمکراوە لە جزدان بەرامبەر تۆماری داهاتی شاخ'::text,
     coalesce(ws.debit_iqd,0), coalesce(ps.platform_iqd,0), coalesce(rs.refund_iqd,0),
-    coalesce(ws.debit_iqd,0) - coalesce(ps.platform_iqd,0), coalesce(ws.debit_count,0)
+    coalesce(ws.debit_iqd,0) - coalesce(rs.refund_iqd,0) - coalesce(ps.platform_iqd,0), coalesce(ws.debit_count,0)
   from (values ('merchant'::text)) k(kind)
   left join wallet_summary ws on ws.kind = k.kind
   left join platform_summary ps on ps.kind = k.kind
@@ -495,7 +495,7 @@ begin
   select 'captain_commission'::text,
     'کۆمسیۆنی کاپتن: کەمکراوە لە جزدان بەرامبەر تۆماری داهاتی شاخ'::text,
     coalesce(ws.debit_iqd,0), coalesce(ps.platform_iqd,0), coalesce(rs.refund_iqd,0),
-    coalesce(ws.debit_iqd,0) - coalesce(ps.platform_iqd,0), coalesce(ws.debit_count,0)
+    coalesce(ws.debit_iqd,0) - coalesce(rs.refund_iqd,0) - coalesce(ps.platform_iqd,0), coalesce(ws.debit_count,0)
   from (values ('captain'::text)) k(kind)
   left join wallet_summary ws on ws.kind = k.kind
   left join platform_summary ps on ps.kind = k.kind
