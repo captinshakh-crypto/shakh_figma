@@ -157,6 +157,7 @@ export default function AdminFinancePage() {
   const [invoices, setInvoices] = useState<SubscriptionInvoice[]>([]);
   const [transactions, setTransactions] = useState<SubscriptionTransaction[]>([]);
   const [trend, setTrend] = useState<TrendPoint[]>([]);
+  const [previousTrend, setPreviousTrend] = useState<TrendPoint[]>([]);
   const [reconciliation, setReconciliation] = useState<ReconciliationRow[]>([]);
   const [planChanges, setPlanChanges] = useState<PlanChange[]>([]);
   const [metric, setMetric] = useState("sales");
@@ -190,13 +191,21 @@ export default function AdminFinancePage() {
     }
 
     const start = monthStart(month);
-    const [planResult, invoiceResult, transactionResult, trendResult, reconResult, changeResult] =
+    const [yearNumber, monthNumber] = month.split("-").map(Number);
+    const previousDate = new Date(Date.UTC(yearNumber, monthNumber - 2, 1));
+    const previousMonth = `${previousDate.getUTCFullYear()}-${String(previousDate.getUTCMonth() + 1).padStart(2, "0")}`;
+    const [planResult, invoiceResult, transactionResult, trendResult, previousTrendResult, reconResult, changeResult] =
       await Promise.all([
         db.from("subscription_plans").select("*").order("member_kind").order("role_key"),
         db.rpc("admin_subscription_report", { p_period_start: start }),
         db.rpc("admin_subscription_transaction_report", { p_period_start: start }),
         db.rpc("admin_finance_market_trend", {
           p_period_start: start,
+          p_metric: metric,
+          p_entity_kind: entityFilter,
+        }),
+        db.rpc("admin_finance_market_trend", {
+          p_period_start: monthStart(previousMonth),
           p_metric: metric,
           p_entity_kind: entityFilter,
         }),
@@ -212,6 +221,7 @@ export default function AdminFinancePage() {
       invoiceResult.error,
       transactionResult.error,
       trendResult.error,
+      previousTrendResult.error,
       reconResult.error,
       changeResult.error,
     ].filter(Boolean);
@@ -223,6 +233,7 @@ export default function AdminFinancePage() {
       setInvoices((invoiceResult.data || []) as SubscriptionInvoice[]);
       setTransactions((transactionResult.data || []) as SubscriptionTransaction[]);
       setTrend((trendResult.data || []) as TrendPoint[]);
+      setPreviousTrend((previousTrendResult.data || []) as TrendPoint[]);
       setReconciliation((reconResult.data || []) as ReconciliationRow[]);
       setPlanChanges((changeResult.data || []) as PlanChange[]);
     }
@@ -263,6 +274,15 @@ export default function AdminFinancePage() {
   const netRevenue = commissionRevenue + subscriptionRevenue;
   const overdueCount = invoices.filter((invoice) => invoice.status === "overdue").length;
   const unpaidCount = invoices.filter((invoice) => invoice.status === "unpaid" || invoice.status === "partial").length;
+
+  const currentMarketTotal = trend.reduce((sum, point) => sum + Number(point.value_iqd || 0), 0);
+  const previousMarketTotal = previousTrend.reduce((sum, point) => sum + Number(point.value_iqd || 0), 0);
+  const marketChangePercent = previousMarketTotal > 0
+    ? ((currentMarketTotal - previousMarketTotal) / previousMarketTotal) * 100
+    : null;
+  const formatMetricValue = (value: number) => metric === "orders"
+    ? Number(value).toLocaleString("en-US")
+    : formatIQD(value);
 
   const chartSeries = useMemo(() => {
     const groups = new Map<string, { label: string; kind: string; values: Map<string, number>; total: number }>();
@@ -582,6 +602,21 @@ export default function AdminFinancePage() {
               <select aria-label="فلتەری دوکان یان کاپتن" value={entityFilter} onChange={(event) => setEntityFilter(event.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold">
                 <option value="all">هەموو</option><option value="merchant">تەنها دوکان</option><option value="captain">تەنها کاپتن</option>
               </select>
+            </div>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+              <p className="text-xs text-slate-500">کۆی ئەم مانگە</p>
+              <b className="mt-1 block text-lg text-slate-900">{formatMetricValue(currentMarketTotal)}</b>
+            </div>
+            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+              <p className="text-xs text-slate-500">کۆی مانگی پێشوو</p>
+              <b className="mt-1 block text-lg text-slate-700">{formatMetricValue(previousMarketTotal)}</b>
+            </div>
+            <div className={`rounded-xl border p-3 ${marketChangePercent === null ? "border-slate-100 bg-slate-50" : marketChangePercent >= 0 ? "border-green-100 bg-green-50" : "border-red-100 bg-red-50"}`}>
+              <p className="text-xs text-slate-500">گۆڕان بە بەراوردی مانگانە</p>
+              <b className="mt-1 block text-lg">{marketChangePercent === null ? "بەراورد نییە" : `${marketChangePercent > 0 ? "+" : ""}${marketChangePercent.toFixed(1)}٪`}</b>
+              {marketChangePercent !== null && <p className="mt-1 text-xs text-slate-500">{formatMetricValue(currentMarketTotal - previousMarketTotal)} جیاوازی</p>}
             </div>
           </div>
           <div className="mt-5 rounded-xl bg-slate-50 p-3 sm:p-4">
