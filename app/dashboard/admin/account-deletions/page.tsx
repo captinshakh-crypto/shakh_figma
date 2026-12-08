@@ -69,7 +69,7 @@ export default function AdminAccountDeletionPage() {
       const { error } = await createClient().rpc("admin_update_account_deletion_request", {
         p_request_id: row.id,
         p_status: status,
-        p_admin_note: status === "in_review" ? "پێداچوونەوە دەستی پێکرد." : null,
+        p_admin_note: status === "in_review" ? "پێداچوونەوە دەستی پێکرد." : undefined,
       });
       if (error) throw error;
       setMessage(status === "completed"
