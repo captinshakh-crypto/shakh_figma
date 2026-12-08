@@ -2480,3 +2480,198 @@ img { max-width: 100%; }
   .shakh-market-product-circle > img,
   .shakh-market-product-share { transition: none !important; }
 }
+
+ 
+/* SHAKH 2026 role dashboard system: one polished shell, role-aware navigation,
+   responsive page headers, and consistent readable surfaces on every route. */
+.shakh-dashboard-shell {
+  --shakh-dashboard-sidebar-width: 270px;
+  min-height: 100vh;
+  color: #102d50;
+  background:
+    radial-gradient(ellipse at 4% 0%, rgba(255, 166, 65, .11), transparent 28rem),
+    radial-gradient(ellipse at 95% 8%, rgba(42, 132, 207, .09), transparent 30rem),
+    #f4f7fb;
+}
+.shakh-dashboard-sidebar {
+  background:
+    radial-gradient(circle at 5% 0%, rgba(255, 154, 43, .23), transparent 17rem),
+    linear-gradient(160deg, #071f3d 0%, #0b3158 48%, #092644 100%);
+  box-shadow: 12px 0 42px rgba(7, 31, 61, .16);
+}
+.shakh-dashboard-brand {
+  min-height: 62px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #ff9d20 0%, #f36b18 72%, #e95713 100%);
+  box-shadow: 0 12px 24px rgba(239, 102, 23, .2);
+}
+.shakh-dashboard-account {
+  border-color: rgba(255,255,255,.14);
+  border-radius: 18px;
+  background: linear-gradient(115deg, rgba(255,255,255,.11), rgba(255,255,255,.045));
+}
+.shakh-dashboard-nav-heading {
+  margin-top: .25rem;
+  color: #9dbbd8;
+  font-size: .68rem;
+  letter-spacing: .06em;
+}
+.shakh-dashboard-nav-list { gap: .34rem; }
+.shakh-dashboard-nav-link {
+  min-height: 46px;
+  border-radius: 13px;
+  padding: .62rem .72rem;
+  font-size: .83rem;
+}
+.shakh-dashboard-nav-link.is-active {
+  border-color: rgba(255, 185, 124, .34);
+  background: linear-gradient(100deg, #f47721 0%, #ed6a1b 58%, rgba(255,255,255,.13) 100%);
+  box-shadow: 0 8px 22px rgba(244,119,33,.19), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  color: #fff;
+  background: rgba(255,255,255,.17);
+}
+.shakh-dashboard-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  min-height: 94px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem clamp(1.2rem, 3vw, 2.5rem);
+  border-bottom: 1px solid rgba(211,224,237,.8);
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 26px rgba(10,45,80,.045);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.shakh-dashboard-topbar-kicker {
+  display: block;
+  color: #e76c20;
+  font-size: .66rem;
+  font-weight: 950;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.shakh-dashboard-topbar h1 {
+  margin: .2rem 0 0;
+  color: #0a2d50;
+  font-size: clamp(1.12rem, 1.8vw, 1.5rem);
+  font-weight: 950;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+}
+.shakh-dashboard-topbar p {
+  margin: .2rem 0 0;
+  color: #718096;
+  font-size: .76rem;
+  font-weight: 650;
+}
+.shakh-dashboard-topbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .6rem;
+}
+.shakh-dashboard-topbar-support,
+.shakh-dashboard-topbar-profile {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border: 1px solid #e3eaf2;
+  border-radius: 13px;
+  background: #fff;
+  color: #174c79;
+  font-size: .76rem;
+  font-weight: 850;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.shakh-dashboard-topbar-support { padding: .55rem .85rem; }
+.shakh-dashboard-topbar-profile { width: 42px; color: #ed6c1d; }
+.shakh-dashboard-topbar-support:hover,
+.shakh-dashboard-topbar-profile:hover {
+  transform: translateY(-2px);
+  border-color: #f4bf98;
+  background: #fffaf6;
+  box-shadow: 0 8px 18px rgba(10,45,80,.08);
+}
+.shakh-dashboard-page { min-width: 0; }
+.shakh-dashboard-shell main[class*="min-h-screen"] {
+  background:
+    radial-gradient(circle at 2% 3%, rgba(244,119,33,.075), transparent 23rem),
+    radial-gradient(circle at 98% 6%, rgba(23,105,170,.065), transparent 25rem),
+    linear-gradient(180deg, #f8fbff 0%, #f1f6fb 100%);
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(article, section) {
+  border-color: #e1eaf3;
+  border-radius: 19px;
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(input,select,textarea) {
+  border-radius: 12px;
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] thead th {
+  background: #f4f8fc;
+  color: #153b60;
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] tbody tr:hover {
+  background: #fffaf5;
+}
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(button,a):focus-visible {
+  outline: 3px solid rgba(244,119,33,.38);
+  outline-offset: 3px;
+}
+.shakh-dashboard-overview > div { max-width: 1180px; }
+.shakh-dashboard-overview > div > header {
+  padding-bottom: .25rem;
+}
+.shakh-dashboard-overview > div > section:first-of-type {
+  border-radius: 25px;
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-shell { --shakh-dashboard-sidebar-width: 0px; }
+  .shakh-dashboard-sidebar { width: min(86vw, 310px); }
+  .shakh-dashboard-topbar { display: none; }
+  .shakh-dashboard-mobilebar {
+    position: sticky;
+    top: 0;
+    z-index: 75;
+    display: flex;
+    min-height: 66px;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem 1rem;
+    border-bottom: 1px solid #e5edf5;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 6px 20px rgba(10,45,80,.055);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .shakh-dashboard-main { margin-inline-start: 0; }
+  .shakh-dashboard-page { padding-bottom: 1rem; }
+  .shakh-dashboard-shell main[class*="min-h-screen"] {
+    min-height: calc(100vh - 66px);
+  }
+  .shakh-dashboard-shell main[class*="min-h-screen"] > div {
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .shakh-dashboard-mobilebar { padding-inline: .75rem; }
+  .shakh-dashboard-menu-button { min-height: 40px; padding: .45rem .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-dashboard-topbar-support,
+  .shakh-dashboard-topbar-profile,
+  .shakh-dashboard-nav-link { transition: none !important; }
+}
