@@ -11,6 +11,7 @@ import {
   ClipboardList,
   Gift,
   Headset,
+  Home,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -191,7 +192,9 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
       <aside className={"shakh-dashboard-sidebar" + (mobileOpen ? " is-open" : "")} aria-label="مینۆی داشبۆرد">
         <div className="shakh-dashboard-brand">
-          <ShakhBrand size="sm" onDark />
+          <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" onClick={() => setMobileOpen(false)} className="inline-flex min-w-0 items-center rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
+            <ShakhBrand size="sm" onDark />
+          </Link>
           <button
             type="button"
             className="shakh-dashboard-close"
@@ -217,6 +220,10 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         </div>
 
         <div className="shakh-dashboard-sidebar-footer">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="shakh-dashboard-support-link">
+            <Home size={18} />
+            <span>گەڕانەوە بۆ سەرەکی شاخ</span>
+          </Link>
           <Link href="/support" onClick={() => setMobileOpen(false)} className="shakh-dashboard-support-link">
             <Headset size={18} />
             <span>پشتگیری و یارمەتی</span>
@@ -231,7 +238,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
       <div className="shakh-dashboard-main">
         <header className="shakh-dashboard-mobilebar">
-          <div className="min-w-0"><ShakhBrand size="sm" /></div>
+          <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" className="min-w-0 rounded-lg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"><ShakhBrand size="sm" /></Link>
           <div className="flex items-center gap-2">
             <span className="hidden text-xs font-bold text-slate-500 sm:inline">{roleLabels[role] || "داشبۆرد"}</span>
             <button
