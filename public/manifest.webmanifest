@@ -1,12 +1,12 @@
 {
-  "id": "/",
+  "id": "https://www.daim-post.online/",
   "name": "Shakh",
   "short_name": "Shakh",
   "description": "Shakh؛ بازاڕی ئۆنلاین و خزمەتی گەیاندن لە کوردستان.",
   "lang": "ckb-IQ",
   "dir": "rtl",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "https://www.daim-post.online/",
+  "scope": "https://www.daim-post.online/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "background_color": "#F5F8FC",
@@ -15,8 +15,8 @@
   "categories": ["shopping", "food"],
   "prefer_related_applications": false,
   "icons": [
-    { "src": "/icon-192", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    { "src": "https://www.daim-post.online/icon-192?v=20261208-pwa1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://www.daim-post.online/icon?v=20261208-pwa1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://www.daim-post.online/apple-icon?v=20261208-pwa1", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }
