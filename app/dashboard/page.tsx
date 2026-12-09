@@ -1,11 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { LogOut, ShieldCheck, Store, Wallet, Package, Truck, UserRound, Gift, MapPin } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  Bike,
+  Boxes,
+  ClipboardList,
+  Gift,
+  Headset,
+  MapPin,
+  Package,
+  ShieldCheck,
+  ShoppingBag,
+  Store,
+  UserRound,
+  Wallet,
+  ChartNoAxesCombined,
+  Megaphone,
+  Users,
+  Settings,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
-import { Headset } from "lucide-react";
 
 const labels: Record<string, string> = {
   super_admin: "سوپەر ئەدمین",
@@ -17,6 +35,68 @@ const labels: Record<string, string> = {
   butcher_poultry: "گۆشت و سپیاتی",
   grocery: "بەقالی",
 };
+
+type DashboardCard = {
+  href: string;
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+  primary?: boolean;
+};
+
+function cardsForRole(role: string): DashboardCard[] {
+  if (role === "super_admin") {
+    return [
+      { href: "/dashboard/admin", title: "ناوەندی کۆنترۆڵی شاخ", description: "پوختەی فرۆشتن، داهات و چاودێری هەموو پلاتفۆرم.", Icon: ShieldCheck, primary: true },
+      { href: "/dashboard/store", title: "شاخ ستۆر", description: "بەرهەم و پۆستەکانی دوکانی فەرمی شاخ.", Icon: Store },
+      { href: "/dashboard/admin/products", title: "پۆست و بەرهەمەکان", description: "پشکنین، کۆمسیۆن و بەڕێوەبردنی پۆستەکان.", Icon: Boxes },
+      { href: "/dashboard/orders", title: "هەموو ئۆردەرەکان", description: "دۆخی داواکاری و مێژووی گەیاندن.", Icon: ClipboardList },
+      { href: "/dashboard/admin/captain-applications", title: "داواکاری کاپتن", description: "پەسەندکردن و ڕەتکردنەوەی داواکارییەکان.", Icon: Bike },
+      { href: "/dashboard/admin/finance", title: "دارایی و ڕاپۆرت", description: "کۆمسیۆن، ئابونە، داهات و حسابات.", Icon: ChartNoAxesCombined },
+      { href: "/dashboard/admin/users", title: "بەکارهێنەران", description: "هەژمار و ڕۆڵەکانی بەکارهێنەران.", Icon: Users },
+      { href: "/dashboard/admin/zones", title: "زۆنەکانی گەیاندن", description: "ناوچە، سنوور و کرێی گەیاندن.", Icon: MapPin },
+      { href: "/dashboard/admin/advertisements", title: "ڕیکلام و بانەر", description: "ڕێکخستنی بانەری لاپەڕەی سەرەکی.", Icon: Megaphone },
+      { href: "/dashboard/admin/system-ops", title: "چاودێری سیستەم", description: "کێشە، ئاگاداری و چاودێری خزمەتگوزاری.", Icon: Settings },
+    ];
+  }
+
+  if (["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role)) {
+    return [
+      { href: "/dashboard/store", title: "دوکان و بەرهەمەکان", description: "کاڵا زیاد بکە، نرخ و وێنە بگۆڕە و بەردەستی بەرهەمەکان کۆنترۆڵ بکە.", Icon: Store, primary: true },
+      { href: "/dashboard/orders", title: "داواکارییە نوێکان", description: "ئۆردەر وەربگرە، ئامادەی بکە و دۆخی نوێی تۆمار بکە.", Icon: ClipboardList },
+      { href: "/dashboard/store/zones", title: "زۆنی گەیاندن", description: "ناوچە و کرێی گەیاندنی دوکانەکەت ڕێکبخە.", Icon: MapPin },
+      { href: "/dashboard/wallet", title: "جزدان و مامەڵەکان", description: "باڵانس، کۆمسیۆن و مامەڵە داراییەکان ببینە.", Icon: Wallet },
+      { href: "/dashboard/rewards", title: "شێر و خەڵات", description: "لینکی تایبەت دروست بکە و خەڵاتەکانت ببینە.", Icon: Gift },
+      { href: "/dashboard/profile", title: "پڕۆفایل", description: "زانیاری هەژمار و پەیوەندییەکانت نوێ بکەرەوە.", Icon: UserRound },
+    ];
+  }
+
+  if (role === "captain") {
+    return [
+      { href: "/dashboard/deliveries", title: "گەیاندنە چالاکەکان", description: "داواکاری وەرگرە، شوێنەکە ببینە و گەیاندن تەواو بکە.", Icon: Bike, primary: true },
+      { href: "/dashboard/orders", title: "مێژووی ئۆردەرەکان", description: "داواکارییە پێشووەکان و دۆخی گەیاندن ببینە.", Icon: ClipboardList },
+      { href: "/dashboard/wallet", title: "داهات و جزدان", description: "داهاتی گەیاندن و مامەڵەکانی جزدان.", Icon: Wallet },
+      { href: "/dashboard/profile", title: "پڕۆفایل", description: "زانیاری هەژمار و جۆری کاپتنی خۆت ببینە.", Icon: UserRound },
+    ];
+  }
+
+  if (role === "customer") {
+    return [
+      { href: "/shop", title: "دەستپێکردنی کڕین", description: "دوکانەکان و کاڵاکان ببینە و ئەوەی دەتەوێت هەڵبژێرە.", Icon: ShoppingBag, primary: true },
+      { href: "/cart", title: "سەبەتەی کڕین", description: "کاڵاکانت بپشکنە و داواکارییەکەت تەواو بکە.", Icon: Package },
+      { href: "/dashboard/orders", title: "داواکارییەکانم", description: "دۆخی ئۆردەر و بەدواداچوونی گەیاندن.", Icon: ClipboardList },
+      { href: "/dashboard/rewards", title: "شێر و خەڵات", description: "لینکی شێرکردن و خەڵاتەکانت بەڕێوەببە.", Icon: Gift },
+      { href: "/dashboard/wallet", title: "جزدان", description: "باڵانس و مێژووی مامەڵەکانت ببینە.", Icon: Wallet },
+      { href: "/dashboard/profile", title: "پڕۆفایل", description: "ناو، ژمارەی تەلەفۆن و زانیاری هەژمار.", Icon: UserRound },
+    ];
+  }
+
+  return [
+    { href: "/dashboard/orders", title: "داواکارییەکان", description: "بەدواداچوونی داواکارییەکان.", Icon: ClipboardList, primary: true },
+    { href: "/dashboard/wallet", title: "جزدان", description: "باڵانس و مامەڵەکان.", Icon: Wallet },
+    { href: "/dashboard/profile", title: "پڕۆفایل", description: "زانیاری هەژمار.", Icon: UserRound },
+  ];
+}
 
 export default function DashboardPage() {
   const [profile, setProfile] = useState<{ full_name: string | null; role: string } | null>(null);
@@ -38,13 +118,8 @@ export default function DashboardPage() {
         if (profileResult.error) throw profileResult.error;
         if (roleResult.error) throw roleResult.error;
         if (!active || !profileResult.data) return;
-        // Read the role through the server-side SECURITY DEFINER helper as well
-        // as the profile row so the role badge never depends on stale client data.
         const currentRole = roleResult.data || profileResult.data.role;
-        setProfile({
-          ...profileResult.data,
-          role: currentRole,
-        });
+        setProfile({ ...profileResult.data, role: currentRole });
 
         const wallet = await supabase.from("wallets").select("balance_iqd").eq("user_id", user.id).maybeSingle();
         if (!active) return;
@@ -69,100 +144,71 @@ export default function DashboardPage() {
     return () => { active = false; };
   }, []);
 
-  async function logout() {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    window.location.href = "/";
-  }
-
-  const roleLabel = profile?.role === "captain" && captainLabel
+  const role = profile?.role || "customer";
+  const roleLabel = role === "captain" && captainLabel
     ? captainLabel
-    : profile ? labels[profile.role] || profile.role : "بارکردن...";
+    : profile ? labels[role] || role : "بارکردن...";
+  const cards = useMemo(() => cardsForRole(role), [role]);
+  const isMerchant = ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role);
+  const roleIcon = role === "super_admin" ? ShieldCheck
+    : role === "captain" ? Bike
+    : isMerchant ? Store
+    : role === "customer" ? ShoppingBag
+    : UserRound;
+  const RoleIcon = roleIcon;
 
   return (
-    <main className="shakh-route-dashboard-home min-h-screen px-4 py-8">
-      <div className="mx-auto max-w-5xl">
-        <header className="flex items-center justify-between gap-3">
-          <ShakhBrand size="sm" />
-          <div className="flex items-center gap-2">
-          <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-3 py-2 text-sm font-bold text-[#1769aa] hover:bg-blue-50"><Headset size={16}/> پشتگیری</Link>
-          <button onClick={logout} className="flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold"><LogOut size={16}/> دەرچوون</button>
-          </div>
-        </header>
+    <main className="shakh-route-dashboard-home shakh-dashboard-home min-h-screen">
+      <div className="shakh-dashboard-home-inner" dir="rtl">
+        <div className="shakh-dashboard-home-topline">
+          <div className="shakh-dashboard-home-brand"><ShakhBrand size="sm" /></div>
+          <Link href="/support" className="shakh-dashboard-home-help"><Headset size={17}/> پشتگیری و یارمەتی</Link>
+        </div>
 
-        <section className="mt-8 rounded-3xl bg-gradient-to-l from-shakh-blue to-[#0e477b] p-8 text-white">
-          <p className="text-blue-100">داشبۆردی شاخ</p>
-          <h1 className="mt-2 text-3xl font-black">{profile?.full_name || "بەکارهێنەر"}</h1>
-          <p className="mt-2">{roleLabel}</p>
+        <section className="shakh-dashboard-home-welcome">
+          <div className="min-w-0">
+            <span className="shakh-dashboard-home-eyebrow">SHAKH · {roleLabel}</span>
+            <h1>{profile?.full_name || "بەخێربێیت"}</h1>
+            <p>کارە ڕۆژانەکانت بە ئاسانی لێرەوە بەڕێوەببە.</p>
+          </div>
+          <span className="shakh-dashboard-home-rolemark"><RoleIcon size={34}/></span>
         </section>
 
-        {error && <p className="mt-5 rounded-xl bg-red-50 p-4 text-red-700">{error}</p>}
+        {error && <p role="alert" className="shakh-dashboard-home-notice">{error}</p>}
 
-        {profile && profile.role !== "customer" && profile.role !== "super_admin" && profile.role !== "admin" && balance <= 0 && <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت؛ بۆ کاپتنیش کۆمسیۆنی ٢٠٪ی گەیاندن پێشتر لە جزدان کەم دەکرێتەوە. باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع. <Link href="/dashboard/wallet" className="font-black underline">پڕکردنەوەی جزدان</Link></div>}
+        {isMerchant && balance <= 0 && (
+          <div className="shakh-dashboard-home-notice">
+            بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت. باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع.
+            {" "}<Link href="/dashboard/wallet" className="font-black underline">پڕکردنەوەی جزدان</Link>
+          </div>
+        )}
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {profile?.role === "super_admin" && (
-            <Link href="/dashboard/admin" className="order-first rounded-2xl border border-orange-200 bg-orange-50 p-5 shadow-soft sm:col-span-2 lg:col-span-3">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-shakh-orange"><ShieldCheck size={23}/></span>
-                <span className="min-w-0">
-                  <b className="block text-lg">داشبۆردی سوپەر ئەدمین</b>
-                  <span className="mt-1 block text-sm leading-6 text-slate-600">بەڕێوەبردنی دوکان و پۆستەکان، کاپتن، کڕیاران و داواکارییەکان لە یەک پانێڵدا.</span>
-                </span>
-              </div>
-            </Link>
-          )}
-          {profile?.role === "admin" && (
-            <section className="rounded-2xl border border-indigo-100 bg-indigo-50 p-5 shadow-soft sm:col-span-2 lg:col-span-3">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-indigo-700"><ShieldCheck size={23}/></span>
-                <div>
-                  <b className="block text-lg text-indigo-950">هەژماری ئەدمین</b>
-                  <p className="mt-1 text-sm leading-6 text-indigo-900/80">ئەم ڕۆڵە جیاوازە لە سوپەر ئەدمین. دەسەڵاتەکانی بەڕێوەبردن تەنها بە ڕێگەپێدانی تایبەت زیاد دەکرێن.</p>
-                </div>
-              </div>
-            </section>
-          )}
-          {profile && ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(profile.role) && (
-            <Link href="/dashboard/store/zones" className="rounded-2xl border border-blue-100 bg-blue-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
-              <MapPin className="text-shakh-blue"/>
-              <b className="mt-4 block">زۆنەکانی گەیاندنی دوکان</b>
-              <p className="mt-1 text-sm leading-6 text-slate-600">ناوچە و کرێی گەیاندنی تایبەت بە دوکانەکەت دیاری بکە.</p>
-            </Link>
-          )}
-          <Link href="/dashboard/profile" className="rounded-2xl border border-orange-100 bg-orange-50 p-6 shadow-soft">
-            <UserRound className="text-shakh-orange"/>
-            <b className="mt-4 block">پڕۆفایل و ڕۆڵ</b>
-            <p className="mt-1 text-sm text-slate-500">زانیاری کەسی و داواکاری ڕۆڵ</p>
-          </Link>
-          <Link href="/dashboard/wallet" className="rounded-2xl bg-white p-6 shadow-soft">
-            <Wallet className="text-shakh-orange"/>
-            <b className="mt-4 block">جزدان</b>
-            <p className="mt-1 text-xl font-black">{balance.toLocaleString("en-US")} د.ع</p>
-          </Link>
-          <Link href="/dashboard/rewards" className="rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 via-white to-orange-50 p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
-            <Gift className="text-purple-700"/>
-            <b className="mt-4 block">شێر بکە و خەڵات وەربگرە</b>
-            <p className="mt-1 text-sm leading-6 text-slate-500">لینکی تایبەتی دروست بکە، لە TikTok و سۆشیال میدیا شێری بکە و لە کڕینە تەواوبووەکان خەڵات وەربگرە.</p>
-          </Link>
-          <Link href="/dashboard/orders" className="rounded-2xl bg-white p-6 shadow-soft">
-            <Package className="text-shakh-blue"/>
-            <b className="mt-4 block">داواکارییەکان</b>
-            <p className="mt-1 text-sm text-slate-500">شوێنکەوتن و بەڕێوەبردن</p>
-          </Link>
-          <Link href="/dashboard/store" className="rounded-2xl bg-white p-6 shadow-soft">
-            <Store className="text-shakh-blue"/>
-            <b className="mt-4 block">بەشی فرۆشگا</b>
-            <p className="mt-1 text-sm text-slate-500">بەپێی ڕۆڵی هەژمارەکەت</p>
-          </Link>
-          {profile?.role === "captain" && (
-            <Link href="/dashboard/deliveries" className="rounded-2xl bg-white p-6 shadow-soft">
-              <Truck className="text-shakh-blue"/>
-              <b className="mt-4 block">گەیاندنەکان</b>
-              <p className="mt-1 text-sm text-slate-500">{roleLabel}</p>
-            </Link>
-          )}
+        <div className="shakh-dashboard-home-section-head">
+          <div>
+            <h2>{role === "customer" ? "لە کوێ دەست پێ بکەیت؟" : role === "captain" ? "کارەکانی گەیاندن" : isMerchant ? "بەڕێوەبردنی دوکان" : "بەشەکانی بەڕێوەبردن"}</h2>
+            <p>{role === "customer" ? "هەموو ئەوەی پێویستتە لە شوێنێکی ڕوون." : "کارە گرنگەکان لە یەک شوێن و بە دوگمەی ئاسان."}</p>
+          </div>
         </div>
+
+        <div className="shakh-dashboard-home-grid">
+          {cards.map(({ href, title, description, Icon, primary }) => (
+            <Link key={href} href={href} className={"shakh-dashboard-home-card" + (primary ? " shakh-dashboard-home-card-primary" : "")}>
+              <span className="shakh-dashboard-home-card-icon"><Icon size={22}/></span>
+              <b>{title}</b>
+              <p>{description}</p>
+              <span className="shakh-dashboard-home-card-arrow"><ArrowLeft size={17}/></span>
+            </Link>
+          ))}
+        </div>
+
+        <div className="shakh-dashboard-home-section-head">
+          <div><h2>پوختەی جزدان</h2><p>باڵانسی ئێستای هەژمارەکەت</p></div>
+          <Link href="/dashboard/wallet" className="shakh-dashboard-home-help">وردەکاری <ArrowLeft size={15}/></Link>
+        </div>
+        <Link href="/dashboard/wallet" className="shakh-dashboard-home-wallet">
+          <span className="flex items-center gap-3"><span className="shakh-dashboard-home-card-icon"><Wallet size={20}/></span><span><b className="block text-sm">جزدان</b><span className="mt-1 block text-xs text-slate-500">باڵانسی بەردەست</span></span></span>
+          <b>{balance.toLocaleString("en-US")} د.ع</b>
+        </Link>
       </div>
     </main>
   );
