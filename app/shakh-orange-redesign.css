@@ -1595,3 +1595,291 @@ body { background: #fff; color: var(--shakh-ink); }
   .shakh-admin-workspace > div > header { align-items: flex-start; }
   .shakh-admin-workspace form { padding: 14px !important; }
 }
+
+
+/* CARD COLOR EXPANSION — a richer, coordinated palette around Shakh orange. */
+:root {
+  --shakh-card-orange: #fff0e2;
+  --shakh-card-orange-line: #f3c6a5;
+  --shakh-card-teal: #e8f4f2;
+  --shakh-card-teal-line: #bddbd6;
+  --shakh-card-gold: #fff6df;
+  --shakh-card-gold-line: #ecd99e;
+  --shakh-card-coral: #fff0eb;
+  --shakh-card-coral-line: #efc4b7;
+  --shakh-card-sage: #edf5e9;
+  --shakh-card-sage-line: #c9ddbf;
+  --shakh-card-sky: #edf4fb;
+  --shakh-card-sky-line: #c7d9eb;
+  --shakh-card-lilac: #f3effa;
+  --shakh-card-lilac-line: #d9cceb;
+  --shakh-card-ink: #3a302b;
+  --shakh-gold-ink: #906914;
+  --shakh-coral-ink: #a94f3e;
+  --shakh-sage-ink: #4b704a;
+  --shakh-sky-ink: #456b8a;
+  --shakh-lilac-ink: #70588f;
+}
+
+/* Role dashboard cards: a distinct soft color per destination, with orange lead card. */
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) {
+  border-top: 3px solid var(--shakh-orange);
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-orange) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon {
+  background: var(--shakh-card-orange);
+  color: var(--shakh-orange-deep);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(2) {
+  border-color: var(--shakh-card-teal-line);
+  border-top-color: var(--shakh-teal);
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-teal) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(2) .shakh-dashboard-home-card-icon {
+  background: #d8ece8;
+  color: var(--shakh-teal);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(3) {
+  border-color: var(--shakh-card-gold-line);
+  border-top-color: #c29422;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-gold) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(3) .shakh-dashboard-home-card-icon {
+  background: #f8eac0;
+  color: var(--shakh-gold-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(4) {
+  border-color: var(--shakh-card-coral-line);
+  border-top-color: #cf705a;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-coral) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(4) .shakh-dashboard-home-card-icon {
+  background: #f8ddd4;
+  color: var(--shakh-coral-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(5) {
+  border-color: var(--shakh-card-sage-line);
+  border-top-color: #6b9360;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-sage) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(5) .shakh-dashboard-home-card-icon {
+  background: #dcebd5;
+  color: var(--shakh-sage-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(6) {
+  border-color: var(--shakh-card-sky-line);
+  border-top-color: #5c8eae;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-sky) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(6) .shakh-dashboard-home-card-icon {
+  background: #dce9f5;
+  color: var(--shakh-sky-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(7) {
+  border-color: var(--shakh-card-lilac-line);
+  border-top-color: #8a72a8;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-lilac) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(7) .shakh-dashboard-home-card-icon {
+  background: #e8def3;
+  color: var(--shakh-lilac-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(8) {
+  border-color: var(--shakh-card-coral-line);
+  border-top-color: #cf705a;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-coral) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(9) {
+  border-color: var(--shakh-card-teal-line);
+  border-top-color: var(--shakh-teal);
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-teal) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):hover {
+  filter: saturate(1.08);
+  box-shadow: 0 14px 30px rgba(50,65,55,.12);
+}
+.shakh-dashboard-home-wallet {
+  border-color: var(--shakh-card-teal-line);
+  border-inline-start: 5px solid var(--shakh-teal);
+  background: linear-gradient(100deg,#fff 0%,var(--shakh-card-teal) 100%);
+}
+.shakh-dashboard-home-wallet .shakh-dashboard-home-card-icon {
+  background: #d8ece8;
+  color: var(--shakh-teal);
+}
+
+/* Homepage store cards: color-coded by store group, keeping Shakh Store first. */
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-orange) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(2) {
+  border-color: var(--shakh-card-teal-line) !important;
+  border-top-color: var(--shakh-teal) !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-teal) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(3) {
+  border-color: var(--shakh-card-gold-line) !important;
+  border-top-color: #c29422 !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-gold) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(4) {
+  border-color: var(--shakh-card-coral-line) !important;
+  border-top-color: #cf705a !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-coral) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(5) {
+  border-color: var(--shakh-card-sage-line) !important;
+  border-top-color: #6b9360 !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-sage) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(2) > span:first-child {
+  background: #d8ece8 !important; color: var(--shakh-teal) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(3) > span:first-child {
+  background: #f8eac0 !important; color: var(--shakh-gold-ink) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(4) > span:first-child {
+  background: #f8ddd4 !important; color: var(--shakh-coral-ink) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(5) > span:first-child {
+  background: #dcebd5 !important; color: var(--shakh-sage-ink) !important;
+}
+.shakh-landing-v3 > header > div:last-child {
+  background: linear-gradient(90deg,var(--shakh-orange),var(--shakh-teal)) !important;
+}
+
+/* Marketplace cards: colored rails help users scan product groups at a glance. */
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+1) {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(155deg,#fff 0%,#fff8f2 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+2) {
+  border-top: 4px solid var(--shakh-teal) !important;
+  background: linear-gradient(155deg,#fff 0%,#f1f8f7 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+3) {
+  border-top: 4px solid #c29422 !important;
+  background: linear-gradient(155deg,#fff 0%,#fffaed 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+4) {
+  border-top: 4px solid #cf705a !important;
+  background: linear-gradient(155deg,#fff 0%,#fff5f1 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+5) {
+  border-top: 4px solid #6b9360 !important;
+  background: linear-gradient(155deg,#fff 0%,#f4f8f1 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n) {
+  border-top: 4px solid #5c8eae !important;
+  background: linear-gradient(155deg,#fff 0%,#f3f7fb 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+1) .shakh-market-product-circle { background: #fff0e2 !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+2) .shakh-market-product-circle { background: #e8f4f2 !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+3) .shakh-market-product-circle { background: #fff6df !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+4) .shakh-market-product-circle { background: #fff0eb !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+5) .shakh-market-product-circle { background: #edf5e9 !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n) .shakh-market-product-circle { background: #edf4fb !important; }
+
+/* Dashboard modules and summary cards get a soft, repeatable accent rhythm. */
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+1) {
+  --shakh-card-accent: var(--shakh-orange);
+  --shakh-card-tint: var(--shakh-card-orange);
+  --shakh-card-outline: var(--shakh-card-orange-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+2) {
+  --shakh-card-accent: var(--shakh-teal);
+  --shakh-card-tint: var(--shakh-card-teal);
+  --shakh-card-outline: var(--shakh-card-teal-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+3) {
+  --shakh-card-accent: #c29422;
+  --shakh-card-tint: var(--shakh-card-gold);
+  --shakh-card-outline: var(--shakh-card-gold-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+4) {
+  --shakh-card-accent: #cf705a;
+  --shakh-card-tint: var(--shakh-card-coral);
+  --shakh-card-outline: var(--shakh-card-coral-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+5) {
+  --shakh-card-accent: #6b9360;
+  --shakh-card-tint: var(--shakh-card-sage);
+  --shakh-card-outline: var(--shakh-card-sage-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n) {
+  --shakh-card-accent: #5c8eae;
+  --shakh-card-tint: var(--shakh-card-sky);
+  --shakh-card-outline: var(--shakh-card-sky-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) {
+  border-color: var(--shakh-card-outline, var(--shakh-orange-line));
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) > [class*="text-"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) b {
+  color: var(--shakh-card-accent, var(--shakh-orange-deep));
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) {
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-tint,#fff8f2) 100%);
+}
+
+/* Merchant store stat tiles and panels gain clearer color-coded grouping. */
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n+1) {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-orange)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n+2) {
+  border-top: 4px solid var(--shakh-teal) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-teal)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n+3) {
+  border-top: 4px solid #c29422 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-gold)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n) {
+  border-top: 4px solid #6b9360 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-sage)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat b { font-variant-numeric: tabular-nums; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n+1) { border-inline-start: 4px solid var(--shakh-orange) !important; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n+2) { border-inline-start: 4px solid var(--shakh-teal) !important; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n+3) { border-inline-start: 4px solid #c29422 !important; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n) { border-inline-start: 4px solid #6b9360 !important; }
+
+/* Admin cards: color accents clarify sections but preserve warning/success semantics. */
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+1) {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-orange)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+2) {
+  border-top: 4px solid var(--shakh-teal) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-teal)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+3) {
+  border-top: 4px solid #c29422 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-gold)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+4) {
+  border-top: 4px solid #cf705a !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-coral)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n) {
+  border-top: 4px solid #6b9360 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-sage)) !important;
+}
+
+/* Cart and common account cards: color highlight the next action, not every surface. */
+.shakh-cart-page section:nth-of-type(1) { border-top: 4px solid var(--shakh-orange) !important; }
+.shakh-cart-page section:nth-of-type(2) { border-top: 4px solid var(--shakh-teal) !important; }
+.shakh-auth-page form { border-top: 4px solid var(--shakh-orange) !important; }
+.shakh-content-page section:nth-of-type(3n+1) { border-inline-start: 4px solid var(--shakh-orange) !important; }
+.shakh-content-page section:nth-of-type(3n+2) { border-inline-start: 4px solid var(--shakh-teal) !important; }
+.shakh-content-page section:nth-of-type(3n) { border-inline-start: 4px solid #c29422 !important; }
+
+/* Keep the color richer, not louder: focus, contrast and reduced motion preserved. */
+.shakh-dashboard-home-card:focus-visible,
+.shakh-marketplace .shakh-market-product-card:focus-visible,
+.shakh-landing-v3 .shakh-store-section a.group:focus-visible {
+  outline: 3px solid rgba(21,94,99,.42) !important;
+  outline-offset: 3px;
+}
