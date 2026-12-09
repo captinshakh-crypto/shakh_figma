@@ -217,3 +217,16 @@ Actual role dashboard and workflow improvements have been committed to `feature/
 ### Acceptance state
 - TypeScript and production build for the previous color/marketplace wave passed. The latest role-workflow commit requires a fresh CI completion and Vercel Preview readiness check.
 - Authenticated smoke tests for each role and route-by-route responsive review remain pending. The 29-route checklist remains open; this wave is not a claim of full redesign completion.
+
+
+## Seventh redesign wave — final card palette refinement (2026-12-09)
+
+The previous multi-hue card rotation was too visually busy. The requested palette is now unified:
+- Primary brand and action: Shakh orange.
+- Main card surfaces: clean white.
+- Secondary highlight: very pale, softly glowing mint green.
+- Card borders and top edges: restrained orange with mint-tinted glow/shadow.
+- Product, store, role dashboard, merchant, Captain, Super Admin, order, wallet, reward and checkout cards now share the same palette rather than rotating teal/gold/coral/sky/lilac backgrounds.
+- Semantic alert/error/success states remain separate so users can still recognize important system statuses.
+- This is a presentation-only CSS change; existing content, links, handlers, queries, authorization and business rules are unchanged.
+- GitHub Actions / Vercel verification for this palette commit is pending at the time of writing.
