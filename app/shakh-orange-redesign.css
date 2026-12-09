@@ -1239,3 +1239,147 @@ body { background: #fff; color: var(--shakh-ink); }
 .shakh-dashboard-shell .shakh-dashboard-page img {
   max-width: 100%;
 }
+
+
+/* SHAKH SECONDARY ACCENT — deep teal complements the orange without competing. */
+:root {
+  --shakh-teal: #155e63;
+  --shakh-teal-strong: #104b50;
+  --shakh-teal-soft: #e9f4f3;
+  --shakh-teal-line: #c5dfdd;
+}
+.shakh-dashboard-shell .shakh-dashboard-account-mark {
+  background: var(--shakh-teal-soft) !important;
+  color: var(--shakh-teal) !important;
+}
+.shakh-page-detail {
+  background: #f8fbfa !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-page-detail > div { min-width: 0; }
+.shakh-page-detail h1,
+.shakh-page-detail h2,
+.shakh-page-detail h3 { color: var(--shakh-ink); }
+.shakh-page-detail > div > a:first-child {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--shakh-teal-line); border-radius: 999px;
+  background: #fff; color: var(--shakh-teal) !important;
+  padding: 8px 14px; font-size: 12px; font-weight: 900;
+}
+.shakh-page-detail section,
+.shakh-page-detail article { border-color: var(--shakh-orange-line); border-radius: 21px !important; }
+.shakh-page-detail input,
+.shakh-page-detail select,
+.shakh-page-detail textarea {
+  border-color: var(--shakh-orange-line) !important; border-radius: 13px !important;
+  background: #fff !important; color: var(--shakh-ink) !important;
+}
+.shakh-page-detail input:focus,
+.shakh-page-detail select:focus,
+.shakh-page-detail textarea:focus {
+  border-color: var(--shakh-teal) !important;
+  box-shadow: 0 0 0 3px rgba(21,94,99,.13) !important; outline: none !important;
+}
+.shakh-page-detail button[class*="bg-shakh-blue"],
+.shakh-page-detail a[class*="bg-shakh-blue"],
+.shakh-page-detail button[class*="bg-blue-"],
+.shakh-page-detail a[class*="bg-blue-"] {
+  border-color: var(--shakh-teal) !important; background: var(--shakh-teal) !important; color: #fff !important;
+}
+.shakh-page-detail [class*="text-shakh-blue"],
+.shakh-page-detail [class*="text-blue-800"],
+.shakh-page-detail [class*="text-blue-900"] { color: var(--shakh-teal) !important; }
+.shakh-page-message {
+  border: 1px solid var(--shakh-teal-line);
+  background: var(--shakh-teal-soft) !important; color: var(--shakh-teal-strong) !important;
+}
+/* ORDERS — live queue metrics, expandable list and per-order action rail. */
+.shakh-orders-page .shakh-orders-summary { margin-top: 22px; }
+.shakh-orders-metric {
+  display: flex; min-height: 100px; flex-direction: column; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--shakh-orange-line); border-radius: 18px; background: #fff;
+  padding: 15px 17px; box-shadow: 0 7px 20px rgba(21,94,99,.045);
+}
+.shakh-orders-metric span { color: var(--shakh-muted); font-size: 11px; font-weight: 850; line-height: 1.6; }
+.shakh-orders-metric b { color: var(--shakh-teal); font-size: 25px; font-weight: 950; font-variant-numeric: tabular-nums; }
+.shakh-orders-metric-primary { border-color: #f0b58e; background: linear-gradient(140deg,#fff 15%,#fff3e8 100%); }
+.shakh-orders-metric-primary b { color: var(--shakh-orange-deep); }
+.shakh-orders-toggle { border-color: var(--shakh-teal-line) !important; color: var(--shakh-teal) !important; }
+.shakh-orders-toggle:hover { border-color: var(--shakh-orange) !important; background: #fff9f4 !important; }
+.shakh-order-card { border: 1px solid var(--shakh-orange-line); box-shadow: 0 10px 28px rgba(21,94,99,.055) !important; }
+.shakh-order-card > div:first-child { background: linear-gradient(90deg,#fff 0%,#fff8f2 100%); }
+.shakh-order-payment { border: 1px solid var(--shakh-teal-line); background: #f2f8f7 !important; }
+.shakh-order-payment h3 { color: var(--shakh-teal) !important; }
+.shakh-orders-page .shakh-order-card button:not([class*="bg-red-"]):not([class*="bg-green-"]) {
+  background: var(--shakh-teal) !important; color: #fff !important;
+}
+.shakh-orders-page .shakh-order-card button:not([class*="bg-red-"]):not([class*="bg-green-"]):hover { background: var(--shakh-teal-strong) !important; }
+/* PROFILE — account identity and editable details. */
+.shakh-profile-page .shakh-profile-summary {
+  border-top: 4px solid var(--shakh-teal);
+  background: linear-gradient(130deg,#fff 0%,#f4faf9 100%) !important;
+}
+.shakh-profile-page .shakh-profile-form { border-top: 3px solid var(--shakh-orange); }
+.shakh-profile-page section h2 { display: flex; align-items: center; gap: 9px; }
+.shakh-profile-page section button[type="submit"] {
+  min-height: 46px; background: var(--shakh-orange) !important; padding-inline: 22px;
+}
+.shakh-profile-page section a[href="/privacy"] {
+  border-color: var(--shakh-teal-line) !important;
+  background: var(--shakh-teal-soft); color: var(--shakh-teal) !important;
+}
+/* WALLET — balance and reward wallet have related but distinct identities. */
+.shakh-wallet-page .shakh-wallet-balance-card {
+  position: relative; overflow: hidden; border: 1px solid #1d7377;
+  background: linear-gradient(118deg,#104b50 0%,#155e63 58%,#f47721 150%) !important;
+  box-shadow: 0 18px 38px rgba(21,94,99,.17);
+}
+.shakh-wallet-page .shakh-wallet-balance-card::after {
+  position: absolute; inset-inline-end: -52px; top: -68px; width: 190px; height: 190px;
+  border: 28px solid rgba(255,255,255,.08); border-radius: 50%; content: ""; pointer-events: none;
+}
+.shakh-wallet-page .shakh-wallet-balance-card > * { position: relative; z-index: 1; }
+.shakh-wallet-page .shakh-wallet-balance-card p:first-child { color: #d9efec !important; }
+.shakh-wallet-page .shakh-wallet-balance-card p:last-child { color: #d0e8e5 !important; }
+.shakh-wallet-page .shakh-wallet-topup-card { border-top: 4px solid var(--shakh-orange); }
+.shakh-wallet-page .shakh-wallet-topup-card > div.rounded-xl {
+  border: 1px solid var(--shakh-orange-line); background: #fff7f0 !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card { border: 1px solid var(--shakh-teal-line); }
+.shakh-wallet-page .shakh-wallet-rewards-card > div:first-child {
+  background: linear-gradient(115deg,#104b50 0%,#155e63 70%,#f47721 150%) !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card [class*="bg-purple-"] { background: var(--shakh-teal-soft) !important; }
+.shakh-wallet-page .shakh-wallet-rewards-card [class*="text-purple-"] { color: var(--shakh-teal) !important; }
+.shakh-wallet-page .shakh-wallet-rewards-card button,
+.shakh-wallet-page .shakh-wallet-rewards-card a {
+  border-color: var(--shakh-teal) !important; background: var(--shakh-teal) !important; color: #fff !important;
+}
+/* REWARDS — teal builds trust; orange remains the main conversion action. */
+.shakh-rewards-page .shakh-rewards-hero {
+  border: 1px solid #25747a;
+  background: linear-gradient(118deg,#104b50 0%,#155e63 57%,#f47721 145%) !important;
+  box-shadow: 0 18px 40px rgba(21,94,99,.16) !important;
+}
+.shakh-rewards-page .shakh-rewards-hero [class*="text-purple-"] { color: #d9efec !important; }
+.shakh-rewards-page .shakh-rewards-metrics > div {
+  border: 1px solid var(--shakh-orange-line); border-radius: 18px !important; background: #fff !important;
+  box-shadow: 0 7px 22px rgba(21,94,99,.05);
+}
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(2) { border-top: 3px solid var(--shakh-teal); }
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(3) { border-top: 3px solid var(--shakh-orange); }
+.shakh-rewards-page .shakh-rewards-create,
+.shakh-rewards-page .shakh-rewards-policy {
+  border: 1px solid var(--shakh-orange-line); box-shadow: 0 9px 26px rgba(21,94,99,.05) !important;
+}
+.shakh-rewards-page [class*="border-purple-"],
+.shakh-rewards-page [class*="border-green-"] { border-color: var(--shakh-teal-line) !important; }
+.shakh-rewards-page [class*="bg-purple-50"] { background: var(--shakh-teal-soft) !important; }
+.shakh-rewards-page [class*="text-purple-"] { color: var(--shakh-teal) !important; }
+.shakh-rewards-page button[class*="bg-gradient-to-l"],
+.shakh-rewards-page button[class*="bg-purple-"],
+.shakh-rewards-page a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-teal) !important; background: var(--shakh-teal) !important; color: #fff !important;
+}
+.shakh-rewards-page button[class*="bg-gradient-to-l"]:hover,
+.shakh-rewards-page button[class*="bg-purple-"]:hover { background: var(--shakh-teal-strong) !important; }
