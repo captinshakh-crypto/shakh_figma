@@ -230,3 +230,21 @@ The previous multi-hue card rotation was too visually busy. The requested palett
 - Semantic alert/error/success states remain separate so users can still recognize important system statuses.
 - This is a presentation-only CSS change; existing content, links, handlers, queries, authorization and business rules are unchanged.
 - GitHub Actions / Vercel verification for this palette commit is pending at the time of writing.
+
+
+## Eighth redesign wave — unified responsive UI/UX system (2026-12-09)
+
+A project-wide design layer has now been added after reviewing the current route/component structure. The intended reference language is the user-approved Shakh visual concept:
+- Brand/action: Shakh orange.
+- Main content and cards: white.
+- Calm ambient accent: luminous sky blue, used as a soft surface tint, focus ring, icon background and restrained glow.
+- Typography: high-contrast dark ink headings with calmer, readable body copy and consistent Sorani line-height.
+- Common component language: consistent card geometry, subtle borders, restrained shadows, rounded inputs, clear focus states and orange primary actions.
+- Coverage includes the public homepage, store directory, product marketplace, product/store cards, shared dashboard shell, customer/merchant/Captain/Super Admin workspaces, orders, wallet, rewards, checkout, support and shared content forms.
+- Responsive adjustments cover narrow phones, larger phones, tablets and desktop widths. Existing responsive navigation is retained.
+
+### Scope and safety boundary
+- This is a presentation-only stylesheet wave. No database schema, migrations, RLS policies, RPCs, user roles/permissions, auth flows, cart state, product data, order transitions, wallet/commission calculations, GPS/maps, notification logic, PWA registration or Android packaging was changed.
+- Existing semantic alert and destructive-action colors are preserved.
+- The CSS is loaded after the existing global stylesheet and design layer so these shared tokens and component treatments take precedence.
+- This is not yet marked as fully accepted: CI, Preview readiness, and a real-device/responsive visual review of public and authenticated routes must pass before merge.
