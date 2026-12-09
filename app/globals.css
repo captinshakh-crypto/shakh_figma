@@ -664,12 +664,12 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 .shakh-dashboard-shell main[class*="min-h-screen"] button:disabled {
   cursor: not-allowed;
 }
-.shakh-dashboard-shell main[class*="min-h-screen"] :is(input, select, textarea) {
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea) {
   max-width: 100%;
   border-color: #d6e2ee;
   border-radius: .8rem;
 }
-.shakh-dashboard-shell main[class*="min-h-screen"] :is(input, select, textarea):focus {
+.shakh-dashboard-shell main[class*="min-h-screen"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea):focus {
   border-color: #f47721;
   box-shadow: 0 0 0 3px rgba(244,119,33,.13);
   outline: none;
@@ -2676,7 +2676,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .shakh-dashboard-shell main[class*="shakh-route-"] [role="rowgroup"]:first-child {
   background: #f5f8fb;
 }
-.shakh-dashboard-shell main[class*="shakh-route-"] :is(input, select, textarea) {
+.shakh-dashboard-shell main[class*="shakh-route-"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea) {
   min-height: 42px;
   border: 1px solid #dce5ee;
   border-radius: 12px;
@@ -2685,7 +2685,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .shakh-dashboard-shell main[class*="shakh-route-"] textarea { min-height: 108px; }
-.shakh-dashboard-shell main[class*="shakh-route-"] :is(input, select, textarea):focus {
+.shakh-dashboard-shell main[class*="shakh-route-"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea):focus {
   border-color: #f47721;
   box-shadow: 0 0 0 4px rgba(244,119,33,.12);
 }
@@ -2813,12 +2813,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .shakh-dashboard-page { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
   .shakh-landing-v3 .shakh-store-section a { min-height: 168px; border-radius: 22px; }
   .shakh-market-product-row-main {
-    grid-template-columns: 88px minmax(0,1fr);
-    gap: 11px;
+    grid-template-columns: 78px minmax(0,1fr) 80px;
+    gap: 9px;
   }
 }
 @media (max-width: 380px) {
-  .shakh-market-product-row-main { grid-template-columns: 78px minmax(0,1fr); padding: 9px; }
+  .shakh-market-product-row-main { grid-template-columns: 72px minmax(0,1fr) 76px; gap: 7px; padding: 8px; }
 }
 
 /* Respect motion preferences and keep hover effects off touch-only devices. */
