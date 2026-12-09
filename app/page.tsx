@@ -6,7 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   ArrowLeft, Beef, Carrot, ChevronLeft, Clock3, Gift, LayoutDashboard,
   PackageCheck, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
-  UserRound, WalletCards, Sparkles, ShoppingBasket, Search, MapPin,
+  UserRound, WalletCards, Sparkles, ShoppingBasket, Search, MapPin, Eye,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
@@ -29,6 +29,110 @@ function getUserName(user: User) {
   return user.email?.split("@")[0] || "بەکارهێنەر";
 }
 
+type FeaturedProduct = {
+  id: string;
+  title: string;
+  price_iqd: number;
+  image_path: string | null;
+  merchant_id: string | null;
+  is_shakh_store: boolean;
+  views_count: number;
+  merchant_name: string | null;
+};
+
+function FeaturedProductsRail() {
+  const [products, setProducts] = useState<FeaturedProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    async function loadProducts() {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.from("products")
+          .select("id,title,price_iqd,image_path,merchant_id,is_shakh_store,views_count")
+          .eq("is_available", true)
+          .eq("approval_status", "approved")
+          .order("created_at", { ascending: false })
+          .limit(8);
+        if (error) throw error;
+        const rows = data || [];
+        const merchantIds = Array.from(new Set(rows
+          .map((item) => item.merchant_id)
+          .filter((id): id is string => Boolean(id))));
+        let merchantNames = new Map<string, string>();
+        if (merchantIds.length) {
+          const { data: merchantRows } = await supabase.from("merchant_profiles")
+            .select("id,business_name").in("id", merchantIds);
+          merchantNames = new Map((merchantRows || []).map((merchant) => [merchant.id, merchant.business_name]));
+        }
+        if (!active) return;
+        setProducts(rows.map((item) => ({
+          ...item,
+          merchant_name: item.is_shakh_store
+            ? "شاخ ستۆر"
+            : merchantNames.get(item.merchant_id || "") || "دوکانی شاخ",
+        })));
+      } catch {
+        if (active) setProducts([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadProducts();
+    return () => { active = false; };
+  }, []);
+
+  if (!loading && products.length === 0) return null;
+
+  return (
+    <section className="shakh-home-featured-products mx-auto max-w-[1480px] px-4 py-8 sm:px-7 lg:px-10" dir="rtl">
+      <div className="mb-5 flex items-end justify-between gap-3">
+        <div className="text-right">
+          <p className="text-xs font-black text-[#f47721]">تازەترین زیادکراوەکان</p>
+          <h2 className="mt-1 text-xl font-black text-[#102f4e] sm:text-2xl">پۆست و بەرهەمە نوێکان</h2>
+          <p className="mt-1 text-xs text-slate-500">بەرهەمە بەردەست و پەسەندکراوەکانی دوکانەکان.</p>
+        </div>
+        <Link href="/shop" className="shrink-0 text-xs font-black text-[#1769aa] hover:text-[#f47721]">هەمووی ببینە ←</Link>
+      </div>
+      {loading ? (
+        <div className="flex gap-3 overflow-hidden">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div key={index} className="min-w-[160px] flex-1 animate-pulse rounded-2xl border border-slate-100 bg-white p-3">
+              <div className="aspect-[4/3] rounded-xl bg-slate-100" />
+              <div className="mt-3 h-3 rounded bg-slate-100" />
+              <div className="mt-2 h-3 w-2/3 rounded bg-slate-100" />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="shakh-home-product-rail">
+          {products.map((product) => {
+            const imageUrl = product.image_path
+              ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
+              : null;
+            return (
+              <Link key={product.id} href={"/shop?product=" + encodeURIComponent(product.id)} className="shakh-home-featured-card">
+                <span className="shakh-home-featured-image">
+                  {imageUrl
+                    ? <img src={imageUrl} alt={product.title} loading="lazy" />
+                    : <Store size={30} className="text-[#f47721]" />}
+                </span>
+                <span className="mt-3 block truncate text-sm font-black text-[#102f4e]">{product.title}</span>
+                <span className="mt-1 block text-xs font-black text-[#e96517]">{Number(product.price_iqd).toLocaleString("en-US")} د.ع</span>
+                <span className="mt-2 flex items-center justify-between gap-2 text-[10px] font-bold text-slate-400">
+                  <span className="truncate">{product.merchant_name}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1"><Eye size={11}/>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
 const storeCategoryGroups = [
   { value: "supermarket", label: "سوپەرمارکێت", detail: "خواردەمەنی و پێداویستییەکانی ماڵ", icon: Store },
   { value: "restaurant", label: "چێشتخانە", detail: "خواردن، گریل، خواردنەوە و شیرینی", icon: Utensils },
@@ -37,10 +141,8 @@ const storeCategoryGroups = [
   { value: "shakh_store", label: "شاخ ستۆر", detail: "بەرهەم و پێداویستییە تایبەتەکانی شاخ ستۆر", icon: ShoppingBag },
 ];
 
-const homeStoreGroups = [
-  { value: "shakh_store", label: "شاخ ستۆر", detail: "دوکانی فەرمی و بەشەکانی شاخ ستۆر", icon: ShoppingBag },
-  ...storeCategoryGroups.filter((group) => group.value !== "shakh_store"),
-];
+// Shakh Store has its own feature banner above the partner-store rail.
+const homeStoreGroups = storeCategoryGroups.filter((group) => group.value !== "shakh_store");
 
 const benefits = [
   { icon: PackageCheck, title: "داواکاری لە یەک شوێن", description: "خواردن و پێداویستییەکانت لە چەندین دوکانەوە بە سەبەتەیەکی یەکگرتوو داوا بکە." },
@@ -133,6 +235,27 @@ export default function HomePage() {
         <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
       </header>
 
+      <section id="shakh-store-feature" className="shakh-store-feature-wrap px-4 pt-5 sm:px-7 sm:pt-8 lg:px-10">
+        <div className="shakh-store-feature mx-auto flex max-w-[1480px] items-center justify-between gap-5 overflow-hidden rounded-[26px] px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-10" dir="rtl">
+          <div className="relative z-10 max-w-2xl text-right">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[11px] font-black text-white">
+              <Sparkles size={14}/> فرۆشگای فەرمی شاخ
+            </span>
+            <h1 className="mt-3 text-2xl font-black leading-tight text-white sm:text-4xl">شاخ ستۆر</h1>
+            <p className="mt-2 max-w-xl text-xs font-bold leading-7 text-orange-50 sm:text-sm sm:leading-8">بەرهەم و پێداویستییە تایبەتەکانت لە دوکانی فەرمی شاخ ببینە و بە ئاسانی داوایان بکە.</p>
+            <Link href="/shop?store=shakh_store" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#e96517] shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-50 sm:min-h-12 sm:px-6 sm:text-sm">
+              بینینی بەرهەمەکانی شاخ ستۆر <ArrowLeft size={16}/>
+            </Link>
+          </div>
+          <div className="shakh-store-feature-mark" aria-hidden="true">
+            <img src="/shakh-app-icon.png" alt="" />
+            <span>SHAKH STORE</span>
+          </div>
+          <span className="shakh-store-feature-orbit shakh-store-feature-orbit-one" aria-hidden="true"/>
+          <span className="shakh-store-feature-orbit shakh-store-feature-orbit-two" aria-hidden="true"/>
+        </div>
+      </section>
+
       <section id="partner-stores" className="shakh-store-section">
         <div className="mx-auto max-w-[1480px] px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -145,7 +268,7 @@ export default function HomePage() {
               بینینی بازاڕ <ArrowLeft size={15}/>
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5" dir="rtl" aria-label="دوکانەکانی شاخ">
+          <div className="shakh-home-store-rail" dir="rtl" aria-label="دوکانەکانی شاخ">
             {homeStoreGroups.map((group) => {
               const Icon = group.icon;
               const href = group.value === "shakh_store"
@@ -155,7 +278,7 @@ export default function HomePage() {
                 <Link
                   key={group.value}
                   href={href}
-                  className="group flex min-h-44 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-[0_8px_24px_rgba(8,43,88,.05)] transition duration-300 hover:-translate-y-1 hover:border-[#f47721]/60 hover:shadow-[0_16px_34px_rgba(8,43,88,.12)] sm:min-h-52 sm:p-5"
+                  className="shakh-home-store-card group flex min-h-40 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-[0_8px_24px_rgba(8,43,88,.05)] transition duration-300 hover:-translate-y-1 hover:border-[#f47721]/60 hover:shadow-[0_16px_34px_rgba(8,43,88,.12)] sm:min-h-48 sm:p-5"
                 >
                   <span className="grid h-20 w-20 place-items-center rounded-[1.65rem] bg-gradient-to-br from-orange-50 to-blue-50 text-[#f47721] ring-1 ring-orange-100 transition group-hover:scale-105">
                     {group.value === "shakh_store"
@@ -173,6 +296,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FeaturedProductsRail />
 
       <HeroAdvertisementBanner>
         <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
