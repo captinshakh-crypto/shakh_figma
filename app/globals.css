@@ -2480,3 +2480,357 @@ img { max-width: 100%; }
   .shakh-market-product-circle > img,
   .shakh-market-product-share { transition: none !important; }
 }
+
+
+
+/* ==========================================================================
+   SHAKH UI SYSTEM — cohesive orange / navy / white refresh
+   Layered at the end of the existing stylesheet so current page logic,
+   responsive behavior, and role-specific components remain untouched.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --shakh-brand-orange: #f47721;
+  --shakh-brand-orange-strong: #e96517;
+  --shakh-brand-orange-soft: #fff1e7;
+  --shakh-brand-navy: #102f4e;
+  --shakh-brand-blue: #1769aa;
+  --shakh-brand-blue-soft: #edf5fc;
+  --shakh-surface: #ffffff;
+  --shakh-canvas: #f5f8fc;
+  --shakh-line: #e5ebf2;
+  --shakh-muted: #718096;
+  --shakh-shadow-sm: 0 5px 16px rgba(16, 47, 78, .055);
+  --shakh-shadow-md: 0 14px 34px rgba(16, 47, 78, .09);
+  --shakh-shadow-orange: 0 12px 28px rgba(244, 119, 33, .22);
+}
+html { background: var(--shakh-canvas); }
+body {
+  color: var(--shakh-brand-navy);
+  background: var(--shakh-canvas);
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea, summary, [role="button"]):focus-visible {
+  outline: 3px solid rgba(23, 105, 170, .48);
+  outline-offset: 3px;
+}
+
+/* Customer-facing home: bright marketplace surfaces with the original brand bar. */
+.shakh-landing-v3 {
+  color: var(--shakh-brand-navy);
+  background:
+    radial-gradient(ellipse at 4% 3%, rgba(244,119,33,.075), transparent 27rem),
+    linear-gradient(180deg, #fff 0%, #f6f9fc 54%, #f2f6fb 100%);
+}
+.shakh-landing-v3 > header {
+  background: linear-gradient(105deg, #0b2948 0%, #123d65 58%, #0c2e51 100%) !important;
+  box-shadow: 0 12px 34px rgba(8, 38, 68, .14) !important;
+  border-bottom-color: rgba(255,255,255,.09) !important;
+}
+.shakh-landing-v3 > header > div:last-child {
+  box-shadow: 0 2px 8px rgba(244,119,33,.14);
+}
+.shakh-landing-v3 .shakh-home-search {
+  border-color: rgba(255,255,255,.2);
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.85);
+}
+.shakh-landing-v3 .shakh-home-search button {
+  background: linear-gradient(135deg, #ff922f, #ed6418);
+  box-shadow: 0 4px 10px rgba(244,119,33,.18);
+}
+.shakh-landing-v3 .shakh-home-location {
+  border-radius: 13px;
+}
+.shakh-landing-v3 .shakh-store-section {
+  background:
+    radial-gradient(circle at 95% 0, rgba(244,119,33,.055), transparent 20rem),
+    linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
+}
+.shakh-landing-v3 .shakh-store-section a {
+  border-color: #e7edf3;
+  border-radius: 26px;
+  background: linear-gradient(155deg, #fff 0%, #fff 70%, #fff8f2 100%);
+  box-shadow: 0 9px 25px rgba(16,47,78,.055);
+}
+.shakh-landing-v3 .shakh-store-section a:hover {
+  border-color: rgba(244,119,33,.48);
+  box-shadow: 0 18px 38px rgba(16,47,78,.105);
+}
+.shakh-landing-v3 .shakh-store-section a > span:first-child {
+  border: 1px solid #ffe2cf;
+  background: linear-gradient(145deg, #fff1e7, #f0f7fd);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.shakh-landing-v3 .shakh-store-section h2,
+.shakh-landing-v3 h2 { letter-spacing: -.025em; }
+.shakh-landing-v3 .shakh-share-reward-section > div {
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 4% 0, rgba(244,119,33,.28), transparent 19rem),
+    linear-gradient(112deg, #102f4e 0%, #164d78 100%);
+  box-shadow: 0 20px 48px rgba(16,47,78,.15);
+}
+.shakh-landing-v3 footer {
+  background: #fff;
+  border-color: #e7edf3;
+}
+
+/* Shared dashboard shell: calm work canvas, premium sidebar, clear navigation. */
+.shakh-dashboard-shell {
+  background:
+    radial-gradient(circle at 2% 0, rgba(244,119,33,.075), transparent 25rem),
+    radial-gradient(circle at 98% 6%, rgba(23,105,170,.065), transparent 28rem),
+    #f5f8fc;
+}
+.shakh-dashboard-sidebar {
+  background:
+    radial-gradient(circle at 0 0, rgba(244,119,33,.23), transparent 17rem),
+    linear-gradient(160deg, #102f4e 0%, #123e66 58%, #0b2946 100%);
+  border-inline-end: 1px solid rgba(255,255,255,.1);
+  box-shadow: 12px 0 40px rgba(9,35,61,.15);
+}
+.shakh-dashboard-brand {
+  min-height: 58px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 17px;
+  background: linear-gradient(125deg, #ff9639 0%, #f47721 52%, #e96117 100%);
+  box-shadow: 0 9px 22px rgba(244,119,33,.19);
+}
+.shakh-dashboard-account {
+  border-radius: 17px;
+  border-color: rgba(255,255,255,.13);
+  background: rgba(255,255,255,.075);
+}
+.shakh-dashboard-account-mark {
+  border: 1px solid rgba(255,190,137,.18);
+  border-radius: 14px;
+  color: #ffc18e;
+  background: rgba(244,119,33,.18);
+}
+.shakh-dashboard-nav-heading {
+  margin-bottom: .65rem;
+  color: #a9c0d6;
+  font-size: .68rem;
+}
+.shakh-dashboard-nav-list { gap: .35rem; }
+.shakh-dashboard-nav-link {
+  min-height: 46px;
+  border-radius: 13px;
+  color: #e2edf7;
+}
+.shakh-dashboard-nav-link:hover {
+  border-color: rgba(255,255,255,.1);
+  background: rgba(255,255,255,.09);
+}
+.shakh-dashboard-nav-link.is-active {
+  border-color: rgba(255,181,120,.28);
+  background: linear-gradient(100deg, rgba(244,119,33,.38), rgba(255,255,255,.095));
+  box-shadow: inset 3px 0 0 #ff9a42, 0 7px 16px rgba(0,0,0,.08);
+}
+.shakh-dashboard-nav-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,.075);
+}
+.shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  color: #fff;
+  background: rgba(244,119,33,.38);
+}
+.shakh-dashboard-sidebar-footer {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: .8rem;
+}
+.shakh-dashboard-main { background: transparent; }
+.shakh-dashboard-page { min-height: 100vh; }
+
+/* Role pages: unify headings, panels, cards, action surfaces and form controls. */
+.shakh-dashboard-shell main[class*="shakh-route-"],
+.shakh-dashboard-shell main.shakh-route-dashboard-home {
+  color: #183852;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] > div > h1,
+.shakh-dashboard-shell main.shakh-route-dashboard-home h1 {
+  color: #102f4e;
+  letter-spacing: -.035em;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] :is(section, article),
+.shakh-dashboard-shell main.shakh-route-dashboard-home :is(section, article) {
+  border-color: #e5ebf2;
+  border-radius: 20px;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] :is(table, [role="table"]) {
+  border-color: #e5ebf2;
+  border-radius: 15px;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] thead,
+.shakh-dashboard-shell main[class*="shakh-route-"] [role="rowgroup"]:first-child {
+  background: #f5f8fb;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] :is(input, select, textarea) {
+  min-height: 42px;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #173650;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] textarea { min-height: 108px; }
+.shakh-dashboard-shell main[class*="shakh-route-"] :is(input, select, textarea):focus {
+  border-color: #f47721;
+  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button:not(:disabled),
+.shakh-dashboard-shell main[class*="shakh-route-"] a[class*="rounded-"] {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button:not(:disabled):active,
+.shakh-dashboard-shell main[class*="shakh-route-"] a[class*="rounded-"]:active {
+  transform: translateY(1px);
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] :is(.bg-white, [class*="bg-white/"]) {
+  scroll-margin-top: 1rem;
+}
+.shakh-dashboard-shell main.shakh-route-dashboard-home > div > header {
+  padding: .7rem 0;
+}
+.shakh-dashboard-shell main.shakh-route-dashboard-home > div > section:first-of-type {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 5% 10%, rgba(244,119,33,.30), transparent 18rem),
+    linear-gradient(112deg, #102f4e 0%, #174f7a 100%);
+  box-shadow: 0 18px 42px rgba(16,47,78,.16);
+}
+.shakh-dashboard-shell main.shakh-route-dashboard-home > div > section:first-of-type::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -45px;
+  inset-block-end: -90px;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.035), 0 0 0 50px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.shakh-dashboard-shell main.shakh-route-dashboard-home a[class*="rounded-2xl"],
+.shakh-dashboard-shell main.shakh-route-dashboard-home a[class*="rounded-3xl"] {
+  border-radius: 21px;
+  box-shadow: var(--shakh-shadow-sm);
+}
+.shakh-dashboard-shell main.shakh-route-dashboard-home a[class*="rounded-2xl"]:hover,
+.shakh-dashboard-shell main.shakh-route-dashboard-home a[class*="rounded-3xl"]:hover {
+  border-color: rgba(244,119,33,.35);
+  box-shadow: var(--shakh-shadow-md);
+}
+
+/* Marketplace cards and horizontal product rows share one image and spacing language. */
+.shakh-market-product-row {
+  border-color: #e6edf3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shakh-shadow-sm);
+}
+.shakh-market-product-row:hover {
+  border-color: #f4c7a7;
+  box-shadow: var(--shakh-shadow-md);
+}
+.shakh-market-product-row-main {
+  gap: 16px;
+  padding: 13px;
+}
+.shakh-market-product-grid { gap: 14px; }
+.shakh-market-product-card {
+  border-color: #e6edf3;
+  border-radius: 20px;
+  box-shadow: 0 7px 20px rgba(16,47,78,.055);
+}
+.shakh-market-product-card:hover {
+  border-color: rgba(244,119,33,.38);
+  box-shadow: 0 15px 28px rgba(16,47,78,.1);
+}
+.shakh-market-product-circle {
+  border-color: #edf1f5;
+  background: linear-gradient(145deg, #fff 0%, #f4f8fc 100%);
+}
+.shakh-market-product-card-price { color: #e96517; }
+.shakh-market-product-share {
+  border-color: #ffe0cb;
+  background: #fff7f0;
+  color: #e96517;
+}
+
+/* Mobile navigation and responsive dashboard header. */
+.shakh-mobile-nav {
+  min-height: 70px;
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(220,229,238,.9);
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 -10px 30px rgba(16,47,78,.075);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.shakh-dashboard-mobilebar {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid #e7edf3;
+  box-shadow: 0 5px 18px rgba(16,47,78,.045);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.shakh-dashboard-menu-button {
+  min-height: 43px;
+  border-color: #e2eaf2;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(16,47,78,.06);
+}
+.shakh-dashboard-menu-button:hover {
+  border-color: #ffd1b2;
+  color: #e96517;
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-sidebar {
+    background:
+      radial-gradient(circle at 0 0, rgba(244,119,33,.24), transparent 16rem),
+      linear-gradient(160deg, #102f4e 0%, #123e66 60%, #0b2946 100%);
+  }
+  .shakh-dashboard-page { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .shakh-landing-v3 .shakh-store-section a { min-height: 168px; border-radius: 22px; }
+  .shakh-market-product-row-main {
+    grid-template-columns: 88px minmax(0,1fr);
+    gap: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .shakh-market-product-row-main { grid-template-columns: 78px minmax(0,1fr); padding: 9px; }
+}
+
+/* Respect motion preferences and keep hover effects off touch-only devices. */
+@media (hover: hover) and (pointer: fine) {
+  .shakh-dashboard-nav-link:hover { transform: translateX(-2px); }
+  .shakh-market-product-card:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .shakh-dashboard-nav-link,
+  .shakh-market-product-card,
+  .shakh-market-product-row,
+  .shakh-market-product-share,
+  .shakh-home-search button { transition: none !important; }
+}
