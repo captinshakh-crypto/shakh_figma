@@ -2744,3 +2744,529 @@ body { background: #fff; color: var(--shakh-ink); }
   color: var(--shakh-paragraph-ink) !important;
   line-height: 1.8;
 }
+
+
+/* EIGHTH REDESIGN WAVE — one calm, responsive Shakh design system.
+   Orange = brand/action; white = content surface; luminous sky blue = soft accent.
+   This layer intentionally supersedes earlier mixed mint/teal/navy card treatments. */
+:root {
+  --shakh-orange: #f47721;
+  --shakh-orange-strong: #e96516;
+  --shakh-orange-deep: #c94d0b;
+  --shakh-orange-soft: #fff3e8;
+  --shakh-orange-pale: #fff9f4;
+  --shakh-orange-line: #f3d8c5;
+  --shakh-sky: #3ba9e5;
+  --shakh-sky-strong: #188dca;
+  --shakh-sky-soft: #eff9ff;
+  --shakh-sky-glow: #dff3ff;
+  --shakh-sky-line: #cceafa;
+  --shakh-sky-ink: #24698f;
+  --shakh-page: #f7fbff;
+  --shakh-surface: #ffffff;
+  --shakh-ink: #24394b;
+  --shakh-copy: #5b6e7d;
+  --shakh-copy-muted: #718391;
+  --shakh-line: #e3edf3;
+  --shakh-shadow: 0 10px 28px rgba(39, 107, 146, .075), 0 2px 8px rgba(244, 119, 33, .035);
+  --shakh-shadow-hover: 0 16px 36px rgba(39, 107, 146, .12), 0 5px 14px rgba(244, 119, 33, .07);
+}
+html { background: var(--shakh-page); }
+body {
+  background: var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+  font-family: Tahoma, Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+button, input, textarea, select { font: inherit; }
+::selection { color: #fff; background: var(--shakh-orange); }
+
+/* Shared type scale, reading comfort and clear hierarchy. */
+.shakh-landing-v3,
+.shakh-marketplace,
+.shakh-dashboard-shell,
+.shakh-content-page,
+.shakh-cart-page {
+  color: var(--shakh-ink) !important;
+  font-family: Tahoma, Arial, sans-serif;
+}
+.shakh-landing-v3 p,
+.shakh-marketplace p,
+.shakh-dashboard-shell main[class*="shakh-route-"] p:not([role="alert"]),
+.shakh-content-page p,
+.shakh-cart-page p {
+  color: var(--shakh-copy) !important;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.shakh-landing-v3 h1, .shakh-landing-v3 h2, .shakh-landing-v3 h3,
+.shakh-marketplace h1, .shakh-marketplace h2, .shakh-marketplace h3,
+.shakh-dashboard-shell main[class*="shakh-route-"] h1,
+.shakh-dashboard-shell main[class*="shakh-route-"] h2,
+.shakh-dashboard-shell main[class*="shakh-route-"] h3,
+.shakh-content-page h1, .shakh-content-page h2, .shakh-content-page h3,
+.shakh-cart-page h1, .shakh-cart-page h2, .shakh-cart-page h3 {
+  color: var(--shakh-ink) !important;
+  letter-spacing: -.015em;
+  line-height: 1.45;
+}
+.shakh-landing-v3 small,
+.shakh-marketplace small,
+.shakh-dashboard-shell main[class*="shakh-route-"] small,
+.shakh-content-page small { color: var(--shakh-copy-muted); }
+
+/* Main page and marketplace: white chrome, orange actions, airy blue light. */
+.shakh-landing-v3 { background: var(--shakh-page) !important; color: var(--shakh-ink) !important; }
+.shakh-landing-v3 > header {
+  position: sticky;
+  border-bottom: 1px solid var(--shakh-line) !important;
+  background: rgba(255,255,255,.96) !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: 0 8px 26px rgba(42,101,136,.075) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.shakh-landing-v3 > header nav a,
+.shakh-landing-v3 > header a:not([class*="bg-"]) { color: var(--shakh-ink) !important; }
+.shakh-landing-v3 > header nav a:hover,
+.shakh-landing-v3 > header nav a[aria-current="page"] {
+  color: var(--shakh-orange-deep) !important;
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-landing-v3 .shakh-home-search,
+.shakh-landing-v3 input[type="search"] {
+  border: 1px solid var(--shakh-sky-line) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.055) !important;
+}
+.shakh-landing-v3 .shakh-home-search:focus-within,
+.shakh-landing-v3 input:focus-visible {
+  border-color: var(--shakh-sky) !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.14) !important;
+}
+.shakh-landing-v3 .shakh-store-section,
+.shakh-landing-v3 #benefits,
+.shakh-landing-v3 > footer {
+  background: transparent !important;
+  border-color: var(--shakh-line) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group,
+.shakh-landing-v3 #benefits article,
+.shakh-landing-v3 .shakh-home-store-card {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  border-radius: 21px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(91,190,239,.17), transparent 58%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.shakh-landing-v3 .shakh-store-section a.group:hover,
+.shakh-landing-v3 #benefits article:hover,
+.shakh-landing-v3 .shakh-home-store-card:hover {
+  border-color: var(--shakh-sky) !important;
+  box-shadow: var(--shakh-shadow-hover) !important;
+  transform: translateY(-2px);
+}
+.shakh-landing-v3 .shakh-store-section a.group > span:first-child,
+.shakh-landing-v3 #benefits article > div > span,
+.shakh-landing-v3 .shakh-home-store-icon {
+  background: linear-gradient(145deg, #fff2e7 0%, #e9f7ff 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+  border: 1px solid var(--shakh-sky-line);
+  box-shadow: 0 0 18px rgba(59,169,229,.10) !important;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="shakh_store"] .shakh-home-store-icon {
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero {
+  background:
+    radial-gradient(ellipse at 0% 5%, rgba(91,190,239,.20), transparent 44%),
+    linear-gradient(180deg,#fff 0%,#f6fbff 100%) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide,
+.shakh-landing-v3 .shakh-v3-hero > div > .shakh-ad-slide {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 26px !important;
+  background: #fff !important;
+  box-shadow: 0 18px 48px rgba(37,118,162,.13) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide > div:nth-child(2) {
+  background: linear-gradient(145deg,#fff 0%,#f2faff 100%) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-landing-v3 .shakh-share-reward-section > div,
+.shakh-landing-v3 #dashboard-preview {
+  border: 1px solid rgba(255,255,255,.65) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 10%,rgba(125,210,255,.36),transparent 48%),
+    linear-gradient(115deg,#f47721 0%,#ec6a1d 72%,#dcefff 145%) !important;
+  box-shadow: 0 18px 42px rgba(244,119,33,.17), 0 0 24px rgba(59,169,229,.13) !important;
+}
+.shakh-landing-v3 .shakh-share-reward-section h2,
+.shakh-landing-v3 .shakh-share-reward-section p,
+.shakh-landing-v3 #dashboard-preview h2,
+.shakh-landing-v3 #dashboard-preview p { color: #fff !important; }
+.shakh-landing-v3 .shakh-share-reward-section a:first-child,
+.shakh-landing-v3 #dashboard-preview a {
+  background: #fff !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: 0 6px 18px rgba(35,75,100,.12) !important;
+}
+
+/* Product, store and post cards: identical geometry and balanced white surface. */
+.shakh-marketplace { background: var(--shakh-page) !important; }
+.shakh-marketplace .shakh-market-product-card,
+.shakh-marketplace .shakh-market-product-grid > article,
+.shakh-marketplace .shakh-market-merchant-card,
+.shakh-marketplace article[class*="rounded-"],
+.shakh-landing-v3 .shakh-home-store-card {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.14),transparent 60%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-marketplace .shakh-market-product-card:hover,
+.shakh-marketplace .shakh-market-merchant-card:hover {
+  border-color: var(--shakh-sky) !important;
+  box-shadow: var(--shakh-shadow-hover) !important;
+}
+.shakh-marketplace .shakh-market-product-circle,
+.shakh-marketplace [class*="product-image"],
+.shakh-marketplace [class*="product-photo"] {
+  background: linear-gradient(145deg,#fff 0%,#edf8ff 100%) !important;
+}
+.shakh-marketplace button,
+.shakh-marketplace a[role="button"] { border-radius: 13px; }
+
+/* Dashboard application frame: shared shell and role workspaces. */
+.shakh-dashboard-shell,
+.shakh-dashboard-main,
+.shakh-dashboard-shell main[class*="shakh-route-"] {
+  background: var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-sidebar {
+  border-color: var(--shakh-line) !important;
+  background: rgba(255,255,255,.98) !important;
+  box-shadow: 10px 0 30px rgba(39,107,146,.07) !important;
+}
+.shakh-dashboard-brand {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(115deg,#f47721,#ed681a) !important;
+  box-shadow: 0 10px 24px rgba(244,119,33,.18) !important;
+}
+.shakh-dashboard-account {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(120deg,#fff 0%,#eef8ff 100%) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-account-mark {
+  background: linear-gradient(145deg,#fff0e4,#e7f6ff) !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: 0 0 17px rgba(59,169,229,.13);
+}
+.shakh-dashboard-nav-heading { color: #8498a8 !important; }
+.shakh-dashboard-nav-link {
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  color: #526879 !important;
+}
+.shakh-dashboard-nav-link:hover {
+  border-color: var(--shakh-sky-line) !important;
+  background: var(--shakh-sky-soft) !important;
+  color: var(--shakh-sky-ink) !important;
+}
+.shakh-dashboard-nav-link.is-active {
+  border-color: var(--shakh-sky-line) !important;
+  background: linear-gradient(110deg,#fff 0%,#eaf7ff 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: inset -3px 0 0 var(--shakh-orange),0 5px 14px rgba(59,169,229,.07) !important;
+}
+.shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-nav-icon { color: var(--shakh-sky-strong) !important; }
+.shakh-dashboard-mobilebar,
+.shakh-dashboard-contextbar {
+  border-color: var(--shakh-line) !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 5px 20px rgba(39,107,146,.055) !important;
+  backdrop-filter: blur(16px);
+}
+.shakh-dashboard-context-title span { color: var(--shakh-copy-muted) !important; }
+.shakh-dashboard-context-title b { color: var(--shakh-ink) !important; }
+.shakh-dashboard-context-market {
+  border: 1px solid var(--shakh-sky-line) !important;
+  background: var(--shakh-sky-soft) !important;
+  color: var(--shakh-sky-ink) !important;
+}
+.shakh-dashboard-context-primary,
+.shakh-dashboard-menu-button {
+  border: 1px solid var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(244,119,33,.16);
+}
+.shakh-dashboard-menu-button:hover,
+.shakh-dashboard-context-primary:hover { background: var(--shakh-orange-strong) !important; }
+.shakh-dashboard-backdrop.is-open { background: rgba(28,55,75,.4) !important; }
+
+/* Shared dashboards: white cards, orange edge, pale-blue ambient light. */
+.shakh-dashboard-home-card,
+.shakh-dashboard-home-wallet,
+.shakh-dashboard-shell main[class*="shakh-route-"] article,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-2xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-3xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="shadow-soft"],
+.shakh-admin-workspace [class*="grid-cols-"] > div,
+.shakh-captain-flow-grid > div,
+.shakh-merchant-v3 .shakh-store-stat,
+.shakh-merchant-v3 .shakh-store-panel,
+.shakh-orders-metric,
+.shakh-order-card,
+.shakh-wallet-topup-card,
+.shakh-wallet-rewards-card,
+.shakh-profile-summary,
+.shakh-rewards-metrics > div,
+.shakh-rewards-create,
+.shakh-rewards-policy,
+.shakh-cart-page .shakh-checkout-steps > div {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.14),transparent 62%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary),
+.shakh-merchant-v3 .shakh-store-stat,
+.shakh-merchant-v3 .shakh-store-panel,
+.shakh-orders-metric { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-dashboard-home-card-primary,
+.shakh-rewards-page .shakh-rewards-hero,
+.shakh-wallet-page .shakh-wallet-balance-card {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(153,220,255,.36),transparent 48%),
+    linear-gradient(115deg,#f47721 0%,#e96516 72%,#dcefff 150%) !important;
+  box-shadow: 0 15px 36px rgba(244,119,33,.18),0 0 23px rgba(59,169,229,.12) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon,
+.shakh-merchant-v3 #store-overview > article span.grid,
+.shakh-marketplace .shakh-market-product-card .shakh-market-product-circle {
+  border: 1px solid var(--shakh-sky-line) !important;
+  background: linear-gradient(145deg,#fff1e5 0%,#e9f7ff 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-captain-flow-grid > div[data-stage="available"] { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-captain-flow-grid > div[data-stage="active"],
+.shakh-captain-flow-grid > div[data-stage="done"],
+.shakh-captain-flow-grid > div[data-stage="wallet"] { border-top: 3px solid var(--shakh-sky) !important; }
+.shakh-captain-flow-grid > div > b,
+.shakh-orders-metric b { color: var(--shakh-orange-deep) !important; }
+.shakh-order-card > div:first-child { background: linear-gradient(90deg,#fff 0%,#edf8ff 100%) !important; }
+
+/* Merchant and captain work areas: banners feel like part of the same app. */
+.shakh-merchant-v3,
+.shakh-route-captain-deliveries,
+.shakh-admin-workspace { background: var(--shakh-page) !important; }
+.shakh-merchant-v3 .shakh-store-banner,
+.shakh-merchant-v3 [class*="shakh-store-banner"] {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(139,218,255,.42),transparent 48%),
+    linear-gradient(115deg,#f47721 0%,#ec6b1d 72%,#e7f6ff 145%) !important;
+  box-shadow: 0 16px 40px rgba(244,119,33,.15),0 0 24px rgba(59,169,229,.12) !important;
+}
+.shakh-merchant-v3 .shakh-store-banner h1,
+.shakh-merchant-v3 .shakh-store-banner h2,
+.shakh-merchant-v3 .shakh-store-banner p,
+.shakh-merchant-v3 [class*="shakh-store-banner"] h1,
+.shakh-merchant-v3 [class*="shakh-store-banner"] h2,
+.shakh-merchant-v3 [class*="shakh-store-banner"] p { color: #fff !important; }
+.shakh-merchant-v3 form,
+.shakh-admin-workspace form,
+.shakh-dashboard-shell main[class*="shakh-route-"] form {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 22px !important;
+}
+.shakh-merchant-v3 form input,
+.shakh-merchant-v3 form select,
+.shakh-merchant-v3 form textarea,
+.shakh-admin-workspace form input,
+.shakh-admin-workspace form select,
+.shakh-admin-workspace form textarea,
+.shakh-dashboard-shell main[class*="shakh-route-"] input:not([type="checkbox"]):not([type="radio"]),
+.shakh-dashboard-shell main[class*="shakh-route-"] select,
+.shakh-dashboard-shell main[class*="shakh-route-"] textarea,
+.shakh-cart-page input,
+.shakh-cart-page select,
+.shakh-cart-page textarea,
+.shakh-content-page input,
+.shakh-content-page select,
+.shakh-content-page textarea {
+  min-height: 43px;
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: inset 0 1px 2px rgba(39,107,146,.025);
+}
+.shakh-dashboard-shell input:focus,
+.shakh-dashboard-shell select:focus,
+.shakh-dashboard-shell textarea:focus,
+.shakh-cart-page input:focus,
+.shakh-cart-page select:focus,
+.shakh-cart-page textarea:focus,
+.shakh-content-page input:focus,
+.shakh-content-page select:focus,
+.shakh-content-page textarea:focus {
+  outline: none !important;
+  border-color: var(--shakh-sky) !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.13) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button,
+.shakh-cart-page button,
+.shakh-content-page button {
+  border-radius: 13px;
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled),
+.shakh-cart-page button[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled),
+.shakh-content-page a[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]),
+.shakh-content-page button[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled) {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(244,119,33,.14);
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-"]:hover:not(:disabled),
+.shakh-cart-page button[class*="bg-"]:hover:not(:disabled),
+.shakh-content-page button[class*="bg-"]:hover:not(:disabled) { filter: brightness(.97); transform: translateY(-1px); }
+.shakh-dashboard-shell main[class*="shakh-route-"] button:disabled,
+.shakh-cart-page button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Cart, wallet and checkout: emphasis on clarity and reassurance. */
+.shakh-cart-page,
+.shakh-wallet-page,
+.shakh-rewards-page,
+.shakh-profile-page { background: var(--shakh-page) !important; }
+.shakh-cart-page > div,
+.shakh-wallet-page > div,
+.shakh-rewards-page > div,
+.shakh-profile-page > div { position: relative; }
+.shakh-cart-page .shakh-checkout-steps > div,
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] {
+  border-color: var(--shakh-sky-line) !important;
+  background: linear-gradient(145deg,#fff 0%,#eff9ff 100%) !important;
+}
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] > span {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card > div:first-child {
+  background:
+    radial-gradient(ellipse at 5% 0%,rgba(157,222,255,.35),transparent 50%),
+    linear-gradient(115deg,#f47721 0%,#e96516 78%,#e6f6ff 145%) !important;
+}
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(n) { border-top: 3px solid var(--shakh-orange) !important; }
+
+/* Public support/auth/content pages: remove leftover navy blocks. */
+.shakh-content-page {
+  background: var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-content-page > header {
+  border-color: var(--shakh-line) !important;
+  background: rgba(255,255,255,.97) !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: 0 6px 20px rgba(39,107,146,.05);
+}
+.shakh-content-page > header a[class*="bg-"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-content-page > div > div[class*="rounded-"] {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(137,216,255,.32),transparent 52%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 74%,#e4f5ff 145%) !important;
+  box-shadow: 0 16px 40px rgba(244,119,33,.15),0 0 22px rgba(59,169,229,.10) !important;
+}
+.shakh-content-page > div > div[class*="rounded-"] h1,
+.shakh-content-page > div > div[class*="rounded-"] h2,
+.shakh-content-page > div > div[class*="rounded-"] p { color: #fff !important; }
+
+/* Responsive rhythm: matching gutters and no horizontal overflow on every device. */
+.shakh-landing-v3,
+.shakh-marketplace,
+.shakh-dashboard-shell,
+.shakh-content-page,
+.shakh-cart-page { overflow-x: clip; }
+.shakh-dashboard-home,
+.shakh-merchant-v3,
+.shakh-route-captain-deliveries,
+.shakh-admin-workspace,
+.shakh-cart-page,
+.shakh-wallet-page,
+.shakh-rewards-page,
+.shakh-profile-page {
+  padding-inline: clamp(12px,2.5vw,28px) !important;
+}
+.shakh-dashboard-home-grid { gap: clamp(10px,1.5vw,16px); }
+.shakh-dashboard-home-card { min-width: 0; }
+.shakh-dashboard-shell main[class*="shakh-route-"] img,
+.shakh-marketplace img { max-width: 100%; }
+@media (max-width: 1023px) {
+  .shakh-dashboard-contextbar { min-height: 58px; padding-inline: 16px; }
+  .shakh-dashboard-sidebar { box-shadow: 18px 0 48px rgba(25,65,92,.16) !important; }
+  .shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide { border-radius: 22px !important; }
+}
+@media (max-width: 767px) {
+  .shakh-landing-v3 > header { top: 0; }
+  .shakh-dashboard-contextbar { display: none !important; }
+  .shakh-dashboard-mobilebar { min-height: 60px; }
+  .shakh-dashboard-page { min-width: 0; }
+  .shakh-dashboard-home { padding: 14px 12px 22px !important; }
+  .shakh-dashboard-home-welcome { border-radius: 21px; padding: 19px 16px; }
+  .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .shakh-dashboard-home-card { min-height: 132px; padding: 13px !important; }
+  .shakh-dashboard-shell main[class*="shakh-route-"] { padding-top: 18px !important; }
+  .shakh-merchant-v3 .shakh-store-banner,
+  .shakh-merchant-v3 [class*="shakh-store-banner"] { border-radius: 21px !important; }
+  .shakh-marketplace { padding-inline: 12px; }
+  .shakh-marketplace .shakh-market-product-card,
+  .shakh-marketplace .shakh-market-merchant-card { border-radius: 17px !important; }
+  .shakh-content-page > div > div[class*="rounded-"] { margin-inline: 0; padding: 24px 17px !important; }
+}
+@media (max-width: 380px) {
+  .shakh-dashboard-home-grid { grid-template-columns: minmax(0,1fr); }
+  .shakh-dashboard-context-actions { gap: 6px; }
+  .shakh-dashboard-menu-button { padding-inline: 10px !important; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-landing-v3 .shakh-store-section a.group,
+  .shakh-landing-v3 #benefits article,
+  .shakh-landing-v3 .shakh-home-store-card { transition: none !important; }
+}
+
+/* Semantic alerts and destructive actions keep their established meaning. */
+[role="alert"], [data-state="error"], [data-status="error"] { box-shadow: none !important; }
