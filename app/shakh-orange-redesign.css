@@ -1383,3 +1383,215 @@ body { background: #fff; color: var(--shakh-ink); }
 }
 .shakh-rewards-page button[class*="bg-gradient-to-l"]:hover,
 .shakh-rewards-page button[class*="bg-purple-"]:hover { background: var(--shakh-teal-strong) !important; }
+
+
+/* SUPER ADMIN WORKSPACE — all management routes share one calm, structured system. */
+.shakh-admin-workspace {
+  background: #f8fbfa !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-admin-workspace > div { min-width: 0; }
+.shakh-admin-workspace h1,
+.shakh-admin-workspace h2,
+.shakh-admin-workspace h3 { color: var(--shakh-ink) !important; }
+.shakh-admin-workspace > div > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--shakh-teal-line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 8px 14px;
+  color: var(--shakh-teal) !important;
+  font-size: 12px;
+  font-weight: 900;
+}
+.shakh-admin-workspace section,
+.shakh-admin-workspace article {
+  border-color: var(--shakh-orange-line);
+  border-radius: 19px;
+}
+.shakh-admin-workspace section[class*="bg-white"],
+.shakh-admin-workspace article[class*="bg-white"],
+.shakh-admin-workspace div[class*="shadow-soft"] {
+  box-shadow: 0 8px 24px rgba(21,94,99,.05);
+}
+.shakh-admin-workspace input,
+.shakh-admin-workspace select,
+.shakh-admin-workspace textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-admin-workspace input:focus,
+.shakh-admin-workspace select:focus,
+.shakh-admin-workspace textarea:focus {
+  border-color: var(--shakh-teal) !important;
+  box-shadow: 0 0 0 3px rgba(21,94,99,.13) !important;
+  outline: none !important;
+}
+/* Teal is the secondary action color; orange remains for primary/save actions. */
+.shakh-admin-workspace button[class*="bg-shakh-blue"],
+.shakh-admin-workspace a[class*="bg-shakh-blue"],
+.shakh-admin-workspace button[class*="bg-blue-"],
+.shakh-admin-workspace a[class*="bg-blue-"] {
+  border-color: var(--shakh-teal) !important;
+  background: var(--shakh-teal) !important;
+  color: #fff !important;
+}
+.shakh-admin-workspace [class*="text-shakh-blue"],
+.shakh-admin-workspace [class*="text-[#1769aa]"] {
+  color: var(--shakh-teal) !important;
+}
+.shakh-admin-workspace [class*="bg-blue-50"],
+.shakh-admin-workspace [class*="bg-indigo-50"],
+.shakh-admin-workspace [class*="bg-purple-50"] {
+  background: var(--shakh-teal-soft) !important;
+}
+.shakh-admin-workspace [class*="border-blue-"],
+.shakh-admin-workspace [class*="border-indigo-"],
+.shakh-admin-workspace [class*="border-purple-"] {
+  border-color: var(--shakh-teal-line) !important;
+}
+.shakh-admin-workspace table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--shakh-teal-line);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+.shakh-admin-workspace thead th {
+  background: var(--shakh-teal-soft);
+  color: var(--shakh-teal-strong);
+  font-weight: 950;
+}
+.shakh-admin-workspace th,
+.shakh-admin-workspace td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #eaf2f1;
+  text-align: right;
+}
+.shakh-admin-workspace tr:last-child td { border-bottom: 0; }
+.shakh-admin-workspace .overflow-x-auto {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+.shakh-admin-workspace .overflow-x-auto table { min-width: 650px; }
+/* Page-specific admin compositions: products / orders / captain operations. */
+.shakh-route-admin-products article,
+.shakh-route-admin-products [class*="rounded-2xl"][class*="bg-white"] {
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 18px;
+  background: #fff;
+}
+.shakh-route-admin-products article { overflow: hidden; }
+.shakh-route-admin-orders article,
+.shakh-route-admin-captains article,
+.shakh-route-admin-captain-applications article {
+  border: 1px solid var(--shakh-orange-line);
+  box-shadow: 0 9px 25px rgba(21,94,99,.055);
+}
+.shakh-route-admin-captains [class*="bg-shakh-mist"],
+.shakh-route-admin-orders [class*="bg-shakh-mist"] {
+  border: 1px solid var(--shakh-teal-line);
+  background: #f2f8f7 !important;
+}
+.shakh-route-admin-captain-applications article {
+  border-inline-start: 4px solid var(--shakh-teal);
+  background: #fff;
+}
+.shakh-route-admin-captain-applications article [class*="bg-green-"],
+.shakh-route-admin-captain-applications article [class*="bg-red-"] {
+  border-radius: 11px;
+}
+/* Catalog editor — keep parent category and child category visually distinct. */
+.shakh-route-admin-categories section {
+  border: 1px solid var(--shakh-orange-line);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(21,94,99,.045);
+}
+.shakh-route-admin-categories section h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f4e4d8;
+}
+.shakh-route-admin-categories form {
+  border: 1px solid var(--shakh-teal-line);
+  border-radius: 16px;
+  background: #f5faf9;
+  padding: 15px;
+}
+/* Zones and advertisement studio — clear editing canvas and action hierarchy. */
+.shakh-route-admin-zones form,
+.shakh-route-admin-advertisements form {
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 19px;
+  background: #fff;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(21,94,99,.05);
+}
+.shakh-route-admin-zones [class*="rounded-xl"][class*="border"],
+.shakh-route-admin-advertisements [class*="rounded-xl"][class*="border"] {
+  border-color: var(--shakh-teal-line) !important;
+}
+.shakh-route-admin-advertisements [class*="bg-[#082b58]"],
+.shakh-route-admin-advertisements [class*="bg-[#0a2d50]"] {
+  background: var(--shakh-teal) !important;
+  color: #fff !important;
+}
+/* Users, deletions and system operations. Preserve destructive/status colors. */
+.shakh-route-admin-users [class*="rounded-xl"][class*="bg-white"],
+.shakh-route-admin-account-deletions article,
+.shakh-route-admin-system-ops article {
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 17px;
+  background: #fff;
+}
+.shakh-route-admin-users [class*="bg-[#f5f8fc]"] { background: #f8fbfa !important; }
+.shakh-route-admin-account-deletions section[class*="bg-amber-"] {
+  border: 1px solid #f1d5a4;
+  background: #fff9ec !important;
+}
+.shakh-route-admin-system-ops article {
+  border-inline-start: 3px solid var(--shakh-teal);
+  padding: 15px;
+}
+.shakh-route-admin-system-ops [class*="bg-[#082b58]"],
+.shakh-route-admin-system-ops [class*="bg-[#0a2d50]"] {
+  background: var(--shakh-teal) !important;
+  color: #fff !important;
+}
+/* Subscription and financial reports use teal as the neutral data accent. */
+.shakh-route-admin-finance {
+  background: #f8fbfa !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-route-admin-finance section,
+.shakh-route-admin-finance article,
+.shakh-route-admin-finance [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(21,94,99,.05);
+}
+.shakh-route-admin-finance [class*="bg-slate-50"],
+.shakh-route-admin-finance [class*="bg-blue-50"] {
+  background: var(--shakh-teal-soft) !important;
+}
+.shakh-route-admin-finance [class*="text-shakh-blue"],
+.shakh-route-admin-finance [class*="text-blue-700"] {
+  color: var(--shakh-teal) !important;
+}
+/* Profile forms also get a teal focus ring; destructive account links stay red. */
+.shakh-profile-page > div > section:nth-of-type(2) { border-top: 3px solid var(--shakh-orange); }
+.shakh-profile-page section:not(.shakh-profile-summary) {
+  box-shadow: 0 8px 24px rgba(21,94,99,.045);
+}
+@media (max-width: 640px) {
+  .shakh-orders-metric { min-height: 90px; padding: 12px; }
+  .shakh-orders-metric b { font-size: 21px; }
+  .shakh-admin-workspace { padding-inline: 12px !important; padding-top: 18px !important; }
+  .shakh-admin-workspace > div > header { align-items: flex-start; }
+  .shakh-admin-workspace form { padding: 14px !important; }
+}
