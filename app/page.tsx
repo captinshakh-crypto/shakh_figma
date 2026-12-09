@@ -145,7 +145,7 @@ export default function HomePage() {
               بینینی بازاڕ <ArrowLeft size={15}/>
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5" dir="rtl" aria-label="دوکانەکانی شاخ">
+          <div className="shakh-home-store-rail" dir="rtl" aria-label="بەشەکانی بازاڕی شاخ">
             {homeStoreGroups.map((group) => {
               const Icon = group.icon;
               const href = group.value === "shakh_store"
@@ -155,11 +155,11 @@ export default function HomePage() {
                 <Link
                   key={group.value}
                   href={href}
-                  className="group flex min-h-44 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-[0_8px_24px_rgba(8,43,88,.05)] transition duration-300 hover:-translate-y-1 hover:border-[#f47721]/60 hover:shadow-[0_16px_34px_rgba(8,43,88,.12)] sm:min-h-52 sm:p-5"
+                  className="shakh-home-store-card group flex min-h-44 w-[168px] min-w-[168px] snap-start flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 sm:min-h-48 sm:w-[190px] sm:min-w-[190px] sm:p-5" data-store-type={group.value}
                 >
-                  <span className="grid h-20 w-20 place-items-center rounded-[1.65rem] bg-gradient-to-br from-orange-50 to-blue-50 text-[#f47721] ring-1 ring-orange-100 transition group-hover:scale-105">
+                  <span className="shakh-home-store-icon grid h-[76px] w-[76px] place-items-center rounded-full bg-gradient-to-br from-orange-50 to-orange-100 text-[#f47721] ring-1 ring-orange-100 transition group-hover:scale-105">
                     {group.value === "shakh_store"
-                      ? <img src="/shakh-app-icon.png" alt="" loading="eager" className="h-16 w-16 rounded-2xl object-contain"/>
+                      ? <img src="/shakh-app-icon.png" alt="" loading="eager" className="h-16 w-16 rounded-full object-cover"/>
                       : <Icon size={38} strokeWidth={1.8}/>}
                   </span>
                   <b className="mt-4 text-base font-black text-[#0a2d50] sm:text-lg">{group.label}</b>
