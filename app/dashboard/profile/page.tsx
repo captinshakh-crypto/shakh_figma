@@ -128,7 +128,7 @@ export default function ProfilePage() {
   const pending = applications.some((application) => application.status === "pending");
 
   return (
-    <main className="shakh-route-profile min-h-screen px-4 py-8">
+    <main className="shakh-route-profile shakh-page-detail shakh-profile-page min-h-screen px-4 py-8">
       <div className="mx-auto max-w-3xl">
         <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <h1 className="mt-6 text-3xl font-black text-shakh-ink">پڕۆفایلی من</h1>
@@ -136,7 +136,7 @@ export default function ProfilePage() {
 
         {message && <p role="status" className="mt-5 rounded-xl bg-blue-50 p-4 text-sm text-blue-800">{message}</p>}
         {loading ? <p className="mt-8">بارکردن...</p> : profile && <>
-          <section className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
+          <section className="shakh-profile-summary mt-6 rounded-2xl bg-white p-6 shadow-soft">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold text-slate-500">ئیمەیڵی هەژمار</p>

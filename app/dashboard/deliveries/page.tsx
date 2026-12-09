@@ -262,6 +262,13 @@ export default function DeliveriesPage() {
     await load();
   }
 
+  const availableCount = orders.filter((order) => order.status === "ready_for_pickup").length;
+  const activeCount = orders.filter((order) => ["assigned", "picked_up"].includes(order.status)).length;
+  const deliveredCount = orders.filter((order) => order.status === "delivered").length;
+  const unsettledAmount = orders
+    .filter((order) => order.status === "delivered" && !order.settled_at)
+    .reduce((total, order) => total + Number(order.captain_delivery_share_iqd || 0), 0);
+
   return (
     <main className="shakh-route-captain-deliveries min-h-screen px-4 py-8">
       <div className="mx-auto max-w-4xl">
@@ -270,6 +277,22 @@ export default function DeliveriesPage() {
           <div><h1 className="text-3xl font-black">گەیاندنەکانم</h1><p className="mt-2 text-sm text-slate-500">ناونیشان، پەیوەندی کڕیار، کاڵاکان و دۆخی گەیاندن.</p></div>
           <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> نوێکردنەوە</button>
         </div>
+        <section className="shakh-captain-flow mt-5" aria-label="پوختەی کارەکانی کاپتن">
+          <div className="shakh-captain-flow-head">
+            <div>
+              <span>ڕێڕەوی گەیاندن</span>
+              <b>لە وەرگرتنەوە تا تەواوکردن</b>
+              <p>ژمارەکان لەسەر بنەمای ئەو داواکارییانەن کە لەم لیستەدا بارکراون.</p>
+            </div>
+            <Link href="/dashboard/wallet"><Wallet size={15}/> بینینی جزدان</Link>
+          </div>
+          <div className="shakh-captain-flow-grid">
+            <div data-stage="available"><span>داواکاریی بەردەست</span><b>{availableCount.toLocaleString("en-US")}</b><small>ئامادەی وەرگرتن</small></div>
+            <div data-stage="active"><span>گەیاندنی چالاک</span><b>{activeCount.toLocaleString("en-US")}</b><small>لە دوکان یان لە ڕێگادا</small></div>
+            <div data-stage="done"><span>گەیەنراو</span><b>{deliveredCount.toLocaleString("en-US")}</b><small>داواکاری تەواوبوو</small></div>
+            <div data-stage="wallet"><span>پارەی چاوەڕوانی داخستن</span><b>{unsettledAmount.toLocaleString("en-US")} د.ع</b><small>پێویستی بە داخستنی حساب هەیە</small></div>
+          </div>
+        </section>
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
         {trackingMessage && <p role="status" className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-sky-800">{trackingMessage}</p>}
         {loading ? <p className="mt-6 text-slate-500">بارکردن...</p> : orders.length === 0 ? (

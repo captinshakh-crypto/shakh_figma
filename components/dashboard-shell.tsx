@@ -9,6 +9,8 @@ import {
   Bike,
   Boxes,
   ClipboardList,
+  ChevronDown,
+  FileText,
   Gift,
   Headset,
   Home,
@@ -19,6 +21,7 @@ import {
   Menu,
   PackageCheck,
   ShieldCheck,
+  ShoppingBag,
   Store,
   Tags,
   Truck,
@@ -38,6 +41,7 @@ type DashboardItem = {
 
 const roleLabels: Record<string, string> = {
   super_admin: "سوپەر ئەدمین",
+  admin: "ئەدمین",
   captain: "کاپتن",
   customer: "کڕیار",
   supermarket: "سوپەرمارکێت",
@@ -103,17 +107,13 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   const managementItems: DashboardItem[] = useMemo(() => {
     if (role === "super_admin") {
       return [
-        { href: "/dashboard/store", label: "شاخ ستۆر و بەرهەمەکان", Icon: Store },
+        { href: "/dashboard/store", label: "شاخ ستۆر", Icon: Store },
         { href: "/dashboard/admin/products", label: "پۆست و کاڵاکان", Icon: Boxes },
-        { href: "/dashboard/admin/advertisements", label: "ڕیکلامی Hero", Icon: Megaphone },
-        { href: "/dashboard/admin/system-ops", label: "چاودێری و چارەسەری خۆکار", Icon: Activity },
-        { href: "/dashboard/admin/categories", label: "کاتەگۆرییەکان", Icon: Tags },
-        { href: "/dashboard/admin/orders", label: "ئۆردەرەکانی شاخ ستۆر", Icon: PackageCheck },
         { href: "/dashboard/orders", label: "هەموو داواکارییەکان", Icon: ClipboardList },
+        { href: "/dashboard/admin/orders", label: "ئۆردەری شاخ ستۆر", Icon: PackageCheck },
         { href: "/dashboard/admin/captains", label: "کاپتنەکان", Icon: Bike },
         { href: "/dashboard/admin/captain-applications", label: "داواکارییەکانی کاپتن", Icon: Truck },
-        { href: "/dashboard/admin/users", label: "بەکارهێنەران و ڕۆڵەکان", Icon: Users },
-        { href: "/dashboard/admin/zones", label: "زۆنەکانی گەیاندن", Icon: MapPin },
+        { href: "/dashboard/admin/finance", label: "دارایی و ڕاپۆرت", Icon: Wallet },
       ];
     }
     if (["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role)) {
@@ -129,10 +129,26 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         { href: "/dashboard/orders", label: "مێژووی داواکارییەکان", Icon: ClipboardList },
       ];
     }
+    if (role === "customer") {
+      return [
+        { href: "/shop", label: "بازاڕ و دوکانەکان", Icon: Store },
+        { href: "/cart", label: "سەبەتەی کڕین", Icon: ShoppingBag },
+        { href: "/dashboard/orders", label: "داواکارییەکانم", Icon: ClipboardList },
+      ];
+    }
     return [
-      { href: "/dashboard/orders", label: "داواکارییەکانم", Icon: ClipboardList },
+      { href: "/dashboard/orders", label: "داواکارییەکان", Icon: ClipboardList },
     ];
   }, [role]);
+
+  const advancedItems: DashboardItem[] = role === "super_admin" ? [
+    { href: "/dashboard/admin/advertisements", label: "ڕیکلامی Hero", Icon: Megaphone },
+    { href: "/dashboard/admin/categories", label: "کاتەگۆرییەکان", Icon: Tags },
+    { href: "/dashboard/admin/users", label: "بەکارهێنەران و ڕۆڵەکان", Icon: Users },
+    { href: "/dashboard/admin/zones", label: "زۆنەکانی گەیاندن", Icon: MapPin },
+    { href: "/dashboard/admin/system-ops", label: "چاودێری و چارەسەری خۆکار", Icon: Activity },
+    { href: "/dashboard/admin/account-deletions", label: "داواکاری سڕینەوەی هەژمار", Icon: FileText },
+  ] : [];
 
   const accountItems: DashboardItem[] = [
     { href: "/dashboard/wallet", label: "جزدان و مامەڵەکان", Icon: Wallet },
@@ -140,7 +156,13 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     { href: "/dashboard/profile", label: "پڕۆفایل و هەژمار", Icon: UserRound },
   ];
 
-  const allItems = [...primaryItems, ...managementItems, ...accountItems];
+  const allItems = [...primaryItems, ...managementItems, ...advancedItems, ...accountItems];
+  const activeItem = allItems
+    .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+  const quickAction = role === "super_admin"
+    ? primaryItems[1] || managementItems[0]
+    : managementItems[0] || accountItems[0];
   const activeHref = allItems
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
@@ -215,7 +237,13 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
         <div className="shakh-dashboard-nav-scroll">
           {renderGroup("سەرەکی", primaryItems)}
-          {renderGroup(role === "super_admin" ? "بەڕێوەبردنی سیستەم" : "کار و خزمەتگوزاری", managementItems)}
+          {renderGroup(role === "super_admin" ? "کارە سەرەکییەکان" : "کار و خزمەتگوزاری", managementItems)}
+          {advancedItems.length > 0 && (
+            <details className="shakh-dashboard-more">
+              <summary><span>بەڕێوەبردنی پێشکەوتوو</span><ChevronDown size={16}/></summary>
+              {renderGroup("ڕێکخستن و چاودێری", advancedItems)}
+            </details>
+          )}
           {renderGroup("هەژمار و دارایی", accountItems)}
         </div>
 
@@ -237,6 +265,21 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       </aside>
 
       <div className="shakh-dashboard-main">
+        <header className="shakh-dashboard-contextbar">
+          <div className="shakh-dashboard-context-title">
+            <span>{roleLabels[role] || "Shakh"}</span>
+            <b>{activeItem?.label || "داشبۆرد"}</b>
+          </div>
+          <div className="shakh-dashboard-context-actions">
+            <Link href="/" className="shakh-dashboard-context-market"><Home size={15}/> بازاڕ</Link>
+            {quickAction && quickAction.href !== pathname && (
+              <Link href={quickAction.href} className="shakh-dashboard-context-primary">
+                <quickAction.Icon size={15}/>
+                <span>{quickAction.label}</span>
+              </Link>
+            )}
+          </div>
+        </header>
         <header className="shakh-dashboard-mobilebar">
           <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" className="min-w-0 rounded-lg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"><ShakhBrand size="sm" /></Link>
           <div className="flex items-center gap-2">

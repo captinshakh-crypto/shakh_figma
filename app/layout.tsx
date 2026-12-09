@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./shakh-orange-redesign.css";
 import { PwaRegister } from "@/components/pwa-register";
 import NotificationsCenter from "@/components/notifications-center";
 import MobileBottomNav from "@/components/mobile-bottom-nav";

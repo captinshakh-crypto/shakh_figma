@@ -941,6 +941,7 @@ export default function StorePage() {
               {isAdmin && <p className="mt-2 text-xs leading-6 text-blue-100">هەموو پۆستەکانی شاخ ستۆر و دوکانە هاوبەشەکان لێرە بەڕێوەببە؛ دەستکاریی پۆستی دوکاندار لە لای خاوەنی دوکان دەمێنێتەوە.</p>}
             </div>
             <div className="shakh-store-banner-actions">
+              <Link href="#product-form" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-600"><PackagePlus size={16}/> زیادکردنی کاڵا</Link>
               <Link href="/dashboard/orders" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-black text-white transition hover:bg-white/20"><ClipboardList size={16}/> داواکارییەکان</Link>
               {!isAdmin && <Link href="/dashboard/store/zones" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-600"><MapPin size={16}/> زۆنی گەیاندن</Link>}
               <Link href="/dashboard/wallet" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-black text-white transition hover:bg-white/20"><Wallet size={16}/> جزدان</Link>
@@ -1108,6 +1109,11 @@ export default function StorePage() {
             </section>
 
 <section id="product-form" className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
+              <div className="shakh-merchant-post-steps" dir="rtl" aria-label="هەنگاوەکانی زیادکردنی کاڵا">
+                <div><span>01</span><b>وێنەی کاڵا</b><small>وێنەی ڕوون یان کامێرا</small></div>
+                <div><span>02</span><b>ناو و نرخ</b><small>زانیاری دروستی بەرهەم</small></div>
+                <div><span>03</span><b>بەش و کۆگا</b><small>کاتەگۆری و بڕی بەردەست</small></div>
+              </div>
               <div className="flex items-center gap-2">
                 {editing ? <Pencil className="text-shakh-orange"/> : <PackagePlus className="text-shakh-orange"/>}
                 <h2 className="text-xl font-black">{editing ? "دەستکاریکردنی کاڵا" : isAdmin ? "زیادکردن بۆ شاخ ستۆر" : "زیادکردنی کاڵای نوێ"}</h2>

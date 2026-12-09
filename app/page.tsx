@@ -20,6 +20,15 @@ type ProfileSummary = {
   role: string | null;
 };
 
+type HomeMerchantCard = {
+  id: string;
+  business_name: string;
+  merchant_type: string;
+  address: string | null;
+  productCount: number;
+  coverPath: string | null;
+};
+
 function getUserName(user: User) {
   const metadata = user.user_metadata ?? {};
   const fullName = metadata.full_name;
@@ -37,11 +46,6 @@ const storeCategoryGroups = [
   { value: "shakh_store", label: "شاخ ستۆر", detail: "بەرهەم و پێداویستییە تایبەتەکانی شاخ ستۆر", icon: ShoppingBag },
 ];
 
-const homeStoreGroups = [
-  { value: "shakh_store", label: "شاخ ستۆر", detail: "دوکانی فەرمی و بەشەکانی شاخ ستۆر", icon: ShoppingBag },
-  ...storeCategoryGroups.filter((group) => group.value !== "shakh_store"),
-];
-
 const benefits = [
   { icon: PackageCheck, title: "داواکاری لە یەک شوێن", description: "خواردن و پێداویستییەکانت لە چەندین دوکانەوە بە سەبەتەیەکی یەکگرتوو داوا بکە." },
   { icon: Truck, title: "گەیاندنی ڕێکخراو", description: "داواکارییەکەت لە قۆناغی ئامادەکردنەوە تا گەیاندن بەدواداچوونی بۆ بکە." },
@@ -53,6 +57,8 @@ const benefits = [
 export default function HomePage() {
   const [profile, setProfile] = useState<ProfileSummary | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [homeMerchants, setHomeMerchants] = useState<HomeMerchantCard[]>([]);
+  const [homeStoresLoading, setHomeStoresLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -84,6 +90,61 @@ export default function HomePage() {
     void supabase.auth.getUser().then(({ data }) => { if (active) syncUser(data.user); })
       .catch(() => { if (active) setAuthLoading(false); });
     return () => { active = false; revision += 1; subscription.unsubscribe(); };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadPartnerStores() {
+      const supabase = createClient();
+      const [merchantResult, productResult] = await Promise.all([
+        supabase.from("merchant_profiles")
+          .select("id,business_name,merchant_type,address")
+          .eq("approval_status", "approved")
+          .order("business_name"),
+        supabase.from("products")
+          .select("id,merchant_id,image_path,created_at")
+          .eq("is_available", true)
+          .eq("approval_status", "approved")
+          .eq("is_shakh_store", false)
+          .not("merchant_id", "is", null)
+          .order("created_at", { ascending: false })
+          .range(0, 999),
+      ]);
+
+      if (!active) return;
+      if (merchantResult.error) {
+        setHomeStoresLoading(false);
+        return;
+      }
+
+      const productSummary = new Map<string, { productCount: number; coverPath: string | null }>();
+      for (const product of productResult.data || []) {
+        if (!product.merchant_id) continue;
+        const current = productSummary.get(product.merchant_id) || { productCount: 0, coverPath: null };
+        current.productCount += 1;
+        if (!current.coverPath && product.image_path) current.coverPath = product.image_path;
+        productSummary.set(product.merchant_id, current);
+      }
+
+      setHomeMerchants((merchantResult.data || []).map((merchant) => {
+        const summary = productSummary.get(merchant.id);
+        return {
+          id: merchant.id,
+          business_name: merchant.business_name,
+          merchant_type: merchant.merchant_type,
+          address: merchant.address,
+          productCount: summary?.productCount || 0,
+          coverPath: summary?.coverPath || null,
+        };
+      }));
+      setHomeStoresLoading(false);
+    }
+
+    void loadPartnerStores().catch(() => {
+      if (active) setHomeStoresLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   const accountHref = profile ? "/dashboard" : "/login";
@@ -130,7 +191,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
+        <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#155e63]"/>
       </header>
 
       <section id="partner-stores" className="shakh-store-section">
@@ -145,31 +206,67 @@ export default function HomePage() {
               بینینی بازاڕ <ArrowLeft size={15}/>
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5" dir="rtl" aria-label="دوکانەکانی شاخ">
-            {homeStoreGroups.map((group) => {
-              const Icon = group.icon;
-              const href = group.value === "shakh_store"
-                ? "/shop?store=shakh_store"
-                : "/shop?type=" + encodeURIComponent(group.value);
+          <div className="shakh-home-store-rail" dir="rtl" aria-label="دوکانە هاوبەشەکانی شاخ">
+            <Link
+              href="/shop?store=shakh_store"
+              className="shakh-home-store-card group flex min-h-44 w-[168px] min-w-[168px] snap-start flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 sm:min-h-48 sm:w-[190px] sm:min-w-[190px] sm:p-5"
+              data-store-type="shakh_store"
+            >
+              <span className="shakh-home-store-icon grid h-[76px] w-[76px] place-items-center rounded-full">
+                <img src="/shakh-app-icon.png" alt="" loading="eager" className="h-16 w-16 rounded-full object-cover"/>
+              </span>
+              <b className="mt-3 text-sm font-black sm:text-base">شاخ ستۆر</b>
+              <small className="mt-1 line-clamp-2 text-[11px] leading-5">دوکانی فەرمی و تایبەت بە شاخ</small>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-black">کردنەوەی دوکان <ArrowLeft size={13}/></span>
+            </Link>
+            {homeMerchants.map((merchant) => {
+              const group = storeCategoryGroups.find((item) => item.value === merchant.merchant_type);
+              const Icon = group?.icon || Store;
+              const imageUrl = merchant.coverPath
+                ? createClient().storage.from("product-images").getPublicUrl(merchant.coverPath).data.publicUrl
+                : null;
               return (
                 <Link
-                  key={group.value}
-                  href={href}
-                  className="group flex min-h-44 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-[0_8px_24px_rgba(8,43,88,.05)] transition duration-300 hover:-translate-y-1 hover:border-[#f47721]/60 hover:shadow-[0_16px_34px_rgba(8,43,88,.12)] sm:min-h-52 sm:p-5"
+                  key={merchant.id}
+                  href={"/shop?store=" + encodeURIComponent(merchant.id)}
+                  className="shakh-home-store-card group flex min-h-44 w-[168px] min-w-[168px] snap-start flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 sm:min-h-48 sm:w-[190px] sm:min-w-[190px] sm:p-5"
+                  data-store-type={merchant.merchant_type}
                 >
-                  <span className="grid h-20 w-20 place-items-center rounded-[1.65rem] bg-gradient-to-br from-orange-50 to-blue-50 text-[#f47721] ring-1 ring-orange-100 transition group-hover:scale-105">
-                    {group.value === "shakh_store"
-                      ? <img src="/shakh-app-icon.png" alt="" loading="eager" className="h-16 w-16 rounded-2xl object-contain"/>
-                      : <Icon size={38} strokeWidth={1.8}/>}
+                  <span className="shakh-home-store-icon grid h-[76px] w-[76px] place-items-center overflow-hidden rounded-full">
+                    {imageUrl ? (
+                      <img src={imageUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full rounded-full object-cover"/>
+                    ) : (
+                      <Icon size={34} strokeWidth={1.8}/>
+                    )}
                   </span>
-                  <b className="mt-4 text-base font-black text-[#0a2d50] sm:text-lg">{group.label}</b>
-                  <small className="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500">{group.detail}</small>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-black text-[#1769aa] transition group-hover:text-[#f47721]">
-                    کردنەوەی دوکان <ArrowLeft size={13}/>
-                  </span>
+                  <b className="mt-3 line-clamp-2 text-sm font-black sm:text-base">{merchant.business_name}</b>
+                  <small className="mt-1 flex min-h-5 max-w-full items-center gap-1 text-[10px] leading-5">
+                    <MapPin size={11} className="shrink-0"/>
+                    <span className="line-clamp-1">{merchant.address || group?.label || "دوکانی هاوبەش"}</span>
+                  </small>
+                  <span className="mt-1 text-[10px] font-bold text-slate-500">{merchant.productCount.toLocaleString("en-US")} پۆستی چالاک</span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-black">بینینی دوکان <ArrowLeft size={13}/></span>
                 </Link>
               );
             })}
+            {!homeStoresLoading && homeMerchants.length === 0 && (
+              <div className="flex min-h-44 min-w-[220px] items-center justify-center rounded-3xl border border-dashed border-orange-200 bg-orange-50/60 p-5 text-center text-xs font-bold leading-6 text-slate-500">
+                هێشتا دوکانی هاوبەشی پەسەندکراو نییە.
+              </div>
+            )}
+            {homeStoresLoading && (
+              <div className="flex min-h-44 min-w-[180px] items-center justify-center rounded-3xl border border-dashed border-orange-100 bg-orange-50/40 p-5 text-center text-xs font-bold text-slate-400">
+                دوکانەکان بار دەکرێن...
+              </div>
+            )}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-2" dir="rtl" aria-label="گەڕان بە جۆری دوکان">
+            <span className="text-xs font-black text-slate-500">گەڕان بە جۆری دوکان:</span>
+            {storeCategoryGroups.filter((group) => group.value !== "shakh_store").map((group) => (
+              <Link key={group.value} href={"/shop?type=" + encodeURIComponent(group.value)} className="rounded-full border border-orange-100 bg-orange-50/70 px-3 py-2 text-[11px] font-black text-orange-800 transition hover:border-orange-300 hover:bg-orange-100">
+                {group.label}
+              </Link>
+            ))}
           </div>
         </div>
       </section>

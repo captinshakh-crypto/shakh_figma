@@ -151,10 +151,10 @@ export default function RewardsPage() {
   }
 
   return (
-    <main className="shakh-route-rewards min-h-screen bg-[#f5f8fc] px-4 py-8">
+    <main className="shakh-route-rewards shakh-page-detail shakh-rewards-page min-h-screen px-4 py-8">
       <div className="mx-auto max-w-4xl">
         <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
-        <div className="mt-6 overflow-hidden rounded-3xl bg-gradient-to-l from-[#4c1d95] via-[#7e22ce] to-[#f47721] p-6 text-white shadow-xl sm:p-8">
+        <div className="shakh-rewards-hero mt-6 overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15"><Gift size={27}/></span>
             <div>
@@ -172,7 +172,7 @@ export default function RewardsPage() {
           </div>
         </div>
 
-        <section className="mt-6 grid gap-3 sm:grid-cols-3">
+        <section className="shakh-rewards-metrics mt-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-white p-5 shadow-soft">
             <p className="text-xs font-bold text-slate-500">کۆی خەڵاتی بەدەستهاتوو</p>
             <b className="mt-2 block text-2xl text-purple-800">{formatIQD(earnedTotal)}</b>
@@ -187,7 +187,7 @@ export default function RewardsPage() {
           </div>
         </section>
 
-        <section className="mt-6 rounded-2xl border border-purple-100 bg-white p-6 shadow-soft">
+        <section className="shakh-rewards-create mt-6 rounded-2xl bg-white p-6 shadow-soft">
           <h2 className="text-xl font-black">دروستکردنی لینکی شێر و خەڵات</h2>
           <p className="mt-2 text-sm leading-7 text-slate-500">
             ناوی لینک بنووسە یان بە ناوی پێشگریمانە دروستی بکە. هەر کەسێک بە لینکەکەتەوە بێت، خەڵاتی کاڵا خەڵاتدارەکان بۆ تۆ تۆمار دەکرێت.
@@ -248,7 +248,7 @@ export default function RewardsPage() {
           )}
         </section>
 
-        <section className="mt-6 rounded-2xl border border-green-100 bg-white p-6 shadow-soft">
+        <section className="shakh-rewards-policy mt-6 rounded-2xl bg-white p-6 shadow-soft">
           <div className="flex items-center gap-2">
             <Wallet className="text-green-700"/>
             <h2 className="text-xl font-black">یاسای کاشکردنی خەڵات</h2>

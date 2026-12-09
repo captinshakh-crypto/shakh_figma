@@ -846,16 +846,16 @@ export default function ShopPage() {
                 <p className="mt-3 text-sm font-bold text-slate-600">لە ئێستادا دوکانێکی پەسەندکراو لەم بەشەدا نەدۆزرایەوە.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="shakh-market-merchant-rail" aria-label="لیستی ئاسۆیی دوکانەکان">
                 {merchantDirectory.map(({ merchant, productCount, coverPath }) => (
                   <Link
                     key={merchant.id}
                     href={"/shop?store=" + encodeURIComponent(merchant.id)}
-                    className="group rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-shakh-orange/50 hover:shadow-md sm:p-4"
+                    className="shakh-market-merchant-card group rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 sm:p-4"
                   >
-                    <span className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-orange-50 to-blue-50 text-shakh-blue">
+                    <span className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-full border border-orange-100 bg-orange-50 text-shakh-orange shadow-sm">
                       {coverPath ? (
-                        <img src={createClient().storage.from("product-images").getPublicUrl(coverPath).data.publicUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full object-cover"/>
+                        <img src={createClient().storage.from("product-images").getPublicUrl(coverPath).data.publicUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full rounded-full object-cover"/>
                       ) : (
                         <Store size={34}/>
                       )}

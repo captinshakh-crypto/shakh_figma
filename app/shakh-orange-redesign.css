@@ -1,0 +1,3413 @@
+/* SHAKH ORANGE + WHITE REDESIGN
+   Phases 1–2: homepage, role landing wireframes and shared orange/white page language.
+   This file changes presentation only; existing route handlers, queries and RPCs stay untouched. */
+
+:root {
+  --shakh-orange: #f47721;
+  --shakh-orange-strong: #e96516;
+  --shakh-orange-deep: #c94d0b;
+  --shakh-orange-soft: #fff3e8;
+  --shakh-orange-pale: #fff9f4;
+  --shakh-orange-line: #f4d8c4;
+  --shakh-ink: #38251b;
+  --shakh-muted: #806653;
+  --shakh-white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--shakh-ink); }
+::selection { color: #fff; background: var(--shakh-orange); }
+
+/* HOME — clean white navigation, orange actions and warm product surfaces. */
+.shakh-landing-v3 {
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-landing-v3 > div:first-child {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+  letter-spacing: .01em;
+}
+.shakh-landing-v3 > header {
+  border-bottom: 1px solid var(--shakh-orange-line) !important;
+  background: rgba(255,255,255,.97) !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: 0 8px 28px rgba(150,76,28,.08) !important;
+  backdrop-filter: blur(18px);
+}
+.shakh-landing-v3 > header nav a {
+  color: var(--shakh-ink) !important;
+  background: transparent !important;
+}
+.shakh-landing-v3 > header nav a:hover,
+.shakh-landing-v3 > header nav a[aria-current="page"] {
+  color: var(--shakh-orange-deep) !important;
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-landing-v3 .shakh-home-search {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 0 4px 14px rgba(150,76,28,.05) !important;
+}
+.shakh-landing-v3 .shakh-home-search input { color: var(--shakh-ink) !important; }
+.shakh-landing-v3 .shakh-home-search input::placeholder { color: #a48b78 !important; }
+.shakh-landing-v3 .shakh-home-location,
+.shakh-landing-v3 > header a[aria-label="سەبەتە"] {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-landing-v3 > header a[aria-label="داشبۆرد"],
+.shakh-landing-v3 > header a[aria-label="چوونەژوورەوە"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-landing-v3 > header > div:last-child {
+  background: var(--shakh-orange) !important;
+}
+.shakh-landing-v3 .shakh-store-section {
+  background: #fff !important;
+  border-bottom: 1px solid var(--shakh-orange-line);
+}
+.shakh-landing-v3 .shakh-store-section h2,
+.shakh-landing-v3 .shakh-store-section h3 {
+  color: var(--shakh-ink) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(150,76,28,.07) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group:hover {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 15px 32px rgba(244,119,33,.13) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group > span:first-child {
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange) !important;
+  box-shadow: inset 0 0 0 1px var(--shakh-orange-line) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group b { color: var(--shakh-ink) !important; }
+.shakh-landing-v3 .shakh-store-section a.group small { color: var(--shakh-muted) !important; }
+.shakh-landing-v3 .shakh-store-section a.group > span:last-child { color: var(--shakh-orange-deep) !important; }
+.shakh-landing-v3 .shakh-store-section a[href="/shop"] {
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+
+/* Active hero ads use the same orange / white identity, without navy panels. */
+.shakh-landing-v3 .shakh-v3-hero {
+  background: var(--shakh-orange-pale) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero > div > .shakh-ad-slide {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 0 22px 55px rgba(150,76,28,.12) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide > div:nth-child(2) {
+  background: linear-gradient(145deg,#fff 0%,#fff7f0 100%) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide h2,
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide p,
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide > div:nth-child(2) > div:last-child {
+  color: var(--shakh-ink) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide > div:nth-child(2) > span:first-of-type {
+  border-color: var(--shakh-orange-line) !important;
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide > div:nth-child(2) > span:first-of-type svg,
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide > div:nth-child(2) > div:last-child span {
+  color: var(--shakh-orange) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide-image > div:first-of-type {
+  background: linear-gradient(0deg,rgba(70,35,15,.22),transparent 55%) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide-image > div:last-child {
+  background: rgba(244,119,33,.93) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide a {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-landing-v3 .shakh-v3-hero > div.pointer-events-none {
+  background: #fff !important;
+}
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) h1,
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) p {
+  color: var(--shakh-ink) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) h1 span { color: var(--shakh-orange) !important; }
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) h1 + p { color: var(--shakh-muted) !important; }
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) a:first-of-type {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) a:nth-of-type(2) {
+  border-color: var(--shakh-orange-line) !important;
+  background: #fff !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) .text-blue-100 { color: var(--shakh-muted) !important; }
+
+/* Share/reward and dashboard preview are orange showcase panels, not dark-blue sections. */
+.shakh-landing-v3 .shakh-share-reward-section > div {
+  border: 1px solid var(--shakh-orange-line);
+  background: linear-gradient(115deg,#f47721 0%,#e96516 100%) !important;
+  box-shadow: 0 16px 36px rgba(244,119,33,.18);
+}
+.shakh-landing-v3 .shakh-share-reward-section h2,
+.shakh-landing-v3 .shakh-share-reward-section p,
+.shakh-landing-v3 .shakh-share-reward-section .text-orange-100,
+.shakh-landing-v3 .shakh-share-reward-section .text-blue-100 { color: #fff !important; }
+.shakh-landing-v3 .shakh-share-reward-section a:first-child {
+  background: #fff !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-landing-v3 .shakh-share-reward-section a:last-child {
+  border-color: rgba(255,255,255,.65) !important;
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+}
+.shakh-landing-v3 #benefits { background: #fff !important; }
+.shakh-landing-v3 #benefits h2,
+.shakh-landing-v3 #benefits h3 { color: var(--shakh-ink) !important; }
+.shakh-landing-v3 #benefits article {
+  border-color: var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.055) !important;
+}
+.shakh-landing-v3 #benefits article > div > span {
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange) !important;
+}
+.shakh-landing-v3 #benefits article > div > b { color: #eebd9a !important; }
+.shakh-landing-v3 #benefits article p { color: var(--shakh-muted) !important; }
+.shakh-landing-v3 #dashboard-preview {
+  background: linear-gradient(115deg,#f47721 0%,#e96516 100%) !important;
+  color: #fff !important;
+}
+.shakh-landing-v3 #dashboard-preview h2,
+.shakh-landing-v3 #dashboard-preview p,
+.shakh-landing-v3 #dashboard-preview .text-blue-100 { color: #fff !important; }
+.shakh-landing-v3 #dashboard-preview h2 span { color: #fff4e9 !important; }
+.shakh-landing-v3 #dashboard-preview a {
+  background: #fff !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: 0 8px 22px rgba(110,48,10,.15) !important;
+}
+.shakh-landing-v3 .shakh-preview-laptop { border-color: #fff !important; }
+.shakh-landing-v3 .shakh-preview-laptop .bg-blue-50,
+.shakh-landing-v3 .shakh-preview-laptop .bg-green-500 { background: var(--shakh-orange-soft) !important; }
+.shakh-landing-v3 .shakh-preview-laptop .text-\[\#1769aa\],
+.shakh-landing-v3 .shakh-preview-laptop .text-green-700 { color: var(--shakh-orange-deep) !important; }
+.shakh-landing-v3 .shakh-preview-laptop .from-\[\#1769aa\],
+.shakh-landing-v3 .shakh-preview-laptop .to-\[\#69b7e7\] { background: var(--shakh-orange) !important; }
+.shakh-landing-v3 .shakh-preview-phone { border-color: #fff !important; background: #fff !important; }
+.shakh-landing-v3 .shakh-preview-phone > div { background: #fff8f1 !important; }
+.shakh-landing-v3 > footer { border-color: var(--shakh-orange-line) !important; background: #fff !important; }
+.shakh-landing-v3 > footer p,
+.shakh-landing-v3 > footer a { color: var(--shakh-muted) !important; }
+.shakh-landing-v3 > footer a:hover { color: var(--shakh-orange-deep) !important; }
+
+/* DASHBOARD SHELL — quieter navigation, warm active state and clearer work area. */
+.shakh-dashboard-shell {
+  background: #fff8f2 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-sidebar {
+  border-inline-start: 1px solid var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 8px 0 28px rgba(150,76,28,.055) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-brand {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(110deg,#f47721,#e96516) !important;
+  box-shadow: 0 8px 20px rgba(244,119,33,.13) !important;
+}
+.shakh-dashboard-account {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: #fff8f2 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-account-mark {
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-account .text-blue-100 { color: var(--shakh-orange-deep) !important; }
+.shakh-dashboard-nav-heading { color: #bb7444 !important; }
+.shakh-dashboard-nav-link {
+  border: 1px solid transparent !important;
+  color: #5c4435 !important;
+  background: transparent !important;
+  border-radius: 13px !important;
+}
+.shakh-dashboard-nav-link:hover {
+  border-color: var(--shakh-orange-line) !important;
+  background: var(--shakh-orange-pale) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-nav-link.is-active {
+  border-color: #f2b98e !important;
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: inset -3px 0 0 var(--shakh-orange) !important;
+}
+.shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-nav-icon { color: #b66b36 !important; }
+.shakh-dashboard-nav-indicator { background: var(--shakh-orange) !important; }
+.shakh-dashboard-sidebar-footer { border-top-color: var(--shakh-orange-line) !important; }
+.shakh-dashboard-support-link,
+.shakh-dashboard-logout { color: #6d5544 !important; }
+.shakh-dashboard-support-link:hover,
+.shakh-dashboard-logout:hover {
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-version { color: #bd9277 !important; }
+.shakh-dashboard-backdrop.is-open { background: rgba(65,35,16,.42) !important; }
+.shakh-dashboard-main { background: #fff8f2 !important; }
+.shakh-dashboard-mobilebar {
+  border-bottom: 1px solid var(--shakh-orange-line) !important;
+  background: rgba(255,255,255,.97) !important;
+  box-shadow: 0 5px 18px rgba(150,76,28,.06) !important;
+}
+.shakh-dashboard-menu-button {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-close {
+  color: var(--shakh-orange-deep) !important;
+  background: var(--shakh-orange-soft) !important;
+}
+
+/* One orange/white dashboard palette across all existing functional routes. */
+.shakh-dashboard-shell main[class*="shakh-route-"] {
+  background: #fff8f2 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] h1,
+.shakh-dashboard-shell main[class*="shakh-route-"] h2,
+.shakh-dashboard-shell main[class*="shakh-route-"] h3 {
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] article,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-2xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-3xl {
+  border-color: var(--shakh-orange-line) !important;
+  box-shadow: 0 6px 20px rgba(150,76,28,.055);
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-purple-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-green-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-emerald-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-cyan-"] {
+  background-color: var(--shakh-orange-soft) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-purple-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-green-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-emerald-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-cyan-"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="border-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="border-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="border-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="border-purple-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="border-green-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="border-emerald-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="from-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="from-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="from-purple-"] {
+  --tw-gradient-from: #fff1e5 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(255 241 229 / 0) var(--tw-gradient-to-position) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="via-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="via-purple-"] {
+  --tw-gradient-stops: var(--tw-gradient-from), #fff8f2 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="to-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="to-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="to-purple-"] {
+  --tw-gradient-to: #fff8f2 var(--tw-gradient-to-position) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] a:not([class*="bg-"]) {
+  text-decoration-color: var(--shakh-orange-line);
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button:focus-visible,
+.shakh-dashboard-shell main[class*="shakh-route-"] a:focus-visible,
+.shakh-landing-v3 a:focus-visible,
+.shakh-landing-v3 button:focus-visible {
+  outline: 3px solid rgba(244,119,33,.34) !important;
+  outline-offset: 3px !important;
+}
+
+/* Phase-1 role dashboard wireframe — action-first cards with minimal choices. */
+.shakh-dashboard-home {
+  min-height: calc(100vh - 24px);
+  padding: clamp(16px,3vw,34px) !important;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(244,119,33,.10),transparent 25rem),
+    #fff8f2 !important;
+}
+.shakh-dashboard-home-inner { width: min(100%,1180px); margin-inline: auto; }
+.shakh-dashboard-home-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.shakh-dashboard-home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.shakh-dashboard-home-help {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--shakh-orange-deep);
+  font-size: 12px;
+  font-weight: 900;
+}
+.shakh-dashboard-home-welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  padding: clamp(20px,4vw,34px);
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 26px;
+  background: linear-gradient(115deg,#fff 0%,#fff2e6 100%);
+  box-shadow: 0 12px 34px rgba(150,76,28,.08);
+}
+.shakh-dashboard-home-welcome::after {
+  position: absolute;
+  inset-inline-end: -70px;
+  bottom: -100px;
+  width: 260px;
+  height: 260px;
+  border: 28px solid rgba(244,119,33,.07);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.shakh-dashboard-home-eyebrow {
+  color: var(--shakh-orange-deep);
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .04em;
+}
+.shakh-dashboard-home-welcome h1 {
+  margin-top: 8px;
+  color: var(--shakh-ink);
+  font-size: clamp(25px,4vw,38px);
+  font-weight: 950;
+  line-height: 1.35;
+}
+.shakh-dashboard-home-welcome p {
+  margin-top: 7px;
+  color: var(--shakh-muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+.shakh-dashboard-home-rolemark {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 22px;
+  background: var(--shakh-orange);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(244,119,33,.17);
+}
+.shakh-dashboard-home-section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 14px;
+}
+.shakh-dashboard-home-section-head h2 {
+  color: var(--shakh-ink);
+  font-size: 18px;
+  font-weight: 950;
+}
+.shakh-dashboard-home-section-head p {
+  margin-top: 5px;
+  color: var(--shakh-muted);
+  font-size: 11px;
+}
+.shakh-dashboard-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 13px;
+}
+.shakh-dashboard-home-card {
+  display: flex;
+  min-height: 148px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 19px;
+  background: #fff;
+  color: var(--shakh-ink);
+  text-align: right;
+  box-shadow: 0 6px 19px rgba(150,76,28,.045);
+  transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.shakh-dashboard-home-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 14px 28px rgba(244,119,33,.12);
+}
+.shakh-dashboard-home-card-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--shakh-orange-soft);
+  color: var(--shakh-orange);
+}
+.shakh-dashboard-home-card b {
+  color: var(--shakh-ink);
+  font-size: 14px;
+  font-weight: 950;
+}
+.shakh-dashboard-home-card p {
+  color: var(--shakh-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.shakh-dashboard-home-card .shakh-dashboard-home-card-arrow {
+  margin-top: auto;
+  color: var(--shakh-orange);
+}
+.shakh-dashboard-home-card-primary {
+  grid-column: span 2;
+  min-height: 148px;
+  background: linear-gradient(115deg,#f47721,#e96516);
+  color: #fff;
+}
+.shakh-dashboard-home-card-primary b,
+.shakh-dashboard-home-card-primary p,
+.shakh-dashboard-home-card-primary .shakh-dashboard-home-card-arrow {
+  color: #fff !important;
+}
+.shakh-dashboard-home-card-primary .shakh-dashboard-home-card-icon {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+}
+.shakh-dashboard-home-wallet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px 19px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 18px;
+  background: #fff;
+}
+.shakh-dashboard-home-wallet b {
+  color: var(--shakh-orange-deep);
+  font-size: 21px;
+  font-weight: 950;
+}
+.shakh-dashboard-home-notice {
+  margin-top: 14px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 14px;
+  background: var(--shakh-orange-soft);
+  color: #70411f;
+  padding: 13px 15px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+@media (max-width: 900px) {
+  .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 540px) {
+  .shakh-dashboard-home-topline { margin-bottom: 15px; }
+  .shakh-dashboard-home-welcome { padding: 19px; border-radius: 21px; }
+  .shakh-dashboard-home-rolemark { width: 54px; height: 54px; border-radius: 16px; }
+  .shakh-dashboard-home-section-head { margin-top: 22px; }
+  .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .shakh-dashboard-home-card { min-height: 138px; padding: 13px; border-radius: 16px; }
+  .shakh-dashboard-home-card-primary { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-dashboard-home-card { transition: none !important; }
+}
+
+/* All role headers and shared form surfaces remain high-contrast and touch-friendly. */
+.shakh-dashboard-shell input,
+.shakh-dashboard-shell select,
+.shakh-dashboard-shell textarea {
+  border-color: var(--shakh-orange-line) !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell input:focus,
+.shakh-dashboard-shell select:focus,
+.shakh-dashboard-shell textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.12) !important;
+  outline: none !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button {
+  border-radius: 12px;
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-shell main[class*="shakh-route-"] { padding-inline: 12px !important; }
+  .shakh-dashboard-shell main[class*="shakh-route-"] > div { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-dashboard-nav-link,
+  .shakh-dashboard-support-link,
+  .shakh-dashboard-logout { transition: none !important; }
+}
+
+
+/* Collapsed advanced tools keep the Super Admin sidebar focused on daily work. */
+.shakh-dashboard-more {
+  margin: 12px 0 4px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 14px;
+  background: #fffaf6;
+  overflow: hidden;
+}
+.shakh-dashboard-more > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  color: var(--shakh-orange-deep);
+  font-size: 12px;
+  font-weight: 950;
+  cursor: pointer;
+  list-style: none;
+}
+.shakh-dashboard-more > summary::-webkit-details-marker { display: none; }
+.shakh-dashboard-more[open] > summary {
+  border-bottom: 1px solid var(--shakh-orange-line);
+  background: var(--shakh-orange-soft);
+}
+.shakh-dashboard-more[open] > summary svg { transform: rotate(180deg); }
+.shakh-dashboard-more > section { padding: 0 8px 8px; }
+.shakh-dashboard-more .shakh-dashboard-nav-heading { display: none; }
+
+
+/* Replace legacy named/hex blue accents that are not covered by Tailwind palette classes. */
+.shakh-dashboard-shell main[class*="shakh-route-"] .text-shakh-blue,
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-[#1769aa]"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-[#0e477b]"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-shakh-blue"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="from-shakh-blue"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="to-[#0e477b]"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-[#082b58]"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-[#0a3157]"] {
+  background: linear-gradient(115deg,#fff1e5,#fff8f2) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-purple-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-green-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-emerald-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-red-"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+
+
+/* -------------------------------------------------------------------------
+   WAVE 2 — finish the real page wireframe language.
+   These selectors only change visual presentation; links, form controls,
+   submit handlers, data fetching and status values remain owned by each page.
+   ------------------------------------------------------------------------- */
+
+/* HOME — horizontal store rail, circular store marks and clear section rhythm. */
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] {
+  display: flex !important;
+  grid-template-columns: none !important;
+  gap: 14px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 3px 2px 16px !important;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #efad7e #fff3e8;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a {
+  flex: 0 0 clamp(156px, 18vw, 210px);
+  min-height: 196px !important;
+  scroll-snap-align: start;
+  border-radius: 24px !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group > span:first-child {
+  width: 78px !important;
+  height: 78px !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+  background: #fff3e8 !important;
+  box-shadow: inset 0 0 0 1px var(--shakh-orange-line) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group > span:first-child img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px !important;
+  object-fit: cover;
+}
+.shakh-landing-v3 .shakh-store-section a.group b { line-height: 1.5; }
+.shakh-landing-v3 .shakh-store-section a.group small { min-height: 34px; }
+.shakh-landing-v3 .shakh-v3-hero { padding-block: 14px; }
+.shakh-landing-v3 #benefits article {
+  min-height: 196px;
+  border-radius: 22px !important;
+}
+.shakh-landing-v3 #dashboard-preview {
+  border-block: 1px solid var(--shakh-orange-line);
+}
+@media (max-width: 640px) {
+  .shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] {
+    gap: 10px !important;
+    margin-inline: -4px;
+    padding-inline: 4px !important;
+  }
+  .shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a {
+    flex-basis: 148px;
+    min-height: 174px !important;
+    padding: 13px !important;
+    border-radius: 20px !important;
+  }
+  .shakh-landing-v3 .shakh-store-section a.group > span:first-child {
+    width: 66px !important;
+    height: 66px !important;
+  }
+}
+
+/* MARKETPLACE — filters first, readable category rail, independent product cards. */
+.shakh-marketplace {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-marketplace input,
+.shakh-marketplace select,
+.shakh-marketplace textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-marketplace input:focus,
+.shakh-marketplace select:focus,
+.shakh-marketplace textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+.shakh-marketplace button[class*="bg-shakh-blue"],
+.shakh-marketplace a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-marketplace [class*="text-shakh-blue"] { color: var(--shakh-orange-deep) !important; }
+.shakh-marketplace .shakh-market-category-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+.shakh-marketplace .shakh-market-category-circle {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(150,76,28,.06);
+}
+.shakh-marketplace .shakh-market-category-label {
+  color: var(--shakh-ink) !important;
+  font-weight: 850;
+}
+.shakh-marketplace .shakh-market-product-grid { gap: 14px !important; }
+.shakh-marketplace .shakh-market-product-card {
+  overflow: hidden;
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 21px !important;
+  background: #fff !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.055) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.shakh-marketplace .shakh-market-product-card:hover {
+  border-color: #edaa7b !important;
+  box-shadow: 0 14px 30px rgba(150,76,28,.11) !important;
+  transform: translateY(-2px);
+}
+.shakh-marketplace .shakh-market-product-circle { background: #fff7f0 !important; }
+.shakh-marketplace .shakh-market-product-stock-badge {
+  border: 1px solid var(--shakh-orange-line);
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+@media (max-width: 520px) {
+  .shakh-marketplace .shakh-market-product-grid { gap: 9px !important; }
+  .shakh-marketplace .shakh-market-product-card { border-radius: 16px !important; }
+}
+
+/* CART — order review and checkout are kept on one calm, legible surface. */
+.shakh-cart-page {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-cart-page > div { width: min(100%, 920px); }
+.shakh-cart-page section,
+.shakh-cart-page article,
+.shakh-cart-page [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 19px !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05);
+}
+.shakh-cart-page [class*="bg-shakh-mist"] { background: #fff3e8 !important; }
+.shakh-cart-page [class*="text-shakh-blue"] { color: var(--shakh-orange-deep) !important; }
+.shakh-cart-page a[class*="bg-shakh-blue"],
+.shakh-cart-page button[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-cart-page input,
+.shakh-cart-page select,
+.shakh-cart-page textarea {
+  border-color: var(--shakh-orange-line) !important;
+  background: #fff !important;
+}
+.shakh-cart-page input:focus,
+.shakh-cart-page select:focus,
+.shakh-cart-page textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+
+/* MERCHANT — store identity, stock and posting tools share one visual system. */
+.shakh-merchant-v3 {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-merchant-v3 .shakh-store-banner {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: linear-gradient(120deg,#f47721 0%,#e96516 100%) !important;
+  box-shadow: 0 18px 42px rgba(244,119,33,.16) !important;
+}
+.shakh-merchant-v3 .shakh-merchant-sidebar {
+  border: 1px solid var(--shakh-orange-line);
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: 0 8px 24px rgba(150,76,28,.06) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat,
+.shakh-merchant-v3 .shakh-store-panel {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 19px !important;
+  background: #fff !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05) !important;
+}
+.shakh-merchant-v3 [class*="border-blue-"],
+.shakh-merchant-v3 [class*="border-purple-"],
+.shakh-merchant-v3 [class*="border-green-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-merchant-v3 [class*="bg-blue-50"],
+.shakh-merchant-v3 [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-merchant-v3 [class*="text-shakh-blue"],
+.shakh-merchant-v3 [class*="text-blue-700"],
+.shakh-merchant-v3 [class*="text-purple-700"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-merchant-v3 button[class*="bg-shakh-blue"],
+.shakh-merchant-v3 a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-merchant-v3 input,
+.shakh-merchant-v3 select,
+.shakh-merchant-v3 textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+}
+.shakh-merchant-v3 input:focus,
+.shakh-merchant-v3 select:focus,
+.shakh-merchant-v3 textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+
+/* CAPTAIN — delivery queue, destination and map tools use the same surfaces. */
+.shakh-route-captain-deliveries {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-route-captain-deliveries [class*="text-shakh-blue"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-route-captain-deliveries [class*="bg-shakh-mist"] {
+  border: 1px solid var(--shakh-orange-line);
+  background: #fff !important;
+}
+.shakh-route-captain-deliveries button[class*="bg-shakh-blue"],
+.shakh-route-captain-deliveries a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-route-captain-deliveries [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line) !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05);
+}
+
+/* SUPER ADMIN — review queues, finance and tables have calm orange/white panels. */
+.shakh-route-admin-overview {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-route-admin-overview [class*="bg-blue-50"],
+.shakh-route-admin-overview [class*="bg-indigo-50"],
+.shakh-route-admin-overview [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-route-admin-overview [class*="border-blue-"],
+.shakh-route-admin-overview [class*="border-indigo-"],
+.shakh-route-admin-overview [class*="border-purple-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-route-admin-overview [class*="text-shakh-blue"],
+.shakh-route-admin-overview [class*="text-blue-700"],
+.shakh-route-admin-overview [class*="text-indigo-700"],
+.shakh-route-admin-overview [class*="text-purple-700"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-route-admin-overview button[class*="bg-shakh-blue"],
+.shakh-route-admin-overview a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-route-admin-overview [class*="rounded-2xl"][class*="bg-white"],
+.shakh-route-admin-overview [class*="shadow-soft"] {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 19px !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05) !important;
+}
+
+/* ALL authenticated dashboard pages — tables, cards, controls and typography. */
+.shakh-dashboard-shell .shakh-dashboard-page {
+  min-width: 0;
+  background: #fffaf6;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] {
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] h1,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] h2,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] h3 {
+  color: var(--shakh-ink);
+  letter-spacing: -.015em;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="text-shakh-blue"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="text-[#1769aa]"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="border-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="border-purple-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="bg-blue-50"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="bg-indigo-50"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] button[class*="bg-shakh-blue"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 15px;
+  background: #fff;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] th {
+  background: var(--shakh-orange-soft);
+  color: var(--shakh-orange-deep);
+  font-weight: 900;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] th,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] td {
+  border-bottom: 1px solid #f7e8dd;
+  padding: 11px 12px;
+  text-align: right;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] tr:last-child td { border-bottom: 0; }
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] input,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] select,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] input:focus,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] select:focus,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+
+/* Distinct dashboard compositions; the brand stays orange + white in each role. */
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary {
+  grid-column: span 2;
+  min-height: 188px;
+  background: linear-gradient(125deg,#f47721 0%,#e96516 100%) !important;
+  border-color: #ef8f4c !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary b,
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary p,
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-arrow {
+  color: #fff !important;
+}
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-icon {
+  background: rgba(255,255,255,.18) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-supermarket .shakh-dashboard-home-grid,
+.shakh-dashboard-role-restaurant .shakh-dashboard-home-grid,
+.shakh-dashboard-role-butcher_poultry .shakh-dashboard-home-grid,
+.shakh-dashboard-role-grocery .shakh-dashboard-home-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.shakh-dashboard-role-captain .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary {
+  grid-column: span 2;
+  min-height: 170px;
+  background: linear-gradient(125deg,#f47721 0%,#e96516 100%) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary b,
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary p,
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-arrow {
+  color: #fff !important;
+}
+.shakh-dashboard-role-customer .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary {
+  grid-column: span 2;
+  min-height: 164px;
+  background: linear-gradient(125deg,#f47721 0%,#e96516 100%) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary b,
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary p,
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-arrow {
+  color: #fff !important;
+}
+@media (max-width: 860px) {
+  .shakh-dashboard-role-super_admin .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-supermarket .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-restaurant .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-butcher_poultry .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-grocery .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 540px) {
+  .shakh-dashboard-role-super_admin .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-supermarket .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-restaurant .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-butcher_poultry .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-grocery .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-captain .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-customer .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary,
+  .shakh-dashboard-role-captain .shakh-dashboard-home-card-primary,
+  .shakh-dashboard-role-customer .shakh-dashboard-home-card-primary { grid-column: span 2; min-height: 142px; }
+}
+
+/* Shared accessibility and responsive guardrails for the full redesign. */
+.shakh-landing-v3 a:focus-visible,
+.shakh-landing-v3 button:focus-visible,
+.shakh-marketplace a:focus-visible,
+.shakh-marketplace button:focus-visible,
+.shakh-cart-page a:focus-visible,
+.shakh-cart-page button:focus-visible,
+.shakh-dashboard-shell a:focus-visible,
+.shakh-dashboard-shell button:focus-visible {
+  outline: 3px solid rgba(244,119,33,.48) !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-marketplace *,
+  .shakh-cart-page *,
+  .shakh-merchant-v3 *,
+  .shakh-route-captain-deliveries *,
+  .shakh-route-admin-overview * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* Full dashboard coverage: include routes whose page uses a legacy root class. */
+.shakh-dashboard-shell .shakh-dashboard-page > main {
+  min-width: 0;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main h1,
+.shakh-dashboard-shell .shakh-dashboard-page > main h2,
+.shakh-dashboard-shell .shakh-dashboard-page > main h3 {
+  color: var(--shakh-ink);
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="text-shakh-blue"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="text-[#1769aa]"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="border-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="border-purple-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="border-indigo-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="bg-blue-50"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="bg-indigo-50"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main button[class*="bg-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main a[class*="bg-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main button[class*="bg-indigo-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main a[class*="bg-indigo-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main button[class*="bg-purple-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main a[class*="bg-purple-"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="rounded-2xl"][class*="bg-white"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="shadow-soft"] {
+  border-color: var(--shakh-orange-line) !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05);
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main .overflow-x-auto {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main table {
+  min-width: 620px;
+}
+@media (max-width: 640px) {
+  .shakh-dashboard-shell .shakh-dashboard-page > main {
+    padding-inline: 12px !important;
+    padding-top: 18px !important;
+  }
+  .shakh-dashboard-shell .shakh-dashboard-page > main h1 {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+    line-height: 1.45;
+  }
+  .shakh-dashboard-shell .shakh-dashboard-page > main [class*="grid-cols-4"],
+  .shakh-dashboard-shell .shakh-dashboard-page > main [class*="grid-cols-5"] {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+/* Public account and information pages share the marketplace's white canvas. */
+.shakh-auth-page,
+.shakh-content-page {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page form,
+.shakh-auth-page [class*="rounded-2xl"],
+.shakh-content-page article,
+.shakh-content-page section,
+.shakh-content-page [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 20px !important;
+  background-color: #fff !important;
+  box-shadow: 0 9px 26px rgba(150,76,28,.055);
+}
+.shakh-auth-page h1,
+.shakh-auth-page h2,
+.shakh-content-page h1,
+.shakh-content-page h2,
+.shakh-content-page h3 {
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page input,
+.shakh-auth-page select,
+.shakh-auth-page textarea,
+.shakh-content-page input,
+.shakh-content-page select,
+.shakh-content-page textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page input:focus,
+.shakh-auth-page select:focus,
+.shakh-auth-page textarea:focus,
+.shakh-content-page input:focus,
+.shakh-content-page select:focus,
+.shakh-content-page textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+.shakh-auth-page button[type="submit"],
+.shakh-content-page a[class*="bg-shakh-blue"],
+.shakh-content-page button[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-auth-page a,
+.shakh-content-page a:not([class*="bg-"]) {
+  color: var(--shakh-orange-deep);
+}
+
+/* Finance uses a legacy root class without shakh-route; keep its route scoped. */
+.shakh-dashboard-shell .shakh-dashboard-page > main.bg-slate-50 {
+  background: #fffaf6 !important;
+}
+
+/* Avoid clipped form actions, tables or mobile controls on narrow screens. */
+.shakh-marketplace,
+.shakh-cart-page,
+.shakh-auth-page,
+.shakh-content-page,
+.shakh-dashboard-shell .shakh-dashboard-page {
+  overflow-wrap: anywhere;
+}
+.shakh-marketplace img,
+.shakh-cart-page img,
+.shakh-dashboard-shell .shakh-dashboard-page img {
+  max-width: 100%;
+}
+
+
+/* SHAKH SECONDARY ACCENT — deep teal complements the orange without competing. */
+:root {
+  --shakh-teal: #155e63;
+  --shakh-teal-strong: #104b50;
+  --shakh-teal-soft: #e9f4f3;
+  --shakh-teal-line: #c5dfdd;
+}
+.shakh-dashboard-shell .shakh-dashboard-account-mark {
+  background: var(--shakh-teal-soft) !important;
+  color: var(--shakh-teal) !important;
+}
+.shakh-page-detail {
+  background: #f8fbfa !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-page-detail > div { min-width: 0; }
+.shakh-page-detail h1,
+.shakh-page-detail h2,
+.shakh-page-detail h3 { color: var(--shakh-ink); }
+.shakh-page-detail > div > a:first-child {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--shakh-teal-line); border-radius: 999px;
+  background: #fff; color: var(--shakh-teal) !important;
+  padding: 8px 14px; font-size: 12px; font-weight: 900;
+}
+.shakh-page-detail section,
+.shakh-page-detail article { border-color: var(--shakh-orange-line); border-radius: 21px !important; }
+.shakh-page-detail input,
+.shakh-page-detail select,
+.shakh-page-detail textarea {
+  border-color: var(--shakh-orange-line) !important; border-radius: 13px !important;
+  background: #fff !important; color: var(--shakh-ink) !important;
+}
+.shakh-page-detail input:focus,
+.shakh-page-detail select:focus,
+.shakh-page-detail textarea:focus {
+  border-color: var(--shakh-teal) !important;
+  box-shadow: 0 0 0 3px rgba(21,94,99,.13) !important; outline: none !important;
+}
+.shakh-page-detail button[class*="bg-shakh-blue"],
+.shakh-page-detail a[class*="bg-shakh-blue"],
+.shakh-page-detail button[class*="bg-blue-"],
+.shakh-page-detail a[class*="bg-blue-"] {
+  border-color: var(--shakh-teal) !important; background: var(--shakh-teal) !important; color: #fff !important;
+}
+.shakh-page-detail [class*="text-shakh-blue"],
+.shakh-page-detail [class*="text-blue-800"],
+.shakh-page-detail [class*="text-blue-900"] { color: var(--shakh-teal) !important; }
+.shakh-page-message {
+  border: 1px solid var(--shakh-teal-line);
+  background: var(--shakh-teal-soft) !important; color: var(--shakh-teal-strong) !important;
+}
+/* ORDERS — live queue metrics, expandable list and per-order action rail. */
+.shakh-orders-page .shakh-orders-summary { margin-top: 22px; }
+.shakh-orders-metric {
+  display: flex; min-height: 100px; flex-direction: column; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--shakh-orange-line); border-radius: 18px; background: #fff;
+  padding: 15px 17px; box-shadow: 0 7px 20px rgba(21,94,99,.045);
+}
+.shakh-orders-metric span { color: var(--shakh-muted); font-size: 11px; font-weight: 850; line-height: 1.6; }
+.shakh-orders-metric b { color: var(--shakh-teal); font-size: 25px; font-weight: 950; font-variant-numeric: tabular-nums; }
+.shakh-orders-metric-primary { border-color: #f0b58e; background: linear-gradient(140deg,#fff 15%,#fff3e8 100%); }
+.shakh-orders-metric-primary b { color: var(--shakh-orange-deep); }
+.shakh-orders-toggle { border-color: var(--shakh-teal-line) !important; color: var(--shakh-teal) !important; }
+.shakh-orders-toggle:hover { border-color: var(--shakh-orange) !important; background: #fff9f4 !important; }
+.shakh-order-card { border: 1px solid var(--shakh-orange-line); box-shadow: 0 10px 28px rgba(21,94,99,.055) !important; }
+.shakh-order-card > div:first-child { background: linear-gradient(90deg,#fff 0%,#fff8f2 100%); }
+.shakh-order-payment { border: 1px solid var(--shakh-teal-line); background: #f2f8f7 !important; }
+.shakh-order-payment h3 { color: var(--shakh-teal) !important; }
+.shakh-orders-page .shakh-order-card button:not([class*="bg-red-"]):not([class*="bg-green-"]) {
+  background: var(--shakh-teal) !important; color: #fff !important;
+}
+.shakh-orders-page .shakh-order-card button:not([class*="bg-red-"]):not([class*="bg-green-"]):hover { background: var(--shakh-teal-strong) !important; }
+/* PROFILE — account identity and editable details. */
+.shakh-profile-page .shakh-profile-summary {
+  border-top: 4px solid var(--shakh-teal);
+  background: linear-gradient(130deg,#fff 0%,#f4faf9 100%) !important;
+}
+.shakh-profile-page .shakh-profile-form { border-top: 3px solid var(--shakh-orange); }
+.shakh-profile-page section h2 { display: flex; align-items: center; gap: 9px; }
+.shakh-profile-page section button[type="submit"] {
+  min-height: 46px; background: var(--shakh-orange) !important; padding-inline: 22px;
+}
+.shakh-profile-page section a[href="/privacy"] {
+  border-color: var(--shakh-teal-line) !important;
+  background: var(--shakh-teal-soft); color: var(--shakh-teal) !important;
+}
+/* WALLET — balance and reward wallet have related but distinct identities. */
+.shakh-wallet-page .shakh-wallet-balance-card {
+  position: relative; overflow: hidden; border: 1px solid #1d7377;
+  background: linear-gradient(118deg,#104b50 0%,#155e63 58%,#f47721 150%) !important;
+  box-shadow: 0 18px 38px rgba(21,94,99,.17);
+}
+.shakh-wallet-page .shakh-wallet-balance-card::after {
+  position: absolute; inset-inline-end: -52px; top: -68px; width: 190px; height: 190px;
+  border: 28px solid rgba(255,255,255,.08); border-radius: 50%; content: ""; pointer-events: none;
+}
+.shakh-wallet-page .shakh-wallet-balance-card > * { position: relative; z-index: 1; }
+.shakh-wallet-page .shakh-wallet-balance-card p:first-child { color: #d9efec !important; }
+.shakh-wallet-page .shakh-wallet-balance-card p:last-child { color: #d0e8e5 !important; }
+.shakh-wallet-page .shakh-wallet-topup-card { border-top: 4px solid var(--shakh-orange); }
+.shakh-wallet-page .shakh-wallet-topup-card > div.rounded-xl {
+  border: 1px solid var(--shakh-orange-line); background: #fff7f0 !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card { border: 1px solid var(--shakh-teal-line); }
+.shakh-wallet-page .shakh-wallet-rewards-card > div:first-child {
+  background: linear-gradient(115deg,#104b50 0%,#155e63 70%,#f47721 150%) !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card [class*="bg-purple-"] { background: var(--shakh-teal-soft) !important; }
+.shakh-wallet-page .shakh-wallet-rewards-card [class*="text-purple-"] { color: var(--shakh-teal) !important; }
+.shakh-wallet-page .shakh-wallet-rewards-card button,
+.shakh-wallet-page .shakh-wallet-rewards-card a {
+  border-color: var(--shakh-teal) !important; background: var(--shakh-teal) !important; color: #fff !important;
+}
+/* REWARDS — teal builds trust; orange remains the main conversion action. */
+.shakh-rewards-page .shakh-rewards-hero {
+  border: 1px solid #25747a;
+  background: linear-gradient(118deg,#104b50 0%,#155e63 57%,#f47721 145%) !important;
+  box-shadow: 0 18px 40px rgba(21,94,99,.16) !important;
+}
+.shakh-rewards-page .shakh-rewards-hero [class*="text-purple-"] { color: #d9efec !important; }
+.shakh-rewards-page .shakh-rewards-metrics > div {
+  border: 1px solid var(--shakh-orange-line); border-radius: 18px !important; background: #fff !important;
+  box-shadow: 0 7px 22px rgba(21,94,99,.05);
+}
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(2) { border-top: 3px solid var(--shakh-teal); }
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(3) { border-top: 3px solid var(--shakh-orange); }
+.shakh-rewards-page .shakh-rewards-create,
+.shakh-rewards-page .shakh-rewards-policy {
+  border: 1px solid var(--shakh-orange-line); box-shadow: 0 9px 26px rgba(21,94,99,.05) !important;
+}
+.shakh-rewards-page [class*="border-purple-"],
+.shakh-rewards-page [class*="border-green-"] { border-color: var(--shakh-teal-line) !important; }
+.shakh-rewards-page [class*="bg-purple-50"] { background: var(--shakh-teal-soft) !important; }
+.shakh-rewards-page [class*="text-purple-"] { color: var(--shakh-teal) !important; }
+.shakh-rewards-page button[class*="bg-gradient-to-l"],
+.shakh-rewards-page button[class*="bg-purple-"],
+.shakh-rewards-page a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-teal) !important; background: var(--shakh-teal) !important; color: #fff !important;
+}
+.shakh-rewards-page button[class*="bg-gradient-to-l"]:hover,
+.shakh-rewards-page button[class*="bg-purple-"]:hover { background: var(--shakh-teal-strong) !important; }
+
+
+/* SUPER ADMIN WORKSPACE — all management routes share one calm, structured system. */
+.shakh-admin-workspace {
+  background: #f8fbfa !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-admin-workspace > div { min-width: 0; }
+.shakh-admin-workspace h1,
+.shakh-admin-workspace h2,
+.shakh-admin-workspace h3 { color: var(--shakh-ink) !important; }
+.shakh-admin-workspace > div > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--shakh-teal-line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 8px 14px;
+  color: var(--shakh-teal) !important;
+  font-size: 12px;
+  font-weight: 900;
+}
+.shakh-admin-workspace section,
+.shakh-admin-workspace article {
+  border-color: var(--shakh-orange-line);
+  border-radius: 19px;
+}
+.shakh-admin-workspace section[class*="bg-white"],
+.shakh-admin-workspace article[class*="bg-white"],
+.shakh-admin-workspace div[class*="shadow-soft"] {
+  box-shadow: 0 8px 24px rgba(21,94,99,.05);
+}
+.shakh-admin-workspace input,
+.shakh-admin-workspace select,
+.shakh-admin-workspace textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-admin-workspace input:focus,
+.shakh-admin-workspace select:focus,
+.shakh-admin-workspace textarea:focus {
+  border-color: var(--shakh-teal) !important;
+  box-shadow: 0 0 0 3px rgba(21,94,99,.13) !important;
+  outline: none !important;
+}
+/* Teal is the secondary action color; orange remains for primary/save actions. */
+.shakh-admin-workspace button[class*="bg-shakh-blue"],
+.shakh-admin-workspace a[class*="bg-shakh-blue"],
+.shakh-admin-workspace button[class*="bg-blue-"],
+.shakh-admin-workspace a[class*="bg-blue-"] {
+  border-color: var(--shakh-teal) !important;
+  background: var(--shakh-teal) !important;
+  color: #fff !important;
+}
+.shakh-admin-workspace [class*="text-shakh-blue"],
+.shakh-admin-workspace [class*="text-[#1769aa]"] {
+  color: var(--shakh-teal) !important;
+}
+.shakh-admin-workspace [class*="bg-blue-50"],
+.shakh-admin-workspace [class*="bg-indigo-50"],
+.shakh-admin-workspace [class*="bg-purple-50"] {
+  background: var(--shakh-teal-soft) !important;
+}
+.shakh-admin-workspace [class*="border-blue-"],
+.shakh-admin-workspace [class*="border-indigo-"],
+.shakh-admin-workspace [class*="border-purple-"] {
+  border-color: var(--shakh-teal-line) !important;
+}
+.shakh-admin-workspace table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--shakh-teal-line);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+.shakh-admin-workspace thead th {
+  background: var(--shakh-teal-soft);
+  color: var(--shakh-teal-strong);
+  font-weight: 950;
+}
+.shakh-admin-workspace th,
+.shakh-admin-workspace td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #eaf2f1;
+  text-align: right;
+}
+.shakh-admin-workspace tr:last-child td { border-bottom: 0; }
+.shakh-admin-workspace .overflow-x-auto {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+.shakh-admin-workspace .overflow-x-auto table { min-width: 650px; }
+/* Page-specific admin compositions: products / orders / captain operations. */
+.shakh-route-admin-products article,
+.shakh-route-admin-products [class*="rounded-2xl"][class*="bg-white"] {
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 18px;
+  background: #fff;
+}
+.shakh-route-admin-products article { overflow: hidden; }
+.shakh-route-admin-orders article,
+.shakh-route-admin-captains article,
+.shakh-route-admin-captain-applications article {
+  border: 1px solid var(--shakh-orange-line);
+  box-shadow: 0 9px 25px rgba(21,94,99,.055);
+}
+.shakh-route-admin-captains [class*="bg-shakh-mist"],
+.shakh-route-admin-orders [class*="bg-shakh-mist"] {
+  border: 1px solid var(--shakh-teal-line);
+  background: #f2f8f7 !important;
+}
+.shakh-route-admin-captain-applications article {
+  border-inline-start: 4px solid var(--shakh-teal);
+  background: #fff;
+}
+.shakh-route-admin-captain-applications article [class*="bg-green-"],
+.shakh-route-admin-captain-applications article [class*="bg-red-"] {
+  border-radius: 11px;
+}
+/* Catalog editor — keep parent category and child category visually distinct. */
+.shakh-route-admin-categories section {
+  border: 1px solid var(--shakh-orange-line);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(21,94,99,.045);
+}
+.shakh-route-admin-categories section h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f4e4d8;
+}
+.shakh-route-admin-categories form {
+  border: 1px solid var(--shakh-teal-line);
+  border-radius: 16px;
+  background: #f5faf9;
+  padding: 15px;
+}
+/* Zones and advertisement studio — clear editing canvas and action hierarchy. */
+.shakh-route-admin-zones form,
+.shakh-route-admin-advertisements form {
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 19px;
+  background: #fff;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(21,94,99,.05);
+}
+.shakh-route-admin-zones [class*="rounded-xl"][class*="border"],
+.shakh-route-admin-advertisements [class*="rounded-xl"][class*="border"] {
+  border-color: var(--shakh-teal-line) !important;
+}
+.shakh-route-admin-advertisements [class*="bg-[#082b58]"],
+.shakh-route-admin-advertisements [class*="bg-[#0a2d50]"] {
+  background: var(--shakh-teal) !important;
+  color: #fff !important;
+}
+/* Users, deletions and system operations. Preserve destructive/status colors. */
+.shakh-route-admin-users [class*="rounded-xl"][class*="bg-white"],
+.shakh-route-admin-account-deletions article,
+.shakh-route-admin-system-ops article {
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 17px;
+  background: #fff;
+}
+.shakh-route-admin-users [class*="bg-[#f5f8fc]"] { background: #f8fbfa !important; }
+.shakh-route-admin-account-deletions section[class*="bg-amber-"] {
+  border: 1px solid #f1d5a4;
+  background: #fff9ec !important;
+}
+.shakh-route-admin-system-ops article {
+  border-inline-start: 3px solid var(--shakh-teal);
+  padding: 15px;
+}
+.shakh-route-admin-system-ops [class*="bg-[#082b58]"],
+.shakh-route-admin-system-ops [class*="bg-[#0a2d50]"] {
+  background: var(--shakh-teal) !important;
+  color: #fff !important;
+}
+/* Subscription and financial reports use teal as the neutral data accent. */
+.shakh-route-admin-finance {
+  background: #f8fbfa !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-route-admin-finance section,
+.shakh-route-admin-finance article,
+.shakh-route-admin-finance [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(21,94,99,.05);
+}
+.shakh-route-admin-finance [class*="bg-slate-50"],
+.shakh-route-admin-finance [class*="bg-blue-50"] {
+  background: var(--shakh-teal-soft) !important;
+}
+.shakh-route-admin-finance [class*="text-shakh-blue"],
+.shakh-route-admin-finance [class*="text-blue-700"] {
+  color: var(--shakh-teal) !important;
+}
+/* Profile forms also get a teal focus ring; destructive account links stay red. */
+.shakh-profile-page > div > section:nth-of-type(2) { border-top: 3px solid var(--shakh-orange); }
+.shakh-profile-page section:not(.shakh-profile-summary) {
+  box-shadow: 0 8px 24px rgba(21,94,99,.045);
+}
+@media (max-width: 640px) {
+  .shakh-orders-metric { min-height: 90px; padding: 12px; }
+  .shakh-orders-metric b { font-size: 21px; }
+  .shakh-admin-workspace { padding-inline: 12px !important; padding-top: 18px !important; }
+  .shakh-admin-workspace > div > header { align-items: flex-start; }
+  .shakh-admin-workspace form { padding: 14px !important; }
+}
+
+
+/* CARD COLOR EXPANSION — a richer, coordinated palette around Shakh orange. */
+:root {
+  --shakh-card-orange: #fff0e2;
+  --shakh-card-orange-line: #f3c6a5;
+  --shakh-card-teal: #e8f4f2;
+  --shakh-card-teal-line: #bddbd6;
+  --shakh-card-gold: #fff6df;
+  --shakh-card-gold-line: #ecd99e;
+  --shakh-card-coral: #fff0eb;
+  --shakh-card-coral-line: #efc4b7;
+  --shakh-card-sage: #edf5e9;
+  --shakh-card-sage-line: #c9ddbf;
+  --shakh-card-sky: #edf4fb;
+  --shakh-card-sky-line: #c7d9eb;
+  --shakh-card-lilac: #f3effa;
+  --shakh-card-lilac-line: #d9cceb;
+  --shakh-card-ink: #3a302b;
+  --shakh-gold-ink: #906914;
+  --shakh-coral-ink: #a94f3e;
+  --shakh-sage-ink: #4b704a;
+  --shakh-sky-ink: #456b8a;
+  --shakh-lilac-ink: #70588f;
+}
+
+/* Role dashboard cards: a distinct soft color per destination, with orange lead card. */
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) {
+  border-top: 3px solid var(--shakh-orange);
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-orange) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon {
+  background: var(--shakh-card-orange);
+  color: var(--shakh-orange-deep);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(2) {
+  border-color: var(--shakh-card-teal-line);
+  border-top-color: var(--shakh-teal);
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-teal) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(2) .shakh-dashboard-home-card-icon {
+  background: #d8ece8;
+  color: var(--shakh-teal);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(3) {
+  border-color: var(--shakh-card-gold-line);
+  border-top-color: #c29422;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-gold) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(3) .shakh-dashboard-home-card-icon {
+  background: #f8eac0;
+  color: var(--shakh-gold-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(4) {
+  border-color: var(--shakh-card-coral-line);
+  border-top-color: #cf705a;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-coral) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(4) .shakh-dashboard-home-card-icon {
+  background: #f8ddd4;
+  color: var(--shakh-coral-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(5) {
+  border-color: var(--shakh-card-sage-line);
+  border-top-color: #6b9360;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-sage) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(5) .shakh-dashboard-home-card-icon {
+  background: #dcebd5;
+  color: var(--shakh-sage-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(6) {
+  border-color: var(--shakh-card-sky-line);
+  border-top-color: #5c8eae;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-sky) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(6) .shakh-dashboard-home-card-icon {
+  background: #dce9f5;
+  color: var(--shakh-sky-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(7) {
+  border-color: var(--shakh-card-lilac-line);
+  border-top-color: #8a72a8;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-lilac) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(7) .shakh-dashboard-home-card-icon {
+  background: #e8def3;
+  color: var(--shakh-lilac-ink);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(8) {
+  border-color: var(--shakh-card-coral-line);
+  border-top-color: #cf705a;
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-coral) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(9) {
+  border-color: var(--shakh-card-teal-line);
+  border-top-color: var(--shakh-teal);
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-teal) 100%);
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):hover {
+  filter: saturate(1.08);
+  box-shadow: 0 14px 30px rgba(50,65,55,.12);
+}
+.shakh-dashboard-home-wallet {
+  border-color: var(--shakh-card-teal-line);
+  border-inline-start: 5px solid var(--shakh-teal);
+  background: linear-gradient(100deg,#fff 0%,var(--shakh-card-teal) 100%);
+}
+.shakh-dashboard-home-wallet .shakh-dashboard-home-card-icon {
+  background: #d8ece8;
+  color: var(--shakh-teal);
+}
+
+/* Homepage store cards: color-coded by store group, keeping Shakh Store first. */
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-orange) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(2) {
+  border-color: var(--shakh-card-teal-line) !important;
+  border-top-color: var(--shakh-teal) !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-teal) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(3) {
+  border-color: var(--shakh-card-gold-line) !important;
+  border-top-color: #c29422 !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-gold) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(4) {
+  border-color: var(--shakh-card-coral-line) !important;
+  border-top-color: #cf705a !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-coral) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(5) {
+  border-color: var(--shakh-card-sage-line) !important;
+  border-top-color: #6b9360 !important;
+  background: linear-gradient(155deg,#fff 10%,var(--shakh-card-sage) 100%) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(2) > span:first-child {
+  background: #d8ece8 !important; color: var(--shakh-teal) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(3) > span:first-child {
+  background: #f8eac0 !important; color: var(--shakh-gold-ink) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(4) > span:first-child {
+  background: #f8ddd4 !important; color: var(--shakh-coral-ink) !important;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a:nth-child(5) > span:first-child {
+  background: #dcebd5 !important; color: var(--shakh-sage-ink) !important;
+}
+.shakh-landing-v3 > header > div:last-child {
+  background: linear-gradient(90deg,var(--shakh-orange),var(--shakh-teal)) !important;
+}
+
+/* Marketplace cards: colored rails help users scan product groups at a glance. */
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+1) {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(155deg,#fff 0%,#fff8f2 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+2) {
+  border-top: 4px solid var(--shakh-teal) !important;
+  background: linear-gradient(155deg,#fff 0%,#f1f8f7 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+3) {
+  border-top: 4px solid #c29422 !important;
+  background: linear-gradient(155deg,#fff 0%,#fffaed 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+4) {
+  border-top: 4px solid #cf705a !important;
+  background: linear-gradient(155deg,#fff 0%,#fff5f1 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+5) {
+  border-top: 4px solid #6b9360 !important;
+  background: linear-gradient(155deg,#fff 0%,#f4f8f1 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n) {
+  border-top: 4px solid #5c8eae !important;
+  background: linear-gradient(155deg,#fff 0%,#f3f7fb 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+1) .shakh-market-product-circle { background: #fff0e2 !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+2) .shakh-market-product-circle { background: #e8f4f2 !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+3) .shakh-market-product-circle { background: #fff6df !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+4) .shakh-market-product-circle { background: #fff0eb !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+5) .shakh-market-product-circle { background: #edf5e9 !important; }
+.shakh-marketplace .shakh-market-product-card:nth-child(6n) .shakh-market-product-circle { background: #edf4fb !important; }
+
+/* Dashboard modules and summary cards get a soft, repeatable accent rhythm. */
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+1) {
+  --shakh-card-accent: var(--shakh-orange);
+  --shakh-card-tint: var(--shakh-card-orange);
+  --shakh-card-outline: var(--shakh-card-orange-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+2) {
+  --shakh-card-accent: var(--shakh-teal);
+  --shakh-card-tint: var(--shakh-card-teal);
+  --shakh-card-outline: var(--shakh-card-teal-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+3) {
+  --shakh-card-accent: #c29422;
+  --shakh-card-tint: var(--shakh-card-gold);
+  --shakh-card-outline: var(--shakh-card-gold-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+4) {
+  --shakh-card-accent: #cf705a;
+  --shakh-card-tint: var(--shakh-card-coral);
+  --shakh-card-outline: var(--shakh-card-coral-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n+5) {
+  --shakh-card-accent: #6b9360;
+  --shakh-card-tint: var(--shakh-card-sage);
+  --shakh-card-outline: var(--shakh-card-sage-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(6n) {
+  --shakh-card-accent: #5c8eae;
+  --shakh-card-tint: var(--shakh-card-sky);
+  --shakh-card-outline: var(--shakh-card-sky-line);
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) {
+  border-color: var(--shakh-card-outline, var(--shakh-orange-line));
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) > [class*="text-"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) b {
+  color: var(--shakh-card-accent, var(--shakh-orange-deep));
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) {
+  background: linear-gradient(145deg,#fff 0%,var(--shakh-card-tint,#fff8f2) 100%);
+}
+
+/* Merchant store stat tiles and panels gain clearer color-coded grouping. */
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n+1) {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-orange)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n+2) {
+  border-top: 4px solid var(--shakh-teal) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-teal)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n+3) {
+  border-top: 4px solid #c29422 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-gold)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat:nth-child(4n) {
+  border-top: 4px solid #6b9360 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-sage)) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat b { font-variant-numeric: tabular-nums; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n+1) { border-inline-start: 4px solid var(--shakh-orange) !important; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n+2) { border-inline-start: 4px solid var(--shakh-teal) !important; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n+3) { border-inline-start: 4px solid #c29422 !important; }
+.shakh-merchant-v3 .shakh-store-panel:nth-of-type(4n) { border-inline-start: 4px solid #6b9360 !important; }
+
+/* Admin cards: color accents clarify sections but preserve warning/success semantics. */
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+1) {
+  border-top: 4px solid var(--shakh-orange) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-orange)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+2) {
+  border-top: 4px solid var(--shakh-teal) !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-teal)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+3) {
+  border-top: 4px solid #c29422 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-gold)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n+4) {
+  border-top: 4px solid #cf705a !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-coral)) !important;
+}
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(5n) {
+  border-top: 4px solid #6b9360 !important;
+  background: linear-gradient(145deg,#fff,var(--shakh-card-sage)) !important;
+}
+
+/* Cart and common account cards: color highlight the next action, not every surface. */
+.shakh-cart-page section:nth-of-type(1) { border-top: 4px solid var(--shakh-orange) !important; }
+.shakh-cart-page section:nth-of-type(2) { border-top: 4px solid var(--shakh-teal) !important; }
+.shakh-auth-page form { border-top: 4px solid var(--shakh-orange) !important; }
+.shakh-content-page section:nth-of-type(3n+1) { border-inline-start: 4px solid var(--shakh-orange) !important; }
+.shakh-content-page section:nth-of-type(3n+2) { border-inline-start: 4px solid var(--shakh-teal) !important; }
+.shakh-content-page section:nth-of-type(3n) { border-inline-start: 4px solid #c29422 !important; }
+
+/* Keep the color richer, not louder: focus, contrast and reduced motion preserved. */
+.shakh-dashboard-home-card:focus-visible,
+.shakh-marketplace .shakh-market-product-card:focus-visible,
+.shakh-landing-v3 .shakh-store-section a.group:focus-visible {
+  outline: 3px solid rgba(21,94,99,.42) !important;
+  outline-offset: 3px;
+}
+
+
+/* Phase 1 — store/category rails: clear one-row browsing on touch and desktop. */
+.shakh-landing-v3 .shakh-home-store-rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 4px 2px 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #edc4a6 transparent;
+}
+.shakh-landing-v3 .shakh-home-store-card {
+  flex: 0 0 auto;
+  border-color: var(--shakh-orange-line) !important;
+  background: #fff !important;
+}
+.shakh-landing-v3 .shakh-home-store-card b { color: var(--shakh-ink) !important; }
+.shakh-landing-v3 .shakh-home-store-card small { color: var(--shakh-muted) !important; }
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="shakh_store"] {
+  border-color: #f2b17e !important;
+  background: linear-gradient(160deg,#fff7ef 0%,#fff 75%) !important;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="restaurant"] .shakh-home-store-icon {
+  background: #fff0eb !important; color: #bd654c !important; box-shadow: inset 0 0 0 1px #f2d2c9;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="supermarket"] .shakh-home-store-icon {
+  background: #eaf5f4 !important; color: #276d70 !important; box-shadow: inset 0 0 0 1px #cfe5e2;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="butcher_poultry"] .shakh-home-store-icon {
+  background: #fff4dc !important; color: #a8791c !important; box-shadow: inset 0 0 0 1px #f0dfb6;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="grocery"] .shakh-home-store-icon {
+  background: #edf5e9 !important; color: #648455 !important; box-shadow: inset 0 0 0 1px #d7e6cf;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="shakh_store"] .shakh-home-store-icon {
+  background: #fff0e2 !important; color: var(--shakh-orange) !important; box-shadow: inset 0 0 0 1px var(--shakh-orange-line);
+}
+.shakh-landing-v3 .shakh-home-store-card > span:last-child { color: var(--shakh-orange-deep) !important; }
+.shakh-landing-v3 .shakh-home-store-card:focus-visible,
+.shakh-marketplace .shakh-market-merchant-card:focus-visible {
+  outline: 3px solid rgba(244,119,33,.35);
+  outline-offset: 3px;
+}
+.shakh-marketplace .shakh-market-merchant-rail {
+  display: flex;
+  gap: 13px;
+  overflow-x: auto;
+  padding: 3px 2px 15px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #edc4a6 transparent;
+}
+.shakh-marketplace .shakh-market-merchant-card {
+  flex: 0 0 168px;
+  min-width: 168px;
+  scroll-snap-align: start;
+  border-color: var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 0 6px 18px rgba(150,76,28,.055) !important;
+}
+.shakh-marketplace .shakh-market-merchant-card:hover {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 13px 25px rgba(150,76,28,.11) !important;
+}
+.shakh-marketplace .shakh-market-merchant-card b { color: var(--shakh-ink) !important; }
+.shakh-marketplace .shakh-market-merchant-card > span:last-child { color: var(--shakh-orange-deep) !important; }
+@media (min-width: 768px) {
+  .shakh-marketplace .shakh-market-merchant-card { flex-basis: 190px; min-width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-landing-v3 .shakh-home-store-card,
+  .shakh-marketplace .shakh-market-merchant-card { transition: none !important; }
+}
+
+
+/* Phase 1 — product posts use a horizontal reading order: image, details, price. */
+.shakh-marketplace .shakh-market-product-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  align-items: stretch !important;
+}
+.shakh-marketplace .shakh-market-product-card-open {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px;
+  min-height: 122px;
+  padding: 13px 12px !important;
+  text-align: right !important;
+}
+.shakh-marketplace .shakh-market-product-circle {
+  width: 92px !important;
+  min-width: 92px;
+  aspect-ratio: 1;
+  border-radius: 18px !important;
+  background: #fff9f4 !important;
+}
+.shakh-marketplace .shakh-market-product-circle > img { padding: 5px !important; }
+.shakh-marketplace .shakh-market-product-card-info {
+  align-items: flex-start !important;
+  justify-content: center;
+  padding-top: 0 !important;
+  text-align: right !important;
+}
+.shakh-marketplace .shakh-market-product-card-title,
+.shakh-marketplace .shakh-market-product-card-category {
+  text-align: right !important;
+}
+.shakh-marketplace .shakh-market-product-card-price {
+  margin-top: 3px !important;
+  padding-top: 0 !important;
+}
+.shakh-marketplace .shakh-market-product-card-views { margin-top: 2px; }
+@media (max-width: 1024px) {
+  .shakh-marketplace .shakh-market-product-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  .shakh-marketplace .shakh-market-product-grid {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 10px !important;
+  }
+  .shakh-marketplace .shakh-market-product-card-open {
+    min-height: 112px;
+    gap: 11px;
+    padding: 11px !important;
+  }
+  .shakh-marketplace .shakh-market-product-circle {
+    width: 82px !important;
+    min-width: 82px;
+    border-radius: 16px !important;
+  }
+}
+
+
+/* Phase 2 — role workspaces: clear context, next action and readable touch targets. */
+.shakh-dashboard-main {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  flex-direction: column;
+}
+.shakh-dashboard-contextbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px clamp(14px,2.2vw,30px);
+  border-bottom: 1px solid var(--shakh-orange-line);
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 4px 16px rgba(80,45,25,.045);
+  backdrop-filter: blur(16px);
+}
+.shakh-dashboard-context-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.shakh-dashboard-context-title > span {
+  color: #9a7b65;
+  font-size: 10px;
+  font-weight: 850;
+}
+.shakh-dashboard-context-title > b {
+  overflow: hidden;
+  color: var(--shakh-ink);
+  font-size: 14px;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shakh-dashboard-context-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+.shakh-dashboard-context-market,
+.shakh-dashboard-context-primary {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 11px;
+  padding: 7px 12px;
+  color: var(--shakh-orange-deep);
+  font-size: 11px;
+  font-weight: 900;
+  transition: background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.shakh-dashboard-context-market { background: #fff; }
+.shakh-dashboard-context-primary {
+  border-color: var(--shakh-orange);
+  background: var(--shakh-orange);
+  color: #fff;
+}
+.shakh-dashboard-context-market:hover { background: var(--shakh-orange-soft); }
+.shakh-dashboard-context-primary:hover { background: var(--shakh-orange-strong); transform: translateY(-1px); }
+.shakh-dashboard-page { min-width: 0; flex: 1; }
+.shakh-dashboard-home-card-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.shakh-dashboard-home-step {
+  display: inline-flex;
+  min-width: 31px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #fff7f0;
+  color: #bd835b;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .04em;
+}
+.shakh-dashboard-home-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 950;
+}
+.shakh-dashboard-home-card[data-action-index="1"]:not(.shakh-dashboard-home-card-primary) {
+  border-color: #cfe4df;
+  background: linear-gradient(145deg,#f1f8f6,#fff 76%);
+}
+.shakh-dashboard-home-card[data-action-index="1"]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon {
+  background: #e2f1ed;
+  color: #276e68;
+}
+.shakh-dashboard-home-card[data-action-index="1"]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-step {
+  background: #e2f1ed;
+  color: #276e68;
+}
+.shakh-dashboard-home-card[data-action-index="2"]:not(.shakh-dashboard-home-card-primary) {
+  border-color: #efdfb8;
+  background: linear-gradient(145deg,#fff9e9,#fff 76%);
+}
+.shakh-dashboard-home-card[data-action-index="2"]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon {
+  background: #fff0c9;
+  color: #a1761b;
+}
+.shakh-dashboard-home-card[data-action-index="2"]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-step {
+  background: #fff0c9;
+  color: #926814;
+}
+.shakh-dashboard-home-card[data-action-index="3"]:not(.shakh-dashboard-home-card-primary) {
+  border-color: #efd3cc;
+  background: linear-gradient(145deg,#fff3ef,#fff 76%);
+}
+.shakh-dashboard-home-card[data-action-index="3"]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon {
+  background: #ffe8e0;
+  color: #b85f49;
+}
+.shakh-dashboard-home-card[data-action-index="3"]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-step {
+  background: #ffe8e0;
+  color: #a9513d;
+}
+.shakh-dashboard-home-wallet-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--shakh-orange-deep);
+  font-size: clamp(15px,2vw,21px);
+  font-weight: 950;
+  white-space: nowrap;
+}
+.shakh-dashboard-home-loading {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.shakh-dashboard-home-loading span {
+  min-height: 136px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 19px;
+  background: linear-gradient(100deg,#fff3e8 20%,#fff 45%,#fff3e8 70%);
+  background-size: 220% 100%;
+  animation: shakh-dashboard-skeleton 1.4s ease-in-out infinite;
+}
+.shakh-dashboard-home-empty {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  border: 1px dashed var(--shakh-orange-line);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--shakh-orange-deep);
+  text-align: center;
+  padding: 24px;
+}
+.shakh-dashboard-home-empty b { color: var(--shakh-ink); font-size: 15px; }
+.shakh-dashboard-home-empty p { color: var(--shakh-muted); font-size: 12px; }
+.shakh-dashboard-home-empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  border-radius: 11px;
+  background: var(--shakh-orange);
+  color: #fff;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 900;
+}
+@keyframes shakh-dashboard-skeleton {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-contextbar {
+    min-height: 54px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .shakh-dashboard-context-title > b { font-size: 12px; }
+  .shakh-dashboard-context-market { display: none; }
+  .shakh-dashboard-context-primary { min-height: 36px; padding: 6px 9px; font-size: 10px; }
+  .shakh-dashboard-home-loading { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .shakh-dashboard-home-loading span { min-height: 120px; }
+}
+@media (max-width: 420px) {
+  .shakh-dashboard-context-title > span { font-size: 9px; }
+  .shakh-dashboard-context-title > b { max-width: 150px; }
+  .shakh-dashboard-context-primary span { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shakh-dashboard-home-wallet { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-dashboard-home-loading span { animation: none; }
+  .shakh-dashboard-context-primary,
+  .shakh-dashboard-context-market { transition: none !important; }
+}
+
+
+/* Captain delivery workflow — live queue counts and the next settlement action. */
+.shakh-captain-flow {
+  overflow: hidden;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 9px 25px rgba(80,45,25,.055);
+}
+.shakh-captain-flow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 19px;
+  border-bottom: 1px solid #f4e7dd;
+  background: linear-gradient(100deg,#fff 0%,#fff8f2 100%);
+}
+.shakh-captain-flow-head > div { display: grid; gap: 4px; }
+.shakh-captain-flow-head > div > span {
+  color: var(--shakh-orange-deep);
+  font-size: 10px;
+  font-weight: 950;
+}
+.shakh-captain-flow-head > div > b { color: var(--shakh-ink); font-size: 15px; font-weight: 950; }
+.shakh-captain-flow-head > div > p { color: var(--shakh-muted); font-size: 10px; line-height: 1.7; }
+.shakh-captain-flow-head > a {
+  display: inline-flex;
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--shakh-orange-deep);
+  padding: 7px 11px;
+  font-size: 10px;
+  font-weight: 950;
+}
+.shakh-captain-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+  padding: 13px;
+}
+.shakh-captain-flow-grid > div {
+  display: flex;
+  min-width: 0;
+  min-height: 98px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  border: 1px solid #f1dfd1;
+  border-radius: 15px;
+  background: #fffaf6;
+  padding: 12px;
+}
+.shakh-captain-flow-grid > div > span { color: var(--shakh-muted); font-size: 10px; font-weight: 850; line-height: 1.6; }
+.shakh-captain-flow-grid > div > b { color: var(--shakh-ink); font-size: clamp(17px,2.2vw,22px); font-weight: 950; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.shakh-captain-flow-grid > div > small { color: #9b887a; font-size: 9px; font-weight: 750; line-height: 1.5; }
+.shakh-captain-flow-grid > div[data-stage="available"] { border-color: #ead9b4; background: #fff9e9; }
+.shakh-captain-flow-grid > div[data-stage="available"] b { color: #a57718; }
+.shakh-captain-flow-grid > div[data-stage="active"] { border-color: #cde3df; background: #f1f8f6; }
+.shakh-captain-flow-grid > div[data-stage="active"] b { color: #276d68; }
+.shakh-captain-flow-grid > div[data-stage="done"] { border-color: #d5e8d1; background: #f3f9f0; }
+.shakh-captain-flow-grid > div[data-stage="done"] b { color: #567f48; }
+.shakh-captain-flow-grid > div[data-stage="wallet"] { border-color: #f0d4c8; background: #fff4ef; }
+.shakh-captain-flow-grid > div[data-stage="wallet"] b { color: #b85f49; }
+@media (max-width: 720px) {
+  .shakh-captain-flow-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 420px) {
+  .shakh-captain-flow-head { align-items: flex-start; flex-direction: column; }
+  .shakh-captain-flow-head > a { align-self: flex-start; }
+}
+
+/* Merchant post creation — a three-step guide above the real existing form. */
+.shakh-merchant-post-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.shakh-merchant-post-steps > div {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 30px minmax(0,1fr);
+  align-items: center;
+  column-gap: 9px;
+  row-gap: 3px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 14px;
+  background: #fffaf6;
+  padding: 11px;
+}
+.shakh-merchant-post-steps > div > span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  grid-row: span 2;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--shakh-orange-soft);
+  color: var(--shakh-orange-deep);
+  font-size: 9px;
+  font-weight: 950;
+}
+.shakh-merchant-post-steps > div > b { color: var(--shakh-ink); font-size: 11px; font-weight: 950; }
+.shakh-merchant-post-steps > div > small { color: var(--shakh-muted); font-size: 9px; line-height: 1.5; }
+.shakh-merchant-v3 #store-overview > article:nth-child(1) { border-color: #cfe4df !important; background: #f5faf8 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(1) span.grid { background: #e2f1ed !important; color: #276e68 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(2) { border-color: #d5e8d1 !important; background: #f6faf3 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(2) span.grid { background: #e8f2e2 !important; color: #5c824b !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(3) { border-color: #efdfb8 !important; background: #fffbf1 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(3) span.grid { background: #fff0c9 !important; color: #a1761b !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(4) { border-color: #efd3cc !important; background: #fff7f4 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(4) span.grid { background: #ffe8e0 !important; color: #b85f49 !important; }
+@media (max-width: 640px) {
+  .shakh-merchant-post-steps { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .shakh-merchant-post-steps > div { padding: 9px 10px; }
+}
+
+/* Role-aware sidebar markers retain Shakh orange while identifying each workspace. */
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-account-mark { background: #e2f1ed !important; color: #276e68 !important; }
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon { background: #276e68 !important; }
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active { border-color: #cfe4df !important; background: #f1f8f6 !important; color: #276e68 !important; box-shadow: inset -3px 0 0 #276e68 !important; }
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-account-mark { background: #fff0eb !important; color: #bd654c !important; }
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon { background: #bd654c !important; }
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active { border-color: #f2d2c9 !important; background: #fff5f1 !important; color: #bd654c !important; box-shadow: inset -3px 0 0 #bd654c !important; }
+@media (prefers-reduced-motion: reduce) {
+  .shakh-captain-flow-head > a { transition: none !important; }
+}
+
+
+/* Customer checkout — a visible three-step guide mirrors the real cart flow. */
+.shakh-cart-page .shakh-checkout-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 9px;
+}
+.shakh-cart-page .shakh-checkout-steps > div {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 30px minmax(0,1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px;
+}
+.shakh-cart-page .shakh-checkout-steps > div > span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  grid-row: span 2;
+  place-items: center;
+  border-radius: 9px;
+  background: #f4f1ed;
+  color: #8e7b6c;
+  font-size: 9px;
+  font-weight: 950;
+}
+.shakh-cart-page .shakh-checkout-steps > div > b { color: var(--shakh-ink); font-size: 10px; font-weight: 950; }
+.shakh-cart-page .shakh-checkout-steps > div > small { color: var(--shakh-muted); font-size: 8px; line-height: 1.6; }
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] {
+  border-color: #f0b58e;
+  background: linear-gradient(145deg,#fff3e8,#fff 85%);
+}
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] > span {
+  background: var(--shakh-orange);
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .shakh-cart-page .shakh-checkout-steps { grid-template-columns: minmax(0,1fr); }
+  .shakh-cart-page .shakh-checkout-steps > div { padding: 9px 11px; }
+}
+
+
+/* FINAL CARD PALETTE — Shakh orange + clean white + soft glowing mint green.
+   Replace the earlier multi-colour rotation with one calm, consistent system. */
+:root {
+  --shakh-mint: #78b985;
+  --shakh-mint-strong: #548d61;
+  --shakh-mint-soft: #eff8f0;
+  --shakh-mint-glow: #e4f4e6;
+  --shakh-mint-line: #d5e9d7;
+  --shakh-card-orange: #fff4eb;
+  --shakh-card-orange-line: #f2d2bb;
+  --shakh-card-teal: var(--shakh-mint-soft);
+  --shakh-card-teal-line: var(--shakh-mint-line);
+  --shakh-card-gold: var(--shakh-mint-soft);
+  --shakh-card-gold-line: var(--shakh-mint-line);
+  --shakh-card-coral: var(--shakh-card-orange);
+  --shakh-card-coral-line: var(--shakh-card-orange-line);
+  --shakh-card-sage: var(--shakh-mint-soft);
+  --shakh-card-sage-line: var(--shakh-mint-line);
+  --shakh-card-sky: var(--shakh-mint-soft);
+  --shakh-card-sky-line: var(--shakh-mint-line);
+  --shakh-card-lilac: var(--shakh-mint-soft);
+  --shakh-card-lilac-line: var(--shakh-mint-line);
+  --shakh-sage-ink: var(--shakh-mint-strong);
+  --shakh-sky-ink: var(--shakh-mint-strong);
+  --shakh-lilac-ink: var(--shakh-mint-strong);
+  --shakh-teal: var(--shakh-mint-strong);
+  --shakh-teal-strong: #477e53;
+  --shakh-teal-soft: var(--shakh-mint-soft);
+  --shakh-teal-line: var(--shakh-mint-line);
+}
+
+/* Role home cards: consistent white cards with an orange edge and a mint glow. */
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary),
+.shakh-dashboard-home-card[data-action-index]:not(.shakh-dashboard-home-card-primary) {
+  border: 1px solid var(--shakh-card-orange-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.20),transparent 58%),
+    linear-gradient(145deg,#fff 0%,#fff 72%,#f5fbf5 100%) !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.09), 0 2px 8px rgba(244,119,33,.045) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon,
+.shakh-dashboard-home-card[data-action-index]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon {
+  background: linear-gradient(145deg,#fff2e7 0%,#eaf7ec 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: inset 0 0 0 1px rgba(120,185,133,.15);
+}
+.shakh-dashboard-home-card[data-action-index]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-step {
+  background: var(--shakh-mint-soft) !important;
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(n) {
+  border-color: var(--shakh-card-orange-line) !important;
+  border-top-color: var(--shakh-orange) !important;
+}
+.shakh-dashboard-home-card-primary {
+  border: 1px solid #ed762e !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(198,239,200,.25),transparent 55%),
+    linear-gradient(120deg,#f47721 0%,#ed681a 72%,#df5c18 100%) !important;
+  box-shadow: 0 12px 28px rgba(244,119,33,.22), 0 0 22px rgba(120,185,133,.10) !important;
+}
+.shakh-dashboard-home-wallet {
+  border: 1px solid var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.19),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.08) !important;
+}
+
+/* Marketplace product cards: one family, no alternating blue/purple/gold tiles. */
+.shakh-marketplace .shakh-market-product-card,
+.shakh-marketplace .shakh-market-product-grid > article {
+  border: 1px solid var(--shakh-card-orange-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 58%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075),0 2px 7px rgba(244,119,33,.035) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(n),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+1),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+2),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+3),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+4),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+5),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n) {
+  border-color: var(--shakh-card-orange-line) !important;
+  border-top-color: var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 58%),
+    #fff !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(n) .shakh-market-product-circle {
+  border-color: var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(circle at 35% 22%,#fff 0%,#f1f9f1 70%,#fff1e5 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:hover {
+  border-color: var(--shakh-mint) !important;
+  box-shadow: 0 12px 28px rgba(85,145,95,.15) !important;
+}
+
+/* Store directory cards: white, orange outline and subtle mint icon glow. */
+.shakh-landing-v3 .shakh-home-store-card,
+.shakh-marketplace .shakh-market-merchant-card {
+  border-color: var(--shakh-card-orange-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.16),transparent 58%),
+    #fff !important;
+  box-shadow: 0 7px 21px rgba(85,145,95,.075) !important;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type] .shakh-home-store-icon {
+  background: linear-gradient(145deg,#fff1e4 0%,#eaf7ec 100%) !important;
+  color: var(--shakh-mint-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--shakh-mint-line),0 0 17px rgba(120,185,133,.13) !important;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="shakh_store"] .shakh-home-store-icon {
+  background: linear-gradient(145deg,#fff0df 0%,#fff 75%) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+
+/* Merchant stats and quick panels: all share the same orange/mint visual language. */
+.shakh-merchant-v3 .shakh-store-stat:nth-child(n),
+.shakh-merchant-v3 .shakh-store-panel:nth-child(n) {
+  border-color: var(--shakh-mint-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.08) !important;
+}
+.shakh-merchant-v3 #store-overview > article:nth-child(n) span.grid {
+  background: linear-gradient(145deg,#fff1e5,#eaf7ec) !important;
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-merchant-v3 #store-overview > article:nth-child(n) b {
+  color: var(--shakh-orange-deep) !important;
+}
+
+/* Captain workflow tiles: keep states understandable without unrelated colour blocks. */
+.shakh-captain-flow-grid > div,
+.shakh-captain-flow-grid > div[data-stage="available"],
+.shakh-captain-flow-grid > div[data-stage="active"],
+.shakh-captain-flow-grid > div[data-stage="done"],
+.shakh-captain-flow-grid > div[data-stage="wallet"] {
+  border: 1px solid var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.19),transparent 64%),
+    #fff !important;
+  box-shadow: 0 5px 16px rgba(85,145,95,.07);
+}
+.shakh-captain-flow-grid > div > b,
+.shakh-captain-flow-grid > div[data-stage] > b {
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-captain-flow-grid > div[data-stage="available"] { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-captain-flow-grid > div[data-stage="active"],
+.shakh-captain-flow-grid > div[data-stage="done"],
+.shakh-captain-flow-grid > div[data-stage="wallet"] { border-top: 3px solid var(--shakh-mint) !important; }
+
+/* Super Admin cards: neutral white surface and restrained mint glow; keep alerts semantic. */
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(n) {
+  border: 1px solid var(--shakh-mint-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) {
+  --shakh-card-accent: var(--shakh-mint-strong) !important;
+  --shakh-card-tint: #f3faf3 !important;
+  --shakh-card-outline: var(--shakh-mint-line) !important;
+  border-color: var(--shakh-mint-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.16),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) b,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) [class*="text-"] {
+  color: var(--shakh-mint-strong) !important;
+}
+
+/* Orders, wallet, profile and rewards cards use white with mint glow. */
+.shakh-orders-metric,
+.shakh-order-card,
+.shakh-wallet-topup-card,
+.shakh-wallet-rewards-card,
+.shakh-profile-summary,
+.shakh-rewards-metrics > div,
+.shakh-rewards-create,
+.shakh-rewards-policy {
+  border-color: var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.15),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075) !important;
+}
+.shakh-orders-metric { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-orders-metric b { color: var(--shakh-orange-deep) !important; }
+.shakh-order-card > div:first-child { background: linear-gradient(90deg,#fff 0%,#f3faf3 100%) !important; }
+.shakh-rewards-page .shakh-rewards-hero {
+  border-color: var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(205,239,205,.34),transparent 53%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 70%,#dff1e0 145%) !important;
+  box-shadow: 0 14px 30px rgba(244,119,33,.16),0 0 18px rgba(120,185,133,.12) !important;
+}
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(n) { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(2) b,
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(3) b { color: var(--shakh-mint-strong) !important; }
+.shakh-rewards-page button[class*="bg-gradient-to-l"],
+.shakh-rewards-page button[class*="bg-purple-"],
+.shakh-rewards-page a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card { border-color: var(--shakh-mint-line) !important; }
+.shakh-wallet-page .shakh-wallet-rewards-card > div:first-child {
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(205,239,205,.34),transparent 58%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 78%,#dff1e0 145%) !important;
+}
+
+/* Cart panels and checkout steps: orange action cues with a gentle mint light. */
+.shakh-cart-page section,
+.shakh-cart-page article,
+.shakh-cart-page [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.13),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 21px rgba(85,145,95,.065) !important;
+}
+.shakh-cart-page .shakh-checkout-steps > div,
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] {
+  border-color: var(--shakh-mint-line) !important;
+  background: linear-gradient(145deg,#fff 0%,#f1f9f1 100%) !important;
+  box-shadow: 0 4px 13px rgba(85,145,95,.07);
+}
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] > span {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+
+/* The green should look like light, not a second saturated brand colour. */
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-account-mark,
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-account-mark {
+  background: linear-gradient(145deg,#fff1e5,#eaf7ec) !important;
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active,
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active {
+  border-color: var(--shakh-mint-line) !important;
+  background: linear-gradient(120deg,#fff 0%,#f0f8f0 100%) !important;
+  color: var(--shakh-mint-strong) !important;
+  box-shadow: inset -3px 0 0 var(--shakh-orange) !important;
+}
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon,
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+
+/* Keep semantic alerts intact; only regular card surfaces are normalized above. */
+.shakh-dashboard-shell main[class*="shakh-route-"] [role="alert"],
+.shakh-cart-page [role="alert"],
+.shakh-route-captain-deliveries [role="alert"] {
+  box-shadow: none !important;
+}
+
+
+/* PARAGRAPH TYPOGRAPHY FINISH — improve readability and warmth across Shakh.
+   Paragraphs use a deep, calm green-charcoal instead of faded grey/brown.
+   Keep white copy white on the orange promotional panels. */
+:root {
+  --shakh-paragraph-ink: #536359;
+  --shakh-paragraph-strong: #3f5045;
+}
+.shakh-landing-v3 p {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.85;
+}
+.shakh-landing-v3 .shakh-store-section p,
+.shakh-landing-v3 #benefits p,
+.shakh-landing-v3 > footer p,
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) p {
+  color: var(--shakh-paragraph-ink) !important;
+}
+.shakh-landing-v3 .shakh-share-reward-section p,
+.shakh-landing-v3 #dashboard-preview p {
+  color: #fff !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide p {
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-home-welcome p,
+.shakh-dashboard-home-section-head p,
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) p,
+.shakh-dashboard-home-wallet p {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.85;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-slate-400"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-slate-500"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-slate-600"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-gray-400"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-gray-500"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-gray-600"],
+.shakh-cart-page p[class*="text-slate-400"],
+.shakh-cart-page p[class*="text-slate-500"],
+.shakh-cart-page p[class*="text-slate-600"] {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.8;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] p:not([role="alert"]) {
+  text-wrap: pretty;
+}
+.shakh-landing-v3 .shakh-home-store-card p,
+.shakh-marketplace .shakh-market-merchant-card p,
+.shakh-marketplace .shakh-market-product-card p {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.8;
+}
+
+
+/* EIGHTH REDESIGN WAVE — one calm, responsive Shakh design system.
+   Orange = brand/action; white = content surface; luminous sky blue = soft accent.
+   This layer intentionally supersedes earlier mixed mint/teal/navy card treatments. */
+:root {
+  --shakh-orange: #f47721;
+  --shakh-orange-strong: #e96516;
+  --shakh-orange-deep: #c94d0b;
+  --shakh-orange-soft: #fff3e8;
+  --shakh-orange-pale: #fff9f4;
+  --shakh-orange-line: #f3d8c5;
+  --shakh-sky: #3ba9e5;
+  --shakh-sky-strong: #188dca;
+  --shakh-sky-soft: #eff9ff;
+  --shakh-sky-glow: #dff3ff;
+  --shakh-sky-line: #cceafa;
+  --shakh-sky-ink: #24698f;
+  --shakh-page: #f7fbff;
+  --shakh-surface: #ffffff;
+  --shakh-ink: #24394b;
+  --shakh-copy: #5b6e7d;
+  --shakh-copy-muted: #718391;
+  --shakh-line: #e3edf3;
+  --shakh-shadow: 0 10px 28px rgba(39, 107, 146, .075), 0 2px 8px rgba(244, 119, 33, .035);
+  --shakh-shadow-hover: 0 16px 36px rgba(39, 107, 146, .12), 0 5px 14px rgba(244, 119, 33, .07);
+}
+html { background: var(--shakh-page); }
+body {
+  background: var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+  font-family: Tahoma, Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+button, input, textarea, select { font: inherit; }
+::selection { color: #fff; background: var(--shakh-orange); }
+
+/* Shared type scale, reading comfort and clear hierarchy. */
+.shakh-landing-v3,
+.shakh-marketplace,
+.shakh-dashboard-shell,
+.shakh-content-page,
+.shakh-cart-page {
+  color: var(--shakh-ink) !important;
+  font-family: Tahoma, Arial, sans-serif;
+}
+.shakh-landing-v3 p,
+.shakh-marketplace p,
+.shakh-dashboard-shell main[class*="shakh-route-"] p:not([role="alert"]),
+.shakh-content-page p,
+.shakh-cart-page p {
+  color: var(--shakh-copy) !important;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.shakh-landing-v3 h1, .shakh-landing-v3 h2, .shakh-landing-v3 h3,
+.shakh-marketplace h1, .shakh-marketplace h2, .shakh-marketplace h3,
+.shakh-dashboard-shell main[class*="shakh-route-"] h1,
+.shakh-dashboard-shell main[class*="shakh-route-"] h2,
+.shakh-dashboard-shell main[class*="shakh-route-"] h3,
+.shakh-content-page h1, .shakh-content-page h2, .shakh-content-page h3,
+.shakh-cart-page h1, .shakh-cart-page h2, .shakh-cart-page h3 {
+  color: var(--shakh-ink) !important;
+  letter-spacing: -.015em;
+  line-height: 1.45;
+}
+.shakh-landing-v3 small,
+.shakh-marketplace small,
+.shakh-dashboard-shell main[class*="shakh-route-"] small,
+.shakh-content-page small { color: var(--shakh-copy-muted); }
+
+/* Main page and marketplace: white chrome, orange actions, airy blue light. */
+.shakh-landing-v3 { background: var(--shakh-page) !important; color: var(--shakh-ink) !important; }
+.shakh-landing-v3 > header {
+  position: sticky;
+  border-bottom: 1px solid var(--shakh-line) !important;
+  background: rgba(255,255,255,.96) !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: 0 8px 26px rgba(42,101,136,.075) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.shakh-landing-v3 > header nav a,
+.shakh-landing-v3 > header a:not([class*="bg-"]) { color: var(--shakh-ink) !important; }
+.shakh-landing-v3 > header nav a:hover,
+.shakh-landing-v3 > header nav a[aria-current="page"] {
+  color: var(--shakh-orange-deep) !important;
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-landing-v3 .shakh-home-search,
+.shakh-landing-v3 input[type="search"] {
+  border: 1px solid var(--shakh-sky-line) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.055) !important;
+}
+.shakh-landing-v3 .shakh-home-search:focus-within,
+.shakh-landing-v3 input:focus-visible {
+  border-color: var(--shakh-sky) !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.14) !important;
+}
+.shakh-landing-v3 .shakh-store-section,
+.shakh-landing-v3 #benefits,
+.shakh-landing-v3 > footer {
+  background: transparent !important;
+  border-color: var(--shakh-line) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group,
+.shakh-landing-v3 #benefits article,
+.shakh-landing-v3 .shakh-home-store-card {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  border-radius: 21px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(91,190,239,.17), transparent 58%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.shakh-landing-v3 .shakh-store-section a.group:hover,
+.shakh-landing-v3 #benefits article:hover,
+.shakh-landing-v3 .shakh-home-store-card:hover {
+  border-color: var(--shakh-sky) !important;
+  box-shadow: var(--shakh-shadow-hover) !important;
+  transform: translateY(-2px);
+}
+.shakh-landing-v3 .shakh-store-section a.group > span:first-child,
+.shakh-landing-v3 #benefits article > div > span,
+.shakh-landing-v3 .shakh-home-store-icon {
+  background: linear-gradient(145deg, #fff2e7 0%, #e9f7ff 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+  border: 1px solid var(--shakh-sky-line);
+  box-shadow: 0 0 18px rgba(59,169,229,.10) !important;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="shakh_store"] .shakh-home-store-icon {
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero {
+  background:
+    radial-gradient(ellipse at 0% 5%, rgba(91,190,239,.20), transparent 44%),
+    linear-gradient(180deg,#fff 0%,#f6fbff 100%) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide,
+.shakh-landing-v3 .shakh-v3-hero > div > .shakh-ad-slide {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 26px !important;
+  background: #fff !important;
+  box-shadow: 0 18px 48px rgba(37,118,162,.13) !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide > div:nth-child(2) {
+  background: linear-gradient(145deg,#fff 0%,#f2faff 100%) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-landing-v3 .shakh-share-reward-section > div,
+.shakh-landing-v3 #dashboard-preview {
+  border: 1px solid rgba(255,255,255,.65) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 10%,rgba(125,210,255,.36),transparent 48%),
+    linear-gradient(115deg,#f47721 0%,#ec6a1d 72%,#dcefff 145%) !important;
+  box-shadow: 0 18px 42px rgba(244,119,33,.17), 0 0 24px rgba(59,169,229,.13) !important;
+}
+.shakh-landing-v3 .shakh-share-reward-section h2,
+.shakh-landing-v3 .shakh-share-reward-section p,
+.shakh-landing-v3 #dashboard-preview h2,
+.shakh-landing-v3 #dashboard-preview p { color: #fff !important; }
+.shakh-landing-v3 .shakh-share-reward-section a:first-child,
+.shakh-landing-v3 #dashboard-preview a {
+  background: #fff !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: 0 6px 18px rgba(35,75,100,.12) !important;
+}
+
+/* Product, store and post cards: identical geometry and balanced white surface. */
+.shakh-marketplace { background: var(--shakh-page) !important; }
+.shakh-marketplace .shakh-market-product-card,
+.shakh-marketplace .shakh-market-product-grid > article,
+.shakh-marketplace .shakh-market-merchant-card,
+.shakh-marketplace article[class*="rounded-"],
+.shakh-landing-v3 .shakh-home-store-card {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.14),transparent 60%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-marketplace .shakh-market-product-card:hover,
+.shakh-marketplace .shakh-market-merchant-card:hover {
+  border-color: var(--shakh-sky) !important;
+  box-shadow: var(--shakh-shadow-hover) !important;
+}
+.shakh-marketplace .shakh-market-product-circle,
+.shakh-marketplace [class*="product-image"],
+.shakh-marketplace [class*="product-photo"] {
+  background: linear-gradient(145deg,#fff 0%,#edf8ff 100%) !important;
+}
+.shakh-marketplace button,
+.shakh-marketplace a[role="button"] { border-radius: 13px; }
+
+/* Dashboard application frame: shared shell and role workspaces. */
+.shakh-dashboard-shell,
+.shakh-dashboard-main,
+.shakh-dashboard-shell main[class*="shakh-route-"] {
+  background: var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-sidebar {
+  border-color: var(--shakh-line) !important;
+  background: rgba(255,255,255,.98) !important;
+  box-shadow: 10px 0 30px rgba(39,107,146,.07) !important;
+}
+.shakh-dashboard-brand {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(115deg,#f47721,#ed681a) !important;
+  box-shadow: 0 10px 24px rgba(244,119,33,.18) !important;
+}
+.shakh-dashboard-account {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(120deg,#fff 0%,#eef8ff 100%) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-account-mark {
+  background: linear-gradient(145deg,#fff0e4,#e7f6ff) !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: 0 0 17px rgba(59,169,229,.13);
+}
+.shakh-dashboard-nav-heading { color: #8498a8 !important; }
+.shakh-dashboard-nav-link {
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  color: #526879 !important;
+}
+.shakh-dashboard-nav-link:hover {
+  border-color: var(--shakh-sky-line) !important;
+  background: var(--shakh-sky-soft) !important;
+  color: var(--shakh-sky-ink) !important;
+}
+.shakh-dashboard-nav-link.is-active {
+  border-color: var(--shakh-sky-line) !important;
+  background: linear-gradient(110deg,#fff 0%,#eaf7ff 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: inset -3px 0 0 var(--shakh-orange),0 5px 14px rgba(59,169,229,.07) !important;
+}
+.shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-nav-icon { color: var(--shakh-sky-strong) !important; }
+.shakh-dashboard-mobilebar,
+.shakh-dashboard-contextbar {
+  border-color: var(--shakh-line) !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 5px 20px rgba(39,107,146,.055) !important;
+  backdrop-filter: blur(16px);
+}
+.shakh-dashboard-context-title span { color: var(--shakh-copy-muted) !important; }
+.shakh-dashboard-context-title b { color: var(--shakh-ink) !important; }
+.shakh-dashboard-context-market {
+  border: 1px solid var(--shakh-sky-line) !important;
+  background: var(--shakh-sky-soft) !important;
+  color: var(--shakh-sky-ink) !important;
+}
+.shakh-dashboard-context-primary,
+.shakh-dashboard-menu-button {
+  border: 1px solid var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(244,119,33,.16);
+}
+.shakh-dashboard-menu-button:hover,
+.shakh-dashboard-context-primary:hover { background: var(--shakh-orange-strong) !important; }
+.shakh-dashboard-backdrop.is-open { background: rgba(28,55,75,.4) !important; }
+
+/* Shared dashboards: white cards, orange edge, pale-blue ambient light. */
+.shakh-dashboard-home-card,
+.shakh-dashboard-home-wallet,
+.shakh-dashboard-shell main[class*="shakh-route-"] article,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-2xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] section.rounded-3xl,
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="shadow-soft"],
+.shakh-admin-workspace [class*="grid-cols-"] > div,
+.shakh-captain-flow-grid > div,
+.shakh-merchant-v3 .shakh-store-stat,
+.shakh-merchant-v3 .shakh-store-panel,
+.shakh-orders-metric,
+.shakh-order-card,
+.shakh-wallet-topup-card,
+.shakh-wallet-rewards-card,
+.shakh-profile-summary,
+.shakh-rewards-metrics > div,
+.shakh-rewards-create,
+.shakh-rewards-policy,
+.shakh-cart-page .shakh-checkout-steps > div {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.14),transparent 62%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary),
+.shakh-merchant-v3 .shakh-store-stat,
+.shakh-merchant-v3 .shakh-store-panel,
+.shakh-orders-metric { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-dashboard-home-card-primary,
+.shakh-rewards-page .shakh-rewards-hero,
+.shakh-wallet-page .shakh-wallet-balance-card {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(153,220,255,.36),transparent 48%),
+    linear-gradient(115deg,#f47721 0%,#e96516 72%,#dcefff 150%) !important;
+  box-shadow: 0 15px 36px rgba(244,119,33,.18),0 0 23px rgba(59,169,229,.12) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon,
+.shakh-merchant-v3 #store-overview > article span.grid,
+.shakh-marketplace .shakh-market-product-card .shakh-market-product-circle {
+  border: 1px solid var(--shakh-sky-line) !important;
+  background: linear-gradient(145deg,#fff1e5 0%,#e9f7ff 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-captain-flow-grid > div[data-stage="available"] { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-captain-flow-grid > div[data-stage="active"],
+.shakh-captain-flow-grid > div[data-stage="done"],
+.shakh-captain-flow-grid > div[data-stage="wallet"] { border-top: 3px solid var(--shakh-sky) !important; }
+.shakh-captain-flow-grid > div > b,
+.shakh-orders-metric b { color: var(--shakh-orange-deep) !important; }
+.shakh-order-card > div:first-child { background: linear-gradient(90deg,#fff 0%,#edf8ff 100%) !important; }
+
+/* Merchant and captain work areas: banners feel like part of the same app. */
+.shakh-merchant-v3,
+.shakh-route-captain-deliveries,
+.shakh-admin-workspace { background: var(--shakh-page) !important; }
+.shakh-merchant-v3 .shakh-store-banner,
+.shakh-merchant-v3 [class*="shakh-store-banner"] {
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(139,218,255,.42),transparent 48%),
+    linear-gradient(115deg,#f47721 0%,#ec6b1d 72%,#e7f6ff 145%) !important;
+  box-shadow: 0 16px 40px rgba(244,119,33,.15),0 0 24px rgba(59,169,229,.12) !important;
+}
+.shakh-merchant-v3 .shakh-store-banner h1,
+.shakh-merchant-v3 .shakh-store-banner h2,
+.shakh-merchant-v3 .shakh-store-banner p,
+.shakh-merchant-v3 [class*="shakh-store-banner"] h1,
+.shakh-merchant-v3 [class*="shakh-store-banner"] h2,
+.shakh-merchant-v3 [class*="shakh-store-banner"] p { color: #fff !important; }
+.shakh-merchant-v3 form,
+.shakh-admin-workspace form,
+.shakh-dashboard-shell main[class*="shakh-route-"] form {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 22px !important;
+}
+.shakh-merchant-v3 form input,
+.shakh-merchant-v3 form select,
+.shakh-merchant-v3 form textarea,
+.shakh-admin-workspace form input,
+.shakh-admin-workspace form select,
+.shakh-admin-workspace form textarea,
+.shakh-dashboard-shell main[class*="shakh-route-"] input:not([type="checkbox"]):not([type="radio"]),
+.shakh-dashboard-shell main[class*="shakh-route-"] select,
+.shakh-dashboard-shell main[class*="shakh-route-"] textarea,
+.shakh-cart-page input,
+.shakh-cart-page select,
+.shakh-cart-page textarea,
+.shakh-content-page input,
+.shakh-content-page select,
+.shakh-content-page textarea {
+  min-height: 43px;
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: inset 0 1px 2px rgba(39,107,146,.025);
+}
+.shakh-dashboard-shell input:focus,
+.shakh-dashboard-shell select:focus,
+.shakh-dashboard-shell textarea:focus,
+.shakh-cart-page input:focus,
+.shakh-cart-page select:focus,
+.shakh-cart-page textarea:focus,
+.shakh-content-page input:focus,
+.shakh-content-page select:focus,
+.shakh-content-page textarea:focus {
+  outline: none !important;
+  border-color: var(--shakh-sky) !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.13) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button,
+.shakh-cart-page button,
+.shakh-content-page button {
+  border-radius: 13px;
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled),
+.shakh-cart-page button[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled),
+.shakh-content-page a[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]),
+.shakh-content-page button[class*="bg-"]:not([class*="bg-red-"]):not([class*="bg-rose-"]):not(:disabled) {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(244,119,33,.14);
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-"]:hover:not(:disabled),
+.shakh-cart-page button[class*="bg-"]:hover:not(:disabled),
+.shakh-content-page button[class*="bg-"]:hover:not(:disabled) { filter: brightness(.97); transform: translateY(-1px); }
+.shakh-dashboard-shell main[class*="shakh-route-"] button:disabled,
+.shakh-cart-page button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Cart, wallet and checkout: emphasis on clarity and reassurance. */
+.shakh-cart-page,
+.shakh-wallet-page,
+.shakh-rewards-page,
+.shakh-profile-page { background: var(--shakh-page) !important; }
+.shakh-cart-page > div,
+.shakh-wallet-page > div,
+.shakh-rewards-page > div,
+.shakh-profile-page > div { position: relative; }
+.shakh-cart-page .shakh-checkout-steps > div,
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] {
+  border-color: var(--shakh-sky-line) !important;
+  background: linear-gradient(145deg,#fff 0%,#eff9ff 100%) !important;
+}
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] > span {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card > div:first-child {
+  background:
+    radial-gradient(ellipse at 5% 0%,rgba(157,222,255,.35),transparent 50%),
+    linear-gradient(115deg,#f47721 0%,#e96516 78%,#e6f6ff 145%) !important;
+}
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(n) { border-top: 3px solid var(--shakh-orange) !important; }
+
+/* Public support/auth/content pages: remove leftover navy blocks. */
+.shakh-content-page {
+  background: var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-content-page > header {
+  border-color: var(--shakh-line) !important;
+  background: rgba(255,255,255,.97) !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: 0 6px 20px rgba(39,107,146,.05);
+}
+.shakh-content-page > header a[class*="bg-"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-content-page > div > div[class*="rounded-"] {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(137,216,255,.32),transparent 52%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 74%,#e4f5ff 145%) !important;
+  box-shadow: 0 16px 40px rgba(244,119,33,.15),0 0 22px rgba(59,169,229,.10) !important;
+}
+.shakh-content-page > div > div[class*="rounded-"] h1,
+.shakh-content-page > div > div[class*="rounded-"] h2,
+.shakh-content-page > div > div[class*="rounded-"] p { color: #fff !important; }
+
+/* Responsive rhythm: matching gutters and no horizontal overflow on every device. */
+.shakh-landing-v3,
+.shakh-marketplace,
+.shakh-dashboard-shell,
+.shakh-content-page,
+.shakh-cart-page { overflow-x: clip; }
+.shakh-dashboard-home,
+.shakh-merchant-v3,
+.shakh-route-captain-deliveries,
+.shakh-admin-workspace,
+.shakh-cart-page,
+.shakh-wallet-page,
+.shakh-rewards-page,
+.shakh-profile-page {
+  padding-inline: clamp(12px,2.5vw,28px) !important;
+}
+.shakh-dashboard-home-grid { gap: clamp(10px,1.5vw,16px); }
+.shakh-dashboard-home-card { min-width: 0; }
+.shakh-dashboard-shell main[class*="shakh-route-"] img,
+.shakh-marketplace img { max-width: 100%; }
+@media (max-width: 1023px) {
+  .shakh-dashboard-contextbar { min-height: 58px; padding-inline: 16px; }
+  .shakh-dashboard-sidebar { box-shadow: 18px 0 48px rgba(25,65,92,.16) !important; }
+  .shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide { border-radius: 22px !important; }
+}
+@media (max-width: 767px) {
+  .shakh-landing-v3 > header { top: 0; }
+  .shakh-dashboard-contextbar { display: none !important; }
+  .shakh-dashboard-mobilebar { min-height: 60px; }
+  .shakh-dashboard-page { min-width: 0; }
+  .shakh-dashboard-home { padding: 14px 12px 22px !important; }
+  .shakh-dashboard-home-welcome { border-radius: 21px; padding: 19px 16px; }
+  .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .shakh-dashboard-home-card { min-height: 132px; padding: 13px !important; }
+  .shakh-dashboard-shell main[class*="shakh-route-"] { padding-top: 18px !important; }
+  .shakh-merchant-v3 .shakh-store-banner,
+  .shakh-merchant-v3 [class*="shakh-store-banner"] { border-radius: 21px !important; }
+  .shakh-marketplace { padding-inline: 12px; }
+  .shakh-marketplace .shakh-market-product-card,
+  .shakh-marketplace .shakh-market-merchant-card { border-radius: 17px !important; }
+  .shakh-content-page > div > div[class*="rounded-"] { margin-inline: 0; padding: 24px 17px !important; }
+}
+@media (max-width: 380px) {
+  .shakh-dashboard-home-grid { grid-template-columns: minmax(0,1fr); }
+  .shakh-dashboard-context-actions { gap: 6px; }
+  .shakh-dashboard-menu-button { padding-inline: 10px !important; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-landing-v3 .shakh-store-section a.group,
+  .shakh-landing-v3 #benefits article,
+  .shakh-landing-v3 .shakh-home-store-card { transition: none !important; }
+}
+
+/* Semantic alerts and destructive actions keep their established meaning. */
+[role="alert"], [data-state="error"], [data-status="error"] { box-shadow: none !important; }
+
+
+/* Authentication and account pages follow the same calm visual language. */
+.shakh-auth-page {
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(107,200,245,.22),transparent 38%),
+    radial-gradient(ellipse at 95% 95%,rgba(244,119,33,.10),transparent 36%),
+    var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page > div[class*="max-w-"] {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 27px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.12),transparent 60%),
+    #fff !important;
+  box-shadow: 0 18px 48px rgba(39,107,146,.11),0 3px 12px rgba(244,119,33,.04) !important;
+}
+.shakh-auth-page h1,
+.shakh-auth-page h2 { color: var(--shakh-ink) !important; }
+.shakh-auth-page p,
+.shakh-auth-page label { color: var(--shakh-copy) !important; }
+.shakh-auth-page input,
+.shakh-auth-page select {
+  min-height: 46px;
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page input:focus {
+  outline: none !important;
+  border-color: var(--shakh-sky) !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.13) !important;
+}
+.shakh-auth-page button[type="submit"],
+.shakh-auth-page a[class*="bg-"] {
+  border-color: var(--shakh-orange) !important;
+  border-radius: 14px !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(244,119,33,.16) !important;
+}
+.shakh-auth-page a:not([class*="bg-"]) { color: var(--shakh-sky-strong) !important; }
+
+/* Public policy, account deletion and informational cards. */
+.shakh-content-page article,
+.shakh-content-page section[class*="rounded-"],
+.shakh-content-page div[class*="shadow-soft"] {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-[#0a3157]"],
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-[#082b58]"] {
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(141,218,255,.34),transparent 52%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 75%,#e5f5ff 145%) !important;
+}
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] h1,
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] h2,
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] p { color: #fff !important; }
+
+/* Make tabular data, filters and segmented controls feel related. */
+.shakh-dashboard-shell main[class*="shakh-route-"] table,
+.shakh-cart-page table {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] thead,
+.shakh-cart-page thead {
+  background: #eff8ff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] th,
+.shakh-dashboard-shell main[class*="shakh-route-"] td,
+.shakh-cart-page th,
+.shakh-cart-page td { border-color: var(--shakh-line) !important; }
+.shakh-dashboard-shell main[class*="shakh-route-"] a:focus-visible,
+.shakh-dashboard-shell main[class*="shakh-route-"] button:focus-visible,
+.shakh-landing-v3 a:focus-visible,
+.shakh-landing-v3 button:focus-visible,
+.shakh-auth-page a:focus-visible,
+.shakh-auth-page button:focus-visible {
+  outline: 3px solid rgba(59,169,229,.48) !important;
+  outline-offset: 3px !important;
+}
+
+
+/* Final consistency pass: ensure highlighted dashboard panels keep readable white copy,
+   and sky-blue utility surfaces replace old navy/purple tints on ordinary components. */
+.shakh-dashboard-home-card-primary h1,
+.shakh-dashboard-home-card-primary h2,
+.shakh-dashboard-home-card-primary h3,
+.shakh-dashboard-home-card-primary p,
+.shakh-dashboard-home-card-primary small,
+.shakh-rewards-page .shakh-rewards-hero h1,
+.shakh-rewards-page .shakh-rewards-hero h2,
+.shakh-rewards-page .shakh-rewards-hero p,
+.shakh-wallet-page .shakh-wallet-balance-card h1,
+.shakh-wallet-page .shakh-wallet-balance-card h2,
+.shakh-wallet-page .shakh-wallet-balance-card p,
+.shakh-merchant-v3 .shakh-store-banner h1,
+.shakh-merchant-v3 .shakh-store-banner h2,
+.shakh-merchant-v3 .shakh-store-banner p { color: #fff !important; }
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="grid-cols-"] > div {
+  border-color: var(--shakh-sky-line) !important;
+  border-top: 2px solid var(--shakh-orange) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.13),transparent 62%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-merchant-v3 #store-overview > article:nth-child(n) {
+  border-color: var(--shakh-sky-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.13),transparent 62%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-purple-"],
+.shakh-cart-page [class*="bg-blue-"],
+.shakh-content-page [class*="bg-blue-"] {
+  background-color: var(--shakh-sky-soft) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-purple-"],
+.shakh-cart-page [class*="text-blue-"],
+.shakh-content-page [class*="text-blue-"] {
+  color: var(--shakh-sky-ink) !important;
+}
