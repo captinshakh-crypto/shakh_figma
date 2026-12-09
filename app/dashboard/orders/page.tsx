@@ -340,13 +340,17 @@ export default function OrdersPage() {
     return [];
   }
 
+  const activeOrderCount = orders.filter((order) => ["placed", "accepted", "preparing", "ready_for_pickup", "assigned", "picked_up"].includes(order.status)).length;
+  const deliveredOrderCount = orders.filter((order) => order.status === "delivered").length;
+  const cancelledOrderCount = orders.filter((order) => ["cancelled", "rejected"].includes(order.status)).length;
+
   const pageTitle = role === "customer" ? "داواکارییەکانم"
     : role === "captain" ? "داواکارییەکانی گەیاندن"
     : role === "super_admin" ? "هەموو داواکارییەکان"
     : "داواکارییەکانی دوکان";
 
   return (
-    <main className="shakh-route-orders min-h-screen px-4 py-8">
+    <main className="shakh-route-orders shakh-page-detail shakh-orders-page min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
         <Link href={role === "super_admin" ? "/dashboard/admin" : "/dashboard"} className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
@@ -354,7 +358,14 @@ export default function OrdersPage() {
           <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> نوێکردنەوە</button>
         </div>
 
-        {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
+        {message && <p role="status" className="shakh-page-message mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
+
+        <section className="shakh-orders-summary mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="پوختەی داواکارییەکان">
+          <div className="shakh-orders-metric shakh-orders-metric-primary"><span>کۆی داواکارییەکان</span><b>{orders.length.toLocaleString("en-US")}</b></div>
+          <div className="shakh-orders-metric"><span>داواکارییە چالاکەکان</span><b>{activeOrderCount.toLocaleString("en-US")}</b></div>
+          <div className="shakh-orders-metric"><span>گەیەنراوەکان</span><b>{deliveredOrderCount.toLocaleString("en-US")}</b></div>
+          <div className="shakh-orders-metric"><span>ڕەتکراوە / هەڵوەشێنراوە</span><b>{cancelledOrderCount.toLocaleString("en-US")}</b></div>
+        </section>
 
         {!loading && ["captain","supermarket","restaurant","butcher_poultry","grocery"].includes(role) && <section className="mt-5 rounded-2xl bg-white p-5 shadow-soft"><h2 className="font-black">پوختەی حسابی ڕۆژانەی کۆمسیۆنی پۆست</h2><p className="mt-1 text-xs text-slate-500">تەنها ئۆردەرە تەواوبوو و داخراوەکان هەژمار دەکرێن.</p><div className="mt-3 space-y-2">{Object.entries(orders.filter(o=>!!o.settled_at).reduce((acc,o)=>{const day=new Date(o.settled_at!).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});const amount=items.filter(i=>i.order_id===o.id).reduce((n,i)=>n+Number(i.merchant_commission_line_snapshot_iqd||0),0);acc[day]=(acc[day]||0)+amount;return acc;},{} as Record<string,number>)).sort((a,b)=>b[0].localeCompare(a[0])).map(([day,total])=><div key={day} className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm"><span>{new Date(day+"T12:00:00").toLocaleDateString("ckb-IQ")}</span><b className="text-orange-700">{total.toLocaleString("en-US")} د.ع</b></div>)}</div></section>}
         {loading ? <p className="mt-6 text-slate-500">بارکردنی داواکارییەکان...</p> : orders.length === 0 ? (
@@ -362,7 +373,7 @@ export default function OrdersPage() {
         ) : (
           <div className="mt-6">
             <button type="button" onClick={() => setShowOrders((shown) => !shown)} aria-expanded={showOrders}
-              className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-right shadow-soft transition hover:border-shakh-blue">
+              className="shakh-orders-toggle flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-right shadow-soft transition">
               <span><span className="block font-black">{showOrders ? "شاردنەوەی داواکارییەکان" : "پیشاندانی هەموو داواکارییەکان"}</span><span className="mt-1 block text-xs text-slate-500">{orders.length.toLocaleString("ckb-IQ")} داواکاری تۆمارکراوە</span></span>
               {showOrders ? <ChevronUp size={20} className="shrink-0 text-shakh-blue"/> : <ChevronDown size={20} className="shrink-0 text-shakh-blue"/>}
             </button>
@@ -372,7 +383,7 @@ export default function OrdersPage() {
               const events = history.filter((entry) => entry.order_id === order.id);
               const actions = allowedActions(order);
               return (
-                <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
+                <article key={order.id} className="shakh-order-card overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
                     <div><p className="text-xs text-slate-400">ژمارەی داواکاری</p><b className="font-mono text-sm">{order.id.slice(0, 8).toUpperCase()}</b></div>
                     <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${["delivered","accepted"].includes(order.status) ? "bg-green-50 text-green-700" : ["rejected","cancelled"].includes(order.status) ? "bg-red-50 text-red-700" : "bg-orange-50 text-orange-700"}`}>{statusLabels[order.status] || order.status}</span>
@@ -447,7 +458,7 @@ export default function OrdersPage() {
                       </div>
                     </div>
 
-                    <aside className="rounded-xl bg-shakh-mist p-4">
+                    <aside className="shakh-order-payment rounded-xl bg-shakh-mist p-4">
                       <h3 className="font-black">کورتەی پارە</h3>
                       <div className="mt-3 space-y-2 text-sm">
                         <div className="flex justify-between"><span>کۆی کاڵاکان</span><b>{formatIQD(order.subtotal_iqd)}</b></div>
