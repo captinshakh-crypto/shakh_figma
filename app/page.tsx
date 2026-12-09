@@ -46,11 +46,6 @@ const storeCategoryGroups = [
   { value: "shakh_store", label: "شاخ ستۆر", detail: "بەرهەم و پێداویستییە تایبەتەکانی شاخ ستۆر", icon: ShoppingBag },
 ];
 
-const homeStoreGroups = [
-  { value: "shakh_store", label: "شاخ ستۆر", detail: "دوکانی فەرمی و بەشەکانی شاخ ستۆر", icon: ShoppingBag },
-  ...storeCategoryGroups.filter((group) => group.value !== "shakh_store"),
-];
-
 const benefits = [
   { icon: PackageCheck, title: "داواکاری لە یەک شوێن", description: "خواردن و پێداویستییەکانت لە چەندین دوکانەوە بە سەبەتەیەکی یەکگرتوو داوا بکە." },
   { icon: Truck, title: "گەیاندنی ڕێکخراو", description: "داواکارییەکەت لە قۆناغی ئامادەکردنەوە تا گەیاندن بەدواداچوونی بۆ بکە." },
@@ -273,6 +268,10 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <HeroAdvertisementBanner>
         <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
           <div dir="rtl" className="w-full max-w-5xl text-right">
             <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
