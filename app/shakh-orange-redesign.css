@@ -627,3 +627,30 @@ body { background: #fff; color: var(--shakh-ink); }
 .shakh-dashboard-more[open] > summary svg { transform: rotate(180deg); }
 .shakh-dashboard-more > section { padding: 0 8px 8px; }
 .shakh-dashboard-more .shakh-dashboard-nav-heading { display: none; }
+
+
+/* Replace legacy named/hex blue accents that are not covered by Tailwind palette classes. */
+.shakh-dashboard-shell main[class*="shakh-route-"] .text-shakh-blue,
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-[#1769aa]"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-[#0e477b]"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-shakh-blue"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="from-shakh-blue"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="to-[#0e477b]"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-[#082b58]"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-[#0a3157]"] {
+  background: linear-gradient(115deg,#fff1e5,#fff8f2) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-purple-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-green-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-emerald-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] button[class*="bg-red-"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
