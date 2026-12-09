@@ -2690,3 +2690,57 @@ body { background: #fff; color: var(--shakh-ink); }
 .shakh-route-captain-deliveries [role="alert"] {
   box-shadow: none !important;
 }
+
+
+/* PARAGRAPH TYPOGRAPHY FINISH — improve readability and warmth across Shakh.
+   Paragraphs use a deep, calm green-charcoal instead of faded grey/brown.
+   Keep white copy white on the orange promotional panels. */
+:root {
+  --shakh-paragraph-ink: #536359;
+  --shakh-paragraph-strong: #3f5045;
+}
+.shakh-landing-v3 p {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.85;
+}
+.shakh-landing-v3 .shakh-store-section p,
+.shakh-landing-v3 #benefits p,
+.shakh-landing-v3 > footer p,
+.shakh-landing-v3 .shakh-v3-hero > div:not(:has(.shakh-ad-slide)) p {
+  color: var(--shakh-paragraph-ink) !important;
+}
+.shakh-landing-v3 .shakh-share-reward-section p,
+.shakh-landing-v3 #dashboard-preview p {
+  color: #fff !important;
+}
+.shakh-landing-v3 .shakh-v3-hero .shakh-ad-slide p {
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-home-welcome p,
+.shakh-dashboard-home-section-head p,
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) p,
+.shakh-dashboard-home-wallet p {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.85;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-slate-400"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-slate-500"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-slate-600"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-gray-400"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-gray-500"],
+.shakh-dashboard-shell main[class*="shakh-route-"] p[class*="text-gray-600"],
+.shakh-cart-page p[class*="text-slate-400"],
+.shakh-cart-page p[class*="text-slate-500"],
+.shakh-cart-page p[class*="text-slate-600"] {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.8;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] p:not([role="alert"]) {
+  text-wrap: pretty;
+}
+.shakh-landing-v3 .shakh-home-store-card p,
+.shakh-marketplace .shakh-market-merchant-card p,
+.shakh-marketplace .shakh-market-product-card p {
+  color: var(--shakh-paragraph-ink) !important;
+  line-height: 1.8;
+}
