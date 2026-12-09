@@ -161,7 +161,6 @@ export default function DashboardPage() {
           ? "دوکان هەڵبژێرە، سەبەتە پڕ بکە و داواکارییەکەت بەدواداچوون بکە."
           : "خزمەتگوزارییە بەردەستەکان لە داشبۆردەوە بەڕێوەببە.";
   const cards = useMemo(() => cardsForRole(role), [role]);
-  const isMerchant = ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role);
   const needsWalletNotice = (isMerchant || role === "captain") && balance <= 0;
   const roleIcon = role === "super_admin" ? ShieldCheck
     : role === "captain" ? Bike
