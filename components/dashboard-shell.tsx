@@ -21,6 +21,7 @@ import {
   Menu,
   PackageCheck,
   ShieldCheck,
+  ShoppingBag,
   Store,
   Tags,
   Truck,
@@ -128,8 +129,15 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         { href: "/dashboard/orders", label: "مێژووی داواکارییەکان", Icon: ClipboardList },
       ];
     }
+    if (role === "customer") {
+      return [
+        { href: "/shop", label: "بازاڕ و دوکانەکان", Icon: Store },
+        { href: "/cart", label: "سەبەتەی کڕین", Icon: ShoppingBag },
+        { href: "/dashboard/orders", label: "داواکارییەکانم", Icon: ClipboardList },
+      ];
+    }
     return [
-      { href: "/dashboard/orders", label: "داواکارییەکانم", Icon: ClipboardList },
+      { href: "/dashboard/orders", label: "داواکارییەکان", Icon: ClipboardList },
     ];
   }, [role]);
 
