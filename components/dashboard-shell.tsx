@@ -157,6 +157,12 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   ];
 
   const allItems = [...primaryItems, ...managementItems, ...advancedItems, ...accountItems];
+  const activeItem = allItems
+    .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+  const quickAction = role === "super_admin"
+    ? primaryItems[1] || managementItems[0]
+    : managementItems[0] || accountItems[0];
   const activeHref = allItems
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
@@ -259,6 +265,21 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       </aside>
 
       <div className="shakh-dashboard-main">
+        <header className="shakh-dashboard-contextbar">
+          <div className="shakh-dashboard-context-title">
+            <span>{roleLabels[role] || "Shakh"}</span>
+            <b>{activeItem?.label || "داشبۆرد"}</b>
+          </div>
+          <div className="shakh-dashboard-context-actions">
+            <Link href="/" className="shakh-dashboard-context-market"><Home size={15}/> بازاڕ</Link>
+            {quickAction && quickAction.href !== pathname && (
+              <Link href={quickAction.href} className="shakh-dashboard-context-primary">
+                <quickAction.Icon size={15}/>
+                <span>{quickAction.label}</span>
+              </Link>
+            )}
+          </div>
+        </header>
         <header className="shakh-dashboard-mobilebar">
           <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" className="min-w-0 rounded-lg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"><ShakhBrand size="sm" /></Link>
           <div className="flex items-center gap-2">
