@@ -1,5 +1,5 @@
 /* SHAKH ORANGE + WHITE REDESIGN
-   Phase 1: homepage, dashboard shell and role landing wireframes.
+   Phases 1–2: homepage, role landing wireframes and shared orange/white page language.
    This file changes presentation only; existing route handlers, queries and RPCs stay untouched. */
 
 :root {
@@ -653,4 +653,452 @@ body { background: #fff; color: var(--shakh-ink); }
   border-color: var(--shakh-orange) !important;
   background: var(--shakh-orange) !important;
   color: #fff !important;
+}
+
+
+/* -------------------------------------------------------------------------
+   WAVE 2 — finish the real page wireframe language.
+   These selectors only change visual presentation; links, form controls,
+   submit handlers, data fetching and status values remain owned by each page.
+   ------------------------------------------------------------------------- */
+
+/* HOME — horizontal store rail, circular store marks and clear section rhythm. */
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] {
+  display: flex !important;
+  grid-template-columns: none !important;
+  gap: 14px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 3px 2px 16px !important;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #efad7e #fff3e8;
+}
+.shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a {
+  flex: 0 0 clamp(156px, 18vw, 210px);
+  min-height: 196px !important;
+  scroll-snap-align: start;
+  border-radius: 24px !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group > span:first-child {
+  width: 78px !important;
+  height: 78px !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+  background: #fff3e8 !important;
+  box-shadow: inset 0 0 0 1px var(--shakh-orange-line) !important;
+}
+.shakh-landing-v3 .shakh-store-section a.group > span:first-child img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px !important;
+  object-fit: cover;
+}
+.shakh-landing-v3 .shakh-store-section a.group b { line-height: 1.5; }
+.shakh-landing-v3 .shakh-store-section a.group small { min-height: 34px; }
+.shakh-landing-v3 .shakh-v3-hero { padding-block: 14px; }
+.shakh-landing-v3 #benefits article {
+  min-height: 196px;
+  border-radius: 22px !important;
+}
+.shakh-landing-v3 #dashboard-preview {
+  border-block: 1px solid var(--shakh-orange-line);
+}
+@media (max-width: 640px) {
+  .shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] {
+    gap: 10px !important;
+    margin-inline: -4px;
+    padding-inline: 4px !important;
+  }
+  .shakh-landing-v3 .shakh-store-section .grid[aria-label="دوکانەکانی شاخ"] > a {
+    flex-basis: 148px;
+    min-height: 174px !important;
+    padding: 13px !important;
+    border-radius: 20px !important;
+  }
+  .shakh-landing-v3 .shakh-store-section a.group > span:first-child {
+    width: 66px !important;
+    height: 66px !important;
+  }
+}
+
+/* MARKETPLACE — filters first, readable category rail, independent product cards. */
+.shakh-marketplace {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-marketplace input,
+.shakh-marketplace select,
+.shakh-marketplace textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-marketplace input:focus,
+.shakh-marketplace select:focus,
+.shakh-marketplace textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+.shakh-marketplace button[class*="bg-shakh-blue"],
+.shakh-marketplace a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-marketplace [class*="text-shakh-blue"] { color: var(--shakh-orange-deep) !important; }
+.shakh-marketplace .shakh-market-category-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+.shakh-marketplace .shakh-market-category-circle {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(150,76,28,.06);
+}
+.shakh-marketplace .shakh-market-category-label {
+  color: var(--shakh-ink) !important;
+  font-weight: 850;
+}
+.shakh-marketplace .shakh-market-product-grid { gap: 14px !important; }
+.shakh-marketplace .shakh-market-product-card {
+  overflow: hidden;
+  border: 1px solid var(--shakh-orange-line) !important;
+  border-radius: 21px !important;
+  background: #fff !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.055) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.shakh-marketplace .shakh-market-product-card:hover {
+  border-color: #edaa7b !important;
+  box-shadow: 0 14px 30px rgba(150,76,28,.11) !important;
+  transform: translateY(-2px);
+}
+.shakh-marketplace .shakh-market-product-circle { background: #fff7f0 !important; }
+.shakh-marketplace .shakh-market-product-stock-badge {
+  border: 1px solid var(--shakh-orange-line);
+  background: var(--shakh-orange-soft) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+@media (max-width: 520px) {
+  .shakh-marketplace .shakh-market-product-grid { gap: 9px !important; }
+  .shakh-marketplace .shakh-market-product-card { border-radius: 16px !important; }
+}
+
+/* CART — order review and checkout are kept on one calm, legible surface. */
+.shakh-cart-page {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-cart-page > div { width: min(100%, 920px); }
+.shakh-cart-page section,
+.shakh-cart-page article,
+.shakh-cart-page [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 19px !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05);
+}
+.shakh-cart-page [class*="bg-shakh-mist"] { background: #fff3e8 !important; }
+.shakh-cart-page [class*="text-shakh-blue"] { color: var(--shakh-orange-deep) !important; }
+.shakh-cart-page a[class*="bg-shakh-blue"],
+.shakh-cart-page button[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-cart-page input,
+.shakh-cart-page select,
+.shakh-cart-page textarea {
+  border-color: var(--shakh-orange-line) !important;
+  background: #fff !important;
+}
+.shakh-cart-page input:focus,
+.shakh-cart-page select:focus,
+.shakh-cart-page textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+
+/* MERCHANT — store identity, stock and posting tools share one visual system. */
+.shakh-merchant-v3 {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-merchant-v3 .shakh-store-banner {
+  border: 1px solid var(--shakh-orange-line) !important;
+  background: linear-gradient(120deg,#f47721 0%,#e96516 100%) !important;
+  box-shadow: 0 18px 42px rgba(244,119,33,.16) !important;
+}
+.shakh-merchant-v3 .shakh-merchant-sidebar {
+  border: 1px solid var(--shakh-orange-line);
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+  box-shadow: 0 8px 24px rgba(150,76,28,.06) !important;
+}
+.shakh-merchant-v3 .shakh-store-stat,
+.shakh-merchant-v3 .shakh-store-panel {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 19px !important;
+  background: #fff !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05) !important;
+}
+.shakh-merchant-v3 [class*="border-blue-"],
+.shakh-merchant-v3 [class*="border-purple-"],
+.shakh-merchant-v3 [class*="border-green-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-merchant-v3 [class*="bg-blue-50"],
+.shakh-merchant-v3 [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-merchant-v3 [class*="text-shakh-blue"],
+.shakh-merchant-v3 [class*="text-blue-700"],
+.shakh-merchant-v3 [class*="text-purple-700"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-merchant-v3 button[class*="bg-shakh-blue"],
+.shakh-merchant-v3 a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-merchant-v3 input,
+.shakh-merchant-v3 select,
+.shakh-merchant-v3 textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+}
+.shakh-merchant-v3 input:focus,
+.shakh-merchant-v3 select:focus,
+.shakh-merchant-v3 textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+
+/* CAPTAIN — delivery queue, destination and map tools use the same surfaces. */
+.shakh-route-captain-deliveries {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-route-captain-deliveries [class*="text-shakh-blue"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-route-captain-deliveries [class*="bg-shakh-mist"] {
+  border: 1px solid var(--shakh-orange-line);
+  background: #fff !important;
+}
+.shakh-route-captain-deliveries button[class*="bg-shakh-blue"],
+.shakh-route-captain-deliveries a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-route-captain-deliveries [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line) !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05);
+}
+
+/* SUPER ADMIN — review queues, finance and tables have calm orange/white panels. */
+.shakh-route-admin-overview {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-route-admin-overview [class*="bg-blue-50"],
+.shakh-route-admin-overview [class*="bg-indigo-50"],
+.shakh-route-admin-overview [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-route-admin-overview [class*="border-blue-"],
+.shakh-route-admin-overview [class*="border-indigo-"],
+.shakh-route-admin-overview [class*="border-purple-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-route-admin-overview [class*="text-shakh-blue"],
+.shakh-route-admin-overview [class*="text-blue-700"],
+.shakh-route-admin-overview [class*="text-indigo-700"],
+.shakh-route-admin-overview [class*="text-purple-700"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-route-admin-overview button[class*="bg-shakh-blue"],
+.shakh-route-admin-overview a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-route-admin-overview [class*="rounded-2xl"][class*="bg-white"],
+.shakh-route-admin-overview [class*="shadow-soft"] {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 19px !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05) !important;
+}
+
+/* ALL authenticated dashboard pages — tables, cards, controls and typography. */
+.shakh-dashboard-shell .shakh-dashboard-page {
+  min-width: 0;
+  background: #fffaf6;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] {
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] h1,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] h2,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] h3 {
+  color: var(--shakh-ink);
+  letter-spacing: -.015em;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="text-shakh-blue"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="text-[#1769aa]"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="border-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="border-purple-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="bg-blue-50"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="bg-indigo-50"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] button[class*="bg-shakh-blue"],
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 15px;
+  background: #fff;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] th {
+  background: var(--shakh-orange-soft);
+  color: var(--shakh-orange-deep);
+  font-weight: 900;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] th,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] td {
+  border-bottom: 1px solid #f7e8dd;
+  padding: 11px 12px;
+  text-align: right;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] tr:last-child td { border-bottom: 0; }
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] input,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] select,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] input:focus,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] select:focus,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+
+/* Distinct dashboard compositions; the brand stays orange + white in each role. */
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary {
+  grid-column: span 2;
+  min-height: 188px;
+  background: linear-gradient(125deg,#f47721 0%,#e96516 100%) !important;
+  border-color: #ef8f4c !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary b,
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary p,
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-arrow {
+  color: #fff !important;
+}
+.shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-icon {
+  background: rgba(255,255,255,.18) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-supermarket .shakh-dashboard-home-grid,
+.shakh-dashboard-role-restaurant .shakh-dashboard-home-grid,
+.shakh-dashboard-role-butcher_poultry .shakh-dashboard-home-grid,
+.shakh-dashboard-role-grocery .shakh-dashboard-home-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.shakh-dashboard-role-captain .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary {
+  grid-column: span 2;
+  min-height: 170px;
+  background: linear-gradient(125deg,#f47721 0%,#e96516 100%) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary b,
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary p,
+.shakh-dashboard-role-captain .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-arrow {
+  color: #fff !important;
+}
+.shakh-dashboard-role-customer .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary {
+  grid-column: span 2;
+  min-height: 164px;
+  background: linear-gradient(125deg,#f47721 0%,#e96516 100%) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary b,
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary p,
+.shakh-dashboard-role-customer .shakh-dashboard-home-card-primary .shakh-dashboard-home-card-arrow {
+  color: #fff !important;
+}
+@media (max-width: 860px) {
+  .shakh-dashboard-role-super_admin .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-supermarket .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-restaurant .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-butcher_poultry .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-grocery .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 540px) {
+  .shakh-dashboard-role-super_admin .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-supermarket .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-restaurant .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-butcher_poultry .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-grocery .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-captain .shakh-dashboard-home-grid,
+  .shakh-dashboard-role-customer .shakh-dashboard-home-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shakh-dashboard-role-super_admin .shakh-dashboard-home-card-primary,
+  .shakh-dashboard-role-captain .shakh-dashboard-home-card-primary,
+  .shakh-dashboard-role-customer .shakh-dashboard-home-card-primary { grid-column: span 2; min-height: 142px; }
+}
+
+/* Shared accessibility and responsive guardrails for the full redesign. */
+.shakh-landing-v3 a:focus-visible,
+.shakh-landing-v3 button:focus-visible,
+.shakh-marketplace a:focus-visible,
+.shakh-marketplace button:focus-visible,
+.shakh-cart-page a:focus-visible,
+.shakh-cart-page button:focus-visible,
+.shakh-dashboard-shell a:focus-visible,
+.shakh-dashboard-shell button:focus-visible {
+  outline: 3px solid rgba(244,119,33,.48) !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-marketplace *,
+  .shakh-cart-page *,
+  .shakh-merchant-v3 *,
+  .shakh-route-captain-deliveries *,
+  .shakh-route-admin-overview * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
