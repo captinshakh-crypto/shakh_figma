@@ -150,6 +150,7 @@ export default function DashboardPage() {
     : profile ? labels[role] || role : "بارکردن...";
   const cards = useMemo(() => cardsForRole(role), [role]);
   const isMerchant = ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role);
+  const needsWalletNotice = (isMerchant || role === "captain") && balance <= 0;
   const roleIcon = role === "super_admin" ? ShieldCheck
     : role === "captain" ? Bike
     : isMerchant ? Store
@@ -176,10 +177,19 @@ export default function DashboardPage() {
 
         {error && <p role="alert" className="shakh-dashboard-home-notice">{error}</p>}
 
-        {isMerchant && balance <= 0 && (
+        {needsWalletNotice && (
           <div className="shakh-dashboard-home-notice">
-            بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت. باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع.
+            {isMerchant
+              ? "بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت."
+              : "بۆ وەرگرتنی ئۆردەری گەیاندن، کۆمسیۆنی ٢٠٪ی گەیاندن پێشەکی لە جزدان کەم دەکرێتەوە و باڵانسی پێویست دەبێت."}
+            {" "}باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع.
             {" "}<Link href="/dashboard/wallet" className="font-black underline">پڕکردنەوەی جزدان</Link>
+          </div>
+        )}
+
+        {role === "admin" && (
+          <div className="shakh-dashboard-home-notice">
+            <b>هەژماری ئەدمین:</b> ئەم ڕۆڵە جیاوازە لە سوپەر ئەدمین؛ تەنها ئەو کردار و دەسەڵاتانە دەبینیت کە بە تایبەتی پێت دراون.
           </div>
         )}
 
