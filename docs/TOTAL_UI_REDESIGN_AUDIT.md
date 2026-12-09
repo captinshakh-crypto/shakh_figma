@@ -169,3 +169,32 @@ This is a shared visual baseline, not a claim that every route is fully redesign
 - No database, migrations, RLS, RPC definitions, authentication, role permissions, order transitions, GPS, wallet/commission, payout, notification, PWA or Android logic was changed.
 - Existing handlers, data queries, validation, and role checks remain in their original route files.
 - Current route visual checks and authenticated smoke tests for all roles still need to pass on the latest preview before the redesign can be marked complete.
+## Sixth redesign wave — richer card color system — 2026-12-09
+
+### Card palette
+- Shakh orange remains the primary brand and primary action color.
+- Added coordinated soft card accents: teal, warm gold, coral, sage green, soft sky blue and muted lilac.
+- The colors are implemented as light surface tints, top borders and matching icon chips rather than large saturated blocks, keeping text readable and the product identity coherent.
+
+### Actual routes covered
+- Homepage partner-store cards: Shakh Store remains first; other store types receive distinct soft accent colors.
+- Role dashboard cards: each real navigation card has its own accent, while the main role action remains orange.
+- Marketplace product cards: six repeating accent families for quicker visual scanning; product details, availability and actions stay unchanged.
+- Merchant dashboard: sales/inventory summary tiles and section panels use a coordinated accent rhythm.
+- Super Admin: grid-based summary cards use orange/teal/gold/coral/sage accents. Warning/success/destructive states retain their semantic colors.
+- Orders, cart and account/content cards receive restrained accent edges to separate information from actions.
+- Homepage brand gradient now transitions from orange to teal instead of orange to blue.
+
+### Complete redesign sequence prepared
+1. Homepage and navigation: full visual hierarchy, store-first horizontal carousel with real store imagery and location where available, category carousel, product rails and mobile/desktop header.
+2. Marketplace and product details: simplified filtering, store/category context, horizontal product presentation and clear add-to-cart/share/details actions.
+3. Merchant workspace: simplified post creation and editing, image/camera upload, category rules, variants, inventory, activation and deletion controls.
+4. Customer journey: store browsing, product selection, cart, GPS/location request at order placement and order tracking.
+5. Captain workspace: delivery queue, route/maps, GPS state, pickup/delivery actions and earnings visibility.
+6. Wallet, profile and rewards: clear balance, transactions, top-up receipt, share links and payout steps.
+7. Super Admin: operational overview, finance, commissions, stores/posts, captains, zones, categories, advertisements, users and system operations.
+
+### Safety and acceptance
+- This wave changes presentation and one homepage brand-gradient color only. Database, roles, RLS, RPCs, order, wallet, commission, GPS, notifications, PWA and Android behavior remain untouched.
+- The full page redesign is not marked complete by adding a color layer. Each route must be rebuilt and visually/action-tested individually.
+- Current CI and Vercel preview must be checked on this new head commit. Authenticated end-to-end smoke tests remain required before merge.
