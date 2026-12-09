@@ -119,3 +119,28 @@ Safety boundary:
 Verification status:
 - Branch commits are saved; this phase has not yet passed the Vercel build, authenticated role smoke tests or responsive visual review.
 - This is the first wireframe/implementation wave, not completion of all 29 routes. The remaining route-by-route redesign and acceptance checks are still open.
+
+## Fourth redesign wave — 2026-12-09 (wireframe completion + shared page language)
+
+The first wireframe composition is now defined in the live route components, not a static mock:
+- Homepage: brand/navigation/search, partner-store rail led by Shakh Store, hero advertisement, share/reward action, service benefits, dashboard introduction and support/footer.
+- Role home (/dashboard): the authenticated role and live profile/wallet data determine the real action cards. Super Admin, four merchant roles, Captain and Customer have separate card order/layout variants, with a common orange/white palette.
+- Dashboard shell: role-specific navigation remains intact; the Super Admin's low-frequency controls stay available in the expandable advanced group.
+
+Second visual wave added to app/shakh-orange-redesign.css:
+- Store selection is now an actual horizontal, snap-scrolling rail with circular marks on desktop and mobile.
+- Marketplace category filters are horizontal and its product cards have a separate white/orange card system.
+- Cart checkout surfaces and form fields use the same visual language.
+- Merchant inventory/post panels and the merchant banner are orange/white; the existing post, image, camera, stock and variant controls remain in the same route.
+- Captain delivery queue and map surfaces use the same palette; GPS/map actions remain in the existing page.
+- Super Admin finance, pending review and management surfaces use shared panels and orange action controls; success/error status colors remain meaningful.
+- Shared dashboard route headings, inputs, tables, responsive spacing and focus states are standardized.
+
+Implementation boundary:
+- This wave changes CSS presentation only. No database, RLS, authentication, RPC, API contract, order, GPS, wallet, commission, rewards, notification, PWA or Android behavior has been changed.
+- The route-by-route redesign is now moving from the wireframe to page implementation. The 29-route inventory remains the acceptance checklist; a route is not called complete until its own desktop/mobile and action checks pass.
+
+Acceptance still pending:
+- Browser visual review of each route at mobile, tablet and desktop breakpoints.
+- Authenticated smoke tests for Customer, Merchant, Captain and Super Admin, including order placement, merchant post create/edit/activate/deactivate, Captain GPS/status updates, wallet/top-up/commission and Super Admin review actions.
+- Re-run Vercel preview and GitHub CI on this new commit before approval.
