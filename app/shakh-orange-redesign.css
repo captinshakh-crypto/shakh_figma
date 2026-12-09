@@ -596,3 +596,34 @@ body { background: #fff; color: var(--shakh-ink); }
   .shakh-dashboard-support-link,
   .shakh-dashboard-logout { transition: none !important; }
 }
+
+
+/* Collapsed advanced tools keep the Super Admin sidebar focused on daily work. */
+.shakh-dashboard-more {
+  margin: 12px 0 4px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 14px;
+  background: #fffaf6;
+  overflow: hidden;
+}
+.shakh-dashboard-more > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  color: var(--shakh-orange-deep);
+  font-size: 12px;
+  font-weight: 950;
+  cursor: pointer;
+  list-style: none;
+}
+.shakh-dashboard-more > summary::-webkit-details-marker { display: none; }
+.shakh-dashboard-more[open] > summary {
+  border-bottom: 1px solid var(--shakh-orange-line);
+  background: var(--shakh-orange-soft);
+}
+.shakh-dashboard-more[open] > summary svg { transform: rotate(180deg); }
+.shakh-dashboard-more > section { padding: 0 8px 8px; }
+.shakh-dashboard-more .shakh-dashboard-nav-heading { display: none; }
