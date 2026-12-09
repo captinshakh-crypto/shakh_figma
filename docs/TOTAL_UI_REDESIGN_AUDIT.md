@@ -37,6 +37,7 @@
 | /dashboard/store/zones | Merchant delivery zones | first pass connected | pending | pending | pending |
 | /dashboard/wallet | Wallet and transactions | first pass connected | pending | pending | pending |
 | /dashboard/admin | Super Admin overview | first pass connected | pending | pending | pending |
+| /dashboard/admin/finance | Finance and subscriptions | first pass connected | pending | pending | pending |
 | /dashboard/admin/account-deletions | Account deletion requests | first pass connected | pending | pending | pending |
 | /dashboard/admin/advertisements | Advertisements | first pass connected | pending | pending | pending |
 | /dashboard/admin/captain-applications | Captain applications | first pass connected | pending | pending | pending |
