@@ -130,7 +130,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
+        <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#155e63]"/>
       </header>
 
       <section id="partner-stores" className="shakh-store-section">
