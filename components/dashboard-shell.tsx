@@ -148,7 +148,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     { href: "/dashboard/profile", label: "پڕۆفایل و هەژمار", Icon: UserRound },
   ];
 
-  const allItems = [...primaryItems, ...managementItems, ...accountItems];
+  const allItems = [...primaryItems, ...managementItems, ...advancedItems, ...accountItems];
   const activeHref = allItems
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
