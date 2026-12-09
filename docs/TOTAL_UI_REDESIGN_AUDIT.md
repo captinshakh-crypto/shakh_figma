@@ -10,7 +10,7 @@
 - Sorani Kurdish RTL. Mobile, tablet and desktop must each be intentionally composed.
 
 ## Visual acceptance
-- Orange and white visual palette only; use dark neutral text for legibility, restrained elevation and motion. Remove blue, navy, purple and green accent systems from the visible UI.
+- Orange remains the primary brand/action color and white the main surface. Use a controlled secondary card palette (teal, gold, coral, sage and sky) to distinguish workflows; preserve semantic success, warning and error colors. Keep text contrast, restrained elevation and motion. Avoid unrelated legacy gradients and dark color blocks outside intentional brand surfaces.
 - Horizontal store carousel. Every store uses one equal-size circular image/logo; name centered directly below. Shakh Store is first and emphasized. Use database image; use a circular professional fallback if absent. Store click opens that store's real catalog.
 - Circular category carousel with horizontal scrolling.
 - Product cards distinct from store circles, retaining real product image, title, IQD price, store identity, supported favorite/share/cart/info actions and availability.
@@ -95,7 +95,7 @@ Every one of the 29 discovered `app/**/page.tsx` user-facing routes now has a ro
 - Latest products are ordered by `created_at`; popular products are ordered by `views_count`. Both lists filter to approved and available products.
 
 ### Current implementation versus verification
-- All 28 route files have now been connected to the refreshed styling/route context, but this does **not** mean all 28 page compositions have passed visual review.
+- All 29 route files have now been connected to the refreshed styling/route context, but this does **not** mean all 28 page compositions have passed visual review.
 - Store carousel structure and homepage product rails are implemented in the actual `app/page.tsx` route.
 - No route is marked fully accepted. Mobile/tablet/desktop visual checks, RTL/action smoke tests, and route-by-route content audits remain outstanding.
 - GitHub Actions previously passed TypeScript and production build for commit `76f5f0f0e8ff3805fc3c97d211f052ac88d588fc`. This pass does not cover later commits.
@@ -198,3 +198,22 @@ This is a shared visual baseline, not a claim that every route is fully redesign
 - This wave changes presentation and one homepage brand-gradient color only. Database, roles, RLS, RPCs, order, wallet, commission, GPS, notifications, PWA and Android behavior remain untouched.
 - The full page redesign is not marked complete by adding a color layer. Each route must be rebuilt and visually/action-tested individually.
 - Current CI and Vercel preview must be checked on this new head commit. Authenticated end-to-end smoke tests remain required before merge.
+
+## Sixth redesign wave — 2026-12-09 (role workflow implementation)
+
+Actual role dashboard and workflow improvements have been committed to `feature/orange-white-total-redesign-20261209`:
+
+- Shared dashboard shell: active page label, current role, marketplace shortcut and role-specific primary action are visible above the route content. Existing role-specific navigation, authorization redirects and destinations remain unchanged.
+- Role landing page: role-specific introductory guidance; authenticated profile loading and explicit recoverable error state; ordered action cards with clearer next-action affordances; real wallet balance only. Customer, all four merchant types, Captain, Super Admin and the restricted admin label retain separate card sets.
+- Captain deliveries: a live workflow summary now calculates available pickup orders, active deliveries, delivered orders and unsettled captain share from the current loaded order list. The existing GPS tracking, live map, Waze links, status transitions and settlement RPC remain in place.
+- Merchant store: a direct “add product” action now jumps to the real product form. The form starts with a three-step guide (image, product details, category/stock); all existing validation, image/camera upload, product save, variant and availability controls remain.
+- Shared styles: dashboard context bar, responsive loading and error states, action card cues, captain workflow metrics, merchant posting guidance and controlled multi-colour role accents.
+
+### Business logic boundary
+- No database schema, migration, RLS policy, RPC, auth rule, role permission, wallet/commission calculation, order status transition, GPS, notification, PWA, Android wrapper or secret was changed.
+- All figures shown in the new Captain summary are derived from the already-loaded orders (up to the page's existing query limit); they are clearly described as figures for the currently loaded list, not lifetime totals.
+- The merchant posting guide is explanatory only; it does not alter post requirements or approval/commission rules.
+
+### Acceptance state
+- TypeScript and production build for the previous color/marketplace wave passed. The latest role-workflow commit requires a fresh CI completion and Vercel Preview readiness check.
+- Authenticated smoke tests for each role and route-by-route responsive review remain pending. The 29-route checklist remains open; this wave is not a claim of full redesign completion.
