@@ -1139,13 +1139,17 @@ export default function ShopPage() {
           </div>
         )}
         {!showMerchantDirectory && (loading ? (
-          <div className="shakh-market-product-grid mt-6" aria-label="بارکردنی کاڵاکان">
-            {Array.from({ length: 9 }).map((_, index) => (
-              <div key={index} className="shakh-market-product-card animate-pulse">
-                <div className="shakh-market-product-card-open">
-                  <span className="shakh-market-product-circle bg-slate-200"/>
-                  <span className="mt-3 h-3 w-4/5 rounded bg-slate-200"/>
-                  <span className="mt-2 h-4 w-2/3 rounded bg-slate-200"/>
+          <div className="shakh-market-product-list mt-6" aria-label="بارکردنی کاڵاکان">
+            {Array.from({ length: 7 }).map((_, index) => (
+              <div key={index} className="shakh-market-product-row animate-pulse">
+                <div className="shakh-market-product-row-main">
+                  <span className="shakh-market-product-row-thumb bg-slate-200"/>
+                  <span className="shakh-market-product-row-info">
+                    <span className="h-3 w-4/5 rounded bg-slate-200"/>
+                    <span className="mt-2 h-3 w-2/3 rounded bg-slate-100"/>
+                    <span className="mt-3 h-4 w-1/2 rounded bg-slate-200"/>
+                  </span>
+                  <span className="shakh-market-product-row-action-cue h-9 rounded-xl bg-slate-100"/>
                 </div>
               </div>
             ))}
@@ -1156,7 +1160,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="shakh-market-product-grid mt-6" dir="rtl">
+          <div className="shakh-market-product-list mt-6" dir="rtl">
             {filtered.map((product) => {
               const imageUrl = product.image_path
                 ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
@@ -1169,7 +1173,7 @@ export default function ShopPage() {
               const subcategoryName = catalogSubcategories.find((item) => item.id === product.subcategory_id)?.name || "";
 
               return (
-                <article key={product.id} className="shakh-market-product-card group">
+                <article key={product.id} className="shakh-market-product-row group">
                   <button
                     type="button"
                     onClick={() => {
@@ -1177,9 +1181,9 @@ export default function ShopPage() {
                       setImagePreviewProduct(product);
                     }}
                     aria-label={`بینینی زانیاری ${product.title}`}
-                    className="shakh-market-product-card-open"
+                    className="shakh-market-product-row-main"
                   >
-                    <span className="shakh-market-product-circle">
+                    <span className="shakh-market-product-row-thumb">
                       {imageUrl ? (
                         <img src={imageUrl} alt={product.title} loading="lazy"/>
                       ) : (
@@ -1187,12 +1191,16 @@ export default function ShopPage() {
                       )}
                       {outOfStock && <span className="shakh-market-product-stock-badge">لە کۆگا نەماوە</span>}
                     </span>
-                    <span className="shakh-market-product-card-info">
+                    <span className="shakh-market-product-row-info">
                       <span className="shakh-market-product-card-title">{product.title}</span>
                       <span className="shakh-market-product-card-category">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</span>
                       <span className="shakh-market-product-card-price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
                       {isOwnProduct(product) && <span className="mt-1 inline-flex w-fit rounded-full bg-amber-50 px-2 py-1 text-[10px] font-black text-amber-800">پۆستی خۆتە</span>}
                       <span className="shakh-market-product-card-views"><Eye size={12}/>{Number(product.views_count || 0).toLocaleString("en-US")} بینین</span>
+                    </span>
+                    <span className="shakh-market-product-row-action-cue">
+                      <span>وردەکاری</span>
+                      <ArrowLeft size={16}/>
                     </span>
                   </button>
                   <button
