@@ -156,3 +156,16 @@ A scan of the actual page components confirms 29 user-facing routes. The shared 
 | Super Admin | /dashboard/admin and all 10 admin subroutes including finance | pending |
 
 This is a shared visual baseline, not a claim that every route is fully redesigned or functionally tested. The complete route-specific content hierarchy, responsive review and action checks remain the completion criteria.
+## Fifth redesign wave — detailed role pages and Super Admin workspace — 2026-12-09
+
+- `/dashboard/orders`: added live summary metrics from the already-authorized order data (all, active, delivered, cancelled/rejected) and new card/payment-rail styling. Existing role-specific state actions, real-time order/location subscriptions, maps and WhatsApp receipt workflow remain unchanged.
+- `/dashboard/profile`: clarified identity and personal-information sections; profile update RPC, captain application workflow, privacy and account-deletion links remain unchanged.
+- `/dashboard/wallet`: separated wallet balance, top-up receipt submission and reward-wallet surfaces. Existing receipt validation/storage, top-up RPC, payout RPC, available/pending balance calculation and payout split remain unchanged.
+- `/dashboard/rewards`: new campaign hero, metrics, creation and policy surfaces; live campaign list, copy/share, activate/deactivate and payout logic remain unchanged.
+- Super Admin overview, finance, post approvals, Shakh Store orders, captain assignment/applications, categories, zones, advertisements, users, account deletion and system operations now carry the shared admin workspace design marker and page-specific panel styling.
+- Secondary accent: deep teal complements orange. Orange remains primary, teal is used for secondary actions and data panels, white remains the main card surface. Semantic red/green/amber statuses are preserved.
+
+### Behavior and verification boundary
+- No database, migrations, RLS, RPC definitions, authentication, role permissions, order transitions, GPS, wallet/commission, payout, notification, PWA or Android logic was changed.
+- Existing handlers, data queries, validation, and role checks remain in their original route files.
+- Current route visual checks and authenticated smoke tests for all roles still need to pass on the latest preview before the redesign can be marked complete.
