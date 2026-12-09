@@ -65,7 +65,6 @@ function cardsForRole(role: string): DashboardCard[] {
       { href: "/dashboard/store", title: "دوکان و بەرهەمەکان", description: "کاڵا زیاد بکە، نرخ و وێنە بگۆڕە و بەردەستی بەرهەمەکان کۆنترۆڵ بکە.", Icon: Store, primary: true },
       { href: "/dashboard/orders", title: "داواکارییە نوێکان", description: "ئۆردەر وەربگرە، ئامادەی بکە و دۆخی نوێی تۆمار بکە.", Icon: ClipboardList },
       { href: "/dashboard/store/zones", title: "زۆنی گەیاندن", description: "ناوچە و کرێی گەیاندنی دوکانەکەت ڕێکبخە.", Icon: MapPin },
-      { href: "/dashboard/wallet", title: "جزدان و مامەڵەکان", description: "باڵانس، کۆمسیۆن و مامەڵە داراییەکان ببینە.", Icon: Wallet },
       { href: "/dashboard/rewards", title: "شێر و خەڵات", description: "لینکی تایبەت دروست بکە و خەڵاتەکانت ببینە.", Icon: Gift },
       { href: "/dashboard/profile", title: "پڕۆفایل", description: "زانیاری هەژمار و پەیوەندییەکانت نوێ بکەرەوە.", Icon: UserRound },
     ];
@@ -75,7 +74,6 @@ function cardsForRole(role: string): DashboardCard[] {
     return [
       { href: "/dashboard/deliveries", title: "گەیاندنە چالاکەکان", description: "داواکاری وەرگرە، شوێنەکە ببینە و گەیاندن تەواو بکە.", Icon: Bike, primary: true },
       { href: "/dashboard/orders", title: "مێژووی ئۆردەرەکان", description: "داواکارییە پێشووەکان و دۆخی گەیاندن ببینە.", Icon: ClipboardList },
-      { href: "/dashboard/wallet", title: "داهات و جزدان", description: "داهاتی گەیاندن و مامەڵەکانی جزدان.", Icon: Wallet },
       { href: "/dashboard/profile", title: "پڕۆفایل", description: "زانیاری هەژمار و جۆری کاپتنی خۆت ببینە.", Icon: UserRound },
     ];
   }
@@ -86,7 +84,6 @@ function cardsForRole(role: string): DashboardCard[] {
       { href: "/cart", title: "سەبەتەی کڕین", description: "کاڵاکانت بپشکنە و داواکارییەکەت تەواو بکە.", Icon: Package },
       { href: "/dashboard/orders", title: "داواکارییەکانم", description: "دۆخی ئۆردەر و بەدواداچوونی گەیاندن.", Icon: ClipboardList },
       { href: "/dashboard/rewards", title: "شێر و خەڵات", description: "لینکی شێرکردن و خەڵاتەکانت بەڕێوەببە.", Icon: Gift },
-      { href: "/dashboard/wallet", title: "جزدان", description: "باڵانس و مێژووی مامەڵەکانت ببینە.", Icon: Wallet },
       { href: "/dashboard/profile", title: "پڕۆفایل", description: "ناو، ژمارەی تەلەفۆن و زانیاری هەژمار.", Icon: UserRound },
     ];
   }
