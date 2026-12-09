@@ -1959,3 +1959,62 @@ body { background: #fff; color: var(--shakh-ink); }
   .shakh-landing-v3 .shakh-home-store-card,
   .shakh-marketplace .shakh-market-merchant-card { transition: none !important; }
 }
+
+
+/* Phase 1 — product posts use a horizontal reading order: image, details, price. */
+.shakh-marketplace .shakh-market-product-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  align-items: stretch !important;
+}
+.shakh-marketplace .shakh-market-product-card-open {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px;
+  min-height: 122px;
+  padding: 13px 12px !important;
+  text-align: right !important;
+}
+.shakh-marketplace .shakh-market-product-circle {
+  width: 92px !important;
+  min-width: 92px;
+  aspect-ratio: 1;
+  border-radius: 18px !important;
+  background: #fff9f4 !important;
+}
+.shakh-marketplace .shakh-market-product-circle > img { padding: 5px !important; }
+.shakh-marketplace .shakh-market-product-card-info {
+  align-items: flex-start !important;
+  justify-content: center;
+  padding-top: 0 !important;
+  text-align: right !important;
+}
+.shakh-marketplace .shakh-market-product-card-title,
+.shakh-marketplace .shakh-market-product-card-category {
+  text-align: right !important;
+}
+.shakh-marketplace .shakh-market-product-card-price {
+  margin-top: 3px !important;
+  padding-top: 0 !important;
+}
+.shakh-marketplace .shakh-market-product-card-views { margin-top: 2px; }
+@media (max-width: 1024px) {
+  .shakh-marketplace .shakh-market-product-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  .shakh-marketplace .shakh-market-product-grid {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 10px !important;
+  }
+  .shakh-marketplace .shakh-market-product-card-open {
+    min-height: 112px;
+    gap: 11px;
+    padding: 11px !important;
+  }
+  .shakh-marketplace .shakh-market-product-circle {
+    width: 82px !important;
+    min-width: 82px;
+    border-radius: 16px !important;
+  }
+}
