@@ -3325,7 +3325,7 @@ button, input, textarea, select { font: inherit; }
   box-shadow: var(--shakh-shadow) !important;
 }
 .shakh-content-page > div > div[class*="rounded-"][class*="bg-[#0a3157]"],
-.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] {
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-[#082b58]"] {
   background:
     radial-gradient(ellipse at 0% 0%,rgba(141,218,255,.34),transparent 52%),
     linear-gradient(115deg,#f47721 0%,#ed681a 75%,#e5f5ff 145%) !important;
@@ -3358,4 +3358,56 @@ button, input, textarea, select { font: inherit; }
 .shakh-auth-page button:focus-visible {
   outline: 3px solid rgba(59,169,229,.48) !important;
   outline-offset: 3px !important;
+}
+
+
+/* Final consistency pass: ensure highlighted dashboard panels keep readable white copy,
+   and sky-blue utility surfaces replace old navy/purple tints on ordinary components. */
+.shakh-dashboard-home-card-primary h1,
+.shakh-dashboard-home-card-primary h2,
+.shakh-dashboard-home-card-primary h3,
+.shakh-dashboard-home-card-primary p,
+.shakh-dashboard-home-card-primary small,
+.shakh-rewards-page .shakh-rewards-hero h1,
+.shakh-rewards-page .shakh-rewards-hero h2,
+.shakh-rewards-page .shakh-rewards-hero p,
+.shakh-wallet-page .shakh-wallet-balance-card h1,
+.shakh-wallet-page .shakh-wallet-balance-card h2,
+.shakh-wallet-page .shakh-wallet-balance-card p,
+.shakh-merchant-v3 .shakh-store-banner h1,
+.shakh-merchant-v3 .shakh-store-banner h2,
+.shakh-merchant-v3 .shakh-store-banner p { color: #fff !important; }
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="grid-cols-"] > div {
+  border-color: var(--shakh-sky-line) !important;
+  border-top: 2px solid var(--shakh-orange) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.13),transparent 62%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-merchant-v3 #store-overview > article:nth-child(n) {
+  border-color: var(--shakh-sky-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.13),transparent 62%),
+    #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="bg-purple-"],
+.shakh-cart-page [class*="bg-blue-"],
+.shakh-content-page [class*="bg-blue-"] {
+  background-color: var(--shakh-sky-soft) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-blue-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-sky-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-indigo-"],
+.shakh-dashboard-shell main[class*="shakh-route-"] [class*="text-purple-"],
+.shakh-cart-page [class*="text-blue-"],
+.shakh-content-page [class*="text-blue-"] {
+  color: var(--shakh-sky-ink) !important;
 }
