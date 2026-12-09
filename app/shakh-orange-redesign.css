@@ -2233,3 +2233,137 @@ body { background: #fff; color: var(--shakh-ink); }
   .shakh-dashboard-context-primary,
   .shakh-dashboard-context-market { transition: none !important; }
 }
+
+
+/* Captain delivery workflow — live queue counts and the next settlement action. */
+.shakh-captain-flow {
+  overflow: hidden;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 9px 25px rgba(80,45,25,.055);
+}
+.shakh-captain-flow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 19px;
+  border-bottom: 1px solid #f4e7dd;
+  background: linear-gradient(100deg,#fff 0%,#fff8f2 100%);
+}
+.shakh-captain-flow-head > div { display: grid; gap: 4px; }
+.shakh-captain-flow-head > div > span {
+  color: var(--shakh-orange-deep);
+  font-size: 10px;
+  font-weight: 950;
+}
+.shakh-captain-flow-head > div > b { color: var(--shakh-ink); font-size: 15px; font-weight: 950; }
+.shakh-captain-flow-head > div > p { color: var(--shakh-muted); font-size: 10px; line-height: 1.7; }
+.shakh-captain-flow-head > a {
+  display: inline-flex;
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--shakh-orange-deep);
+  padding: 7px 11px;
+  font-size: 10px;
+  font-weight: 950;
+}
+.shakh-captain-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+  padding: 13px;
+}
+.shakh-captain-flow-grid > div {
+  display: flex;
+  min-width: 0;
+  min-height: 98px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  border: 1px solid #f1dfd1;
+  border-radius: 15px;
+  background: #fffaf6;
+  padding: 12px;
+}
+.shakh-captain-flow-grid > div > span { color: var(--shakh-muted); font-size: 10px; font-weight: 850; line-height: 1.6; }
+.shakh-captain-flow-grid > div > b { color: var(--shakh-ink); font-size: clamp(17px,2.2vw,22px); font-weight: 950; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.shakh-captain-flow-grid > div > small { color: #9b887a; font-size: 9px; font-weight: 750; line-height: 1.5; }
+.shakh-captain-flow-grid > div[data-stage="available"] { border-color: #ead9b4; background: #fff9e9; }
+.shakh-captain-flow-grid > div[data-stage="available"] b { color: #a57718; }
+.shakh-captain-flow-grid > div[data-stage="active"] { border-color: #cde3df; background: #f1f8f6; }
+.shakh-captain-flow-grid > div[data-stage="active"] b { color: #276d68; }
+.shakh-captain-flow-grid > div[data-stage="done"] { border-color: #d5e8d1; background: #f3f9f0; }
+.shakh-captain-flow-grid > div[data-stage="done"] b { color: #567f48; }
+.shakh-captain-flow-grid > div[data-stage="wallet"] { border-color: #f0d4c8; background: #fff4ef; }
+.shakh-captain-flow-grid > div[data-stage="wallet"] b { color: #b85f49; }
+@media (max-width: 720px) {
+  .shakh-captain-flow-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 420px) {
+  .shakh-captain-flow-head { align-items: flex-start; flex-direction: column; }
+  .shakh-captain-flow-head > a { align-self: flex-start; }
+}
+
+/* Merchant post creation — a three-step guide above the real existing form. */
+.shakh-merchant-post-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.shakh-merchant-post-steps > div {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 30px minmax(0,1fr);
+  align-items: center;
+  column-gap: 9px;
+  row-gap: 3px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 14px;
+  background: #fffaf6;
+  padding: 11px;
+}
+.shakh-merchant-post-steps > div > span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  grid-row: span 2;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--shakh-orange-soft);
+  color: var(--shakh-orange-deep);
+  font-size: 9px;
+  font-weight: 950;
+}
+.shakh-merchant-post-steps > div > b { color: var(--shakh-ink); font-size: 11px; font-weight: 950; }
+.shakh-merchant-post-steps > div > small { color: var(--shakh-muted); font-size: 9px; line-height: 1.5; }
+.shakh-merchant-v3 #store-overview > article:nth-child(1) { border-color: #cfe4df !important; background: #f5faf8 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(1) span.grid { background: #e2f1ed !important; color: #276e68 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(2) { border-color: #d5e8d1 !important; background: #f6faf3 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(2) span.grid { background: #e8f2e2 !important; color: #5c824b !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(3) { border-color: #efdfb8 !important; background: #fffbf1 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(3) span.grid { background: #fff0c9 !important; color: #a1761b !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(4) { border-color: #efd3cc !important; background: #fff7f4 !important; }
+.shakh-merchant-v3 #store-overview > article:nth-child(4) span.grid { background: #ffe8e0 !important; color: #b85f49 !important; }
+@media (max-width: 640px) {
+  .shakh-merchant-post-steps { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .shakh-merchant-post-steps > div { padding: 9px 10px; }
+}
+
+/* Role-aware sidebar markers retain Shakh orange while identifying each workspace. */
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-account-mark { background: #e2f1ed !important; color: #276e68 !important; }
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon { background: #276e68 !important; }
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active { border-color: #cfe4df !important; background: #f1f8f6 !important; color: #276e68 !important; box-shadow: inset -3px 0 0 #276e68 !important; }
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-account-mark { background: #fff0eb !important; color: #bd654c !important; }
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon { background: #bd654c !important; }
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active { border-color: #f2d2c9 !important; background: #fff5f1 !important; color: #bd654c !important; box-shadow: inset -3px 0 0 #bd654c !important; }
+@media (prefers-reduced-motion: reduce) {
+  .shakh-captain-flow-head > a { transition: none !important; }
+}
