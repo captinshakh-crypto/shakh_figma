@@ -100,7 +100,7 @@ export default function AdminOrdersPage() {
   }
 
   return (
-    <main className="shakh-route-admin-orders min-h-screen px-4 py-8">
+    <main className="shakh-route-admin-orders min-h-screen px-4 py-8 shakh-admin-workspace">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← سوپەر ئەدمین</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
