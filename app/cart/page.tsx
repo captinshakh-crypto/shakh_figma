@@ -508,6 +508,11 @@ export default function CartPage() {
           </div>
         ) : (
           <>
+            <section className="shakh-checkout-steps mt-6" aria-label="هەنگاوەکانی تەواوکردنی داواکاری" dir="rtl">
+              <div data-current="true"><span>01</span><b>سەبەتە بپشکنە</b><small>کاڵا و بڕەکان پشتڕاست بکەرەوە</small></div>
+              <div><span>02</span><b>شوێنی گەیاندن</b><small>ناونیشان و GPS دیاری بکە</small></div>
+              <div><span>03</span><b>ناردنی داواکاری</b><small>کۆی گشتی پشتڕاست بکەرەوە</small></div>
+            </section>
             <section className="mt-6 space-y-4">
               {storeGroups.map((group) => (
                 <div key={group.storeId} className="rounded-2xl bg-white p-5 shadow-soft">
