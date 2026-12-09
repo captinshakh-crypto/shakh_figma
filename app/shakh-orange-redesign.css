@@ -2367,3 +2367,49 @@ body { background: #fff; color: var(--shakh-ink); }
 @media (prefers-reduced-motion: reduce) {
   .shakh-captain-flow-head > a { transition: none !important; }
 }
+
+
+/* Customer checkout — a visible three-step guide mirrors the real cart flow. */
+.shakh-cart-page .shakh-checkout-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 9px;
+}
+.shakh-cart-page .shakh-checkout-steps > div {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 30px minmax(0,1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  border: 1px solid var(--shakh-orange-line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px;
+}
+.shakh-cart-page .shakh-checkout-steps > div > span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  grid-row: span 2;
+  place-items: center;
+  border-radius: 9px;
+  background: #f4f1ed;
+  color: #8e7b6c;
+  font-size: 9px;
+  font-weight: 950;
+}
+.shakh-cart-page .shakh-checkout-steps > div > b { color: var(--shakh-ink); font-size: 10px; font-weight: 950; }
+.shakh-cart-page .shakh-checkout-steps > div > small { color: var(--shakh-muted); font-size: 8px; line-height: 1.6; }
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] {
+  border-color: #f0b58e;
+  background: linear-gradient(145deg,#fff3e8,#fff 85%);
+}
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] > span {
+  background: var(--shakh-orange);
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .shakh-cart-page .shakh-checkout-steps { grid-template-columns: minmax(0,1fr); }
+  .shakh-cart-page .shakh-checkout-steps > div { padding: 9px 11px; }
+}
