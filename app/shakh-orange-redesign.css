@@ -3270,3 +3270,92 @@ button, input, textarea, select { font: inherit; }
 
 /* Semantic alerts and destructive actions keep their established meaning. */
 [role="alert"], [data-state="error"], [data-status="error"] { box-shadow: none !important; }
+
+
+/* Authentication and account pages follow the same calm visual language. */
+.shakh-auth-page {
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(107,200,245,.22),transparent 38%),
+    radial-gradient(ellipse at 95% 95%,rgba(244,119,33,.10),transparent 36%),
+    var(--shakh-page) !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page > div[class*="max-w-"] {
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 27px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(91,190,239,.12),transparent 60%),
+    #fff !important;
+  box-shadow: 0 18px 48px rgba(39,107,146,.11),0 3px 12px rgba(244,119,33,.04) !important;
+}
+.shakh-auth-page h1,
+.shakh-auth-page h2 { color: var(--shakh-ink) !important; }
+.shakh-auth-page p,
+.shakh-auth-page label { color: var(--shakh-copy) !important; }
+.shakh-auth-page input,
+.shakh-auth-page select {
+  min-height: 46px;
+  border: 1px solid var(--shakh-sky-line) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page input:focus {
+  outline: none !important;
+  border-color: var(--shakh-sky) !important;
+  box-shadow: 0 0 0 4px rgba(59,169,229,.13) !important;
+}
+.shakh-auth-page button[type="submit"],
+.shakh-auth-page a[class*="bg-"] {
+  border-color: var(--shakh-orange) !important;
+  border-radius: 14px !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(244,119,33,.16) !important;
+}
+.shakh-auth-page a:not([class*="bg-"]) { color: var(--shakh-sky-strong) !important; }
+
+/* Public policy, account deletion and informational cards. */
+.shakh-content-page article,
+.shakh-content-page section[class*="rounded-"],
+.shakh-content-page div[class*="shadow-soft"] {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: var(--shakh-shadow) !important;
+}
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-[#0a3157]"],
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] {
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(141,218,255,.34),transparent 52%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 75%,#e5f5ff 145%) !important;
+}
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] h1,
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] h2,
+.shakh-content-page > div > div[class*="rounded-"][class*="bg-"] p { color: #fff !important; }
+
+/* Make tabular data, filters and segmented controls feel related. */
+.shakh-dashboard-shell main[class*="shakh-route-"] table,
+.shakh-cart-page table {
+  border-color: var(--shakh-sky-line) !important;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] thead,
+.shakh-cart-page thead {
+  background: #eff8ff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell main[class*="shakh-route-"] th,
+.shakh-dashboard-shell main[class*="shakh-route-"] td,
+.shakh-cart-page th,
+.shakh-cart-page td { border-color: var(--shakh-line) !important; }
+.shakh-dashboard-shell main[class*="shakh-route-"] a:focus-visible,
+.shakh-dashboard-shell main[class*="shakh-route-"] button:focus-visible,
+.shakh-landing-v3 a:focus-visible,
+.shakh-landing-v3 button:focus-visible,
+.shakh-auth-page a:focus-visible,
+.shakh-auth-page button:focus-visible {
+  outline: 3px solid rgba(59,169,229,.48) !important;
+  outline-offset: 3px !important;
+}
