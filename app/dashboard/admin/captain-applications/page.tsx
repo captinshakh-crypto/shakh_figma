@@ -67,7 +67,7 @@ export default function CaptainApplicationsPage() {
   }
 
   return (
-    <main className="shakh-route-admin-captain-applications min-h-screen px-4 py-8">
+    <main className="shakh-route-admin-captain-applications min-h-screen px-4 py-8 shakh-admin-workspace">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← داشبۆردی سوپەر ئەدمین</Link>
         <h1 className="mt-6 text-3xl font-black">داواکارییەکانی کاپتن</h1>
