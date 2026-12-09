@@ -1102,3 +1102,140 @@ body { background: #fff; color: var(--shakh-ink); }
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Full dashboard coverage: include routes whose page uses a legacy root class. */
+.shakh-dashboard-shell .shakh-dashboard-page > main {
+  min-width: 0;
+  color: var(--shakh-ink) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main h1,
+.shakh-dashboard-shell .shakh-dashboard-page > main h2,
+.shakh-dashboard-shell .shakh-dashboard-page > main h3 {
+  color: var(--shakh-ink);
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="text-shakh-blue"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="text-[#1769aa]"] {
+  color: var(--shakh-orange-deep) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="border-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="border-purple-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="border-indigo-"] {
+  border-color: var(--shakh-orange-line) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="bg-blue-50"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="bg-indigo-50"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="bg-purple-50"] {
+  background: var(--shakh-orange-soft) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main button[class*="bg-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main a[class*="bg-blue-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main button[class*="bg-indigo-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main a[class*="bg-indigo-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main button[class*="bg-purple-"],
+.shakh-dashboard-shell .shakh-dashboard-page > main a[class*="bg-purple-"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="rounded-2xl"][class*="bg-white"],
+.shakh-dashboard-shell .shakh-dashboard-page > main [class*="shadow-soft"] {
+  border-color: var(--shakh-orange-line) !important;
+  box-shadow: 0 7px 22px rgba(150,76,28,.05);
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main .overflow-x-auto {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+.shakh-dashboard-shell .shakh-dashboard-page > main table {
+  min-width: 620px;
+}
+@media (max-width: 640px) {
+  .shakh-dashboard-shell .shakh-dashboard-page > main {
+    padding-inline: 12px !important;
+    padding-top: 18px !important;
+  }
+  .shakh-dashboard-shell .shakh-dashboard-page > main h1 {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+    line-height: 1.45;
+  }
+  .shakh-dashboard-shell .shakh-dashboard-page > main [class*="grid-cols-4"],
+  .shakh-dashboard-shell .shakh-dashboard-page > main [class*="grid-cols-5"] {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+/* Public account and information pages share the marketplace's white canvas. */
+.shakh-auth-page,
+.shakh-content-page {
+  background: #fffaf6 !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page form,
+.shakh-auth-page [class*="rounded-2xl"],
+.shakh-content-page article,
+.shakh-content-page section,
+.shakh-content-page [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 20px !important;
+  background-color: #fff !important;
+  box-shadow: 0 9px 26px rgba(150,76,28,.055);
+}
+.shakh-auth-page h1,
+.shakh-auth-page h2,
+.shakh-content-page h1,
+.shakh-content-page h2,
+.shakh-content-page h3 {
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page input,
+.shakh-auth-page select,
+.shakh-auth-page textarea,
+.shakh-content-page input,
+.shakh-content-page select,
+.shakh-content-page textarea {
+  border-color: var(--shakh-orange-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--shakh-ink) !important;
+}
+.shakh-auth-page input:focus,
+.shakh-auth-page select:focus,
+.shakh-auth-page textarea:focus,
+.shakh-content-page input:focus,
+.shakh-content-page select:focus,
+.shakh-content-page textarea:focus {
+  border-color: var(--shakh-orange) !important;
+  box-shadow: 0 0 0 3px rgba(244,119,33,.13) !important;
+  outline: none !important;
+}
+.shakh-auth-page button[type="submit"],
+.shakh-content-page a[class*="bg-shakh-blue"],
+.shakh-content-page button[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-auth-page a,
+.shakh-content-page a:not([class*="bg-"]) {
+  color: var(--shakh-orange-deep);
+}
+
+/* Finance uses a legacy root class without shakh-route; keep its route scoped. */
+.shakh-dashboard-shell .shakh-dashboard-page > main.bg-slate-50 {
+  background: #fffaf6 !important;
+}
+
+/* Avoid clipped form actions, tables or mobile controls on narrow screens. */
+.shakh-marketplace,
+.shakh-cart-page,
+.shakh-auth-page,
+.shakh-content-page,
+.shakh-dashboard-shell .shakh-dashboard-page {
+  overflow-wrap: anywhere;
+}
+.shakh-marketplace img,
+.shakh-cart-page img,
+.shakh-dashboard-shell .shakh-dashboard-page img {
+  max-width: 100%;
+}
