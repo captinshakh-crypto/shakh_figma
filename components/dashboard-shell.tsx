@@ -19,6 +19,7 @@ import {
   Menu,
   PackageCheck,
   ShieldCheck,
+  ShoppingBag,
   Store,
   Tags,
   Truck,
@@ -141,9 +142,11 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   ];
 
   const allItems = [...primaryItems, ...managementItems, ...accountItems];
-  const activeHref = allItems
+  const activeItem = allItems
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+    .sort((a, b) => b.href.length - a.href.length)[0];
+  const activeHref = activeItem?.href;
+  const pageTitle = activeItem?.label || "داشبۆردی شاخ";
 
   async function logout() {
     await createClient().auth.signOut();
@@ -238,9 +241,26 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
       <div className="shakh-dashboard-main">
         <header className="shakh-dashboard-mobilebar">
-          <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" className="min-w-0 rounded-lg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"><ShakhBrand size="sm" /></Link>
-          <div className="flex items-center gap-2">
-            <span className="hidden text-xs font-bold text-slate-500 sm:inline">{roleLabels[role] || "داشبۆرد"}</span>
+          <div className="shakh-dashboard-topbar-brand">
+            <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" className="min-w-0 rounded-lg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
+              <ShakhBrand size="sm" />
+            </Link>
+            <span className="shakh-dashboard-topbar-divider" aria-hidden="true"/>
+            <div className="shakh-dashboard-topbar-title" dir="rtl">
+              <span>پانێڵی بەڕێوەبردن</span>
+              <b>{pageTitle}</b>
+            </div>
+          </div>
+          <div className="shakh-dashboard-topbar-actions">
+            <span className="shakh-dashboard-role-pill">{roleLabels[role] || "بەکارهێنەر"}</span>
+            <Link href="/shop" className="shakh-dashboard-topbar-link">
+              <ShoppingBag size={17}/>
+              <span>بازاڕ</span>
+            </Link>
+            <Link href="/support" className="shakh-dashboard-topbar-link">
+              <Headset size={17}/>
+              <span>یارمەتی</span>
+            </Link>
             <button
               type="button"
               className="shakh-dashboard-menu-button"
