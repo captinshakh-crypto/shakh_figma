@@ -100,6 +100,7 @@ export default function DashboardPage() {
   const [balance, setBalance] = useState(0);
   const [captainLabel, setCaptainLabel] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -133,8 +134,12 @@ export default function DashboardPage() {
             if (active) setCaptainLabel("کاپتنی تایبەت بە " + (merchant?.business_name || "دوکان"));
           }
         }
+        if (active) setLoading(false);
       } catch {
-        if (active) setError("نەتوانرا زانیاری هەژمار باربکرێت.");
+        if (active) {
+          setError("نەتوانرا زانیاری هەژمار باربکرێت.");
+          setLoading(false);
+        }
       }
     }
     void load();
@@ -145,6 +150,16 @@ export default function DashboardPage() {
   const roleLabel = role === "captain" && captainLabel
     ? captainLabel
     : profile ? labels[role] || role : "بارکردن...";
+  const isMerchant = ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role);
+  const roleIntro = role === "super_admin"
+    ? "چاودێری پلاتفۆرم، دارایی و خزمەتگوزارییەکان لە یەک ناوەندەوە بەڕێوەببە."
+    : isMerchant
+      ? "کاڵاکانت نوێ بکەرەوە، داواکارییەکان بەڕێوەببە و زۆنی گەیاندن ڕێکبخە."
+      : role === "captain"
+        ? "داواکارییەکان وەربگرە، ڕێگاکە بەدواداچوون بکە و گەیاندن بە سەلامەتی تەواو بکە."
+        : role === "customer"
+          ? "دوکان هەڵبژێرە، سەبەتە پڕ بکە و داواکارییەکەت بەدواداچوون بکە."
+          : "خزمەتگوزارییە بەردەستەکان لە داشبۆردەوە بەڕێوەببە.";
   const cards = useMemo(() => cardsForRole(role), [role]);
   const isMerchant = ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role);
   const needsWalletNotice = (isMerchant || role === "captain") && balance <= 0;
@@ -167,13 +182,28 @@ export default function DashboardPage() {
           <div className="min-w-0">
             <span className="shakh-dashboard-home-eyebrow">SHAKH · {roleLabel}</span>
             <h1>{profile?.full_name || "بەخێربێیت"}</h1>
-            <p>کارە ڕۆژانەکانت بە ئاسانی لێرەوە بەڕێوەببە.</p>
+            <p>{roleIntro}</p>
           </div>
           <span className="shakh-dashboard-home-rolemark"><RoleIcon size={34}/></span>
         </section>
 
         {error && <p role="alert" className="shakh-dashboard-home-notice">{error}</p>}
 
+        {loading ? (
+          <section className="shakh-dashboard-home-loading" aria-label="بارکردنی داشبۆرد">
+            <span />
+            <span />
+            <span />
+          </section>
+        ) : !profile ? (
+          <section className="shakh-dashboard-home-empty" role="status">
+            <ShieldCheck size={28}/>
+            <b>نەتوانرا زانیاری هەژمار پشتڕاست بکرێتەوە</b>
+            <p>تکایە دووبارە بچۆرە ژوورەوە و هەوڵ بدەرەوە.</p>
+            <Link href="/login">چوونەژوورەوە <ArrowLeft size={15}/></Link>
+          </section>
+        ) : (
+          <>
         {needsWalletNotice && (
           <div className="shakh-dashboard-home-notice">
             {isMerchant
@@ -198,12 +228,15 @@ export default function DashboardPage() {
         </div>
 
         <div className="shakh-dashboard-home-grid">
-          {cards.map(({ href, title, description, Icon, primary }) => (
-            <Link key={href} href={href} className={"shakh-dashboard-home-card" + (primary ? " shakh-dashboard-home-card-primary" : "")}>
-              <span className="shakh-dashboard-home-card-icon"><Icon size={22}/></span>
+          {cards.map(({ href, title, description, Icon, primary }, index) => (
+            <Link key={href} href={href} className={"shakh-dashboard-home-card" + (primary ? " shakh-dashboard-home-card-primary" : "")} data-action-index={index}>
+              <span className="shakh-dashboard-home-card-top">
+                <span className="shakh-dashboard-home-card-icon"><Icon size={22}/></span>
+                <span className="shakh-dashboard-home-step">{String(index + 1).padStart(2, "0")}</span>
+              </span>
               <b>{title}</b>
               <p>{description}</p>
-              <span className="shakh-dashboard-home-card-arrow"><ArrowLeft size={17}/></span>
+              <span className="shakh-dashboard-home-card-arrow">کردنەوەی بەش <ArrowLeft size={16}/></span>
             </Link>
           ))}
         </div>
@@ -214,8 +247,10 @@ export default function DashboardPage() {
         </div>
         <Link href="/dashboard/wallet" className="shakh-dashboard-home-wallet">
           <span className="flex items-center gap-3"><span className="shakh-dashboard-home-card-icon"><Wallet size={20}/></span><span><b className="block text-sm">جزدان</b><span className="mt-1 block text-xs text-slate-500">باڵانسی بەردەست</span></span></span>
-          <b>{balance.toLocaleString("en-US")} د.ع</b>
+          <span className="shakh-dashboard-home-wallet-value">{balance.toLocaleString("en-US")} د.ع <ArrowLeft size={17}/></span>
         </Link>
+          </>
+        )}
       </div>
     </main>
   );
