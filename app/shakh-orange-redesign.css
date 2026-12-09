@@ -2413,3 +2413,280 @@ body { background: #fff; color: var(--shakh-ink); }
   .shakh-cart-page .shakh-checkout-steps { grid-template-columns: minmax(0,1fr); }
   .shakh-cart-page .shakh-checkout-steps > div { padding: 9px 11px; }
 }
+
+
+/* FINAL CARD PALETTE — Shakh orange + clean white + soft glowing mint green.
+   Replace the earlier multi-colour rotation with one calm, consistent system. */
+:root {
+  --shakh-mint: #78b985;
+  --shakh-mint-strong: #548d61;
+  --shakh-mint-soft: #eff8f0;
+  --shakh-mint-glow: #e4f4e6;
+  --shakh-mint-line: #d5e9d7;
+  --shakh-card-orange: #fff4eb;
+  --shakh-card-orange-line: #f2d2bb;
+  --shakh-card-teal: var(--shakh-mint-soft);
+  --shakh-card-teal-line: var(--shakh-mint-line);
+  --shakh-card-gold: var(--shakh-mint-soft);
+  --shakh-card-gold-line: var(--shakh-mint-line);
+  --shakh-card-coral: var(--shakh-card-orange);
+  --shakh-card-coral-line: var(--shakh-card-orange-line);
+  --shakh-card-sage: var(--shakh-mint-soft);
+  --shakh-card-sage-line: var(--shakh-mint-line);
+  --shakh-card-sky: var(--shakh-mint-soft);
+  --shakh-card-sky-line: var(--shakh-mint-line);
+  --shakh-card-lilac: var(--shakh-mint-soft);
+  --shakh-card-lilac-line: var(--shakh-mint-line);
+  --shakh-sage-ink: var(--shakh-mint-strong);
+  --shakh-sky-ink: var(--shakh-mint-strong);
+  --shakh-lilac-ink: var(--shakh-mint-strong);
+  --shakh-teal: var(--shakh-mint-strong);
+  --shakh-teal-strong: #477e53;
+  --shakh-teal-soft: var(--shakh-mint-soft);
+  --shakh-teal-line: var(--shakh-mint-line);
+}
+
+/* Role home cards: consistent white cards with an orange edge and a mint glow. */
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary),
+.shakh-dashboard-home-card[data-action-index]:not(.shakh-dashboard-home-card-primary) {
+  border: 1px solid var(--shakh-card-orange-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.20),transparent 58%),
+    linear-gradient(145deg,#fff 0%,#fff 72%,#f5fbf5 100%) !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.09), 0 2px 8px rgba(244,119,33,.045) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon,
+.shakh-dashboard-home-card[data-action-index]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-card-icon {
+  background: linear-gradient(145deg,#fff2e7 0%,#eaf7ec 100%) !important;
+  color: var(--shakh-orange-deep) !important;
+  box-shadow: inset 0 0 0 1px rgba(120,185,133,.15);
+}
+.shakh-dashboard-home-card[data-action-index]:not(.shakh-dashboard-home-card-primary) .shakh-dashboard-home-step {
+  background: var(--shakh-mint-soft) !important;
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-dashboard-home-card:not(.shakh-dashboard-home-card-primary):nth-child(n) {
+  border-color: var(--shakh-card-orange-line) !important;
+  border-top-color: var(--shakh-orange) !important;
+}
+.shakh-dashboard-home-card-primary {
+  border: 1px solid #ed762e !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(198,239,200,.25),transparent 55%),
+    linear-gradient(120deg,#f47721 0%,#ed681a 72%,#df5c18 100%) !important;
+  box-shadow: 0 12px 28px rgba(244,119,33,.22), 0 0 22px rgba(120,185,133,.10) !important;
+}
+.shakh-dashboard-home-wallet {
+  border: 1px solid var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.19),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.08) !important;
+}
+
+/* Marketplace product cards: one family, no alternating blue/purple/gold tiles. */
+.shakh-marketplace .shakh-market-product-card,
+.shakh-marketplace .shakh-market-product-grid > article {
+  border: 1px solid var(--shakh-card-orange-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 58%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075),0 2px 7px rgba(244,119,33,.035) !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(n),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+1),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+2),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+3),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+4),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n+5),
+.shakh-marketplace .shakh-market-product-card:nth-child(6n) {
+  border-color: var(--shakh-card-orange-line) !important;
+  border-top-color: var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 58%),
+    #fff !important;
+}
+.shakh-marketplace .shakh-market-product-card:nth-child(n) .shakh-market-product-circle {
+  border-color: var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(circle at 35% 22%,#fff 0%,#f1f9f1 70%,#fff1e5 100%) !important;
+}
+.shakh-marketplace .shakh-market-product-card:hover {
+  border-color: var(--shakh-mint) !important;
+  box-shadow: 0 12px 28px rgba(85,145,95,.15) !important;
+}
+
+/* Store directory cards: white, orange outline and subtle mint icon glow. */
+.shakh-landing-v3 .shakh-home-store-card,
+.shakh-marketplace .shakh-market-merchant-card {
+  border-color: var(--shakh-card-orange-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.16),transparent 58%),
+    #fff !important;
+  box-shadow: 0 7px 21px rgba(85,145,95,.075) !important;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type] .shakh-home-store-icon {
+  background: linear-gradient(145deg,#fff1e4 0%,#eaf7ec 100%) !important;
+  color: var(--shakh-mint-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--shakh-mint-line),0 0 17px rgba(120,185,133,.13) !important;
+}
+.shakh-landing-v3 .shakh-home-store-card[data-store-type="shakh_store"] .shakh-home-store-icon {
+  background: linear-gradient(145deg,#fff0df 0%,#fff 75%) !important;
+  color: var(--shakh-orange-deep) !important;
+}
+
+/* Merchant stats and quick panels: all share the same orange/mint visual language. */
+.shakh-merchant-v3 .shakh-store-stat:nth-child(n),
+.shakh-merchant-v3 .shakh-store-panel:nth-child(n) {
+  border-color: var(--shakh-mint-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.08) !important;
+}
+.shakh-merchant-v3 #store-overview > article:nth-child(n) span.grid {
+  background: linear-gradient(145deg,#fff1e5,#eaf7ec) !important;
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-merchant-v3 #store-overview > article:nth-child(n) b {
+  color: var(--shakh-orange-deep) !important;
+}
+
+/* Captain workflow tiles: keep states understandable without unrelated colour blocks. */
+.shakh-captain-flow-grid > div,
+.shakh-captain-flow-grid > div[data-stage="available"],
+.shakh-captain-flow-grid > div[data-stage="active"],
+.shakh-captain-flow-grid > div[data-stage="done"],
+.shakh-captain-flow-grid > div[data-stage="wallet"] {
+  border: 1px solid var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.19),transparent 64%),
+    #fff !important;
+  box-shadow: 0 5px 16px rgba(85,145,95,.07);
+}
+.shakh-captain-flow-grid > div > b,
+.shakh-captain-flow-grid > div[data-stage] > b {
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-captain-flow-grid > div[data-stage="available"] { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-captain-flow-grid > div[data-stage="active"],
+.shakh-captain-flow-grid > div[data-stage="done"],
+.shakh-captain-flow-grid > div[data-stage="wallet"] { border-top: 3px solid var(--shakh-mint) !important; }
+
+/* Super Admin cards: neutral white surface and restrained mint glow; keep alerts semantic. */
+.shakh-admin-workspace [class*="grid-cols-"] > div:nth-child(n) {
+  border: 1px solid var(--shakh-mint-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.17),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) {
+  --shakh-card-accent: var(--shakh-mint-strong) !important;
+  --shakh-card-tint: #f3faf3 !important;
+  --shakh-card-outline: var(--shakh-mint-line) !important;
+  border-color: var(--shakh-mint-line) !important;
+  border-top: 3px solid var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.16),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075) !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) b,
+.shakh-dashboard-shell .shakh-dashboard-page main[class*="shakh-route-"] [class*="grid-cols-"] > div:nth-child(n) [class*="text-"] {
+  color: var(--shakh-mint-strong) !important;
+}
+
+/* Orders, wallet, profile and rewards cards use white with mint glow. */
+.shakh-orders-metric,
+.shakh-order-card,
+.shakh-wallet-topup-card,
+.shakh-wallet-rewards-card,
+.shakh-profile-summary,
+.shakh-rewards-metrics > div,
+.shakh-rewards-create,
+.shakh-rewards-policy {
+  border-color: var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.15),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 22px rgba(85,145,95,.075) !important;
+}
+.shakh-orders-metric { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-orders-metric b { color: var(--shakh-orange-deep) !important; }
+.shakh-order-card > div:first-child { background: linear-gradient(90deg,#fff 0%,#f3faf3 100%) !important; }
+.shakh-rewards-page .shakh-rewards-hero {
+  border-color: var(--shakh-orange) !important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(205,239,205,.34),transparent 53%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 70%,#dff1e0 145%) !important;
+  box-shadow: 0 14px 30px rgba(244,119,33,.16),0 0 18px rgba(120,185,133,.12) !important;
+}
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(n) { border-top: 3px solid var(--shakh-orange) !important; }
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(2) b,
+.shakh-rewards-page .shakh-rewards-metrics > div:nth-child(3) b { color: var(--shakh-mint-strong) !important; }
+.shakh-rewards-page button[class*="bg-gradient-to-l"],
+.shakh-rewards-page button[class*="bg-purple-"],
+.shakh-rewards-page a[class*="bg-shakh-blue"] {
+  border-color: var(--shakh-orange) !important;
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+.shakh-wallet-page .shakh-wallet-rewards-card { border-color: var(--shakh-mint-line) !important; }
+.shakh-wallet-page .shakh-wallet-rewards-card > div:first-child {
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(205,239,205,.34),transparent 58%),
+    linear-gradient(115deg,#f47721 0%,#ed681a 78%,#dff1e0 145%) !important;
+}
+
+/* Cart panels and checkout steps: orange action cues with a gentle mint light. */
+.shakh-cart-page section,
+.shakh-cart-page article,
+.shakh-cart-page [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: var(--shakh-mint-line) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(120,185,133,.13),transparent 62%),
+    #fff !important;
+  box-shadow: 0 7px 21px rgba(85,145,95,.065) !important;
+}
+.shakh-cart-page .shakh-checkout-steps > div,
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] {
+  border-color: var(--shakh-mint-line) !important;
+  background: linear-gradient(145deg,#fff 0%,#f1f9f1 100%) !important;
+  box-shadow: 0 4px 13px rgba(85,145,95,.07);
+}
+.shakh-cart-page .shakh-checkout-steps > div[data-current="true"] > span {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+
+/* The green should look like light, not a second saturated brand colour. */
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-account-mark,
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-account-mark {
+  background: linear-gradient(145deg,#fff1e5,#eaf7ec) !important;
+  color: var(--shakh-mint-strong) !important;
+}
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active,
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active {
+  border-color: var(--shakh-mint-line) !important;
+  background: linear-gradient(120deg,#fff 0%,#f0f8f0 100%) !important;
+  color: var(--shakh-mint-strong) !important;
+  box-shadow: inset -3px 0 0 var(--shakh-orange) !important;
+}
+.shakh-dashboard-shell[data-role="captain"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon,
+.shakh-dashboard-shell[data-role="customer"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  background: var(--shakh-orange) !important;
+  color: #fff !important;
+}
+
+/* Keep semantic alerts intact; only regular card surfaces are normalized above. */
+.shakh-dashboard-shell main[class*="shakh-route-"] [role="alert"],
+.shakh-cart-page [role="alert"],
+.shakh-route-captain-deliveries [role="alert"] {
+  box-shadow: none !important;
+}
