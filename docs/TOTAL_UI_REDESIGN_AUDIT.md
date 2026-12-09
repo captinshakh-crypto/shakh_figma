@@ -10,7 +10,7 @@
 - Sorani Kurdish RTL. Mobile, tablet and desktop must each be intentionally composed.
 
 ## Visual acceptance
-- Premium orange / deep navy / white / soft gray palette; restrained elevation and motion.
+- Orange and white visual palette only; use dark neutral text for legibility, restrained elevation and motion. Remove blue, navy, purple and green accent systems from the visible UI.
 - Horizontal store carousel. Every store uses one equal-size circular image/logo; name centered directly below. Shakh Store is first and emphasized. Use database image; use a circular professional fallback if absent. Store click opens that store's real catalog.
 - Circular category carousel with horizontal scrolling.
 - Product cards distinct from store circles, retaining real product image, title, IQD price, store identity, supported favorite/share/cart/info actions and availability.
@@ -80,7 +80,7 @@ The following files have received real route-connected UI changes. All remain **
 
 
 ## Second implementation wave — 2026-12-06
-Every one of the 28 discovered `app/**/page.tsx` user-facing routes now has a route-connected visual entry point:
+Every one of the 29 discovered `app/**/page.tsx` user-facing routes now has a route-connected visual entry point:
 - Marketplace, cart, auth, recovery, support, privacy and account deletion pages have dedicated route classes and shared design rules.
 - All dashboard pages have explicit route classes, role-aware shell context, refined tables/cards/forms, and mobile responsive rules.
 - Store pages and captain delivery pages receive distinct route accents and component styling.
@@ -100,3 +100,21 @@ Every one of the 28 discovered `app/**/page.tsx` user-facing routes now has a ro
 - GitHub Actions previously passed TypeScript and production build for commit `76f5f0f0e8ff3805fc3c97d211f052ac88d588fc`. This pass does not cover later commits.
 - A new CI run is required for the current branch head before the current code can be called build-verified.
 - A Vercel preview deployment was READY for commit `76f5f0f0e8ff3805fc3c97d211f052ac88d588fc`; current later commits require a fresh preview deployment check.
+
+
+## Third redesign wave — 2026-12-09 (Phase 1 wireframe)
+
+The user approved a full orange-and-white redesign, beginning with the public homepage and the role-specific dashboard entry points.
+
+Implemented in branch `feature/orange-white-total-redesign-20261209`:
+- Added `app/shakh-orange-redesign.css` and loaded it after the existing global stylesheet. The stylesheet establishes an orange/white design system for the homepage, dashboard shell, common route surfaces, forms and cards.
+- Rebuilt `/dashboard` as an action-first role landing page for Super Admin, merchants (all four merchant types), captains and customers. It keeps the existing live role/profile/wallet reads and points cards to the existing functional routes.
+- Simplified the Super Admin navigation: the daily management links stay visible and lower-frequency setup/administration links are grouped in a collapsed "advanced management" section. All existing destinations remain reachable and active-route highlighting includes the collapsed links.
+- The homepage retains its existing Supabase-backed stores, catalog rails, hero advertisements, share/reward path, support, account and cart actions; the new stylesheet changes presentation only.
+
+Safety boundary:
+- No database schema, RLS policies, RPCs, authentication rules, order state transitions, GPS logic, wallet/commission rules, PWA registration or notification behavior were changed in this phase.
+
+Verification status:
+- Branch commits are saved; this phase has not yet passed the Vercel build, authenticated role smoke tests or responsive visual review.
+- This is the first wireframe/implementation wave, not completion of all 29 routes. The remaining route-by-route redesign and acceptance checks are still open.
