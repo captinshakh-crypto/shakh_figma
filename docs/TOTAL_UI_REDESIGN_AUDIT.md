@@ -144,3 +144,15 @@ Acceptance still pending:
 - Browser visual review of each route at mobile, tablet and desktop breakpoints.
 - Authenticated smoke tests for Customer, Merchant, Captain and Super Admin, including order placement, merchant post create/edit/activate/deactivate, Captain GPS/status updates, wallet/top-up/commission and Super Admin review actions.
 - Re-run Vercel preview and GitHub CI on this new commit before approval.
+### Route coverage update — baseline applied, acceptance still open
+
+A scan of the actual page components confirms 29 user-facing routes. The shared orange/white baseline now also covers the pages that did not use the common route class, including account/auth pages, content/support pages and the Super Admin finance root. All dashboard pages inherit shared title, input, panel, table and mobile overflow rules; semantic success/error indicators remain distinct for clarity.
+
+| Route family | Routes covered by the shared design system | Page-specific validation |
+|---|---|---|
+| Public home and shopping | /, /shop, /cart | pending |
+| Account and support | /login, /forgot-password, /reset-password, /delete-account, /privacy, /support | pending |
+| Role dashboard | /dashboard, /dashboard/orders, /dashboard/deliveries, /dashboard/profile, /dashboard/rewards, /dashboard/store, /dashboard/store/zones, /dashboard/wallet | pending |
+| Super Admin | /dashboard/admin and all 10 admin subroutes including finance | pending |
+
+This is a shared visual baseline, not a claim that every route is fully redesigned or functionally tested. The complete route-specific content hierarchy, responsive review and action checks remain the completion criteria.
