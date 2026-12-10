@@ -1336,37 +1336,41 @@ export default function StorePage() {
                        ? Math.min(...product.variants.map((variant) => variant.price_iqd))
                        : product.price_iqd;
                     return (
-                      <article key={product.id} className="w-[min(82vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft sm:w-[310px]">
-                        <div className="flex gap-3 p-3">
-                          <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-shakh-mist text-shakh-blue">
-                            {publicImage ? <img src={publicImage} alt={product.title} className="h-full w-full object-cover"/> : <Store size={30}/>}
+                      <article key={product.id} className="shakh-store-manage-product-card w-[min(88vw,440px)] shrink-0 snap-start">
+                        <div className="shakh-store-manage-product-main">
+                          <div className="shakh-store-manage-product-image">
+                            {publicImage ? <img src={publicImage} alt={product.title} loading="lazy"/> : <span><Store size={34}/></span>}
+                            <span className="shakh-store-manage-product-source">{product.is_shakh_store ? "SHAKH STORE" : "دوکانی شاخ"}</span>
                           </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="line-clamp-1 text-sm font-black">{product.title}</h3>
-                              <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${product.approval_status === "pending" ? "bg-amber-50 text-amber-800" : product.approval_status === "rejected" ? "bg-red-50 text-red-700" : product.is_available && !outOfStock ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>{product.approval_status === "pending" ? "چاوەڕوانی پەسەندکردن" : product.approval_status === "rejected" ? "ڕەفزکراو" : outOfStock ? "کۆگا تەواو بووە" : product.is_available ? "بەردەست" : "ناچالاک"}</span>
+                          <div className="shakh-store-manage-product-copy">
+                            <div className="shakh-store-manage-product-heading">
+                              <h3 title={product.title}>{product.title}</h3>
+                              <span className={`shakh-store-product-status ${product.approval_status === "pending" ? "is-pending" : product.approval_status === "rejected" ? "is-rejected" : product.is_available && !outOfStock ? "is-available" : "is-disabled"}`}>{product.approval_status === "pending" ? "چاوەڕوانی پەسەندکردن" : product.approval_status === "rejected" ? "ڕەفزکراو" : outOfStock ? "کۆگا تەواو بووە" : product.is_available ? "بەردەست" : "ناچالاک"}</span>
                             </div>
-                            {isAdmin && <p className="mt-1 text-xs font-semibold text-slate-500">{product.variants.length > 0
-                               ? `${product.variants.length} ڕەنگی جیاواز · تێچوو و قازانج بەپێی نرخی کڕینی هەر ڕەنگ تۆمار دەکرێت`
-                               : `نرخی کڕین: ${product.cost_price_iqd === null ? "تۆمار نەکراوە" : formatIQD(product.cost_price_iqd)} · قازانجی هەر دانە: ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd)}`}</p>}
-                            {isAdmin && !product.is_shakh_store && <p className="mt-1 rounded-lg bg-blue-50 px-2 py-1 text-xs font-bold text-blue-800">خاوەنی پۆست: {merchantNames[product.merchant_id || ""] || "دوکانداری نەناسراو"}</p>}
-                            {product.referral_commission_iqd > 0
-                              ? <p className="mt-1 rounded-lg bg-purple-50 px-2 py-1 text-xs font-black text-purple-800">خەڵاتی شێر بۆ هەر دانە: {formatIQD(product.referral_commission_iqd)}</p>
-                              : <p className="mt-1 rounded-lg bg-slate-50 px-2 py-1 text-xs font-medium text-slate-500">ئەم کاڵایە بە شێوەی ئاسایی دەفرۆشرێت؛ شێر و خەڵاتی نییە.</p>}
-                            <p className="mt-1 text-base font-black text-shakh-orange">{product.variants.length > 0 ? "لە " : ""}{formatIQD(lowestVariantPrice)} <small className="text-xs font-medium text-slate-500">/ {units.find((unit) => unit.value === product.unit)?.label || product.unit}</small></p>
-                             <p className="mt-1 text-xs text-slate-500">کۆگای هاوبەش: {product.stock_quantity === null ? "بێ سنوور" : product.stock_quantity.toLocaleString("en-US") + " " + (units.find((unit) => unit.value === product.unit)?.label || product.unit)}</p>
-                            {product.description && <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">{product.description}</p>}{product.rejection_reason && <p className="mt-2 rounded-lg bg-red-50 p-2 text-xs text-red-700">هۆکاری ڕەفز: {product.rejection_reason}</p>}
+                            <div className="shakh-store-manage-product-price">{product.variants.length > 0 ? "لە " : ""}{formatIQD(lowestVariantPrice)} <small>/ {units.find((unit) => unit.value === product.unit)?.label || product.unit}</small></div>
+                            <div className="shakh-store-manage-product-stock">کۆگا: <b>{product.stock_quantity === null ? "بێ سنوور" : product.stock_quantity.toLocaleString("en-US") + " " + (units.find((unit) => unit.value === product.unit)?.label || product.unit)}</b></div>
+                            {isAdmin && !product.is_shakh_store && <p className="shakh-store-manage-product-owner">خاوەنی پۆست: {merchantNames[product.merchant_id || ""] || "دوکانداری نەناسراو"}</p>}
                           </div>
                         </div>
-                        <div className="flex flex-wrap gap-1.5 border-t border-slate-100 p-2">
+                        <div className="shakh-store-manage-product-details">
+                          {isAdmin && <p>{product.variants.length > 0
+                            ? `${product.variants.length} ڕەنگی جیاواز · تێچوو و قازانج بەپێی نرخی کڕینی هەر ڕەنگ تۆمار دەکرێت`
+                            : `نرخی کڕین: ${product.cost_price_iqd === null ? "تۆمار نەکراوە" : formatIQD(product.cost_price_iqd)} · قازانجی هەر دانە: ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd)}`}</p>}
+                          {product.referral_commission_iqd > 0
+                            ? <p className="is-reward">خەڵاتی شێر بۆ هەر دانە: <b>{formatIQD(product.referral_commission_iqd)}</b></p>
+                            : <p className="is-muted">ئەم کاڵایە بە شێوەی ئاسایی دەفرۆشرێت؛ شێر و خەڵاتی نییە.</p>}
+                          {product.description && <p className="shakh-store-manage-product-description">{product.description}</p>}
+                          {product.rejection_reason && <p className="is-rejected">هۆکاری ڕەفز: {product.rejection_reason}</p>}
+                        </div>
+                        <div className="shakh-store-manage-product-actions">
                           {(!isAdmin || product.is_shakh_store) && product.referral_commission_iqd > 0 && product.approval_status === "approved" && product.is_available && !outOfStock && (
-                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="inline-flex items-center gap-1 rounded-lg bg-purple-50 px-2 py-1.5 text-xs font-bold text-purple-800 disabled:opacity-50"><Share2 size={15}/> شێرکردنی پۆست و وەرگرتنی خەڵات</button>
+                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="is-reward"><Share2 size={15}/> شێر و خەڵات</button>
                           )}
                           {(!isAdmin || product.is_shakh_store) && <>
-                            <button disabled={saving} onClick={() => startEditing(product)} className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-1.5 text-xs font-bold text-blue-700 disabled:opacity-50"><Pencil size={15}/> دەستکاری</button>
-                            <button disabled={saving || (!product.is_available && product.stock_quantity === 0)} onClick={() => void toggleAvailability(product)} title={!product.is_available && product.stock_quantity === 0 ? "سەرەتا کۆگا زیاد بکە" : undefined} className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1.5 text-xs font-bold text-slate-700 disabled:opacity-50">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? "خستنە بەردەست نەبوون" : product.stock_quantity === 0 ? "کۆگا تەواوە" : "گەڕاندنەوە بۆ بەردەست"}</button>
+                            <button disabled={saving} onClick={() => startEditing(product)} className="is-edit"><Pencil size={15}/> دەستکاری</button>
+                            <button disabled={saving || (!product.is_available && product.stock_quantity === 0)} onClick={() => void toggleAvailability(product)} title={!product.is_available && product.stock_quantity === 0 ? "سەرەتا کۆگا زیاد بکە" : undefined} className="is-toggle">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? "ناچالاککردن" : product.stock_quantity === 0 ? "کۆگا تەواوە" : "چالاککردن"}</button>
                           </>}
-                          <button disabled={saving} onClick={() => void removeProduct(product)} className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-2 py-1.5 text-xs font-bold text-red-700 disabled:opacity-50"><Trash2 size={15}/> سڕینەوەی یەکجاری</button>
+                          <button disabled={saving} onClick={() => void removeProduct(product)} className="is-delete"><Trash2 size={15}/> سڕینەوە</button>
                         </div>
                       </article>
                     );
