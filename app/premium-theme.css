@@ -873,3 +873,758 @@ body.shakh-premium .shakh-v3-hero .shakh-ad-slide p {
 body.shakh-premium .shakh-v3-hero .shakh-ad-slide .shakh-ad-progress-track {
   background: rgba(255,255,255,.16) !important;
 }
+
+
+/* Premium dashboard + product cards redesign, 2026-12-10.
+   Presentation-only classes. Existing links, actions, queries and role checks are unchanged. */
+
+/* A brighter navigation rail replaces the older dark sidebar treatment. */
+.shakh-dashboard-sidebar {
+  color: #16304f !important;
+  background: #ffffff !important;
+  border-inline-end: 0 !important;
+  border-inline-start: 1px solid #e7edf5 !important;
+  box-shadow: -12px 0 42px rgba(10,35,69,.055) !important;
+}
+.shakh-dashboard-brand {
+  min-height: 66px !important;
+  border: 1px solid #edf1f6 !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+  box-shadow: 0 5px 18px rgba(13,39,71,.035) !important;
+}
+.shakh-dashboard-brand a { filter: none !important; }
+.shakh-dashboard-account {
+  margin: 12px 4px !important;
+  padding: 14px !important;
+  border: 1px solid #f4dfce !important;
+  border-radius: 18px !important;
+  background: linear-gradient(130deg,#fff7ef 0%,#fff 82%) !important;
+  box-shadow: none !important;
+}
+.shakh-dashboard-account b { color: #102d50 !important; }
+.shakh-dashboard-account span:not(.shakh-dashboard-account-mark) { color: #77879a !important; }
+.shakh-dashboard-account-mark {
+  width: 42px !important;
+  height: 42px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg,#ff9a35,#f15b00) !important;
+  box-shadow: 0 7px 16px rgba(255,121,0,.18) !important;
+}
+.shakh-dashboard-nav-scroll { padding: 4px 5px 18px !important; }
+.shakh-dashboard-nav-group + .shakh-dashboard-nav-group {
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid #edf1f6 !important;
+}
+.shakh-dashboard-nav-heading {
+  margin: 0 10px 8px !important;
+  color: #9aa8b8 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: .06em !important;
+}
+.shakh-dashboard-nav-list { gap: 4px !important; }
+.shakh-dashboard-nav-link {
+  min-height: 44px !important;
+  padding: 7px 9px !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  color: #536982 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.shakh-dashboard-nav-link:hover {
+  color: #12385f !important;
+  background: #f5f8fc !important;
+  border-color: #eaf0f7 !important;
+}
+.shakh-dashboard-nav-link.is-active {
+  color: #b74d00 !important;
+  border-color: #ffe0c5 !important;
+  background: linear-gradient(100deg,#fff1e4,#fffaf6) !important;
+  box-shadow: inset -3px 0 0 #ff7900 !important;
+}
+.shakh-dashboard-nav-icon {
+  width: 31px !important;
+  height: 31px !important;
+  border-radius: 10px !important;
+  color: #8396ad !important;
+  background: #f1f5fa !important;
+}
+.shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  color: #fff !important;
+  background: #ff7900 !important;
+  box-shadow: 0 5px 12px rgba(255,121,0,.2) !important;
+}
+.shakh-dashboard-nav-indicator { background: #ff7900 !important; }
+.shakh-dashboard-sidebar-footer {
+  border-top: 1px solid #edf1f6 !important;
+  background: #fff !important;
+  padding: 12px !important;
+}
+.shakh-dashboard-support-link {
+  color: #60748d !important;
+  border-radius: 12px !important;
+}
+.shakh-dashboard-support-link:hover {
+  color: #0c3965 !important;
+  background: #f4f7fb !important;
+}
+.shakh-dashboard-logout {
+  border: 1px solid #fee1df !important;
+  border-radius: 12px !important;
+  color: #b7443f !important;
+  background: #fff5f4 !important;
+}
+.shakh-dashboard-logout:hover {
+  color: #a52f2a !important;
+  background: #ffebe9 !important;
+}
+.shakh-dashboard-version { color: #a4b0bf !important; }
+.shakh-dashboard-shell { background: #f5f7fb !important; }
+.shakh-dashboard-main { background: #f5f7fb !important; }
+.shakh-dashboard-page { background: transparent !important; }
+
+/* New compact, role-aware dashboard overview. */
+.shakh-dashboard-overview {
+  min-height: 100vh !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.shakh-overview-shell {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding: 28px clamp(16px,2.6vw,38px) 52px;
+}
+.shakh-overview-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 23px;
+}
+.shakh-overview-heading-copy { min-width: 0; }
+.shakh-overview-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e66a0c;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .02em;
+}
+.shakh-overview-heading h1 {
+  margin: 8px 0 0 !important;
+  color: #102b4e !important;
+  font-size: clamp(26px,3vw,38px) !important;
+  font-weight: 950 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.045em !important;
+}
+.shakh-overview-heading h1::after { display: none !important; }
+.shakh-overview-heading h1 strong { color: #e9690b !important; }
+.shakh-overview-heading-copy > p {
+  margin-top: 7px;
+  color: #78889e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.shakh-overview-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.shakh-overview-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e5edf7;
+  border-radius: 999px;
+  padding: 9px 13px;
+  color: #3c5573;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+.shakh-overview-role > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1bb77a;
+  box-shadow: 0 0 0 4px rgba(27,183,122,.1);
+}
+.shakh-overview-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  border: 1px solid #dfe9f4;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: #345778;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+.shakh-overview-help:hover { border-color: #ffcca5; color: #d65b00; background: #fff8f2; }
+.shakh-overview-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(210px,.55fr);
+  align-items: center;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(22px,3vw,38px);
+  color: #fff;
+  background:
+    radial-gradient(circle at 10% 100%,rgba(255,122,15,.2),transparent 19rem),
+    linear-gradient(112deg,#09254c 0%,#103e70 58%,#1266ad 100%);
+  box-shadow: 0 18px 42px rgba(11,45,84,.15);
+  isolation: isolate;
+}
+.shakh-overview-hero::before,
+.shakh-overview-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.shakh-overview-hero::before { width: 390px; height: 390px; left: -150px; top: -220px; }
+.shakh-overview-hero::after { width: 290px; height: 290px; left: -100px; top: -160px; }
+.shakh-overview-hero-copy { min-width: 0; }
+.shakh-overview-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffc18d;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .12em;
+}
+.shakh-overview-hero-copy h2 {
+  max-width: 650px;
+  margin: 12px 0 0 !important;
+  color: #fff !important;
+  font-size: clamp(23px,2.6vw,34px) !important;
+  font-weight: 950 !important;
+  line-height: 1.38 !important;
+  letter-spacing: -.035em !important;
+}
+.shakh-overview-hero-copy p {
+  max-width: 590px;
+  margin-top: 9px;
+  color: #d8e7f7;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.shakh-overview-hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.shakh-overview-primary-action,
+.shakh-overview-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  border-radius: 13px;
+  padding: 10px 15px;
+  font-size: 11px;
+  font-weight: 950;
+  transition: transform .18s ease, background .18s ease;
+}
+.shakh-overview-primary-action {
+  color: #aa4800 !important;
+  background: #fff !important;
+  box-shadow: 0 8px 18px rgba(0,0,0,.12);
+}
+.shakh-overview-primary-action:hover { transform: translateY(-2px); background: #fff3e7 !important; }
+.shakh-overview-secondary-action {
+  border: 1px solid rgba(255,255,255,.28);
+  color: #fff !important;
+  background: rgba(255,255,255,.08);
+}
+.shakh-overview-secondary-action:hover { transform: translateY(-2px); background: rgba(255,255,255,.15); }
+.shakh-overview-hero-art {
+  position: relative;
+  display: grid;
+  min-height: 155px;
+  place-items: center;
+}
+.shakh-overview-art-ring {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+}
+.shakh-overview-art-ring-one { width: 170px; height: 170px; }
+.shakh-overview-art-ring-two { width: 128px; height: 128px; border-color: rgba(255,166,89,.55); }
+.shakh-overview-art-mark {
+  display: grid;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 29px;
+  color: #fff;
+  background: linear-gradient(145deg,#ff9b39,#ed5d00);
+  box-shadow: 0 16px 35px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.35);
+  font-size: 52px;
+  font-weight: 950;
+  transform: rotate(-7deg);
+}
+.shakh-overview-art-caption {
+  position: absolute;
+  bottom: -2px;
+  color: #b9cde3;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .24em;
+  direction: ltr;
+}
+.shakh-overview-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  border: 1px solid #e7edf5;
+  border-radius: 16px;
+  padding: 13px 15px;
+  background: #fff;
+  font-size: 12px;
+}
+.shakh-overview-alert-warning { border-color: #f5deb0; color: #88520b; background: #fff9eb; }
+.shakh-overview-alert-error { border-color: #f3d0ce; color: #ae3e37; background: #fff6f5; }
+.shakh-overview-alert > div { min-width: 0; flex: 1; }
+.shakh-overview-alert b { display: block; font-weight: 950; }
+.shakh-overview-alert p { margin-top: 3px; color: #8b7657; font-size: 11px; line-height: 1.7; }
+.shakh-overview-alert a { display: inline-flex; align-items: center; gap: 6px; color: #a55a0c; font-weight: 950; white-space: nowrap; }
+.shakh-overview-section { margin-top: 28px; }
+.shakh-overview-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.shakh-overview-section-heading > div > span {
+  color: #9aa8b9;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: .17em;
+  direction: ltr;
+}
+.shakh-overview-section-heading h2 {
+  margin: 4px 0 0 !important;
+  color: #142f52 !important;
+  font-size: 19px !important;
+  font-weight: 950 !important;
+}
+.shakh-overview-section-heading > p { color: #8a98aa; font-size: 11px; }
+.shakh-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 13px;
+}
+.shakh-overview-card {
+  display: grid;
+  min-height: 102px;
+  grid-template-columns: 48px minmax(0,1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e8edf4 !important;
+  border-radius: 19px !important;
+  padding: 15px !important;
+  color: #183452 !important;
+  background: #fff !important;
+  box-shadow: 0 7px 20px rgba(12,39,71,.035) !important;
+  text-decoration: none !important;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.shakh-overview-card:hover {
+  transform: translateY(-3px);
+  border-color: #ffd6b6 !important;
+  box-shadow: 0 14px 28px rgba(12,39,71,.075) !important;
+}
+.shakh-overview-card-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  color: #d9680b;
+  background: #fff1e5;
+}
+.shakh-overview-card-copy { display: block; min-width: 0; }
+.shakh-overview-card-copy b { display: block; color: #193857; font-size: 13px; font-weight: 950; line-height: 1.6; }
+.shakh-overview-card-copy small { display: block; margin-top: 4px; color: #8492a4; font-size: 10px; line-height: 1.7; }
+.shakh-overview-card-arrow { color: #aeb9c7; }
+.shakh-overview-card-orange { border-color: #ffe1ca !important; background: linear-gradient(110deg,#fffaf6,#fff) !important; }
+.shakh-overview-card-blue .shakh-overview-card-icon { color: #1769ac; background: #eaf4ff; }
+.shakh-overview-card-wallet .shakh-overview-card-icon { color: #0c9563; background: #e8f8f1; }
+
+/* Public marketplace listings: a proper product card, not a stretched empty row. */
+.shakh-marketplace .shakh-market-product-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+.shakh-marketplace .shakh-market-product-row.shakh-market-product-card-v2 {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e7edf5 !important;
+  border-radius: 23px !important;
+  padding: 10px !important;
+  background: #fff !important;
+  box-shadow: 0 9px 24px rgba(11,35,73,.045) !important;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.shakh-marketplace .shakh-market-product-card-v2:hover {
+  transform: translateY(-3px);
+  border-color: #ffd1ab !important;
+  box-shadow: 0 16px 32px rgba(11,35,73,.09) !important;
+}
+.shakh-marketplace .shakh-market-product-row-main {
+  display: grid !important;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: 132px minmax(0,1fr) 104px;
+  align-items: center;
+  gap: 14px;
+  padding: 3px !important;
+  border: 0 !important;
+  color: inherit;
+  text-align: right;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.shakh-marketplace .shakh-market-product-row-thumb {
+  position: relative;
+  display: grid;
+  width: 132px;
+  height: 148px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg,#f4f7fb,#eef3f9) !important;
+}
+.shakh-marketplace .shakh-market-product-row-thumb img {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.shakh-marketplace .shakh-market-product-image-fallback { color: #91a6bd; }
+.shakh-marketplace .shakh-market-product-source {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 7px;
+  padding: 4px 6px;
+  color: #304a68;
+  background: rgba(255,255,255,.92);
+  font-size: 7px;
+  font-weight: 950;
+  letter-spacing: .04em;
+}
+.shakh-marketplace .shakh-market-product-stock-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  border-radius: 7px;
+  padding: 4px 6px;
+  color: #a23c31;
+  background: #fff0ee;
+  font-size: 8px;
+  font-weight: 900;
+}
+.shakh-marketplace .shakh-market-product-row-info {
+  display: flex !important;
+  min-width: 0;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-align: right !important;
+}
+.shakh-marketplace .shakh-market-product-merchant {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  color: #75869a;
+  font-size: 9px;
+  font-weight: 850;
+}
+.shakh-marketplace .shakh-market-product-card-title {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  color: #102e51 !important;
+  font-size: 15px !important;
+  font-weight: 950 !important;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shakh-marketplace .shakh-market-product-card-category {
+  color: #94a1af !important;
+  font-size: 9px !important;
+  font-weight: 750 !important;
+}
+.shakh-marketplace .shakh-market-product-price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+.shakh-marketplace .shakh-market-product-card-price {
+  color: #e76608 !important;
+  font-size: 20px !important;
+  font-weight: 950 !important;
+}
+.shakh-marketplace .shakh-market-product-variant-hint { color: #9aa8b8; font-size: 8px; font-weight: 800; }
+.shakh-marketplace .shakh-market-product-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
+.shakh-marketplace .shakh-market-product-own {
+  border-radius: 999px;
+  padding: 3px 7px;
+  color: #955407;
+  background: #fff5e2;
+  font-size: 8px;
+  font-weight: 900;
+}
+.shakh-marketplace .shakh-market-product-card-views { display: inline-flex; align-items: center; gap: 4px; color: #9aa6b4 !important; font-size: 9px !important; }
+.shakh-marketplace .shakh-market-product-row-action-cue {
+  display: flex !important;
+  min-width: 0;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  border: 1px solid #ffe0c8;
+  border-radius: 14px;
+  padding: 10px 8px !important;
+  color: #b95108 !important;
+  background: #fff7f0 !important;
+  font-size: 10px;
+  font-weight: 950;
+}
+.shakh-marketplace .shakh-market-product-row-action-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: #ff7900;
+}
+.shakh-marketplace .shakh-market-product-share {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  z-index: 3;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #e6edf5 !important;
+  border-radius: 11px !important;
+  color: #617792 !important;
+  background: #fff !important;
+  box-shadow: 0 4px 12px rgba(10,35,67,.06);
+}
+.shakh-marketplace .shakh-market-product-share:hover { color: #e56506 !important; border-color: #ffd4b2 !important; background: #fff8f2 !important; }
+
+/* Merchant/super-admin inventory posts: larger image, structured data and distinct actions. */
+.shakh-store-manage-product-card {
+  display: flex;
+  flex: 0 0 min(88vw,440px);
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e6edf5;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 9px 25px rgba(9,39,74,.055);
+  scroll-snap-align: start;
+}
+.shakh-store-manage-product-main {
+  display: grid;
+  grid-template-columns: 124px minmax(0,1fr);
+  gap: 14px;
+  padding: 14px 14px 10px;
+}
+.shakh-store-manage-product-image {
+  position: relative;
+  display: grid;
+  width: 124px;
+  height: 136px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 17px;
+  color: #90a5bb;
+  background: linear-gradient(145deg,#f3f7fb,#eaf1f8);
+}
+.shakh-store-manage-product-image img { width: 100%; height: 100%; padding: 8px; object-fit: contain; mix-blend-mode: multiply; }
+.shakh-store-manage-product-image > span:not(.shakh-store-manage-product-source) { display: grid; place-items: center; }
+.shakh-store-manage-product-source {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  border-radius: 7px;
+  padding: 4px 6px;
+  color: #36516d;
+  background: rgba(255,255,255,.92);
+  font-size: 7px;
+  font-weight: 950;
+  letter-spacing: .04em;
+}
+.shakh-store-manage-product-copy { min-width: 0; text-align: right; }
+.shakh-store-manage-product-heading { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; }
+.shakh-store-manage-product-heading h3 {
+  min-width: 0;
+  flex: 1 1 130px;
+  margin: 0 !important;
+  color: #132f51 !important;
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  line-height: 1.6;
+}
+.shakh-store-product-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 8px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+.shakh-store-product-status.is-pending { color: #946010; background: #fff4d9; }
+.shakh-store-product-status.is-rejected { color: #b33c35; background: #ffefed; }
+.shakh-store-product-status.is-available { color: #0c8c5e; background: #e9f8f1; }
+.shakh-store-product-status.is-disabled { color: #65778c; background: #edf1f5; }
+.shakh-store-manage-product-price {
+  margin-top: 13px;
+  color: #e96608;
+  font-size: 21px;
+  font-weight: 950;
+  line-height: 1.35;
+}
+.shakh-store-manage-product-price small { color: #8795a6; font-size: 9px; font-weight: 750; }
+.shakh-store-manage-product-stock { margin-top: 6px; color: #91a0b0; font-size: 10px; }
+.shakh-store-manage-product-stock b { color: #526980; font-weight: 900; }
+.shakh-store-manage-product-owner { margin-top: 9px; color: #28669d; font-size: 9px; font-weight: 850; }
+.shakh-store-manage-product-details {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid #eef2f6;
+  padding: 11px 14px;
+  background: #fbfcfe;
+}
+.shakh-store-manage-product-details p { margin: 0; color: #687b91; font-size: 9px; line-height: 1.75; }
+.shakh-store-manage-product-details .is-reward {
+  border-radius: 9px;
+  padding: 7px 9px;
+  color: #7545a2;
+  background: #f6efff;
+  font-weight: 850;
+}
+.shakh-store-manage-product-details .is-reward b { font-weight: 950; }
+.shakh-store-manage-product-details .is-muted { color: #98a5b4; }
+.shakh-store-manage-product-details .is-rejected { border-radius: 8px; padding: 7px; color: #ae3d37; background: #fff0ee; }
+.shakh-store-manage-product-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.shakh-store-manage-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  border-top: 1px solid #edf1f5;
+  padding: 11px 13px 13px;
+  background: #fff;
+}
+.shakh-store-manage-product-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 900;
+}
+.shakh-store-manage-product-actions button.is-reward { color: #7443a0; border-color: #eadcf9; background: #f8f2ff; }
+.shakh-store-manage-product-actions button.is-edit { color: #1767a5; border-color: #dcecf8; background: #f0f7fd; }
+.shakh-store-manage-product-actions button.is-toggle { color: #50677f; border-color: #e6ecf2; background: #f6f8fa; }
+.shakh-store-manage-product-actions button.is-delete { color: #b33d36; border-color: #f8dedd; background: #fff5f4; }
+.shakh-store-manage-product-actions button:disabled { opacity: .48; }
+
+@media (max-width: 1120px) {
+  .shakh-marketplace .shakh-market-product-list { grid-template-columns: 1fr; }
+  .shakh-marketplace .shakh-market-product-row-main { grid-template-columns: 126px minmax(0,1fr) 96px; }
+}
+@media (max-width: 767px) {
+  .shakh-dashboard-sidebar { border-inline-start: 0 !important; }
+  .shakh-dashboard-overview { padding-top: 0 !important; }
+  .shakh-overview-shell { padding: 19px 13px 36px; }
+  .shakh-overview-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .shakh-overview-heading h1 { font-size: 25px !important; }
+  .shakh-overview-heading-actions { width: 100%; justify-content: space-between; }
+  .shakh-overview-hero {
+    grid-template-columns: minmax(0,1fr) 88px;
+    min-height: 0;
+    border-radius: 22px;
+    padding: 20px 16px;
+  }
+  .shakh-overview-hero-copy h2 { font-size: 21px !important; }
+  .shakh-overview-hero-copy p { font-size: 10px; }
+  .shakh-overview-hero-actions { margin-top: 15px; }
+  .shakh-overview-primary-action,.shakh-overview-secondary-action { min-height: 38px; padding: 8px 10px; font-size: 9px; }
+  .shakh-overview-hero-art { min-height: 110px; transform: scale(.72); }
+  .shakh-overview-art-caption { display: none; }
+  .shakh-overview-section { margin-top: 22px; }
+  .shakh-overview-section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .shakh-overview-section-heading h2 { font-size: 17px !important; }
+  .shakh-overview-grid { grid-template-columns: 1fr; gap: 9px; }
+  .shakh-overview-card { min-height: 82px; padding: 12px !important; }
+  .shakh-overview-alert { align-items: flex-start; flex-wrap: wrap; }
+  .shakh-overview-alert a { margin-inline-start: 30px; }
+  .shakh-marketplace .shakh-market-product-list { gap: 10px; }
+  .shakh-marketplace .shakh-market-product-row.shakh-market-product-card-v2 { border-radius: 18px !important; padding: 7px !important; }
+  .shakh-marketplace .shakh-market-product-row-main {
+    grid-template-columns: 104px minmax(0,1fr);
+    gap: 10px;
+    padding: 2px !important;
+  }
+  .shakh-marketplace .shakh-market-product-row-thumb { width: 104px; height: 126px; border-radius: 14px !important; }
+  .shakh-marketplace .shakh-market-product-row-info { gap: 5px !important; }
+  .shakh-marketplace .shakh-market-product-card-title { font-size: 12px !important; white-space: normal; }
+  .shakh-marketplace .shakh-market-product-card-price { font-size: 17px !important; }
+  .shakh-marketplace .shakh-market-product-row-action-cue {
+    grid-column: 2;
+    justify-content: space-between !important;
+    min-height: 34px;
+    padding: 4px 8px !important;
+    font-size: 9px;
+  }
+  .shakh-marketplace .shakh-market-product-row-action-icon { width: 22px; height: 22px; }
+  .shakh-marketplace .shakh-market-product-share { top: 12px; left: 12px; width: 30px; height: 30px; }
+  .shakh-store-manage-product-main { grid-template-columns: 100px minmax(0,1fr); gap: 10px; padding: 11px 11px 8px; }
+  .shakh-store-manage-product-image { width: 100px; height: 116px; }
+  .shakh-store-manage-product-price { margin-top: 8px; font-size: 18px; }
+  .shakh-store-manage-product-actions { gap: 6px; padding: 10px; }
+  .shakh-store-manage-product-actions button { min-height: 33px; padding: 6px 8px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-overview-card, .shakh-overview-primary-action, .shakh-overview-secondary-action { transition: none !important; }
+}
