@@ -2494,3 +2494,71 @@ body.shakh-premium main [role="status"] {
     animation-iteration-count:1 !important;
   }
 }
+
+
+/* Global shell controls outside <main>: install, share, notifications and mobile navigation. */
+body.shakh-premium .shakh-mobile-nav {
+  position:fixed !important;
+  z-index:100 !important;
+  left:12px !important;
+  right:12px !important;
+  bottom:calc(10px + env(safe-area-inset-bottom)) !important;
+  display:flex !important;
+  gap:5px !important;
+  border:1px solid rgba(220,230,239,.95) !important;
+  border-radius:20px !important;
+  padding:6px 7px calc(6px + env(safe-area-inset-bottom)) !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:0 13px 32px rgba(15,39,65,.13) !important;
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+body.shakh-premium .shakh-mobile-nav > :is(a,button) {
+  min-height:53px !important;
+  border:1px solid transparent !important;
+  border-radius:14px !important;
+  color:#6c8095 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] {
+  border-color:#ffe0c7 !important;
+  color:#b95008 !important;
+  background:#fff3e9 !important;
+}
+body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:first-child {
+  width:39px !important;
+  height:30px !important;
+  border-radius:10px !important;
+}
+body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] > span:first-child {
+  color:#fff !important;
+  background:linear-gradient(135deg,#ff963b,#ed650e) !important;
+  box-shadow:0 5px 12px rgba(237,101,14,.18) !important;
+}
+body.shakh-premium .shakh-share-control {
+  z-index:90 !important;
+  bottom:calc(90px + env(safe-area-inset-bottom)) !important;
+}
+body.shakh-premium .shakh-share-control > button {
+  min-height:43px !important;
+  border:1px solid #f07a22 !important;
+  border-radius:14px !important;
+  padding:10px 15px !important;
+  background:linear-gradient(135deg,#ff9a38,#ed650d) !important;
+  box-shadow:0 10px 22px rgba(237,101,13,.22) !important;
+}
+body.shakh-premium [aria-label*="دامەزراندنی Shakh"],
+body.shakh-premium button[aria-label*="دامەزراندنی Shakh"] {
+  border:1px solid #e6edf3 !important;
+  border-radius:13px !important;
+  color:#294965 !important;
+  background:#fff !important;
+  box-shadow:0 7px 17px rgba(18,39,65,.07) !important;
+}
+body.shakh-premium .shakh-dashboard-shell .shakh-mobile-nav { display:none !important; }
+body.shakh-premium .shakh-dashboard-shell .shakh-share-control { display:none !important; }
+@media (max-width:767px) {
+  body.shakh-premium .shakh-mobile-nav { left:8px !important; right:8px !important; border-radius:17px !important; }
+  body.shakh-premium .shakh-share-control { bottom:calc(82px + env(safe-area-inset-bottom)) !important; }
+}
