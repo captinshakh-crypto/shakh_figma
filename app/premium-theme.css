@@ -834,3 +834,42 @@ body.shakh-premium :is(.rounded-2xl,.rounded-3xl)[class*="bg-white"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Contrast corrections confirmed in live preview after reviewing dark hero surfaces. */
+body.shakh-premium .shakh-landing-v3 .shakh-v3-hero :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-landing-v3 #dashboard-preview :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-share-reward-section :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-landing-v3 footer :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-content-page > main > div > div:first-child :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-route-dashboard-home > div > section:first-of-type :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-route-wallet > div > section:first-of-type :is(h1,h2,h3,h4),
+body.shakh-premium .shakh-route-rewards > div > div:first-of-type :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-route-merchant-store .shakh-store-banner :is(h1,h2,h3,h4),
+body.shakh-premium .shakh-dashboard-shell .shakh-merchant-v3 .shakh-merchant-sidebar :is(h1,h2,h3,h4) {
+  color: #ffffff !important;
+}
+
+/* Keep hero/ad titles readable without changing the advertisement image or stored content. */
+body.shakh-premium .shakh-v3-hero .shakh-ad-slide h2 {
+  color: #ffffff !important;
+}
+body.shakh-premium .shakh-v3-hero .shakh-ad-slide p {
+  color: #dbeafe !important;
+}
+body.shakh-premium .shakh-v3-hero .shakh-ad-slide .shakh-ad-progress-track {
+  background: rgba(255,255,255,.16) !important;
+}
