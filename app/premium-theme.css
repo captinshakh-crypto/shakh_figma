@@ -2648,3 +2648,275 @@ body.shakh-premium [role="dialog"] > header {
   border-color:#e9eef4 !important;
   background:#f8fafc !important;
 }
+
+
+/* Final visual departure for the public storefront: dark editorial hero + modular catalog. */
+body.shakh-premium .shakh-landing-v3 > div:first-child {
+  padding:9px 16px !important;
+  color:#e8f2fb !important;
+  background:linear-gradient(90deg,#0a2547 0%,#164b78 58%,#0e2d50 100%) !important;
+  font-size:11px !important;
+  letter-spacing:.01em;
+}
+body.shakh-premium .shakh-landing-v3 > header {
+  border-bottom:1px solid #e6edf3 !important;
+  color:#183954 !important;
+  background:rgba(255,255,255,.96) !important;
+  box-shadow:0 9px 27px rgba(14,42,69,.07) !important;
+}
+body.shakh-premium .shakh-landing-v3 > header .shakh-home-header-content > div:first-child {
+  border-radius:14px !important;
+  background:linear-gradient(145deg,#ff9c3e,#ed620b) !important;
+  box-shadow:0 8px 18px rgba(231,94,10,.18) !important;
+}
+body.shakh-premium .shakh-landing-v3 > header nav a {
+  min-height:40px;
+  border:1px solid transparent !important;
+  border-radius:12px !important;
+  color:#63788e !important;
+  background:transparent !important;
+  font-weight:850 !important;
+}
+body.shakh-premium .shakh-landing-v3 > header nav a:first-child,
+body.shakh-premium .shakh-landing-v3 > header nav a:hover {
+  border-color:#f6dfcf !important;
+  color:#b95008 !important;
+  background:#fff5ed !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-search {
+  border:1px solid #e4ebf2 !important;
+  border-radius:15px !important;
+  padding:4px 5px 4px 10px !important;
+  background:#f6f8fa !important;
+  box-shadow:none !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-search input {
+  min-height:37px !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-search button {
+  min-height:36px !important;
+  border:0 !important;
+  border-radius:11px !important;
+  color:#fff !important;
+  background:#ed6c16 !important;
+  box-shadow:0 5px 12px rgba(237,108,22,.18) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-location,
+body.shakh-premium .shakh-landing-v3 > header a[aria-label="سەبەتە"],
+body.shakh-premium .shakh-landing-v3 > header a[aria-label="داشبۆرد"] {
+  min-height:40px !important;
+  border:1px solid #e3eaf1 !important;
+  border-radius:12px !important;
+  color:#385873 !important;
+  background:#fff !important;
+  box-shadow:0 4px 12px rgba(17,41,66,.035) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature-wrap {
+  padding:28px clamp(14px,3vw,46px) 8px !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature {
+  position:relative;
+  min-height:360px !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  border-radius:34px !important;
+  padding:clamp(28px,4vw,58px) !important;
+  background:
+    radial-gradient(circle at 4% 88%,rgba(255,124,24,.22),transparent 22rem),
+    radial-gradient(circle at 68% 0%,rgba(48,125,185,.36),transparent 26rem),
+    linear-gradient(115deg,#091f3d 0%,#0c3158 45%,#175d91 100%) !important;
+  box-shadow:0 25px 56px rgba(6,30,56,.21) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature::before {
+  position:absolute;
+  inset:14px;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:26px;
+  content:"";
+  pointer-events:none;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature h1 {
+  margin-top:19px !important;
+  color:#fff !important;
+  font-size:clamp(36px,5vw,64px) !important;
+  font-weight:950 !important;
+  line-height:1.15 !important;
+  letter-spacing:-.05em !important;
+  text-shadow:0 5px 22px rgba(0,0,0,.14);
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature p {
+  max-width:620px !important;
+  color:#d3e5f5 !important;
+  font-size:14px !important;
+  line-height:2 !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature > div:first-child > span:first-child {
+  border-color:rgba(255,173,112,.36) !important;
+  color:#ffd1aa !important;
+  background:rgba(255,255,255,.075) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature a {
+  min-height:48px !important;
+  border:1px solid #ffb06e !important;
+  border-radius:14px !important;
+  color:#fff !important;
+  background:linear-gradient(135deg,#ff963b,#e95b0a) !important;
+  box-shadow:0 10px 22px rgba(232,91,10,.22) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature-mark {
+  width:clamp(130px,17vw,210px) !important;
+  padding:15px !important;
+  border:1px solid rgba(255,255,255,.2) !important;
+  border-radius:29px !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045)) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.2) !important;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature-mark img {
+  border-radius:22px !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.23) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature-mark span {
+  margin-top:10px !important;
+  color:#ffdabd !important;
+  letter-spacing:.19em !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature-orbit {
+  border-color:rgba(255,255,255,.1) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-section {
+  margin-top:26px;
+  border-top:1px solid #e7edf3;
+  border-bottom:1px solid #e7edf3;
+  background:linear-gradient(180deg,#fff 0%,#f8fafc 100%) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-section h2 {
+  color:#163b5e !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-card {
+  min-height:205px !important;
+  border:1px solid #e1e9f1 !important;
+  border-radius:22px !important;
+  padding:19px 15px !important;
+  background:linear-gradient(150deg,#fff 0%,#f8fbfd 100%) !important;
+  box-shadow:0 10px 24px rgba(14,43,68,.055) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-card > span:first-child {
+  width:72px !important;
+  height:72px !important;
+  border:1px solid #e3edf4 !important;
+  border-radius:22px !important;
+  color:#f07820 !important;
+  background:linear-gradient(145deg,#f1f7fb,#fff2e6) !important;
+  box-shadow:inset 0 1px 0 #fff !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-card b {
+  color:#143653 !important;
+  font-size:15px !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-card small {
+  color:#8493a3 !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-card > span:last-child {
+  border-radius:999px;
+  padding:6px 10px;
+  color:#b8550c !important;
+  background:#fff2e8;
+  font-size:9px !important;
+}
+body.shakh-premium .shakh-home-featured-products > div:first-child {
+  margin-bottom:18px !important;
+}
+body.shakh-premium .shakh-home-featured-products h2 {
+  color:#143956 !important;
+  font-size:24px !important;
+}
+body.shakh-premium .shakh-home-featured-products > div:first-child > a {
+  border:1px solid #dfe8f0;
+  border-radius:12px;
+  padding:9px 13px;
+  color:#245b86 !important;
+  background:#fff;
+}
+body.shakh-premium .shakh-home-featured-card {
+  border-radius:19px !important;
+  padding:9px !important;
+}
+body.shakh-premium .shakh-home-featured-image {
+  height:205px !important;
+  border-radius:14px !important;
+}
+body.shakh-premium .shakh-home-featured-card > span:nth-child(2) {
+  margin-top:13px !important;
+  color:#193b59 !important;
+  font-size:14px !important;
+}
+body.shakh-premium .shakh-home-featured-card > span:nth-child(3) {
+  color:#e9630d !important;
+  font-size:18px !important;
+  font-weight:950 !important;
+}
+body.shakh-premium .shakh-home-featured-card > span:last-child {
+  border-top:1px solid #edf1f5;
+  padding-top:9px;
+  color:#8898a8 !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-v3-hero {
+  border-radius:28px !important;
+  box-shadow:0 18px 45px rgba(10,39,68,.13) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-v3-hero :is(h1,h2,h3,h4) { color:#fff !important; }
+
+/* Catalog controls become a separate filter deck; content stays uncluttered. */
+body.shakh-premium .shakh-marketplace > div > section {
+  border:1px solid #e4eaf1 !important;
+  border-radius:21px !important;
+  background:linear-gradient(135deg,#fff 0%,#fafcfe 100%) !important;
+  box-shadow:0 11px 26px rgba(18,39,65,.05) !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-category-card {
+  min-height:43px;
+  border:1px solid #e4eaf1 !important;
+  border-radius:13px !important;
+  color:#536c83 !important;
+  background:#f8fafc !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-category-card.is-active {
+  border-color:#ed9c62 !important;
+  color:#ad4b06 !important;
+  background:#fff0e3 !important;
+  box-shadow:inset 0 -2px 0 #f47721 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-list {
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:19px !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row.shakh-market-product-card-v2 {
+  border-radius:22px !important;
+  padding:10px !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb {
+  height:218px !important;
+  background:linear-gradient(145deg,#f7f9fb,#edf3f8) !important;
+}
+@media (max-width:1100px) {
+  body.shakh-premium .shakh-marketplace .shakh-market-product-list { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+}
+@media (max-width:767px) {
+  body.shakh-premium .shakh-landing-v3 .shakh-store-feature-wrap { padding:12px 10px 4px !important; }
+  body.shakh-premium .shakh-landing-v3 .shakh-store-feature {
+    min-height:270px !important;
+    align-items:flex-end !important;
+    border-radius:23px !important;
+    padding:24px 18px !important;
+  }
+  body.shakh-premium .shakh-landing-v3 .shakh-store-feature h1 { font-size:34px !important; }
+  body.shakh-premium .shakh-landing-v3 .shakh-store-feature p { font-size:11px !important; }
+  body.shakh-premium .shakh-landing-v3 .shakh-store-feature-mark { width:95px !important; padding:8px !important; }
+  body.shakh-premium .shakh-landing-v3 .shakh-home-store-card { min-height:180px !important; }
+  body.shakh-premium .shakh-home-featured-image { height:145px !important; }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb { height:138px !important; }
+}
