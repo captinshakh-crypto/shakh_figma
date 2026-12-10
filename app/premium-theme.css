@@ -2920,3 +2920,284 @@ body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb {
   body.shakh-premium .shakh-home-featured-image { height:145px !important; }
   body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb { height:138px !important; }
 }
+
+
+/* Shakh prize-draw slips: 30 cut-out tickets on each A4 sheet. */
+body.shakh-premium .shakh-route-admin-reward-tickets {
+  background:
+    radial-gradient(ellipse at 0 0,rgba(244,119,33,.07),transparent 25rem),
+    linear-gradient(180deg,#f7f9fc,#f2f6fa) !important;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-controls :is(section,article) {
+  border-radius:20px !important;
+  border-color:#e3eaf1 !important;
+  box-shadow:0 10px 26px rgba(18,39,65,.055) !important;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets input:not([type="checkbox"]) {
+  min-height:45px !important;
+  border:1px solid #dce5ee !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  box-shadow:0 3px 12px rgba(18,39,65,.025) !important;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets input[type="checkbox"] {
+  width:17px;
+  height:17px;
+  accent-color:#ef741c;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets button {
+  border-radius:12px !important;
+  font-weight:900 !important;
+  transition:transform .16s ease,box-shadow .16s ease !important;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets button:not(:disabled):hover {
+  transform:translateY(-1px);
+}
+body.shakh-premium .shakh-route-admin-reward-tickets button:disabled {
+  opacity:.45 !important;
+  cursor:not-allowed;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-print-area {
+  margin:28px auto 50px;
+  color:#172c42;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-page {
+  position:relative;
+  box-sizing:border-box;
+  width:min(100%,210mm);
+  aspect-ratio:210 / 297;
+  margin:18px auto;
+  padding:2.2%;
+  overflow:hidden;
+  border:1px solid #e4eaf0;
+  border-radius:5px;
+  background:#fff;
+  box-shadow:0 18px 42px rgba(16,39,64,.12);
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-grid {
+  display:grid;
+  width:100%;
+  height:96%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(10,minmax(0,1fr));
+  gap:1.15%;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket {
+  display:flex;
+  min-width:0;
+  min-height:0;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  border:1px dashed #91a6b9;
+  border-radius:7px;
+  padding:5px 7px;
+  color:#193650;
+  background:
+    linear-gradient(135deg,rgba(255,246,237,.74),transparent 42%),
+    #fff;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  border-bottom:1px solid #edf0f3;
+  padding-bottom:3px;
+  color:#e96813;
+  font-size:clamp(6px,.68vw,9px);
+  font-weight:950;
+  letter-spacing:.015em;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-top span {
+  flex:none;
+  border-radius:5px;
+  padding:2px 4px;
+  color:#fff;
+  background:#174c77;
+  font-family:Arial,sans-serif;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-campaign {
+  overflow:hidden;
+  color:#71849a;
+  font-size:clamp(5px,.58vw,7px);
+  font-weight:800;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-name {
+  overflow:hidden;
+  color:#142f49;
+  font-size:clamp(7px,.83vw,11px);
+  font-weight:950;
+  line-height:1.35;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-details {
+  display:flex;
+  min-width:0;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  color:#4e6379;
+  font-size:clamp(5px,.59vw,7.5px);
+  line-height:1.35;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-details span {
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-details b {
+  flex:none;
+  color:#174f7a;
+  font-family:Arial,sans-serif;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-products {
+  overflow:hidden;
+  color:#95a2af;
+  font-size:clamp(5px,.52vw,6.5px);
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-page-footer {
+  position:absolute;
+  right:2.2%;
+  bottom:.65%;
+  left:2.2%;
+  color:#99a6b4;
+  font-size:8px;
+  text-align:center;
+}
+@media (max-width: 767px) {
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-page {
+    width:100%;
+    margin:12px auto;
+    padding:2%;
+    border-radius:12px;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket {
+    border-radius:5px;
+    padding:3px 4px;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-name {
+    font-size:clamp(6px,1.65vw,9px);
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-details,
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-products {
+    font-size:clamp(4.5px,1.15vw,6.5px);
+  }
+}
+@media print {
+  @page { size:A4 portrait; margin:3mm; }
+  html,body {
+    width:204mm !important;
+    min-width:204mm !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+    color:#142b42 !important;
+    print-color-adjust:exact !important;
+    -webkit-print-color-adjust:exact !important;
+  }
+  body.shakh-premium * {
+    visibility:hidden !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-print-area,
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-print-area * {
+    visibility:visible !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-print-area {
+    position:absolute !important;
+    inset:0 auto auto 0 !important;
+    display:block !important;
+    width:204mm !important;
+    margin:0 !important;
+    padding:0 !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-page {
+    position:relative !important;
+    display:block !important;
+    box-sizing:border-box !important;
+    width:204mm !important;
+    height:291mm !important;
+    min-height:291mm !important;
+    max-height:291mm !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:hidden !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:#fff !important;
+    box-shadow:none !important;
+    break-after:page !important;
+    page-break-after:always !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-page:last-child {
+    break-after:auto !important;
+    page-break-after:auto !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-grid {
+    display:grid !important;
+    width:204mm !important;
+    height:286mm !important;
+    grid-template-columns:repeat(3,1fr) !important;
+    grid-template-rows:repeat(10,27.7mm) !important;
+    gap:1mm !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket {
+    box-sizing:border-box !important;
+    display:flex !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:27.7mm !important;
+    flex-direction:column !important;
+    justify-content:space-between !important;
+    overflow:hidden !important;
+    border:1px dashed #617d96 !important;
+    border-radius:0 !important;
+    padding:2mm 2.2mm !important;
+    color:#193650 !important;
+    background:#fffaf5 !important;
+    break-inside:avoid !important;
+    page-break-inside:avoid !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-top {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    border-bottom:1px solid #dce4eb !important;
+    padding-bottom:.7mm !important;
+    color:#dc5d0c !important;
+    font-size:7pt !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-top span {
+    color:#fff !important;
+    background:#174c77 !important;
+    font-size:6.5pt !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-campaign {
+    color:#61758b !important;
+    font-size:6.2pt !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-name {
+    color:#142f49 !important;
+    font-size:9pt !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-details {
+    color:#405a72 !important;
+    font-size:6.6pt !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-details b {
+    color:#174f7a !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-products {
+    color:#8594a3 !important;
+    font-size:5.5pt !important;
+  }
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-page-footer {
+    display:none !important;
+  }
+}
