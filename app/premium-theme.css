@@ -1640,3 +1640,857 @@ body.shakh-premium .shakh-v3-hero .shakh-ad-slide .shakh-ad-progress-track {
 .shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-heading h1 strong { color: #e9690b !important; }
 .shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-hero h2 { color: #fff !important; }
 .shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-section-heading h2 { color: #142f52 !important; }
+
+
+/* ================================================================
+   SHAKH ORBIT — FINAL PRODUCT-WIDE REDESIGN
+   Applied after legacy rules so every route uses one new visual language.
+   Presentation only: no database, permission, order, wallet or commission logic.
+   ================================================================ */
+
+body.shakh-premium {
+  --orbit-ink: #13243a;
+  --orbit-ink-soft: #4e637b;
+  --orbit-muted: #8798aa;
+  --orbit-canvas: #f5f7fa;
+  --orbit-paper: #ffffff;
+  --orbit-line: #e4eaf1;
+  --orbit-orange: #ff781b;
+  --orbit-orange-deep: #e85d0a;
+  --orbit-blue: #1765a6;
+  --orbit-blue-deep: #0d345e;
+  --orbit-green: #0d966b;
+  --orbit-red: #c74b45;
+  --orbit-radius: 18px;
+  --orbit-shadow: 0 12px 28px rgba(18,39,65,.07);
+  background: var(--orbit-canvas) !important;
+  color: var(--orbit-ink) !important;
+  font-family: "Noto Sans Arabic","Noto Sans Kurdish","Segoe UI",Tahoma,Arial,sans-serif !important;
+}
+body.shakh-premium :is(h1,h2,h3,h4) {
+  color: var(--orbit-ink) !important;
+  letter-spacing: -.035em !important;
+}
+body.shakh-premium :is(p,small,label) { text-wrap: pretty; }
+body.shakh-premium ::selection { color:#fff; background:#e85d0a; }
+
+/* New page canvas, section spacing and headings. */
+body.shakh-premium main:not(.shakh-loading-page) {
+  color: var(--orbit-ink);
+}
+body.shakh-premium main:not(.shakh-loading-page) > div:first-child {
+  max-width: 1560px;
+}
+body.shakh-premium main:not(.shakh-loading-page) :is(h1,h2,h3) {
+  line-height: 1.35;
+}
+body.shakh-premium main:not(.shakh-loading-page) > div > header {
+  margin-bottom: 18px;
+}
+body.shakh-premium main:not(.shakh-loading-page) :is(.text-slate-500,.text-gray-500) {
+  color: #8090a3 !important;
+}
+body.shakh-premium main:not(.shakh-loading-page) :is(.text-slate-600,.text-gray-600) {
+  color: #5e7288 !important;
+}
+
+/* Buttons are rebuilt as actual controls with clear primary / secondary / danger states. */
+body.shakh-premium main button,
+body.shakh-premium main a[class*="rounded-xl"],
+body.shakh-premium main a[class*="rounded-2xl"],
+body.shakh-premium main a[class*="rounded-lg"] {
+  min-height: 40px;
+  border-radius: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: -.01em;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease !important;
+}
+body.shakh-premium main button:not(:disabled):hover,
+body.shakh-premium main a[class*="rounded-xl"]:hover,
+body.shakh-premium main a[class*="rounded-2xl"]:hover,
+body.shakh-premium main a[class*="rounded-lg"]:hover {
+  transform: translateY(-2px);
+}
+body.shakh-premium main button:not(:disabled):active,
+body.shakh-premium main a[class*="rounded-xl"]:active,
+body.shakh-premium main a[class*="rounded-2xl"]:active {
+  transform: translateY(0) scale(.985);
+}
+body.shakh-premium main button:disabled {
+  opacity: .48 !important;
+  cursor: not-allowed;
+  filter: saturate(.55);
+}
+body.shakh-premium main button[class*="bg-shakh-orange"],
+body.shakh-premium main button[class*="bg-[#f47721]"],
+body.shakh-premium main button[class*="bg-orange-5"],
+body.shakh-premium main a[class*="bg-shakh-orange"],
+body.shakh-premium main a[class*="bg-[#f47721]"],
+body.shakh-premium main a[class*="bg-orange-5"] {
+  border: 1px solid #f36e16 !important;
+  color: #fff !important;
+  background: linear-gradient(135deg,#ff9b38 0%,#f47718 48%,#e65b08 100%) !important;
+  box-shadow: 0 8px 17px rgba(230,91,8,.2) !important;
+}
+body.shakh-premium main button[class*="bg-shakh-orange"]:hover,
+body.shakh-premium main button[class*="bg-orange-5"]:hover,
+body.shakh-premium main a[class*="bg-shakh-orange"]:hover {
+  box-shadow: 0 12px 24px rgba(230,91,8,.27) !important;
+}
+body.shakh-premium main button[class*="bg-blue-"],
+body.shakh-premium main button[class*="bg-shakh-blue"],
+body.shakh-premium main a[class*="bg-blue-"],
+body.shakh-premium main a[class*="bg-shakh-blue"] {
+  border-color: #cbdff0 !important;
+  color: #14598e !important;
+  background: linear-gradient(135deg,#f5faff,#eaf3fb) !important;
+  box-shadow: 0 5px 13px rgba(23,101,166,.07) !important;
+}
+body.shakh-premium main button[class*="bg-red-"],
+body.shakh-premium main a[class*="bg-red-"] {
+  border-color: #f1d2d0 !important;
+  color: #b3413b !important;
+  background: linear-gradient(135deg,#fff7f6,#ffefed) !important;
+  box-shadow: 0 5px 13px rgba(185,65,59,.06) !important;
+}
+body.shakh-premium main button[class*="bg-green-"],
+body.shakh-premium main a[class*="bg-green-"] {
+  border-color: #cbeadf !important;
+  color: #087b57 !important;
+  background: linear-gradient(135deg,#f3fcf8,#e7f7f0) !important;
+}
+body.shakh-premium main button[class*="border-"][class*="bg-white"],
+body.shakh-premium main a[class*="border-"][class*="bg-white"] {
+  border-color: #dce5ef !important;
+  color: #27445f !important;
+  background: #fff !important;
+  box-shadow: 0 5px 13px rgba(18,39,65,.045) !important;
+}
+body.shakh-premium main button[class*="rounded-full"] {
+  min-height: 35px;
+  border-radius: 999px !important;
+}
+body.shakh-premium main button[class*="p-1"],
+body.shakh-premium main button[class*="p-2"][class*="h-"],
+body.shakh-premium main button[aria-label*="زیاد"],
+body.shakh-premium main button[aria-label*="کەم"] {
+  min-height: 0;
+}
+body.shakh-premium main :is(button,a):focus-visible {
+  outline: 3px solid rgba(23,101,166,.24) !important;
+  outline-offset: 3px !important;
+}
+
+/* Inputs, selects, filters and search are one new control family on every form. */
+body.shakh-premium main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),select,textarea) {
+  min-height: 46px;
+  border: 1px solid #dce5ee !important;
+  border-radius: 13px !important;
+  padding: 10px 13px !important;
+  color: #1c344d !important;
+  background: #fff !important;
+  box-shadow: 0 4px 12px rgba(18,39,65,.025) !important;
+}
+body.shakh-premium main :is(input,select,textarea):focus {
+  border-color: #f5a36b !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 4px rgba(244,119,33,.11) !important;
+}
+body.shakh-premium main :is(input,textarea)::placeholder { color:#9aa8b7 !important; }
+body.shakh-premium main input[type="checkbox"],
+body.shakh-premium main input[type="radio"] { accent-color:#ed6b16; }
+
+/* New surface language for white panels, cards, tables and empty states. */
+body.shakh-premium main :is(article,section)[class*="bg-white"],
+body.shakh-premium main :is(article,section)[class*="rounded-2xl"][class*="border"],
+body.shakh-premium main :is(article,section)[class*="rounded-3xl"][class*="border"] {
+  border-color: #e5ebf2 !important;
+  border-radius: 20px !important;
+}
+body.shakh-premium main :is(article,section)[class*="bg-white"][class*="shadow"],
+body.shakh-premium main :is(article,section)[class*="rounded-2xl"][class*="shadow"],
+body.shakh-premium main :is(article,section)[class*="rounded-3xl"][class*="shadow"] {
+  box-shadow: 0 10px 25px rgba(18,39,65,.055) !important;
+}
+body.shakh-premium main table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden;
+  border: 1px solid #e4eaf1;
+  border-radius: 16px;
+  background: #fff;
+}
+body.shakh-premium main table thead { background: #eef3f8 !important; }
+body.shakh-premium main table th {
+  border-bottom: 1px solid #dfe7ef !important;
+  color: #37536f !important;
+  font-size: 11px !important;
+  font-weight: 950 !important;
+}
+body.shakh-premium main table td {
+  border-bottom: 1px solid #edf1f5 !important;
+  color: #435b73;
+  font-size: 12px;
+}
+body.shakh-premium main table tr:last-child td { border-bottom:0 !important; }
+body.shakh-premium main table tbody tr:hover td { background:#f8fafc !important; }
+
+/* Desktop dashboard is a bright command workspace, no traces of the prior dark rail. */
+body.shakh-premium .shakh-dashboard-shell {
+  --shakh-dashboard-sidebar-width: 292px !important;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 2% 0%,rgba(255,135,53,.085),transparent 26rem),
+    radial-gradient(ellipse at 90% 30%,rgba(30,108,170,.055),transparent 32rem),
+    #f5f7fa !important;
+}
+body.shakh-premium .shakh-dashboard-sidebar {
+  position: fixed !important;
+  z-index: 120 !important;
+  inset-block: 0 !important;
+  inset-inline-start: 0 !important;
+  display: flex !important;
+  width: var(--shakh-dashboard-sidebar-width) !important;
+  gap: 10px !important;
+  padding: 18px 14px 14px !important;
+  overflow-y: auto !important;
+  color: #263d55 !important;
+  background: linear-gradient(180deg,#fff 0%,#fdfefe 68%,#f8fafc 100%) !important;
+  border-inline-start: 1px solid #e7edf4 !important;
+  border-inline-end: 0 !important;
+  box-shadow: -14px 0 38px rgba(18,39,65,.055) !important;
+}
+body.shakh-premium .shakh-dashboard-brand {
+  min-height: 68px !important;
+  border: 1px solid #edf1f5 !important;
+  border-radius: 17px !important;
+  padding: 10px 12px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(18,39,65,.035) !important;
+}
+body.shakh-premium .shakh-dashboard-brand a { filter:none !important; }
+body.shakh-premium .shakh-dashboard-brand :is(span, b) { color:#173a5b !important; }
+body.shakh-premium .shakh-dashboard-account {
+  margin: 5px 0 10px !important;
+  padding: 14px !important;
+  border: 1px solid #f3e0cf !important;
+  border-radius: 17px !important;
+  color: #243e59 !important;
+  background: linear-gradient(120deg,#fff5eb,#fff 78%) !important;
+  box-shadow: none !important;
+}
+body.shakh-premium .shakh-dashboard-account b { color:#183653 !important; }
+body.shakh-premium .shakh-dashboard-account span:not(.shakh-dashboard-account-mark) { color:#7b8ca0 !important; }
+body.shakh-premium .shakh-dashboard-account-mark {
+  width: 42px !important;
+  height: 42px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg,#ff9c46,#ed620c) !important;
+  box-shadow: 0 7px 16px rgba(237,98,12,.2) !important;
+}
+body.shakh-premium .shakh-dashboard-nav-scroll { padding: 0 2px 12px !important; }
+body.shakh-premium .shakh-dashboard-nav-group + .shakh-dashboard-nav-group {
+  margin-top: 12px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid #eaf0f5 !important;
+}
+body.shakh-premium .shakh-dashboard-nav-heading {
+  margin: 0 9px 8px !important;
+  color: #9aa8b7 !important;
+  font-size: 10px !important;
+  font-weight: 950 !important;
+  letter-spacing: .05em !important;
+}
+body.shakh-premium .shakh-dashboard-nav-list { gap: 4px !important; }
+body.shakh-premium .shakh-dashboard-nav-link {
+  min-height: 44px !important;
+  padding: 7px 9px !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  color: #566c83 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+}
+body.shakh-premium .shakh-dashboard-nav-link:hover {
+  color: #143b60 !important;
+  border-color: #e7eef6 !important;
+  background: #f4f8fb !important;
+}
+body.shakh-premium .shakh-dashboard-nav-link.is-active {
+  color: #b94f08 !important;
+  border-color: #ffdfc4 !important;
+  background: linear-gradient(100deg,#fff0e3,#fffaf5) !important;
+  box-shadow: inset -3px 0 0 #f47721 !important;
+}
+body.shakh-premium .shakh-dashboard-nav-icon {
+  width: 31px !important;
+  height: 31px !important;
+  border-radius: 10px !important;
+  color: #8296ab !important;
+  background: #edf2f7 !important;
+}
+body.shakh-premium .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  color: #fff !important;
+  background: #f47721 !important;
+  box-shadow: 0 5px 12px rgba(244,119,33,.2) !important;
+}
+body.shakh-premium .shakh-dashboard-nav-indicator { background:#f47721 !important; }
+body.shakh-premium .shakh-dashboard-sidebar-footer {
+  margin-top: auto !important;
+  border-top: 1px solid #e8eef4 !important;
+  padding: 12px 4px 0 !important;
+  background: transparent !important;
+}
+body.shakh-premium .shakh-dashboard-support-link {
+  min-height: 38px;
+  border-radius: 11px !important;
+  color: #62778c !important;
+}
+body.shakh-premium .shakh-dashboard-support-link:hover { color:#17466f !important; background:#edf4f9 !important; }
+body.shakh-premium .shakh-dashboard-logout {
+  min-height: 40px;
+  border: 1px solid #f1d9d7 !important;
+  border-radius: 11px !important;
+  color: #b64a44 !important;
+  background: #fff5f4 !important;
+}
+body.shakh-premium .shakh-dashboard-version { color:#9aa9b8 !important; }
+body.shakh-premium .shakh-dashboard-main {
+  min-width:0;
+  margin-inline-start: var(--shakh-dashboard-sidebar-width) !important;
+  background:transparent !important;
+}
+body.shakh-premium .shakh-dashboard-mobilebar {
+  position: sticky !important;
+  z-index: 90 !important;
+  top: 0 !important;
+  display:flex !important;
+  min-height: 76px !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap: 14px !important;
+  padding: 12px clamp(18px,2.6vw,38px) !important;
+  border-bottom: 1px solid rgba(224,232,239,.9) !important;
+  background: rgba(255,255,255,.92) !important;
+  box-shadow: 0 7px 23px rgba(18,39,65,.035) !important;
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+body.shakh-premium .shakh-dashboard-topbar-title > span { color:#9aa7b5 !important; }
+body.shakh-premium .shakh-dashboard-topbar-title > b { color:#173753 !important; font-size:15px !important; font-weight:950 !important; }
+body.shakh-premium .shakh-dashboard-role-pill {
+  border:1px solid #e7edf3 !important;
+  border-radius:999px !important;
+  color:#536b83 !important;
+  background:#f7f9fb !important;
+}
+body.shakh-premium .shakh-dashboard-topbar-link {
+  min-height:39px;
+  border:1px solid #e1e9f1 !important;
+  border-radius:12px !important;
+  color:#315371 !important;
+  background:#fff !important;
+}
+body.shakh-premium .shakh-dashboard-menu-button {
+  min-height:40px;
+  border:0 !important;
+  border-radius:12px !important;
+  color:#fff !important;
+  background:linear-gradient(135deg,#ff963d,#ed650e) !important;
+}
+body.shakh-premium .shakh-dashboard-page { padding: clamp(16px,2.2vw,34px) !important; }
+body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] {
+  min-height:calc(100vh - 76px) !important;
+  padding:0 !important;
+  background:transparent !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] > div:first-child {
+  max-width:1560px !important;
+  margin-inline:auto !important;
+}
+
+/* Full rework of the merchant workbench: warm light rail and independent work panels. */
+body.shakh-premium .shakh-merchant-v3 {
+  min-height:100vh;
+  border-radius:24px;
+  padding:24px !important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,125,37,.065),transparent 26rem),
+    linear-gradient(180deg,#f8fafc,#f2f6f9) !important;
+}
+body.shakh-premium .shakh-merchant-v3 > div:first-child { gap:20px !important; }
+body.shakh-premium .shakh-merchant-v3 .shakh-merchant-sidebar {
+  top:18px !important;
+  border:1px solid #e4eaf1 !important;
+  border-radius:21px !important;
+  padding:15px !important;
+  color:#27435d !important;
+  background:#fff !important;
+  box-shadow:0 12px 28px rgba(18,39,65,.055) !important;
+}
+body.shakh-premium .shakh-merchant-v3 .shakh-merchant-sidebar > div:first-child {
+  border:1px solid #edf1f5 !important;
+  border-radius:15px !important;
+  background:#fff !important;
+}
+body.shakh-premium .shakh-merchant-v3 .shakh-merchant-sidebar :is(p,b,span) { color:#3f5c77 !important; }
+body.shakh-premium .shakh-merchant-v3 .shakh-merchant-sidebar nav a {
+  min-height:42px;
+  border:1px solid transparent !important;
+  border-radius:12px !important;
+  color:#587087 !important;
+  background:transparent !important;
+}
+body.shakh-premium .shakh-merchant-v3 .shakh-merchant-sidebar nav a:hover {
+  border-color:#e6edf4 !important;
+  color:#16446c !important;
+  background:#f4f8fb !important;
+}
+body.shakh-premium .shakh-merchant-v3 .shakh-merchant-main {
+  min-width:0;
+  border:0 !important;
+  background:transparent !important;
+}
+body.shakh-premium .shakh-merchant-v3 .shakh-store-banner {
+  min-height:220px;
+  border:0 !important;
+  border-radius:25px !important;
+  padding:30px !important;
+  background:
+    radial-gradient(circle at 5% 95%,rgba(255,255,255,.12),transparent 16rem),
+    linear-gradient(115deg,#0b2a50 0%,#155281 57%,#2178b2 100%) !important;
+  box-shadow:0 18px 40px rgba(12,50,83,.16) !important;
+}
+body.shakh-premium .shakh-merchant-v3 .shakh-store-banner :is(h1,h2,h3) { color:#fff !important; }
+body.shakh-premium .shakh-merchant-v3 .shakh-store-banner p { color:#d6e7f5 !important; }
+
+/* Store inventory posts: switch from shallow horizontal strips to image-led vertical tiles. */
+body.shakh-premium .shakh-store-products > div:nth-child(3) {
+  margin-top:18px !important;
+}
+body.shakh-premium .shakh-store-products > div[aria-label="پۆستەکانی بەرهەم بە شێوەی ئاسۆیی"] {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:16px !important;
+  overflow:visible !important;
+  padding:0 0 15px !important;
+}
+body.shakh-premium .shakh-store-manage-product-card {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  flex:none !important;
+  border:1px solid #e3eaf1 !important;
+  border-radius:21px !important;
+  background:#fff !important;
+  box-shadow:0 10px 25px rgba(18,39,65,.055) !important;
+  scroll-snap-align:unset !important;
+}
+body.shakh-premium .shakh-store-manage-product-main {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:12px !important;
+  padding:11px !important;
+}
+body.shakh-premium .shakh-store-manage-product-image {
+  width:100% !important;
+  height:205px !important;
+  border-radius:16px !important;
+  background:linear-gradient(145deg,#f3f6fa,#e9eff5) !important;
+}
+body.shakh-premium .shakh-store-manage-product-image img { padding:13px !important; }
+body.shakh-premium .shakh-store-manage-product-copy { padding:2px 3px 6px !important; }
+body.shakh-premium .shakh-store-manage-product-heading h3 {
+  color:#173651 !important;
+  font-size:15px !important;
+}
+body.shakh-premium .shakh-store-manage-product-price {
+  margin-top:9px !important;
+  color:#e9630d !important;
+  font-size:23px !important;
+  font-weight:950 !important;
+}
+body.shakh-premium .shakh-store-manage-product-details {
+  border-top:1px solid #edf1f5 !important;
+  padding:13px !important;
+  background:#f9fbfd !important;
+}
+body.shakh-premium .shakh-store-manage-product-details p { font-size:10px !important; }
+body.shakh-premium .shakh-store-manage-product-actions {
+  border-top:1px solid #edf1f5 !important;
+  padding:12px !important;
+  gap:7px !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button {
+  min-height:37px !important;
+  border-radius:11px !important;
+  font-size:10px !important;
+  box-shadow:none !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-edit {
+  color:#145f97 !important;
+  border:1px solid #dceaf5 !important;
+  background:#eef6fc !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-toggle {
+  color:#53697f !important;
+  border:1px solid #e3eaf0 !important;
+  background:#f5f7fa !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-delete {
+  color:#b5433d !important;
+  border:1px solid #f2d8d6 !important;
+  background:#fff5f4 !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-reward {
+  color:#784a9f !important;
+  border:1px solid #e9def3 !important;
+  background:#f8f2fc !important;
+}
+
+/* Public marketplace cards are now a vertical image-first shopping grid. */
+body.shakh-premium .shakh-marketplace {
+  padding:22px clamp(12px,2vw,30px) 60px !important;
+  background:transparent !important;
+}
+body.shakh-premium .shakh-marketplace > div > header {
+  position:sticky !important;
+  top:8px !important;
+  z-index:30 !important;
+  border:1px solid #e7edf3 !important;
+  border-radius:18px !important;
+  padding:12px 15px !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:0 8px 24px rgba(18,39,65,.06) !important;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+body.shakh-premium .shakh-marketplace h1 {
+  margin-top:7px !important;
+  font-size:clamp(25px,3vw,38px) !important;
+  font-weight:950 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-list {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:17px !important;
+  overflow:visible !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row.shakh-market-product-card-v2 {
+  min-width:0 !important;
+  border:1px solid #e4eaf1 !important;
+  border-radius:20px !important;
+  padding:9px !important;
+  background:#fff !important;
+  box-shadow:0 10px 26px rgba(17,41,67,.055) !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-card-v2:hover {
+  transform:translateY(-4px) !important;
+  border-color:#ffd2b0 !important;
+  box-shadow:0 18px 34px rgba(17,41,67,.1) !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row-main {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:0 !important;
+  padding:0 !important;
+  text-align:right !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb {
+  width:100% !important;
+  height:210px !important;
+  border-radius:15px !important;
+  background:linear-gradient(145deg,#f5f7fa,#edf2f7) !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb img {
+  padding:14px !important;
+  object-fit:contain !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row-info {
+  align-items:flex-start !important;
+  gap:6px !important;
+  padding:13px 5px 7px !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-merchant {
+  font-size:9px !important;
+  color:#8191a2 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-card-title {
+  font-size:14px !important;
+  font-weight:950 !important;
+  color:#193754 !important;
+  white-space:normal !important;
+  line-height:1.55 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-card-category {
+  color:#929fac !important;
+  font-size:9px !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-card-price {
+  color:#e9600b !important;
+  font-size:19px !important;
+  font-weight:950 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-cue {
+  width:100% !important;
+  min-height:39px !important;
+  grid-column:auto !important;
+  justify-content:space-between !important;
+  border:1px solid #f6d7be !important;
+  border-radius:11px !important;
+  padding:7px 10px !important;
+  color:#b9530b !important;
+  background:#fff7f0 !important;
+  font-size:10px !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-icon {
+  width:25px !important;
+  height:25px !important;
+  border-radius:8px !important;
+  color:#fff !important;
+  background:#ef7018 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-share {
+  top:17px !important;
+  left:17px !important;
+  width:36px !important;
+  height:36px !important;
+  min-height:36px !important;
+  border:1px solid rgba(255,255,255,.85) !important;
+  border-radius:12px !important;
+  color:#34536e !important;
+  background:#fff !important;
+  box-shadow:0 5px 16px rgba(15,38,63,.11) !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-category-card {
+  border:1px solid #e4eaf1 !important;
+  border-radius:15px !important;
+  background:#fff !important;
+  box-shadow:0 6px 17px rgba(18,39,65,.04) !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-category-card.is-active {
+  border-color:#f6b27e !important;
+  background:#fff3e9 !important;
+  box-shadow:inset 0 0 0 1px #f6b27e !important;
+}
+
+/* Homepage: new shop and featured post tiles; page sections get rhythm and depth. */
+body.shakh-premium .shakh-landing-v3 {
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(255,130,39,.07),transparent 30rem),
+    #f6f8fb !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-store-feature {
+  border-radius:30px !important;
+  box-shadow:0 22px 48px rgba(230,91,8,.17) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-card {
+  border:1px solid #e4eaf1 !important;
+  border-radius:21px !important;
+  background:linear-gradient(155deg,#fff,#fbfcfd) !important;
+  box-shadow:0 9px 22px rgba(18,39,65,.055) !important;
+}
+body.shakh-premium .shakh-landing-v3 .shakh-home-store-card:hover {
+  transform:translateY(-5px) !important;
+  border-color:#ffd2b0 !important;
+  box-shadow:0 18px 32px rgba(18,39,65,.1) !important;
+}
+body.shakh-premium .shakh-home-featured-products {
+  padding-top:42px !important;
+  padding-bottom:45px !important;
+}
+body.shakh-premium .shakh-home-product-rail {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:16px !important;
+  overflow:visible !important;
+}
+body.shakh-premium .shakh-home-featured-card {
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+  border:1px solid #e4eaf1 !important;
+  border-radius:20px !important;
+  padding:10px !important;
+  background:#fff !important;
+  box-shadow:0 10px 25px rgba(18,39,65,.055) !important;
+}
+body.shakh-premium .shakh-home-featured-card:hover {
+  transform:translateY(-4px) !important;
+  border-color:#ffd2b0 !important;
+  box-shadow:0 17px 32px rgba(18,39,65,.1) !important;
+}
+body.shakh-premium .shakh-home-featured-image {
+  width:100% !important;
+  height:190px !important;
+  border-radius:15px !important;
+  background:#f0f4f8 !important;
+}
+body.shakh-premium .shakh-home-featured-image img {
+  padding:12px !important;
+  object-fit:contain !important;
+}
+
+/* Customer flows, profile, finance and every role page share the same finish. */
+body.shakh-premium .shakh-cart-page,
+body.shakh-premium .shakh-auth-page,
+body.shakh-premium .shakh-content-page,
+body.shakh-premium .shakh-route-orders,
+body.shakh-premium .shakh-route-wallet,
+body.shakh-premium .shakh-route-rewards,
+body.shakh-premium .shakh-route-captain-deliveries,
+body.shakh-premium .shakh-route-admin-overview,
+body.shakh-premium .shakh-route-admin-products,
+body.shakh-premium .shakh-route-admin-orders,
+body.shakh-premium .shakh-route-admin-finance,
+body.shakh-premium .shakh-route-admin-users,
+body.shakh-premium .shakh-route-admin-captains,
+body.shakh-premium .shakh-route-admin-zones,
+body.shakh-premium .shakh-route-admin-categories,
+body.shakh-premium .shakh-route-admin-advertisements,
+body.shakh-premium .shakh-route-profile {
+  color:#1a354f !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="shakh-route-"] > div > h1 {
+  margin-bottom:25px !important;
+  padding-bottom:16px !important;
+  border-bottom:1px solid #e2eaf1 !important;
+  color:#163653 !important;
+  font-size:clamp(23px,2.5vw,34px) !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="shakh-route-"] > div > h1::after { display:none !important; }
+body.shakh-premium .shakh-dashboard-shell main[class*="shakh-route-"] :is(section,article)[class*="bg-white"] {
+  border:1px solid #e5ebf1 !important;
+  border-radius:19px !important;
+  box-shadow:0 9px 22px rgba(18,39,65,.045) !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="shakh-route-"] :is(section,article)[class*="bg-white"]:hover {
+  border-color:#e0e8ef !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="shakh-route-"] :is(.bg-orange-50,.bg-blue-50,.bg-purple-50,.bg-amber-50) {
+  border-radius:15px !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="shakh-route-"] :is(.rounded-xl,.rounded-2xl,.rounded-3xl) {
+  border-radius:15px !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="shakh-route-"] .shadow-soft {
+  box-shadow:0 9px 22px rgba(18,39,65,.045) !important;
+}
+
+/* Loading skeletons and empty states look intentional, not leftover wireframes. */
+body.shakh-premium .shakh-loading-page { background:#f5f7fa !important; }
+body.shakh-premium .shakh-loading-page [class*="animate-pulse"] { border-radius:13px !important; }
+body.shakh-premium main [role="alert"],
+body.shakh-premium main [role="status"] {
+  border-radius:14px !important;
+}
+
+/* Mobile: retain all functionality while making each redesigned card readable. */
+@media (max-width: 1100px) {
+  body.shakh-premium .shakh-marketplace .shakh-market-product-list {
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  }
+  body.shakh-premium .shakh-store-products > div[aria-label="پۆستەکانی بەرهەم بە شێوەی ئاسۆیی"] {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width: 767px) {
+  body.shakh-premium .shakh-dashboard-shell { --shakh-dashboard-sidebar-width:0px !important; }
+  body.shakh-premium .shakh-dashboard-sidebar {
+    width:min(88vw,340px) !important;
+    padding:14px 12px calc(14px + env(safe-area-inset-bottom)) !important;
+    border-radius:0 20px 20px 0 !important;
+    border:1px solid #e5ebf1 !important;
+    box-shadow:-18px 0 45px rgba(17,39,64,.18) !important;
+  }
+  body.shakh-premium .shakh-dashboard-main { margin-inline-start:0 !important; }
+  body.shakh-premium .shakh-dashboard-mobilebar {
+    min-height:65px !important;
+    padding:8px 11px !important;
+    gap:8px !important;
+  }
+  body.shakh-premium .shakh-dashboard-page { padding:10px !important; }
+  body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] { min-height:calc(100dvh - 65px) !important; }
+  body.shakh-premium .shakh-merchant-v3 { padding:12px !important; border-radius:0 !important; }
+  body.shakh-premium .shakh-merchant-v3 .shakh-merchant-sidebar { display:none !important; }
+  body.shakh-premium .shakh-store-products > div[aria-label="پۆستەکانی بەرهەم بە شێوەی ئاسۆیی"] {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  body.shakh-premium .shakh-store-manage-product-main { padding:8px !important; gap:8px !important; }
+  body.shakh-premium .shakh-store-manage-product-image { height:145px !important; border-radius:12px !important; }
+  body.shakh-premium .shakh-store-manage-product-heading { display:block !important; }
+  body.shakh-premium .shakh-store-manage-product-heading h3 { font-size:12px !important; }
+  body.shakh-premium .shakh-store-product-status { margin-top:5px; font-size:7px !important; }
+  body.shakh-premium .shakh-store-manage-product-price { font-size:16px !important; }
+  body.shakh-premium .shakh-store-manage-product-details { padding:8px !important; }
+  body.shakh-premium .shakh-store-manage-product-actions { padding:8px !important; gap:5px !important; }
+  body.shakh-premium .shakh-store-manage-product-actions button {
+    min-height:31px !important;
+    flex:1 1 auto;
+    padding:5px 6px !important;
+    font-size:7px !important;
+  }
+  body.shakh-premium .shakh-marketplace { padding:9px 9px 48px !important; }
+  body.shakh-premium .shakh-marketplace > div > header { top:4px !important; padding:8px !important; }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-list {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:9px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row.shakh-market-product-card-v2 {
+    padding:6px !important;
+    border-radius:16px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb {
+    height:138px !important;
+    border-radius:12px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb img { padding:7px !important; }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-info { padding:9px 3px 6px !important; gap:4px !important; }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-card-title { font-size:11px !important; }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-card-price { font-size:15px !important; }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-share {
+    top:10px !important;
+    left:10px !important;
+    width:29px !important;
+    height:29px !important;
+    min-height:29px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-cue {
+    min-height:33px !important;
+    padding:4px 7px !important;
+    font-size:8px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-icon {
+    width:21px !important;
+    height:21px !important;
+  }
+  body.shakh-premium .shakh-home-product-rail {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:9px !important;
+  }
+  body.shakh-premium .shakh-home-featured-card { padding:7px !important; border-radius:15px !important; }
+  body.shakh-premium .shakh-home-featured-image { height:135px !important; border-radius:11px !important; }
+  body.shakh-premium main button,
+  body.shakh-premium main a[class*="rounded-xl"],
+  body.shakh-premium main a[class*="rounded-2xl"] { min-height:37px; }
+}
+@media (max-width: 380px) {
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb { height:120px !important; }
+  body.shakh-premium .shakh-store-products > div[aria-label="پۆستەکانی بەرهەم بە شێوەی ئاسۆیی"] { gap:7px !important; }
+  body.shakh-premium .shakh-store-manage-product-image { height:120px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.shakh-premium main *,
+  body.shakh-premium .shakh-dashboard-shell *,
+  body.shakh-premium .shakh-marketplace * {
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+  }
+}
