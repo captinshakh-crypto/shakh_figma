@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   Activity, ArrowLeft, BadgeCheck, ClipboardList, Gift, Headset,
-  MapPin, Package, ShieldCheck, ShoppingBag, Store, Truck, UserRound, Wallet,
+  MapPin, ShieldCheck, ShoppingBag, Store, Truck, UserRound, Wallet,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
