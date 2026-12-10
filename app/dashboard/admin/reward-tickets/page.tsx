@@ -155,12 +155,14 @@ export default function AdminRewardTicketsPage() {
         : [...current, productId]
     );
     setLoaded(false);
+    setEntries([]);
   }
 
   function chooseAllProducts(checked: boolean) {
     setAllProducts(checked);
     if (checked) setSelectedProductIds([]);
     setLoaded(false);
+    setEntries([]);
   }
 
   async function loadEligibleOrders() {
@@ -355,10 +357,10 @@ export default function AdminRewardTicketsPage() {
             <p className="mt-1 text-xs leading-6 text-slate-500">بەروارەکان ئارەزوومەندانەن؛ ئەگەر بەتاڵ بن، هەموو مێژووی ئۆردەری گەیەنراو پشکنین دەکرێت.</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <label className="text-xs font-bold text-slate-600">لە بەرواری
-                <input type="date" value={fromDate} onChange={(event) => { setFromDate(event.target.value); setLoaded(false); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                <input type="date" value={fromDate} onChange={(event) => { setFromDate(event.target.value); setLoaded(false); setEntries([]); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
               </label>
               <label className="text-xs font-bold text-slate-600">تا بەرواری
-                <input type="date" value={toDate} onChange={(event) => { setToDate(event.target.value); setLoaded(false); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                <input type="date" value={toDate} onChange={(event) => { setToDate(event.target.value); setLoaded(false); setEntries([]); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
               </label>
             </div>
           </div>
