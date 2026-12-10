@@ -2562,3 +2562,89 @@ body.shakh-premium .shakh-dashboard-shell .shakh-share-control { display:none !i
   body.shakh-premium .shakh-mobile-nav { left:8px !important; right:8px !important; border-radius:17px !important; }
   body.shakh-premium .shakh-share-control { bottom:calc(82px + env(safe-area-inset-bottom)) !important; }
 }
+
+
+/* Finish all global overlays and controls that live outside route <main> trees. */
+body.shakh-premium button:not(.shakh-dashboard-nav-link):not(.shakh-dashboard-close):not(.shakh-dashboard-backdrop) {
+  border-radius:12px;
+  font-weight:850;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease !important;
+}
+body.shakh-premium button:not(:disabled):not(.shakh-dashboard-backdrop):hover {
+  transform:translateY(-1px);
+}
+body.shakh-premium button:not(:disabled):not(.shakh-dashboard-backdrop):active {
+  transform:translateY(0) scale(.985);
+}
+body.shakh-premium .shakh-notifications-panel {
+  overflow:hidden !important;
+  border:1px solid #dfe7ef !important;
+  border-radius:22px !important;
+  background:#fff !important;
+  box-shadow:0 24px 62px rgba(13,38,64,.2) !important;
+}
+body.shakh-premium .shakh-notifications-panel > header {
+  border-bottom:1px solid #e8eef4 !important;
+  padding:16px !important;
+  background:#f8fafc !important;
+}
+body.shakh-premium .shakh-notifications-panel > header b {
+  color:#183a58 !important;
+  font-size:15px !important;
+  font-weight:950 !important;
+}
+body.shakh-premium .shakh-notifications-panel > header button {
+  display:grid;
+  width:38px;
+  height:38px;
+  min-height:38px !important;
+  place-items:center;
+  border:1px solid #e2e9f0 !important;
+  border-radius:11px !important;
+  color:#47627c !important;
+  background:#fff !important;
+}
+body.shakh-premium .shakh-notifications-panel button[class*="bg-shakh-blue"],
+body.shakh-premium .shakh-notifications-panel button[class*="text-shakh-blue"] {
+  color:#155c96 !important;
+  border:1px solid #dce9f3 !important;
+  background:#f0f7fc !important;
+}
+body.shakh-premium .shakh-notifications-panel [class*="border-t"] {
+  border-color:#e8eef4 !important;
+}
+body.shakh-premium .shakh-notifications-panel [class*="bg-slate-50"] {
+  background:#f7f9fb !important;
+}
+body.shakh-premium .shakh-notifications-panel :is(button,a) {
+  min-height:34px;
+  border-radius:10px !important;
+}
+body.shakh-premium .shakh-notifications-panel :is(button,a):hover {
+  transform:translateY(-1px);
+}
+body.shakh-premium .shakh-share-control > button {
+  min-height:43px !important;
+  padding:10px 15px !important;
+  border:1px solid #ed741a !important;
+  border-radius:14px !important;
+  color:#fff !important;
+  background:linear-gradient(135deg,#ff9b3f,#ed620b) !important;
+  box-shadow:0 10px 22px rgba(237,98,11,.2) !important;
+}
+body.shakh-premium .shakh-mobile-nav > :is(a,button) {
+  font-size:10px !important;
+  font-weight:900 !important;
+}
+body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] span:last-child {
+  color:#b85008 !important;
+}
+body.shakh-premium [role="dialog"] {
+  border-color:#e3eaf1 !important;
+  border-radius:22px !important;
+  box-shadow:0 24px 70px rgba(12,34,58,.22) !important;
+}
+body.shakh-premium [role="dialog"] > header {
+  border-color:#e9eef4 !important;
+  background:#f8fafc !important;
+}
