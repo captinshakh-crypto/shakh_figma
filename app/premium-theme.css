@@ -1628,3 +1628,15 @@ body.shakh-premium .shakh-v3-hero .shakh-ad-slide .shakh-ad-progress-track {
 @media (prefers-reduced-motion: reduce) {
   .shakh-overview-card, .shakh-overview-primary-action, .shakh-overview-secondary-action { transition: none !important; }
 }
+
+/* Keep the new overview hierarchy above legacy page-wide dashboard selectors. */
+.shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-heading h1 {
+  margin: 8px 0 0 !important;
+  color: #102b4e !important;
+  font-size: clamp(26px,3vw,38px) !important;
+  line-height: 1.3 !important;
+}
+.shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-heading h1::after { display: none !important; }
+.shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-heading h1 strong { color: #e9690b !important; }
+.shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-hero h2 { color: #fff !important; }
+.shakh-dashboard-shell .shakh-dashboard-overview .shakh-overview-section-heading h2 { color: #142f52 !important; }
