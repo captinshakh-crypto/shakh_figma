@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./premium-theme.css";
 import { PwaRegister } from "@/components/pwa-register";
 import NotificationsCenter from "@/components/notifications-center";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
@@ -104,7 +105,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ckb" dir="rtl">
-      <body>
+      <body className="shakh-premium">
         <script
           dangerouslySetInnerHTML={{
             __html: 'window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__shakhInstallPrompt=event;window.dispatchEvent(new Event("shakh:installprompt"));});',
