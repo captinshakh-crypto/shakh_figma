@@ -1171,9 +1171,12 @@ export default function ShopPage() {
                 : product.price_iqd;
               const categoryName = catalogCategories.find((item) => item.id === product.category_id)?.name || categoryLabels[product.category_key] || product.category_key;
               const subcategoryName = catalogSubcategories.find((item) => item.id === product.subcategory_id)?.name || "";
+              const merchantName = product.is_shakh_store
+                ? "شاخ ستۆر"
+                : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || "فرۆشیاری شاخ";
 
               return (
-                <article key={product.id} className="shakh-market-product-row group">
+                <article key={product.id} className="shakh-market-product-row shakh-market-product-card-v2 group">
                   <button
                     type="button"
                     onClick={() => {
@@ -1187,20 +1190,27 @@ export default function ShopPage() {
                       {imageUrl ? (
                         <img src={imageUrl} alt={product.title} loading="lazy"/>
                       ) : (
-                        <Store size={34} className="text-shakh-blue"/>
+                        <span className="shakh-market-product-image-fallback"><Store size={34}/></span>
                       )}
+                      <span className="shakh-market-product-source">{product.is_shakh_store ? "SHAKH STORE" : "فرۆشگای شاخ"}</span>
                       {outOfStock && <span className="shakh-market-product-stock-badge">لە کۆگا نەماوە</span>}
                     </span>
                     <span className="shakh-market-product-row-info">
+                      <span className="shakh-market-product-merchant"><Store size={13}/>{merchantName}</span>
                       <span className="shakh-market-product-card-title">{product.title}</span>
                       <span className="shakh-market-product-card-category">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</span>
-                      <span className="shakh-market-product-card-price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
-                      {isOwnProduct(product) && <span className="mt-1 inline-flex w-fit rounded-full bg-amber-50 px-2 py-1 text-[10px] font-black text-amber-800">پۆستی خۆتە</span>}
-                      <span className="shakh-market-product-card-views"><Eye size={12}/>{Number(product.views_count || 0).toLocaleString("en-US")} بینین</span>
+                      <span className="shakh-market-product-price-line">
+                        <span className="shakh-market-product-card-price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
+                        {product.variants.length > 0 && <span className="shakh-market-product-variant-hint">چەند هەڵبژاردەیەک</span>}
+                      </span>
+                      <span className="shakh-market-product-meta-line">
+                        {isOwnProduct(product) && <span className="shakh-market-product-own">پۆستی خۆتە</span>}
+                        <span className="shakh-market-product-card-views"><Eye size={12}/>{Number(product.views_count || 0).toLocaleString("en-US")} بینین</span>
+                      </span>
                     </span>
                     <span className="shakh-market-product-row-action-cue">
-                      <span>وردەکاری</span>
-                      <ArrowLeft size={16}/>
+                      <span className="shakh-market-product-row-action-label">بینینی کاڵا</span>
+                      <span className="shakh-market-product-row-action-icon"><ArrowLeft size={17}/></span>
                     </span>
                   </button>
                   <button
@@ -1210,7 +1220,7 @@ export default function ShopPage() {
                     title="شێرکردن"
                     className="shakh-market-product-share"
                   >
-                    <Share2 size={14}/>
+                    <Share2 size={15}/>
                   </button>
                 </article>
               );

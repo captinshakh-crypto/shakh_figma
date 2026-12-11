@@ -106,6 +106,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       return [
         { href: "/dashboard/store", label: "شاخ ستۆر و بەرهەمەکان", Icon: Store },
         { href: "/dashboard/admin/products", label: "پۆست و کاڵاکان", Icon: Boxes },
+        { href: "/dashboard/admin/reward-tickets", label: "پرێنتی تیڕۆپشکی خەڵات", Icon: Gift },
         { href: "/dashboard/admin/advertisements", label: "ڕیکلامی Hero", Icon: Megaphone },
         { href: "/dashboard/admin/system-ops", label: "چاودێری و چارەسەری خۆکار", Icon: Activity },
         { href: "/dashboard/admin/categories", label: "کاتەگۆرییەکان", Icon: Tags },
@@ -196,7 +197,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       <aside className={"shakh-dashboard-sidebar" + (mobileOpen ? " is-open" : "")} aria-label="مینۆی داشبۆرد">
         <div className="shakh-dashboard-brand">
           <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" onClick={() => setMobileOpen(false)} className="inline-flex min-w-0 items-center rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
-            <ShakhBrand size="sm" onDark />
+            <ShakhBrand size="sm" />
           </Link>
           <button
             type="button"
