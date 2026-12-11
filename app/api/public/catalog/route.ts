@@ -35,7 +35,7 @@ export async function GET(request: Request) {
     const limit = getSafeLimit(request);
     const { data: productRows, error: productError } = await supabase
       .from("products")
-      .select("id,title,description,price_iqd,category_key,category_id,subcategory_id,merchant_id,is_shakh_store,image_path,referral_commission_iqd,stock_quantity,unit,views_count")
+      .select("id,title,description,price_iqd,category_key,category_id,subcategory_id,merchant_id,is_shakh_store,image_path,stock_quantity,unit,views_count")
       .eq("approval_status", "approved")
       .eq("is_available", true)
       .order("created_at", { ascending: false })
