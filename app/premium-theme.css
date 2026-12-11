@@ -3201,3 +3201,26 @@ body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-page-footer {
     display:none !important;
   }
 }
+
+
+/* Separate giveaway prize name from the campaign/event name on printed slips. */
+body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-reward {
+  overflow:hidden;
+  border-radius:5px;
+  padding:3px 5px;
+  color:#9d4d0a;
+  background:#fff2e6;
+  font-size:clamp(5px,.58vw,7px);
+  font-weight:950;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media print {
+  body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-reward {
+    border-radius:1mm !important;
+    padding:.6mm 1mm !important;
+    color:#9d4d0a !important;
+    background:#fff2e6 !important;
+    font-size:6pt !important;
+  }
+}
