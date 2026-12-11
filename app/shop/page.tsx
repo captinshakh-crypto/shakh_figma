@@ -28,7 +28,6 @@ type Product = {
   merchant_id: string | null;
   is_shakh_store: boolean;
   image_path: string | null;
-  referral_commission_iqd: number;
   stock_quantity: number | null;
   unit: string;
   views_count: number;
