@@ -349,6 +349,14 @@ export default function AdminRewardTicketsPage() {
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
           <h2 className="text-lg font-black">شێوازی شایستەبوونی خەڵات</h2>
           <p className="mt-1 text-sm leading-7 text-slate-500">یەکێک لە سێ شێوازەکە هەڵبژێرە. تەنها ئۆردەرە گەیەنراوەکان تیڕۆپشک وەردەگرن.</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <label className="text-sm font-bold text-slate-700" htmlFor="draw-title">ناوی بۆنە / کەمپەین
+              <input id="draw-title" value={campaignTitle} onChange={(event) => setCampaignTitle(event.target.value)} maxLength={80} placeholder="بۆ نموونە: خەڵاتی سەری ساڵ" className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3"/>
+            </label>
+            <label className="text-sm font-bold text-slate-700" htmlFor="reward-name">ناوی خەڵات / دیاری
+              <input id="reward-name" value={rewardName} onChange={(event) => setRewardName(event.target.value)} maxLength={80} placeholder="بۆ نموونە: مۆبایل، کەشەی خواردن، کارتۆنی بەرهەم" className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3"/>
+            </label>
+          </div>
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             {([
               { value: "date" as const, title: "بەپێی بەروار", detail: "هەموو کاڵاکان؛ تەنها کڕینەکانی ناو ماوەی دیاریکراو." },
