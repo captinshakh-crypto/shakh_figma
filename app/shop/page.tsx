@@ -1221,6 +1221,7 @@ export default function ShopPage() {
                     className="shakh-market-product-share"
                   >
                     <Share2 size={15}/>
+                    <span>شێرکردن</span>
                   </button>
                 </article>
               );
