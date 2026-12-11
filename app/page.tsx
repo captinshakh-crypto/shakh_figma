@@ -54,7 +54,7 @@ function FeaturedProductsRail() {
           .eq("is_available", true)
           .eq("approval_status", "approved")
           .order("created_at", { ascending: false })
-          .limit(8);
+          .limit(24);
         if (error) throw error;
         const rows = data || [];
         const merchantIds = Array.from(new Set(rows
