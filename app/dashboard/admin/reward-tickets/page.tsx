@@ -31,6 +31,8 @@ type ProfileRow = {
   phone: string | null;
 };
 
+type DrawMode = "date" | "post" | "both";
+
 type DrawEntry = {
   orderId: string;
   shortOrderId: string;
@@ -73,10 +75,11 @@ function formatDate(value: string) {
 export default function AdminRewardTicketsPage() {
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
-  const [allProducts, setAllProducts] = useState(true);
+  const [drawMode, setDrawMode] = useState<DrawMode>("date");
   const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
   const [productSearch, setProductSearch] = useState("");
   const [campaignTitle, setCampaignTitle] = useState("خەڵاتی سەری ساڵ");
+  const [rewardName, setRewardName] = useState("دیاری تایبەت");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [entries, setEntries] = useState<DrawEntry[]>([]);
@@ -148,7 +151,6 @@ export default function AdminRewardTicketsPage() {
   }, [entries]);
 
   function toggleProduct(productId: string) {
-    setAllProducts(false);
     setSelectedProductIds((current) =>
       current.includes(productId)
         ? current.filter((id) => id !== productId)
@@ -158,21 +160,28 @@ export default function AdminRewardTicketsPage() {
     setEntries([]);
   }
 
-  function chooseAllProducts(checked: boolean) {
-    setAllProducts(checked);
-    if (checked) setSelectedProductIds([]);
+  function changeDrawMode(mode: DrawMode) {
+    setDrawMode(mode);
+    setSelectedProductIds([]);
     setLoaded(false);
     setEntries([]);
+    setMessage("");
   }
 
   async function loadEligibleOrders() {
     if (loading) return;
-    if (fromDate && toDate && fromDate > toDate) {
+    const needsDateRange = drawMode !== "post";
+    const needsProducts = drawMode !== "date";
+    if (needsDateRange && (!fromDate || !toDate)) {
+      setMessage("بۆ خەڵاتی بەرواری یان بەروار + پۆست، هەردوو بەرواری سەرەتا و کۆتایی دیاری بکە.");
+      return;
+    }
+    if (needsDateRange && fromDate > toDate) {
       setMessage("بەرواری سەرەتا نابێت دوای بەرواری کۆتایی بێت.");
       return;
     }
-    if (!allProducts && selectedProductIds.length === 0) {
-      setMessage("تکایە یەک کاڵا هەڵبژێرە، یان هەموو کاڵاکان دیاری بکە.");
+    if (needsProducts && selectedProductIds.length === 0) {
+      setMessage("بۆ خەڵاتی بە پێی پۆست، لانیکەم یەک کاڵا هەڵبژێرە.");
       return;
     }
 
@@ -209,10 +218,10 @@ export default function AdminRewardTicketsPage() {
           .order("placed_at", { ascending: false })
           .range(offset, offset + PAGE_SIZE - 1);
 
-        if (fromDate) {
+        if (needsDateRange) {
           query = query.gte("placed_at", new Date(fromDate + "T00:00:00").toISOString());
         }
-        if (toDate) {
+        if (needsDateRange && toDate) {
           const until = new Date(toDate + "T00:00:00");
           until.setDate(until.getDate() + 1);
           query = query.lt("placed_at", until.toISOString());
@@ -243,7 +252,7 @@ export default function AdminRewardTicketsPage() {
           .select("order_id,product_id,product_title_snapshot")
           .in("order_id", idChunk);
 
-        if (!allProducts) {
+        if (needsProducts) {
           itemQuery = itemQuery.in("product_id", selectedProductIds);
         }
 
@@ -337,69 +346,75 @@ export default function AdminRewardTicketsPage() {
           </div>
         </div>
 
-        <section className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
-            <h2 className="flex items-center gap-2 text-lg font-black"><Ticket size={19} className="text-shakh-orange"/> زانیاری خەڵات</h2>
-            <label className="mt-4 block text-sm font-bold text-slate-700" htmlFor="draw-title">ناوی خەڵات / بۆنە</label>
-            <input
-              id="draw-title"
-              value={campaignTitle}
-              onChange={(event) => setCampaignTitle(event.target.value)}
-              maxLength={80}
-              placeholder="بۆ نموونە: خەڵاتی سەری ساڵ"
-              className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3"
-            />
-
-            <div className="mt-5 flex items-center gap-2">
-              <CalendarDays size={18} className="text-shakh-blue"/>
-              <h3 className="font-black">ماوەی کڕین</h3>
-            </div>
-            <p className="mt-1 text-xs leading-6 text-slate-500">بەروارەکان ئارەزوومەندانەن؛ ئەگەر بەتاڵ بن، هەموو مێژووی ئۆردەری گەیەنراو پشکنین دەکرێت.</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <label className="text-xs font-bold text-slate-600">لە بەرواری
-                <input type="date" value={fromDate} onChange={(event) => { setFromDate(event.target.value); setLoaded(false); setEntries([]); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
-              </label>
-              <label className="text-xs font-bold text-slate-600">تا بەرواری
-                <input type="date" value={toDate} onChange={(event) => { setToDate(event.target.value); setLoaded(false); setEntries([]); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
-              </label>
-            </div>
+        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+          <h2 className="text-lg font-black">شێوازی شایستەبوونی خەڵات</h2>
+          <p className="mt-1 text-sm leading-7 text-slate-500">یەکێک لە سێ شێوازەکە هەڵبژێرە. تەنها ئۆردەرە گەیەنراوەکان تیڕۆپشک وەردەگرن.</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {([
+              { value: "date" as const, title: "بەپێی بەروار", detail: "هەموو کاڵاکان؛ تەنها کڕینەکانی ناو ماوەی دیاریکراو." },
+              { value: "post" as const, title: "بەپێی پۆست / کاڵا", detail: "کڕیاری کاڵای دیاریکراو، بەبێ سنووردارکردنی بەروار." },
+              { value: "both" as const, title: "بەروار + پۆست", detail: "کاڵای دیاریکراو، تەنها لە ماوەی دیاریکراودا." },
+            ]).map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={drawMode === option.value}
+                onClick={() => changeDrawMode(option.value)}
+                className={"rounded-2xl border p-4 text-right transition " + (drawMode === option.value ? "border-orange-400 bg-orange-50 shadow-sm ring-2 ring-orange-100" : "border-slate-200 bg-white hover:border-slate-300")}
+              >
+                <span className="block text-sm font-black">{option.title}</span>
+                <span className="mt-2 block text-xs leading-6 text-slate-500">{option.detail}</span>
+              </button>
+            ))}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
-            <h2 className="flex items-center gap-2 text-lg font-black"><Package size={19} className="text-shakh-orange"/> کاڵاکانی بەشداری تیڕۆپشک</h2>
-            <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
-              <input type="checkbox" checked={allProducts} onChange={(event) => chooseAllProducts(event.target.checked)} className="h-5 w-5 accent-orange-600"/>
-              <span>
-                <b className="block text-sm text-orange-900">هەموو کاڵاکان</b>
-                <small className="text-xs text-orange-800">هەر ئۆردەرێکی گەیەنراو کە کاڵای تێدا بێت.</small>
-              </span>
-            </label>
+          {(drawMode === "date" || drawMode === "both") && (
+            <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
+              <div className="flex items-center gap-2">
+                <CalendarDays size={18} className="text-shakh-blue"/>
+                <h3 className="font-black">ماوەی بەرواری کڕین</h3>
+              </div>
+              <p className="mt-1 text-xs leading-6 text-slate-500">هەردوو بەرواری سەرەتا و کۆتایی پێویستن؛ هەردوو بەروارەکە لەخۆدەگرێت.</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="text-xs font-bold text-slate-600">لە بەرواری
+                  <input type="date" value={fromDate} onChange={(event) => { setFromDate(event.target.value); setLoaded(false); setEntries([]); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                </label>
+                <label className="text-xs font-bold text-slate-600">تا بەرواری
+                  <input type="date" value={toDate} onChange={(event) => { setToDate(event.target.value); setLoaded(false); setEntries([]); }} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                </label>
+              </div>
+            </div>
+          )}
 
-            {!allProducts && (
-              <>
-                <label className="mt-4 block text-xs font-bold text-slate-600" htmlFor="product-search">گەڕان بە ناوی کاڵا</label>
-                <div className="relative mt-2">
-                  <Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"/>
-                  <input id="product-search" value={productSearch} onChange={(event) => setProductSearch(event.target.value)} placeholder="ناوی کاڵا بنووسە..." className="w-full rounded-xl border border-slate-200 py-3 pr-9 pl-3"/>
-                </div>
-                <div className="mt-3 max-h-60 space-y-1 overflow-y-auto rounded-xl border border-slate-100 p-2">
-                  {productsLoading ? (
-                    <p className="p-3 text-sm text-slate-500">لیستی کاڵاکان بار دەکرێت...</p>
-                  ) : filteredProducts.length === 0 ? (
-                    <p className="p-3 text-sm text-slate-500">هیچ کاڵایەک نەدۆزرایەوە.</p>
-                  ) : filteredProducts.map((product) => (
-                    <label key={product.id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-slate-50">
-                      <input type="checkbox" checked={selectedProductIds.includes(product.id)} onChange={() => toggleProduct(product.id)} className="h-4 w-4 accent-orange-600"/>
-                      <span className="min-w-0 flex-1 text-sm font-bold text-slate-700">{product.title}</span>
-                      {product.is_shakh_store && <small className="rounded-full bg-orange-50 px-2 py-1 text-[10px] font-bold text-orange-700">شاخ ستۆر</small>}
-                    </label>
-                  ))}
-                </div>
-                <p className="mt-2 text-xs text-slate-500">کاڵای هەڵبژێردراو: {selectedProductIds.length.toLocaleString("en-US")}</p>
-              </>
-            )}
-            {allProducts && <p className="mt-3 text-xs leading-6 text-slate-500">دەتوانیت دواتر ئەم خانەیە لاببەیت و تەنها کاڵای A و D یان هەر کاڵایەکی دیاریکراو هەڵبژێریت.</p>}
-          </div>
+          {drawMode === "date" ? (
+            <div className="mt-4 rounded-xl border border-green-100 bg-green-50 p-3 text-sm leading-7 text-green-900">
+              لەم شێوازەدا هەموو کاڵاکان بەشدارن؛ هەر ئۆردەری گەیەنراوی ناو بەروارەکان یەک تیڕۆپشک وەردەگرێت.
+            </div>
+          ) : (
+            <div className="mt-5 rounded-2xl border border-slate-200 p-4">
+              <h3 className="flex items-center gap-2 font-black"><Package size={18} className="text-shakh-orange"/> هەڵبژاردنی پۆست / کاڵا</h3>
+              <p className="mt-1 text-xs leading-6 text-slate-500">یەک یان چەند کاڵا هەڵبژێرە؛ کڕینی هەر یەکێکیان ئۆردەرەکە دەخاتە ناو تیڕۆپشک.</p>
+              <label className="mt-4 block text-xs font-bold text-slate-600" htmlFor="product-search">گەڕان بە ناوی کاڵا</label>
+              <div className="relative mt-2">
+                <Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"/>
+                <input id="product-search" value={productSearch} onChange={(event) => setProductSearch(event.target.value)} placeholder="ناوی کاڵا بنووسە..." className="w-full rounded-xl border border-slate-200 py-3 pr-9 pl-3"/>
+              </div>
+              <div className="mt-3 max-h-64 space-y-1 overflow-y-auto rounded-xl border border-slate-100 p-2">
+                {productsLoading ? (
+                  <p className="p-3 text-sm text-slate-500">لیستی کاڵاکان بار دەکرێت...</p>
+                ) : filteredProducts.length === 0 ? (
+                  <p className="p-3 text-sm text-slate-500">هیچ کاڵایەک نەدۆزرایەوە.</p>
+                ) : filteredProducts.map((product) => (
+                  <label key={product.id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-slate-50">
+                    <input type="checkbox" checked={selectedProductIds.includes(product.id)} onChange={() => toggleProduct(product.id)} className="h-4 w-4 accent-orange-600"/>
+                    <span className="min-w-0 flex-1 text-sm font-bold text-slate-700">{product.title}</span>
+                    {product.is_shakh_store && <small className="rounded-full bg-orange-50 px-2 py-1 text-[10px] font-bold text-orange-700">شاخ ستۆر</small>}
+                  </label>
+                ))}
+              </div>
+              <p className="mt-2 text-xs font-bold text-slate-600">کاڵای هەڵبژێردراو: {selectedProductIds.length.toLocaleString("en-US")}</p>
+            </div>
+          )}
         </section>
 
         <section className="mt-5 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 sm:p-5">
@@ -442,6 +457,7 @@ export default function AdminRewardTicketsPage() {
                         <span>{ticketNumber.toLocaleString("en-US").padStart(3, "0")}</span>
                       </div>
                       <div className="shakh-raffle-ticket-campaign">{campaignTitle.trim() || "تیڕۆپشکی خەڵات"}</div>
+                      <div className="shakh-raffle-ticket-reward">{rewardName.trim() || "دیاری تایبەت"}</div>
                       <div className="shakh-raffle-ticket-name">{entry.customerName}</div>
                       <div className="shakh-raffle-ticket-details">
                         <span>مۆبایل: {entry.phone}</span>
