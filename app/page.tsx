@@ -48,24 +48,14 @@ function FeaturedProductsRail() {
     let active = true;
     async function loadProducts() {
       try {
-        const supabase = createClient();
-        const { data, error } = await supabase.from("products")
-          .select("id,title,price_iqd,image_path,merchant_id,is_shakh_store,views_count")
-          .eq("is_available", true)
-          .eq("approval_status", "approved")
-          .order("created_at", { ascending: false })
-          .limit(8);
-        if (error) throw error;
-        const rows = data || [];
-        const merchantIds = Array.from(new Set(rows
-          .map((item) => item.merchant_id)
-          .filter((id): id is string => Boolean(id))));
-        let merchantNames = new Map<string, string>();
-        if (merchantIds.length) {
-          const { data: merchantRows } = await supabase.from("merchant_profiles")
-            .select("id,business_name").in("id", merchantIds);
-          merchantNames = new Map((merchantRows || []).map((merchant) => [merchant.id, merchant.business_name]));
-        }
+        const response = await fetch("/api/public/catalog?limit=24", { cache: "no-store" });
+        if (!response.ok) throw new Error("Public catalog is unavailable");
+        const catalog = await response.json() as {
+          products?: Omit<FeaturedProduct, "merchant_name">[];
+          merchants?: Array<{ id: string; business_name: string }>;
+        };
+        const rows = catalog.products || [];
+        const merchantNames = new Map((catalog.merchants || []).map((merchant) => [merchant.id, merchant.business_name]));
         if (!active) return;
         setProducts(rows.map((item) => ({
           ...item,

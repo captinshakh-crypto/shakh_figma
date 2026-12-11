@@ -768,6 +768,48 @@ export default function StorePage() {
     }
   }
 
+  async function shareProductLink(product: Product) {
+    if (product.approval_status !== "approved" || !product.is_available || product.stock_quantity === 0) {
+      setMessage("تەنها پۆستی پەسەندکراو و بەردەست دەتوانرێت شێر بکرێت.");
+      return;
+    }
+
+    const url = new URL("https://www.daim-post.online/shop");
+    url.searchParams.set("product", product.id);
+    const shareUrl = url.toString();
+    const shareText = `${product.title} — ${formatIQD(product.price_iqd)}. ئەم کاڵایە لە شاخ ببینە.`;
+
+    try {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: product.title + " | SHAKH STORE", text: shareText, url: shareUrl });
+          setMessage("لینکی ئەم پۆستە شێر کرا.");
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+        }
+      }
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = shareUrl;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("Copy was not available");
+      }
+      setMessage("لینکی ئەم پۆستە کۆپی کرا؛ دەتوانیت بۆ کڕیارەکانت بینێریت.");
+    } catch {
+      setMessage("شێرکردنی پۆست سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+    }
+  }
+
   async function shareProductReward(product: Product) {
     if (product.referral_commission_iqd <= 0) {
       setMessage("ئەم کاڵایە خەڵاتی شێری نییە؛ بڕی خەڵات لە پۆستەکە سفرە.");
@@ -1363,8 +1405,15 @@ export default function StorePage() {
                           {product.rejection_reason && <p className="is-rejected">هۆکاری ڕەفز: {product.rejection_reason}</p>}
                         </div>
                         <div className="shakh-store-manage-product-actions">
+                          <button
+                            type="button"
+                            onClick={() => void shareProductLink(product)}
+                            disabled={product.approval_status !== "approved" || !product.is_available || outOfStock}
+                            title={product.approval_status !== "approved" ? "پۆستەکە پەسەند نەکراوە" : !product.is_available || outOfStock ? "پۆستەکە بەردەست نییە" : "شێرکردنی لینکی ئەم پۆستە"}
+                            className="is-share"
+                          ><Share2 size={15}/> شێرکردنی پۆست</button>
                           {(!isAdmin || product.is_shakh_store) && product.referral_commission_iqd > 0 && product.approval_status === "approved" && product.is_available && !outOfStock && (
-                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="is-reward"><Share2 size={15}/> شێر و خەڵات</button>
+                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="is-reward"><Gift size={15}/> شێر و خەڵات</button>
                           )}
                           {(!isAdmin || product.is_shakh_store) && <>
                             <button disabled={saving} onClick={() => startEditing(product)} className="is-edit"><Pencil size={15}/> دەستکاری</button>

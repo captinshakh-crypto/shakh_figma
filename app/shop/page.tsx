@@ -28,7 +28,6 @@ type Product = {
   merchant_id: string | null;
   is_shakh_store: boolean;
   image_path: string | null;
-  referral_commission_iqd: number;
   stock_quantity: number | null;
   unit: string;
   views_count: number;
@@ -36,7 +35,7 @@ type Product = {
   variants_loaded: boolean;
 };
 
-type Merchant = { id: string; user_id: string; business_name: string; merchant_type: string; address: string | null };
+type Merchant = { id: string; business_name: string; merchant_type: string; address: string | null };
 type CartItem = {
   product_id: string;
   variant_id?: string;
@@ -128,6 +127,7 @@ export default function ShopPage() {
   const [currentUserRole, setCurrentUserRole] = useState<string | null>(null);
   const [identityLoaded, setIdentityLoaded] = useState(false);
   const [merchantOwnersLoaded, setMerchantOwnersLoaded] = useState(false);
+  const [ownedMerchantIds, setOwnedMerchantIds] = useState<string[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -192,21 +192,26 @@ export default function ShopPage() {
       }
       refreshing = true;
       try {
-        const productResult = await supabase.from("products")
-          .select("id,title,description,price_iqd,category_key,category_id,subcategory_id,merchant_id,is_shakh_store,image_path,referral_commission_iqd,stock_quantity,unit,views_count")
-          .eq("is_available", true)
-          .eq("approval_status", "approved")
-          .order("created_at", { ascending: false })
-          .range(0, 999);
+        const [catalogResponse, categoryResult, subcategoryResult] = await Promise.all([
+          fetch("/api/public/catalog", { cache: "no-store" }),
+          supabase.from("product_categories")
+            .select("id,store_type,category_key,name,is_active").eq("is_active", true).order("sort_order").order("name"),
+          supabase.from("product_subcategories")
+            .select("id,category_id,subcategory_key,name,is_active").eq("is_active", true).order("sort_order").order("name"),
+        ]);
 
         if (!active) return;
-        if (productResult.error) {
+        if (!catalogResponse.ok) {
           setMessage("نەتوانرا پۆستە بەردەستەکانی بازاڕ باربکرێن. تکایە دووبارە هەوڵ بدە.");
           setLoading(false);
           return;
         }
 
-        const productRows = (productResult.data || []) as Omit<Product, "variants" | "variants_loaded">[];
+        const catalog = await catalogResponse.json() as {
+          products?: Omit<Product, "variants" | "variants_loaded">[];
+          merchants?: Merchant[];
+        };
+        const productRows = catalog.products || [];
         setProducts((current) => {
           const previousById = new Map(current.map((product) => [product.id, product]));
           return productRows.map((product) => {
@@ -218,24 +223,33 @@ export default function ShopPage() {
             };
           });
         });
+        setMerchants(catalog.merchants || []);
         setLoading(false);
 
-        const [merchantResult, categoryResult, subcategoryResult] = await Promise.all([
-          supabase.from("merchant_profiles")
-            .select("id,user_id,business_name,merchant_type,address").eq("approval_status", "approved"),
-          supabase.from("product_categories")
-            .select("id,store_type,category_key,name,is_active").eq("is_active", true).order("sort_order").order("name"),
-          supabase.from("product_subcategories")
-            .select("id,category_id,subcategory_key,name,is_active").eq("is_active", true).order("sort_order").order("name"),
-        ]);
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        if (userError) {
+          setOwnedMerchantIds([]);
+          setMerchantOwnersLoaded(false);
+        } else if (user) {
+          const { data: ownMerchants, error: ownMerchantsError } = await supabase
+            .from("merchant_profiles")
+            .select("id")
+            .eq("user_id", user.id)
+            .eq("approval_status", "approved");
+          if (ownMerchantsError) {
+            setOwnedMerchantIds([]);
+            setMerchantOwnersLoaded(false);
+          } else {
+            setOwnedMerchantIds((ownMerchants || []).map((merchant) => merchant.id));
+            setMerchantOwnersLoaded(true);
+          }
+        } else {
+          setOwnedMerchantIds([]);
+          setMerchantOwnersLoaded(true);
+        }
+
         if (!active) return;
 
-        if (!merchantResult.error) {
-          setMerchants(merchantResult.data || []);
-          setMerchantOwnersLoaded(true);
-        } else {
-          setMerchantOwnersLoaded(false);
-        }
         if (!categoryResult.error) {
           const nextCategories = (categoryResult.data || []) as ProductCategory[];
           setCatalogCategories(nextCategories);
@@ -251,10 +265,10 @@ export default function ShopPage() {
         }
         if (!subcategoryResult.error) setCatalogSubcategories((subcategoryResult.data || []) as ProductSubcategory[]);
 
-        if (merchantResult.error || categoryResult.error || subcategoryResult.error) {
-          setMessage("کاڵاکان پیشان دراون؛ بەڵام هەندێک زانیاریی کاتەگۆری یان دوکان بارنەکرا.");
+        if (categoryResult.error || subcategoryResult.error) {
+          setMessage("کاڵاکان پیشان دراون؛ بەڵام هەندێک زانیاریی کاتەگۆری بارنەکرا.");
         } else {
-          setMessage((current) => current.includes("نەتوانرا پۆست") ? current : "");
+          setMessage("");
         }
       } catch {
         if (active) {
@@ -486,9 +500,7 @@ export default function ShopPage() {
   function isOwnProduct(product: Product) {
     if (!currentUserId) return false;
     if (product.is_shakh_store) return currentUserRole === "super_admin";
-    return Boolean(product.merchant_id && merchants.some(
-      (merchant) => merchant.id === product.merchant_id && merchant.user_id === currentUserId
-    ));
+    return Boolean(product.merchant_id && ownedMerchantIds.includes(product.merchant_id));
   }
 
   function addToCart(product: Product, quantity = 1, variant?: ProductVariant) {
@@ -1221,6 +1233,7 @@ export default function ShopPage() {
                     className="shakh-market-product-share"
                   >
                     <Share2 size={15}/>
+                    <span>شێرکردن</span>
                   </button>
                 </article>
               );

@@ -3224,3 +3224,83 @@ body.shakh-premium .shakh-route-admin-reward-tickets .shakh-raffle-ticket-reward
     font-size:6pt !important;
   }
 }
+
+
+/* Visible per-post share actions: do not leave the icon hidden inside the image/card edge. */
+body.shakh-premium .shakh-marketplace .shakh-market-product-share {
+  position:absolute !important;
+  z-index:8 !important;
+  top:12px !important;
+  left:12px !important;
+  display:inline-flex !important;
+  width:auto !important;
+  min-width:36px !important;
+  min-height:36px !important;
+  height:36px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:6px !important;
+  border:1px solid #f4d2b8 !important;
+  border-radius:999px !important;
+  padding:0 11px !important;
+  color:#a94b08 !important;
+  background:rgba(255,255,255,.97) !important;
+  box-shadow:0 6px 17px rgba(15,38,63,.13) !important;
+  white-space:nowrap !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-share span {
+  display:inline !important;
+  color:#a94b08 !important;
+  font-size:10px !important;
+  font-weight:950 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-share:hover {
+  color:#fff !important;
+  border-color:#e9690b !important;
+  background:#f47721 !important;
+}
+body.shakh-premium .shakh-marketplace .shakh-market-product-share:hover span {
+  color:#fff !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-share {
+  display:inline-flex !important;
+  min-height:37px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:6px !important;
+  border:1px solid #f3d6c0 !important;
+  border-radius:11px !important;
+  padding:7px 11px !important;
+  color:#b3530d !important;
+  background:#fff6ef !important;
+  font-size:10px !important;
+  font-weight:950 !important;
+  box-shadow:none !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-share:hover:not(:disabled) {
+  border-color:#ee9b60 !important;
+  color:#fff !important;
+  background:#ed7018 !important;
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-share:disabled {
+  opacity:.42 !important;
+}
+@media (max-width:767px) {
+  body.shakh-premium .shakh-marketplace .shakh-market-product-share {
+    top:8px !important;
+    left:8px !important;
+    min-width:30px !important;
+    min-height:30px !important;
+    height:30px !important;
+    gap:4px !important;
+    padding:0 8px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-share span {
+    font-size:8px !important;
+  }
+  body.shakh-premium .shakh-store-manage-product-actions button.is-share {
+    min-height:31px !important;
+    padding:5px 7px !important;
+    font-size:8px !important;
+  }
+}
