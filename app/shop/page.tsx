@@ -251,12 +251,6 @@ export default function ShopPage() {
 
         if (!active) return;
 
-        if (!merchantResult.error) {
-          setMerchants(merchantResult.data || []);
-          setMerchantOwnersLoaded(true);
-        } else {
-          setMerchantOwnersLoaded(false);
-        }
         if (!categoryResult.error) {
           const nextCategories = (categoryResult.data || []) as ProductCategory[];
           setCatalogCategories(nextCategories);
