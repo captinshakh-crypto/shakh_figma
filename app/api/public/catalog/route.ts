@@ -4,30 +4,6 @@ import { createClient } from "@supabase/supabase-js";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const PRODUCT_COLUMNS = [
-  "id",
-  "title",
-  "description",
-  "price_iqd",
-  "category_key",
-  "category_id",
-  "subcategory_id",
-  "merchant_id",
-  "is_shakh_store",
-  "image_path",
-  "referral_commission_iqd",
-  "stock_quantity",
-  "unit",
-  "views_count",
-].join(",");
-
-const MERCHANT_COLUMNS = [
-  "id",
-  "business_name",
-  "merchant_type",
-  "address",
-].join(",");
-
 function getSafeLimit(request: Request) {
   const raw = new URL(request.url).searchParams.get("limit");
   if (!raw) return 1000;
@@ -59,7 +35,7 @@ export async function GET(request: Request) {
     const limit = getSafeLimit(request);
     const { data: productRows, error: productError } = await supabase
       .from("products")
-      .select(PRODUCT_COLUMNS)
+      .select("id,title,description,price_iqd,category_key,category_id,subcategory_id,merchant_id,is_shakh_store,image_path,referral_commission_iqd,stock_quantity,unit,views_count")
       .eq("approval_status", "approved")
       .eq("is_available", true)
       .order("created_at", { ascending: false })
@@ -91,7 +67,7 @@ export async function GET(request: Request) {
       const chunk = merchantIds.slice(index, index + 100);
       const { data, error } = await supabase
         .from("merchant_profiles")
-        .select(MERCHANT_COLUMNS)
+        .select("id,business_name,merchant_type,address")
         .eq("approval_status", "approved")
         .in("id", chunk);
 
