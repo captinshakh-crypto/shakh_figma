@@ -7,6 +7,7 @@ import {
   ArrowLeft, Beef, Carrot, ChevronLeft, Clock3, Gift, LayoutDashboard,
   PackageCheck, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
   UserRound, WalletCards, Sparkles, ShoppingBasket, Search, MapPin, Eye,
+  Share2, ShoppingCart,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
@@ -43,6 +44,37 @@ type FeaturedProduct = {
 function FeaturedProductsRail() {
   const [products, setProducts] = useState<FeaturedProduct[]>([]);
   const [loading, setLoading] = useState(true);
+  const [shareCounts, setShareCounts] = useState<Record<string, number>>({});
+
+  async function shareFeaturedProduct(product: FeaturedProduct) {
+    const url = new URL("/shop", window.location.origin);
+    url.searchParams.set("product", product.id);
+    const shareUrl = url.toString();
+    const markShared = () => setShareCounts((current) => ({
+      ...current,
+      [product.id]: (current[product.id] || 0) + 1,
+    }));
+    try {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: product.title + " | SHAKH",
+            text: product.title + " لە بازاڕی شاخ ببینە.",
+            url: shareUrl,
+          });
+          markShared();
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+        }
+      }
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard is unavailable");
+      await navigator.clipboard.writeText(shareUrl);
+      markShared();
+    } catch {
+      // No share count is recorded unless the native share or clipboard succeeds.
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -101,20 +133,41 @@ function FeaturedProductsRail() {
             const imageUrl = product.image_path
               ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
               : null;
+            const productHref = "/shop?product=" + encodeURIComponent(product.id);
             return (
-              <Link key={product.id} href={"/shop?product=" + encodeURIComponent(product.id)} className="shakh-home-featured-card">
-                <span className="shakh-home-featured-image">
-                  {imageUrl
-                    ? <img src={imageUrl} alt={product.title} loading="lazy" />
-                    : <Store size={30} className="text-[#f47721]" />}
-                </span>
-                <span className="mt-3 block truncate text-sm font-black text-[#102f4e]">{product.title}</span>
-                <span className="mt-1 block text-xs font-black text-[#e96517]">{Number(product.price_iqd).toLocaleString("en-US")} د.ع</span>
-                <span className="mt-2 flex items-center justify-between gap-2 text-[10px] font-bold text-slate-400">
-                  <span className="truncate">{product.merchant_name}</span>
-                  <span className="inline-flex shrink-0 items-center gap-1"><Eye size={11}/>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
-                </span>
-              </Link>
+              <article key={product.id} className="shakh-home-featured-card">
+                <div className="shakh-home-featured-image">
+                  <Link href={productHref} className="shakh-home-featured-image-link" aria-label={`بینینی ${product.title}`}>
+                    {imageUrl
+                      ? <img src={imageUrl} alt={product.title} loading="lazy" />
+                      : <Store size={30} className="text-[#f47721]" />}
+                  </Link>
+                  <div className="shakh-home-featured-toolbar" dir="ltr">
+                    <Link href={productHref} className="shakh-home-featured-toolbar-control is-cart" aria-label={`کردنەوەی ${product.title} بۆ داواکردن`} title="بینینی بەرهەم و زیادکردن بۆ سەبەتە">
+                      <ShoppingCart size={17}/>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => void shareFeaturedProduct(product)}
+                      className="shakh-home-featured-toolbar-control"
+                      aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`}
+                      title="ژمارەی شێرکردن لەم دانیشتنەدا"
+                    >
+                      <Share2 size={15}/>
+                      <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
+                    </button>
+                    <span className="shakh-home-featured-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
+                      <Eye size={15}/>
+                      <span>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
+                    </span>
+                  </div>
+                </div>
+                <div className="shakh-home-featured-card-copy">
+                  <Link href={productHref} className="block truncate text-sm font-black text-[#102f4e]">{product.title}</Link>
+                  <span className="mt-1 block text-xs font-black text-[#e96517]">{Number(product.price_iqd).toLocaleString("en-US")} د.ع</span>
+                  <span className="mt-2 block truncate text-[10px] font-bold text-slate-400">{product.merchant_name}</span>
+                </div>
+              </article>
             );
           })}
         </div>

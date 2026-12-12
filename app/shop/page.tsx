@@ -103,6 +103,7 @@ const categoryEmojis: Record<string, string> = {
 
 export default function ShopPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [shareCounts, setShareCounts] = useState<Record<string, number>>({});
   const [merchants, setMerchants] = useState<Merchant[]>([]);
   const [catalogCategories, setCatalogCategories] = useState<ProductCategory[]>([]);
   const [catalogSubcategories, setCatalogSubcategories] = useState<ProductSubcategory[]>([]);
@@ -763,23 +764,29 @@ export default function ShopPage() {
     if (!copied) throw new Error("Copy was not available");
   }
 
-  async function shareUrl(url: string, title: string, text: string, successMessage: string) {
+  async function shareUrl(
+    url: string,
+    title: string,
+    text: string,
+    successMessage: string,
+    onShared?: () => void,
+  ) {
     try {
       if (typeof navigator.share === "function") {
-        await navigator.share({ title, text, url });
-        setMessage(successMessage);
-        return;
+        try {
+          await navigator.share({ title, text, url });
+          setMessage(successMessage);
+          onShared?.();
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+        }
       }
       await copyShareUrl(url);
       setMessage("بەستەری شێرکردن کۆپی کرا؛ دەتوانیت لە هەر سۆشیال میدیایەک دایبنێیت.");
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      try {
-        await copyShareUrl(url);
-        setMessage("بەستەری شێرکردن کۆپی کرا؛ دەتوانیت لە هەر سۆشیال میدیایەک دایبنێیت.");
-      } catch {
-        setMessage("شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
-      }
+      onShared?.();
+    } catch {
+      setMessage("شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
     }
   }
 
@@ -787,7 +794,13 @@ export default function ShopPage() {
     const url = getShopShareUrl(product.id);
     const text = product.title + " — " + product.price_iqd.toLocaleString("en-US") +
       " د.ع. ئەم کاڵایە لە شاخ ستۆر ببینە و داوای بکە.";
-    void shareUrl(url, product.title + " | SHAKH STORE", text, "لینکی ئەم پۆستە شێر کرا.");
+    void shareUrl(
+      url,
+      product.title + " | SHAKH STORE",
+      text,
+      "لینکی ئەم پۆستە شێر کرا.",
+      () => setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 })),
+    );
   }
 
   function shareAllProducts() {
@@ -1237,7 +1250,7 @@ export default function ShopPage() {
                         className="shakh-premium-product-card__toolbar-share"
                       >
                         <Share2 size={16}/>
-                        <span>شێر</span>
+                        <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
                       </button>
                       <span className="shakh-premium-product-card__toolbar-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
                         <Eye size={16}/>
