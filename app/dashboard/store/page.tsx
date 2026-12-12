@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Enums } from "@/lib/supabase/database.types";
-import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
+import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, ShoppingCart, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
 import MerchantShopLocationControl from "@/components/merchant-shop-location-control";
 import ShakhStoreLocationControl from "@/components/shakh-store-location-control";
@@ -76,6 +76,7 @@ type Product = {
   approval_status: string;
   rejection_reason: string | null;
   created_at: string;
+  views_count: number;
   variants: ProductVariant[];
 };
 
@@ -362,7 +363,7 @@ export default function StorePage() {
     }
 
     let query = supabase.from("products")
-      .select("id,merchant_id,is_shakh_store,title,description,price_iqd,cost_price_iqd,referral_commission_iqd,stock_quantity,unit,category_key,category_id,subcategory_id,image_path,is_available,approval_status,rejection_reason,created_at")
+      .select("id,merchant_id,is_shakh_store,title,description,price_iqd,cost_price_iqd,referral_commission_iqd,stock_quantity,unit,category_key,category_id,subcategory_id,image_path,is_available,approval_status,rejection_reason,created_at,views_count")
       .order("created_at", { ascending: false });
 
     // Super Admin must see every product post here, including merchant-owned posts.
@@ -1382,6 +1383,17 @@ export default function StorePage() {
                         <div className="shakh-store-manage-product-main">
                           <div className="shakh-store-manage-product-image">
                             {publicImage ? <img src={publicImage} alt={product.title} loading="lazy"/> : <span><Store size={34}/></span>}
+                            <div className="shakh-store-manage-product-toolbar" dir="ltr">
+                              <Link href={`/shop?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control is-preview" aria-label={`پیشاندانی ${product.title} لە بازاڕ`} title="بینینی پۆست لە بازاڕ">
+                                <ShoppingCart size={17}/>
+                              </Link>
+                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}`} title="شێرکردن">
+                                <Share2 size={15}/><span>شێر</span>
+                              </button>
+                              <span className="shakh-store-manage-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
+                                <Eye size={15}/><span>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
+                              </span>
+                            </div>
                             <span className="shakh-store-manage-product-source">{product.is_shakh_store ? "SHAKH STORE" : "دوکانی شاخ"}</span>
                           </div>
                           <div className="shakh-store-manage-product-copy">
@@ -1405,13 +1417,6 @@ export default function StorePage() {
                           {product.rejection_reason && <p className="is-rejected">هۆکاری ڕەفز: {product.rejection_reason}</p>}
                         </div>
                         <div className="shakh-store-manage-product-actions">
-                          <button
-                            type="button"
-                            onClick={() => void shareProductLink(product)}
-                            disabled={product.approval_status !== "approved" || !product.is_available || outOfStock}
-                            title={product.approval_status !== "approved" ? "پۆستەکە پەسەند نەکراوە" : !product.is_available || outOfStock ? "پۆستەکە بەردەست نییە" : "شێرکردنی لینکی ئەم پۆستە"}
-                            className="is-share"
-                          ><Share2 size={15}/> شێرکردنی پۆست</button>
                           {(!isAdmin || product.is_shakh_store) && product.referral_commission_iqd > 0 && product.approval_status === "approved" && product.is_available && !outOfStock && (
                             <button disabled={saving} onClick={() => void shareProductReward(product)} className="is-reward"><Gift size={15}/> شێر و خەڵات</button>
                           )}
