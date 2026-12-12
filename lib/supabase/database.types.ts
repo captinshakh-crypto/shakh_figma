@@ -222,6 +222,50 @@ export type Database = {
           },
         ]
       }
+      captain_merchant_assignments: {
+        Row: {
+          assigned_by: string | null
+          captain_user_id: string
+          created_at: string
+          merchant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_by?: string | null
+          captain_user_id: string
+          created_at?: string
+          merchant_id: string
+        }
+        Update: {
+          assigned_by?: string | null
+          captain_user_id?: string
+          created_at?: string
+          merchant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "captain_merchant_assignments_assigned_by_fkey"
+            columns: ["assigned_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "captain_merchant_assignments_captain_user_id_fkey"
+            columns: ["captain_user_id"]
+            isOneToOne: false
+            referencedRelation: "captain_profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "captain_merchant_assignments_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchant_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       commission_settings: {
         Row: {
           commission_rate_bps: number
@@ -2332,6 +2376,10 @@ export type Database = {
           p_role: Database["public"]["Enums"]["app_role"]
           p_user_id: string
         }
+        Returns: undefined
+      }
+      admin_update_captain_stores: {
+        Args: { p_captain_user_id: string; p_merchant_ids: string[] }
         Returns: undefined
       }
       captain_get_order_route: {
