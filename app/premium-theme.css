@@ -5517,3 +5517,31 @@ body.shakh-premium .shakh-home-featured-card-copy > a { text-decoration: none; }
   body.shakh-premium .shakh-home-featured-toolbar-control { min-width: 29px !important; min-height: 29px !important; gap: 4px !important; padding: 0 7px !important; font-size: 8px !important; }
   body.shakh-premium .shakh-home-featured-toolbar-control.is-cart { width: 31px !important; min-width: 31px !important; height: 31px !important; }
 }
+
+/* Compact mobile bottom navigation: keep a clear tap target without letting the bar dominate the viewport. */
+@media (max-width: 767px) {
+  body.shakh-premium .shakh-mobile-nav {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: calc(76px + env(safe-area-inset-bottom)) !important;
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom)) !important;
+    gap: 3px !important;
+    border-radius: 18px !important;
+    bottom: calc(7px + env(safe-area-inset-bottom)) !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) {
+    min-height: 48px !important;
+    padding: 2px 0 !important;
+    border-radius: 12px !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:first-child {
+    width: 34px !important;
+    height: 27px !important;
+    border-radius: 9px !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:last-child {
+    margin-top: 2px !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+}
