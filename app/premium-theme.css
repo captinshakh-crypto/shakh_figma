@@ -3968,3 +3968,401 @@ body.shakh-premium :is(
     .shakh-store-panel
   ) { transition: none !important; }
 }
+
+
+/* -------------------------------------------------------------------------
+   SHAKH PREMIUM CARD SYSTEM — canonical component layer
+   This is the single visual source for the marketplace's rebuilt post cards.
+   The component uses shakh-premium-product-* classes to avoid legacy cascade.
+   ------------------------------------------------------------------------- */
+:root {
+  --shakh-card-surface: #ffffff;
+  --shakh-card-border: #e7edf4;
+  --shakh-card-ink: #102f50;
+  --shakh-card-muted: #7e8ea1;
+  --shakh-card-orange: #f47721;
+  --shakh-card-orange-deep: #df5e10;
+  --shakh-card-shadow: 0 8px 22px rgba(9, 43, 75, .065);
+  --shakh-card-shadow-hover: 0 14px 30px rgba(9, 43, 75, .105);
+}
+
+body.shakh-premium .shakh-premium-product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  overflow: visible !important;
+}
+
+body.shakh-premium .shakh-premium-product-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--shakh-card-border);
+  border-radius: 21px;
+  background: var(--shakh-card-surface);
+  box-shadow: var(--shakh-card-shadow);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+body.shakh-premium .shakh-premium-product-card:hover {
+  transform: translateY(-3px);
+  border-color: #f4c9a8;
+  box-shadow: var(--shakh-card-shadow-hover);
+}
+body.shakh-premium .shakh-premium-product-card__open {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 9px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: right;
+  cursor: pointer;
+}
+body.shakh-premium .shakh-premium-product-card__image {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 148px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #edf1f6;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,255,255,.98), transparent 58%),
+    linear-gradient(145deg, #f8fafc 0%, #f0f4f9 100%);
+}
+body.shakh-premium .shakh-premium-product-card__image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  object-fit: contain;
+  transition: transform .28s ease;
+}
+body.shakh-premium .shakh-premium-product-card:hover .shakh-premium-product-card__image > img {
+  transform: scale(1.035);
+}
+body.shakh-premium .shakh-premium-product-card__image-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #a7b5c5;
+  background: linear-gradient(145deg, #f8fafc, #eef3f8);
+}
+body.shakh-premium .shakh-premium-product-card__source {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  max-width: calc(100% - 18px);
+  overflow: hidden;
+  padding: 4px 8px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 999px;
+  color: #244762;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 2px 8px rgba(9,43,75,.08);
+  font-size: 8px;
+  font-weight: 950;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.shakh-premium .shakh-premium-product-card__stock {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: #9b3c28;
+  background: #fff1ee;
+  font-size: 8px;
+  font-weight: 900;
+}
+body.shakh-premium .shakh-premium-product-card__body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 11px 4px 3px;
+  text-align: right;
+}
+body.shakh-premium .shakh-premium-product-card__merchant {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  color: #7c8da1;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.4;
+}
+body.shakh-premium .shakh-premium-product-card__merchant svg {
+  flex: 0 0 auto;
+  color: #9aa9b9;
+}
+body.shakh-premium .shakh-premium-product-card__title {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--shakh-card-ink);
+  font-size: 15px;
+  font-weight: 950;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+body.shakh-premium .shakh-premium-product-card__description {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  color: #66788d;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+body.shakh-premium .shakh-premium-product-card__category {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  color: #8b98a8;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.shakh-premium .shakh-premium-product-card__price-line {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 1px;
+}
+body.shakh-premium .shakh-premium-product-card__price {
+  color: var(--shakh-card-orange-deep);
+  font-size: 19px;
+  font-weight: 950;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+body.shakh-premium .shakh-premium-product-card__variant {
+  color: #8c99a8;
+  font-size: 9px;
+  font-weight: 750;
+}
+body.shakh-premium .shakh-premium-product-card__meta {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #96a2b1;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+body.shakh-premium .shakh-premium-product-card__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+body.shakh-premium .shakh-premium-product-card__own {
+  color: #1769aa;
+}
+body.shakh-premium .shakh-premium-product-card__action {
+  display: flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(105deg, #ff8d2b 0%, #f47721 62%, #e96517 100%);
+  box-shadow: 0 5px 13px rgba(244,119,33,.16);
+  font-size: 10px;
+  font-weight: 950;
+  line-height: 1.3;
+}
+body.shakh-premium .shakh-premium-product-card__action svg {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 4px;
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(255,255,255,.2);
+}
+body.shakh-premium .shakh-premium-product-card__share {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  z-index: 4;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 1px solid #f1d5c1;
+  border-radius: 999px;
+  color: #a94b08;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 4px 12px rgba(9,43,75,.10);
+  font-size: 9px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+body.shakh-premium .shakh-premium-product-card__share:hover {
+  border-color: #f47721;
+  color: #fff;
+  background: #f47721;
+}
+body.shakh-premium .shakh-premium-product-card__open:focus-visible,
+body.shakh-premium .shakh-premium-product-card__share:focus-visible {
+  outline: 3px solid rgba(23,105,170,.35);
+  outline-offset: 3px;
+}
+
+/* Skeletons use the same card geometry so loading does not jump the grid. */
+body.shakh-premium .shakh-premium-product-card-skeleton {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid var(--shakh-card-border);
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: var(--shakh-card-shadow);
+}
+body.shakh-premium .shakh-premium-product-card-skeleton__image {
+  width: 100%;
+  height: 148px;
+  border-radius: 15px;
+  background: #edf1f6;
+}
+body.shakh-premium .shakh-premium-product-card-skeleton__title,
+body.shakh-premium .shakh-premium-product-card-skeleton__line {
+  height: 10px;
+  border-radius: 99px;
+  background: #edf1f6;
+}
+body.shakh-premium .shakh-premium-product-card-skeleton__title { width: 74%; height: 14px; }
+body.shakh-premium .shakh-premium-product-card-skeleton__line { width: 48%; }
+body.shakh-premium .shakh-premium-product-card-skeleton__action {
+  height: 37px;
+  border-radius: 12px;
+  background: #fff0e4;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.shakh-premium .shakh-premium-product-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+}
+@media (max-width: 900px) {
+  body.shakh-premium .shakh-premium-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; }
+  body.shakh-premium .shakh-premium-product-card__image,
+  body.shakh-premium .shakh-premium-product-card-skeleton__image { height: 126px; }
+  body.shakh-premium .shakh-premium-product-card__body { gap: 5px; padding: 9px 3px 2px; }
+  body.shakh-premium .shakh-premium-product-card__title { font-size: 13px; }
+  body.shakh-premium .shakh-premium-product-card__description { font-size: 9px; }
+  body.shakh-premium .shakh-premium-product-card__price { font-size: 17px; }
+  body.shakh-premium .shakh-premium-product-card__action { min-height: 35px; }
+  body.shakh-premium .shakh-premium-product-card__share { top: 15px; left: 15px; min-height: 31px; padding-inline: 9px; }
+}
+@media (max-width: 420px) {
+  body.shakh-premium .shakh-premium-product-grid { gap: 9px !important; }
+  body.shakh-premium .shakh-premium-product-card,
+  body.shakh-premium .shakh-premium-product-card-skeleton { border-radius: 17px; }
+  body.shakh-premium .shakh-premium-product-card__open,
+  body.shakh-premium .shakh-premium-product-card-skeleton { padding: 6px; }
+  body.shakh-premium .shakh-premium-product-card__image,
+  body.shakh-premium .shakh-premium-product-card-skeleton__image { height: 103px; border-radius: 12px; }
+  body.shakh-premium .shakh-premium-product-card__image > img { padding: 6px; }
+  body.shakh-premium .shakh-premium-product-card__source { right: 6px; bottom: 6px; font-size: 7px; }
+  body.shakh-premium .shakh-premium-product-card__share { top: 11px; left: 11px; min-height: 27px; padding-inline: 7px; font-size: 8px; }
+  body.shakh-premium .shakh-premium-product-card__body { gap: 4px; padding-top: 8px; }
+  body.shakh-premium .shakh-premium-product-card__merchant { font-size: 8px; }
+  body.shakh-premium .shakh-premium-product-card__title { font-size: 12px; }
+  body.shakh-premium .shakh-premium-product-card__description { font-size: 8px; }
+  body.shakh-premium .shakh-premium-product-card__category { font-size: 8px; }
+  body.shakh-premium .shakh-premium-product-card__price { font-size: 15px; }
+  body.shakh-premium .shakh-premium-product-card__meta { font-size: 8px; }
+  body.shakh-premium .shakh-premium-product-card__action { min-height: 32px; padding: 5px 8px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.shakh-premium .shakh-premium-product-card,
+  body.shakh-premium .shakh-premium-product-card__image > img { transition: none !important; }
+  body.shakh-premium .shakh-premium-product-card:hover { transform: none !important; }
+}
+
+/* Shared premium surfaces for homepage, shop tiles, merchant inventory and role dashboards. */
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-store-card,
+  .shakh-store-manage-product-card,
+  .shakh-overview-card,
+  .shakh-store-stat,
+  .shakh-store-panel,
+  .shakh-dashboard-shell main[class*="min-h-screen"] article
+) {
+  border: 1px solid var(--shakh-card-border) !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: var(--shakh-card-shadow) !important;
+}
+body.shakh-premium :is(.shakh-home-featured-card, .shakh-home-store-card):hover {
+  border-color: #f4c9a8 !important;
+  box-shadow: var(--shakh-card-shadow-hover) !important;
+}
+body.shakh-premium .shakh-home-featured-image {
+  border: 1px solid #edf1f6;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg,#f8fafc,#f0f4f9) !important;
+}
+body.shakh-premium .shakh-home-featured-card > span:nth-child(2) {
+  color: var(--shakh-card-ink) !important;
+  font-size: 13px !important;
+  font-weight: 950 !important;
+}
+body.shakh-premium .shakh-home-featured-card > span:nth-child(3) {
+  color: var(--shakh-card-orange-deep) !important;
+  font-size: 17px !important;
+  font-weight: 950 !important;
+}
+body.shakh-premium .shakh-home-store-card > span:first-child {
+  border: 1px solid #edf1f6;
+  background: linear-gradient(145deg,#fff7f0,#f2f7fd) !important;
+  box-shadow: none !important;
+}
+body.shakh-premium .shakh-store-manage-product-image {
+  border-radius: 15px !important;
+  background: linear-gradient(145deg,#f8fafc,#eef3f8) !important;
+}
+body.shakh-premium .shakh-store-manage-product-heading h3 {
+  color: var(--shakh-card-ink) !important;
+  font-size: 15px !important;
+  font-weight: 950 !important;
+}
+body.shakh-premium .shakh-store-manage-product-price {
+  color: var(--shakh-card-orange-deep) !important;
+  font-size: 20px !important;
+  font-weight: 950 !important;
+}
