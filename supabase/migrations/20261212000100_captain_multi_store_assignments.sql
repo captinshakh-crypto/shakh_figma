@@ -20,6 +20,9 @@ comment on table public.captain_merchant_assignments is
 create index captain_merchant_assignments_merchant_idx
   on public.captain_merchant_assignments(merchant_id, captain_user_id);
 
+create index captain_merchant_assignments_assigned_by_idx
+  on public.captain_merchant_assignments(assigned_by);
+
 -- Backfill every existing merchant captain's original store before switching
 -- authorization checks to the many-to-many assignment table.
 insert into public.captain_merchant_assignments (
@@ -724,3 +727,6 @@ using (
       )
   )
 );
+
+-- Refresh the PostgREST schema cache so the new table and admin RPC are immediately available.
+notify pgrst, 'reload schema';
