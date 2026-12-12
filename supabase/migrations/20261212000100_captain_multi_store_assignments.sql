@@ -34,8 +34,9 @@ on conflict (captain_user_id, merchant_id) do nothing;
 alter table public.captain_merchant_assignments enable row level security;
 
 -- This table is read-only from the Data API. Changes must use the admin RPC below.
-revoke all on table public.captain_merchant_assignments from anon, authenticated, service_role;
+revoke all on table public.captain_merchant_assignments from public, anon, authenticated;
 grant select on table public.captain_merchant_assignments to authenticated;
+grant all on table public.captain_merchant_assignments to service_role;
 
 create policy captain_merchant_assignments_read_related
 on public.captain_merchant_assignments
