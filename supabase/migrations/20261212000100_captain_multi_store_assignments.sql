@@ -598,12 +598,6 @@ using (
         and m.user_id = (select auth.uid())
     )
   )
-  or exists (
-    select 1
-    from public.merchant_profiles m
-    where m.id = captain_profiles.merchant_id
-      and m.user_id = (select auth.uid())
-  )
 );
 
 -- Read access to unassigned orders follows the new many-to-many relationship.
