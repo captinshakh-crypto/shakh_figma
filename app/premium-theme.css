@@ -3846,8 +3846,9 @@ body.shakh-premium .shakh-store-manage-product-actions button.is-delete {
 /* Dashboard and role cards: customer, captain, merchant and super-admin. */
 body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] :is(
   article,
-  [class*="shadow-soft"],
-  [class*="shadow-sm"]
+  div[class*="rounded-2xl"][class*="bg-white"][class*="shadow"],
+  div[class*="rounded-xl"][class*="bg-white"][class*="shadow"],
+  section[class*="rounded-2xl"][class*="bg-white"]
 ) {
   border-color: rgba(231, 151, 77, .18) !important;
   box-shadow: 0 4px 0 rgba(229,119,34,.055), 0 13px 28px rgba(8,43,88,.075), inset 0 1px 0 rgba(255,255,255,.9) !important;
@@ -3855,8 +3856,9 @@ body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] :is(
 }
 body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] :is(
   article,
-  [class*="shadow-soft"],
-  [class*="shadow-sm"]
+  div[class*="rounded-2xl"][class*="bg-white"][class*="shadow"],
+  div[class*="rounded-xl"][class*="bg-white"][class*="shadow"],
+  section[class*="rounded-2xl"][class*="bg-white"]
 ):hover {
   border-color: rgba(255,121,0,.32) !important;
 }
