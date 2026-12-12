@@ -4596,8 +4596,8 @@ body.shakh-premium .shakh-premium-product-card__details:hover {
 
 /* Keep the sharing shortcut clear of image badges while retaining its existing action. */
 body.shakh-premium .shakh-premium-product-card__share {
-  top: 15px !important;
-  left: 15px !important;
+  top: 42px !important;
+  left: 9px !important;
   min-height: 29px !important;
   padding: 0 8px !important;
   font-size: 8px !important;
@@ -4609,7 +4609,7 @@ body.shakh-premium .shakh-premium-product-card__share {
   body.shakh-premium .shakh-premium-product-card__cart { min-height: 33px; font-size: 9px; }
   body.shakh-premium .shakh-premium-product-card__views { bottom: 46px; font-size: 8px; }
   body.shakh-premium .shakh-premium-product-card__title-button { font-size: 13px; }
-  body.shakh-premium .shakh-premium-product-card__share { top: 12px !important; left: 12px !important; }
+  body.shakh-premium .shakh-premium-product-card__share { top: 40px !important; left: 7px !important; }
 }
 @media (max-width: 420px) {
   body.shakh-premium .shakh-premium-product-card__image { height: 145px !important; }
@@ -4621,5 +4621,5 @@ body.shakh-premium .shakh-premium-product-card__share {
   body.shakh-premium .shakh-premium-product-card__body { gap: 4px; }
   body.shakh-premium .shakh-premium-product-card__title-button { font-size: 12px; }
   body.shakh-premium .shakh-premium-product-card__details { min-height: 29px; font-size: 8px; }
-  body.shakh-premium .shakh-premium-product-card__share { top: 10px !important; left: 10px !important; min-height: 26px !important; padding: 0 6px !important; }
+  body.shakh-premium .shakh-premium-product-card__share { top: 38px !important; left: 6px !important; min-height: 25px !important; padding: 0 6px !important; }
 }
