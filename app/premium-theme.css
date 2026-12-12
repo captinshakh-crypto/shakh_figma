@@ -4366,3 +4366,37 @@ body.shakh-premium .shakh-store-manage-product-price {
   font-size: 20px !important;
   font-weight: 950 !important;
 }
+
+
+/* Product photography should be the hero of every marketplace post card.
+   Explicit final overrides stay isolated from legacy marketplace selectors. */
+body.shakh-premium .shakh-premium-product-card__image,
+body.shakh-premium .shakh-premium-product-card-skeleton__image {
+  height: 190px !important;
+}
+body.shakh-premium .shakh-premium-product-card__image > img {
+  padding: 6px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.shakh-premium .shakh-premium-product-card__image,
+  body.shakh-premium .shakh-premium-product-card-skeleton__image {
+    height: 180px !important;
+  }
+}
+@media (max-width: 900px) {
+  body.shakh-premium .shakh-premium-product-card__image,
+  body.shakh-premium .shakh-premium-product-card-skeleton__image {
+    height: 160px !important;
+  }
+}
+@media (max-width: 420px) {
+  body.shakh-premium .shakh-premium-product-card__image,
+  body.shakh-premium .shakh-premium-product-card-skeleton__image {
+    height: 145px !important;
+  }
+  body.shakh-premium .shakh-premium-product-card__image > img {
+    padding: 4px !important;
+  }
+}
