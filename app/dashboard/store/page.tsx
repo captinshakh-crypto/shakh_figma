@@ -1372,7 +1372,7 @@ export default function StorePage() {
               {loading ? <p className="mt-5 text-slate-500">بارکردن...</p> : filteredProducts.length === 0 ? (
                 <div className="mt-5 rounded-2xl bg-white p-8 text-center text-slate-500">{products.length === 0 ? "هێشتا هیچ کاڵایەک زیاد نەکراوە." : "هیچ کاڵایەک لەگەڵ ئەم گەڕانەدا نەدۆزرایەوە."}</div>
               ) : (
-                <div className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3" aria-label="پۆستەکانی بەرهەم بە شێوەی ئاسۆیی">
+                <div className="shakh-store-manage-product-grid mt-5" dir="rtl" aria-label="پۆست و بەرهەمەکان">
                   {filteredProducts.map((product) => {
                     const publicImage = product.image_path
                       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
@@ -1382,7 +1382,7 @@ export default function StorePage() {
                        ? Math.min(...product.variants.map((variant) => variant.price_iqd))
                        : product.price_iqd;
                     return (
-                      <article key={product.id} className="shakh-store-manage-product-card w-[min(88vw,440px)] shrink-0 snap-start">
+                      <article key={product.id} className="shakh-store-manage-product-card">
                         <div className="shakh-store-manage-product-main">
                           <div className="shakh-store-manage-product-image">
                             {publicImage ? <img src={publicImage} alt={product.title} loading="lazy"/> : <span><Store size={34}/></span>}
