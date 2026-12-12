@@ -1151,18 +1151,13 @@ export default function ShopPage() {
           </div>
         )}
         {!showMerchantDirectory && (loading ? (
-          <div className="shakh-market-product-list mt-6" aria-label="بارکردنی کاڵاکان">
+          <div className="shakh-premium-product-grid mt-6" aria-label="بارکردنی کاڵاکان">
             {Array.from({ length: 7 }).map((_, index) => (
-              <div key={index} className="shakh-market-product-row animate-pulse">
-                <div className="shakh-market-product-row-main">
-                  <span className="shakh-market-product-row-thumb bg-slate-200"/>
-                  <span className="shakh-market-product-row-info">
-                    <span className="h-3 w-4/5 rounded bg-slate-200"/>
-                    <span className="mt-2 h-3 w-2/3 rounded bg-slate-100"/>
-                    <span className="mt-3 h-4 w-1/2 rounded bg-slate-200"/>
-                  </span>
-                  <span className="shakh-market-product-row-action-cue h-9 rounded-xl bg-slate-100"/>
-                </div>
+              <div key={index} className="shakh-premium-product-card-skeleton animate-pulse">
+                <span className="shakh-premium-product-card-skeleton__image"/>
+                <span className="shakh-premium-product-card-skeleton__title"/>
+                <span className="shakh-premium-product-card-skeleton__line"/>
+                <span className="shakh-premium-product-card-skeleton__action"/>
               </div>
             ))}
           </div>
@@ -1172,7 +1167,7 @@ export default function ShopPage() {
             هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
           </div>
         ) : (
-          <div className="shakh-market-product-list mt-6" dir="rtl">
+          <div className="shakh-premium-product-grid mt-6" dir="rtl">
             {filtered.map((product) => {
               const imageUrl = product.image_path
                 ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
