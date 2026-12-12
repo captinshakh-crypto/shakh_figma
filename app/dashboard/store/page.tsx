@@ -182,6 +182,7 @@ export default function StorePage() {
   const [merchant, setMerchant] = useState<Merchant | null>(null);
   const [merchantNames, setMerchantNames] = useState<Record<string, string>>({});
   const [products, setProducts] = useState<Product[]>([]);
+  const [shareCounts, setShareCounts] = useState<Record<string, number>>({});
   const [recentOrders, setRecentOrders] = useState<DashboardOrder[]>([]);
   const [totalOrders, setTotalOrders] = useState(0);
   const [catalogCategories, setCatalogCategories] = useState<Category[]>([]);
@@ -785,6 +786,7 @@ export default function StorePage() {
         try {
           await navigator.share({ title: product.title + " | SHAKH STORE", text: shareText, url: shareUrl });
           setMessage("لینکی ئەم پۆستە شێر کرا.");
+          setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
           return;
         } catch (error) {
           if (error instanceof DOMException && error.name === "AbortError") return;
@@ -806,6 +808,7 @@ export default function StorePage() {
         if (!copied) throw new Error("Copy was not available");
       }
       setMessage("لینکی ئەم پۆستە کۆپی کرا؛ دەتوانیت بۆ کڕیارەکانت بینێریت.");
+      setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
       setMessage("شێرکردنی پۆست سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
     }
@@ -1387,8 +1390,8 @@ export default function StorePage() {
                               <Link href={`/shop?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control is-preview" aria-label={`پیشاندانی ${product.title} لە بازاڕ`} title="بینینی پۆست لە بازاڕ">
                                 <ShoppingCart size={17}/>
                               </Link>
-                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}`} title="شێرکردن">
-                                <Share2 size={15}/><span>شێر</span>
+                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`} title="ژمارەی شێرکردن لەم دانیشتنەدا">
+                                <Share2 size={15}/><span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
                               </button>
                               <span className="shakh-store-manage-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
                                 <Eye size={15}/><span>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
