@@ -3638,3 +3638,320 @@ body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-icon {
     font-size:9px !important;
   }
 }
+
+
+/* Shakh Modern 3D Cards — design direction 03
+   Unified presentation layer for storefront, merchant, admin, captain and customer cards.
+   Decorative-only: no layout data, pricing, permissions, orders or backend logic is changed. */
+:root {
+  --shakh-3d-orange: #ff7900;
+  --shakh-3d-orange-deep: #e95b00;
+  --shakh-3d-orange-soft: #fff0df;
+  --shakh-3d-blue: #0876df;
+  --shakh-3d-navy: #082b58;
+  --shakh-3d-edge: rgba(242, 126, 31, .22);
+  --shakh-3d-shadow: 0 5px 0 rgba(229, 119, 34, .10), 0 17px 34px rgba(8, 43, 88, .095), inset 0 1px 0 rgba(255,255,255,.95);
+  --shakh-3d-shadow-hover: 0 7px 0 rgba(229, 119, 34, .12), 0 24px 42px rgba(8, 43, 88, .16), inset 0 1px 0 rgba(255,255,255,.98);
+}
+
+/* Product and shop tiles: bright image stage, raised body and soft 3D depth. */
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-product-card,
+  .shakh-market-product-row.shakh-market-product-card-v2,
+  .shakh-store-manage-product-card,
+  .shakh-home-store-card,
+  .shakh-market-category-card,
+  .shakh-overview-card,
+  .shakh-store-stat,
+  .shakh-store-panel
+) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--shakh-3d-edge) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 155, 54, .10), transparent 42%),
+    linear-gradient(150deg, #ffffff 0%, #ffffff 68%, #fff8f0 100%) !important;
+  box-shadow: var(--shakh-3d-shadow) !important;
+  transition: transform .24s cubic-bezier(.2,.75,.25,1), box-shadow .24s ease, border-color .24s ease !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-product-card,
+  .shakh-market-product-row.shakh-market-product-card-v2,
+  .shakh-store-manage-product-card,
+  .shakh-home-store-card,
+  .shakh-market-category-card,
+  .shakh-overview-card,
+  .shakh-store-stat,
+  .shakh-store-panel
+):hover {
+  transform: translateY(-4px) perspective(1000px) rotateX(.35deg) !important;
+  border-color: rgba(255, 121, 0, .42) !important;
+  box-shadow: var(--shakh-3d-shadow-hover) !important;
+}
+
+/* Floating highlight on card faces; content remains above the decorative layer. */
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-product-card,
+  .shakh-market-product-row.shakh-market-product-card-v2,
+  .shakh-store-manage-product-card,
+  .shakh-overview-card,
+  .shakh-store-stat
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 112px;
+  height: 112px;
+  border-radius: 0 24px 0 100%;
+  background: radial-gradient(circle at 100% 0%, rgba(255, 158, 65, .19), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-product-card,
+  .shakh-market-product-row.shakh-market-product-card-v2,
+  .shakh-store-manage-product-card,
+  .shakh-overview-card,
+  .shakh-store-stat
+) > * { position: relative; z-index: 1; }
+
+/* Warm product-photo plinths with soft light and realistic depth. */
+body.shakh-premium :is(
+  .shakh-home-featured-image,
+  .shakh-home-product-image-wrap,
+  .shakh-market-product-row-thumb,
+  .shakh-market-product-circle,
+  .shakh-store-manage-product-image,
+  .shakh-market-category-circle
+) {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 155, 70, .16) !important;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255,255,255,.96), transparent 56%),
+    linear-gradient(145deg, #fff0df 0%, #ffe2c2 46%, #edf4ff 100%) !important;
+  box-shadow: inset 0 2px 7px rgba(255,255,255,.9), inset 0 -7px 18px rgba(224,107,20,.07);
+}
+body.shakh-premium :is(
+  .shakh-home-featured-image img,
+  .shakh-home-product-image-wrap img,
+  .shakh-market-product-row-thumb img,
+  .shakh-market-product-circle > img,
+  .shakh-store-manage-product-image img,
+  .shakh-market-category-circle img
+) {
+  filter: drop-shadow(0 7px 7px rgba(36, 48, 66, .13));
+  transform: translateZ(0);
+  transition: transform .38s cubic-bezier(.2,.7,.2,1), filter .38s ease;
+}
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-product-card,
+  .shakh-market-product-row.shakh-market-product-card-v2,
+  .shakh-store-manage-product-card,
+  .shakh-home-store-card,
+  .shakh-market-category-card
+):hover :is(img) {
+  filter: drop-shadow(0 11px 10px rgba(36, 48, 66, .17));
+}
+
+/* Product identity, price, stock and action controls. */
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-product-card,
+  .shakh-market-product-row.shakh-market-product-card-v2,
+  .shakh-store-manage-product-card
+) :is(.shakh-market-product-card-title, .shakh-store-manage-product-heading h3) {
+  color: var(--shakh-3d-navy) !important;
+  font-weight: 950 !important;
+  letter-spacing: -.02em;
+}
+body.shakh-premium :is(
+  .shakh-home-featured-card,
+  .shakh-home-product-card,
+  .shakh-market-product-row.shakh-market-product-card-v2,
+  .shakh-store-manage-product-card
+) :is(.shakh-market-product-card-price, .shakh-store-manage-product-price) {
+  color: var(--shakh-3d-orange-deep) !important;
+  text-shadow: 0 1px 0 #fff;
+  font-weight: 950 !important;
+}
+body.shakh-premium :is(
+  .shakh-market-product-row-add,
+  .shakh-market-product-row-action-cue,
+  .shakh-store-manage-product-actions button.is-edit,
+  .shakh-home-featured-card button,
+  .shakh-home-product-card button
+) {
+  border: 1px solid rgba(255,255,255,.3) !important;
+  border-radius: 13px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #ff9a26 0%, #ff7900 48%, #e95b00 100%) !important;
+  box-shadow: 0 4px 0 #c94e00, 0 9px 18px rgba(233, 91, 0, .18), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+}
+body.shakh-premium :is(
+  .shakh-market-product-row-add,
+  .shakh-market-product-row-action-cue,
+  .shakh-store-manage-product-actions button.is-edit,
+  .shakh-home-featured-card button,
+  .shakh-home-product-card button
+):hover {
+  filter: saturate(1.08) brightness(1.02);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #c94e00, 0 13px 22px rgba(233, 91, 0, .24), inset 0 1px 0 rgba(255,255,255,.4) !important;
+}
+body.shakh-premium :is(.shakh-market-product-share, .shakh-market-product-row-action-icon) {
+  border: 1px solid rgba(255, 145, 50, .22) !important;
+  color: var(--shakh-3d-orange-deep) !important;
+  background: linear-gradient(145deg, #fff, #fff1e3) !important;
+  box-shadow: 0 3px 9px rgba(8,43,88,.09), inset 0 1px 0 #fff !important;
+}
+
+/* Store/category cards read like small raised displays rather than flat tiles. */
+body.shakh-premium :is(.shakh-home-store-card, .shakh-market-category-card) {
+  border-radius: 23px !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 147, 51, .13), transparent 48%),
+    linear-gradient(155deg, #fff 0%, #fff 70%, #fff4e8 100%) !important;
+}
+body.shakh-premium :is(.shakh-home-store-card > span:first-child, .shakh-market-category-circle) {
+  box-shadow: 0 5px 0 rgba(226, 105, 17, .10), 0 10px 20px rgba(8,43,88,.08), inset 0 1px 0 #fff !important;
+}
+
+/* Merchant inventory cards — stronger image frame, clean status labels and raised actions. */
+body.shakh-premium .shakh-store-manage-product-card {
+  border-radius: 25px !important;
+  box-shadow: 0 5px 0 rgba(229,119,34,.09), 0 17px 36px rgba(8,43,88,.10), inset 0 1px 0 #fff !important;
+}
+body.shakh-premium .shakh-store-product-status {
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow: 0 2px 7px rgba(8,43,88,.08);
+}
+body.shakh-premium .shakh-store-manage-product-actions button {
+  border-radius: 11px !important;
+  box-shadow: 0 2px 0 rgba(8,43,88,.06), inset 0 1px 0 rgba(255,255,255,.8);
+}
+body.shakh-premium .shakh-store-manage-product-actions button.is-delete {
+  box-shadow: 0 2px 0 rgba(150,38,38,.10), inset 0 1px 0 rgba(255,255,255,.75);
+}
+
+/* Dashboard and role cards: customer, captain, merchant and super-admin. */
+body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] :is(
+  article,
+  [class*="shadow-soft"],
+  [class*="shadow-sm"]
+) {
+  border-color: rgba(231, 151, 77, .18) !important;
+  box-shadow: 0 4px 0 rgba(229,119,34,.055), 0 13px 28px rgba(8,43,88,.075), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  background-image: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,250,244,.88)) !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] :is(
+  article,
+  [class*="shadow-soft"],
+  [class*="shadow-sm"]
+):hover {
+  border-color: rgba(255,121,0,.32) !important;
+}
+body.shakh-premium :is(
+  .shakh-route-orders article,
+  .shakh-route-admin-orders article,
+  .shakh-route-captain-deliveries article,
+  .shakh-route-admin-captains article,
+  .shakh-cart-page .shadow-soft,
+  .shakh-route-wallet .shadow-soft,
+  .shakh-route-rewards .shadow-soft,
+  .shakh-route-profile .shadow-soft,
+  .shakh-route-admin-products [class*="overflow-hidden"][class*="rounded-2xl"],
+  .shakh-route-admin-users [class*="rounded-2xl"][class*="bg-white"]
+) {
+  position: relative;
+  border: 1px solid rgba(231, 151, 77, .20) !important;
+  border-radius: 23px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255,153,54,.085), transparent 40%),
+    linear-gradient(150deg,#fff 0%,#fff 72%,#fff8f1 100%) !important;
+  box-shadow: 0 4px 0 rgba(229,119,34,.07), 0 15px 32px rgba(8,43,88,.085), inset 0 1px 0 #fff !important;
+}
+
+/* Dashboard summary panels and data tiles get depth without altering chart or table geometry. */
+body.shakh-premium :is(.shakh-overview-card, .shakh-store-stat) {
+  border-radius: 22px !important;
+}
+body.shakh-premium .shakh-store-panel {
+  border-radius: 24px !important;
+}
+body.shakh-premium .shakh-dashboard-shell main[class*="min-h-screen"] :is(
+  .grid > [class*="rounded-xl"][class*="bg-"],
+  .grid > [class*="rounded-2xl"][class*="bg-"]
+) {
+  border: 1px solid rgba(255, 151, 55, .13);
+  box-shadow: 0 3px 0 rgba(229,119,34,.055), 0 8px 17px rgba(8,43,88,.055), inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+/* Order, basket and wallet rows: elevated item surfaces with clear separators. */
+body.shakh-premium :is(
+  .shakh-cart-page,
+  .shakh-route-orders,
+  .shakh-route-admin-orders,
+  .shakh-route-captain-deliveries,
+  .shakh-route-wallet
+) :is([class*="divide-y"] > *, [class*="border-b"][class*="py-"], [class*="rounded-xl"][class*="bg-slate-50"]) {
+  border-color: rgba(226, 157, 91, .18) !important;
+}
+body.shakh-premium :is(
+  .shakh-route-orders,
+  .shakh-route-admin-orders,
+  .shakh-route-captain-deliveries
+) :is(.rounded-xl.bg-slate-50, .rounded-xl.bg-shakh-mist, .rounded-xl.border) {
+  border: 1px solid rgba(226, 157, 91, .16) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(8,43,88,.04);
+}
+
+/* Small-screen tuning: keep the same 3D character without increasing card height or causing overflow. */
+@media (max-width: 767px) {
+  body.shakh-premium :is(
+    .shakh-home-featured-card,
+    .shakh-home-product-card,
+    .shakh-market-product-row.shakh-market-product-card-v2,
+    .shakh-store-manage-product-card,
+    .shakh-home-store-card,
+    .shakh-market-category-card,
+    .shakh-overview-card,
+    .shakh-store-stat,
+    .shakh-store-panel
+  ) {
+    border-radius: 18px !important;
+    box-shadow: 0 3px 0 rgba(229,119,34,.075), 0 9px 20px rgba(8,43,88,.075), inset 0 1px 0 #fff !important;
+  }
+  body.shakh-premium :is(
+    .shakh-home-featured-card,
+    .shakh-home-product-card,
+    .shakh-market-product-row.shakh-market-product-card-v2,
+    .shakh-store-manage-product-card,
+    .shakh-home-store-card,
+    .shakh-market-category-card
+  ):hover { transform: none !important; }
+  body.shakh-premium .shakh-store-manage-product-card { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.shakh-premium :is(
+    .shakh-home-featured-card,
+    .shakh-home-product-card,
+    .shakh-market-product-row.shakh-market-product-card-v2,
+    .shakh-store-manage-product-card,
+    .shakh-home-store-card,
+    .shakh-market-category-card,
+    .shakh-overview-card,
+    .shakh-store-stat,
+    .shakh-store-panel
+  ) { transition: none !important; }
+}
