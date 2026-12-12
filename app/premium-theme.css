@@ -3570,3 +3570,71 @@ body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-icon {
     height:88px !important;
   }
 }
+
+
+/* Desktop catalog cards: reduce image and text stack height without changing the 4-column layout. */
+@media (min-width: 901px) {
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row.shakh-market-product-card-v2 {
+    padding:6px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-thumb {
+    height:126px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-info {
+    gap:2px !important;
+    padding:6px 3px 3px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-merchant {
+    font-size:8px !important;
+    line-height:10px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-card-title {
+    font-size:12px !important;
+    line-height:1.35 !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-card-category {
+    font-size:8px !important;
+    line-height:1.25 !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-price-line {
+    margin-top:0 !important;
+    line-height:20px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-card-price {
+    font-size:16px !important;
+    line-height:20px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-meta-line {
+    margin-top:0 !important;
+    font-size:8px !important;
+    line-height:10px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-cue {
+    height:29px !important;
+    min-height:29px !important;
+    padding:2px 6px !important;
+    font-size:9px !important;
+    line-height:11px !important;
+  }
+  body.shakh-premium .shakh-marketplace .shakh-market-product-row-action-icon {
+    width:18px !important;
+    height:18px !important;
+  }
+  body.shakh-premium .shakh-home-featured-card {
+    padding:6px !important;
+  }
+  body.shakh-premium .shakh-home-featured-image {
+    height:132px !important;
+  }
+  body.shakh-premium .shakh-home-featured-card > span:nth-child(2) {
+    margin-top:7px !important;
+    font-size:12px !important;
+  }
+  body.shakh-premium .shakh-home-featured-card > span:nth-child(3) {
+    font-size:16px !important;
+  }
+  body.shakh-premium .shakh-home-featured-card > span:last-child {
+    padding-top:5px !important;
+    font-size:9px !important;
+  }
+}
