@@ -1188,7 +1188,7 @@ export default function ShopPage() {
                 : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || "فرۆشیاری شاخ";
 
               return (
-                <article key={product.id} className="shakh-market-product-row shakh-market-product-card-v2 group">
+                <article key={product.id} className="shakh-premium-product-card">
                   <button
                     type="button"
                     onClick={() => {
@@ -1196,33 +1196,36 @@ export default function ShopPage() {
                       setImagePreviewProduct(product);
                     }}
                     aria-label={`بینینی زانیاری ${product.title}`}
-                    className="shakh-market-product-row-main"
+                    className="shakh-premium-product-card__open"
                   >
-                    <span className="shakh-market-product-row-thumb">
+                    <span className="shakh-premium-product-card__image">
                       {imageUrl ? (
                         <img src={imageUrl} alt={product.title} loading="lazy"/>
                       ) : (
-                        <span className="shakh-market-product-image-fallback"><Store size={34}/></span>
+                        <span className="shakh-premium-product-card__image-fallback"><Store size={34}/></span>
                       )}
-                      <span className="shakh-market-product-source">{product.is_shakh_store ? "SHAKH STORE" : "فرۆشگای شاخ"}</span>
-                      {outOfStock && <span className="shakh-market-product-stock-badge">لە کۆگا نەماوە</span>}
+                      <span className="shakh-premium-product-card__source">{product.is_shakh_store ? "SHAKH STORE" : "فرۆشگای شاخ"}</span>
+                      {outOfStock && <span className="shakh-premium-product-card__stock">لە کۆگا نەماوە</span>}
                     </span>
-                    <span className="shakh-market-product-row-info">
-                      <span className="shakh-market-product-merchant"><Store size={13}/>{merchantName}</span>
-                      <span className="shakh-market-product-card-title">{product.title}</span>
-                      <span className="shakh-market-product-card-category">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</span>
-                      <span className="shakh-market-product-price-line">
-                        <span className="shakh-market-product-card-price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
-                        {product.variants.length > 0 && <span className="shakh-market-product-variant-hint">چەند هەڵبژاردەیەک</span>}
+                    <span className="shakh-premium-product-card__body">
+                      <span className="shakh-premium-product-card__merchant"><Store size={13}/>{merchantName}</span>
+                      <span className="shakh-premium-product-card__title">{product.title}</span>
+                      {product.description?.trim() && product.description.trim() !== product.title.trim() && (
+                        <span className="shakh-premium-product-card__description">{product.description}</span>
+                      )}
+                      <span className="shakh-premium-product-card__category">{categoryName}{subcategoryName ? " · " + subcategoryName : ""}</span>
+                      <span className="shakh-premium-product-card__price-line">
+                        <span className="shakh-premium-product-card__price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
+                        {product.variants.length > 0 && <span className="shakh-premium-product-card__variant">چەند هەڵبژاردەیەک</span>}
                       </span>
-                      <span className="shakh-market-product-meta-line">
-                        {isOwnProduct(product) && <span className="shakh-market-product-own">پۆستی خۆتە</span>}
-                        <span className="shakh-market-product-card-views"><Eye size={12}/>{Number(product.views_count || 0).toLocaleString("en-US")} بینین</span>
+                      <span className="shakh-premium-product-card__meta">
+                        {isOwnProduct(product) && <span className="shakh-premium-product-card__own">پۆستی خۆتە</span>}
+                        <span><Eye size={12}/>{Number(product.views_count || 0).toLocaleString("en-US")} بینین</span>
                       </span>
-                    </span>
-                    <span className="shakh-market-product-row-action-cue">
-                      <span className="shakh-market-product-row-action-label">بینینی کاڵا</span>
-                      <span className="shakh-market-product-row-action-icon"><ArrowLeft size={17}/></span>
+                      <span className="shakh-premium-product-card__action">
+                        <span>بینینی کاڵا</span>
+                        <ArrowLeft size={17}/>
+                      </span>
                     </span>
                   </button>
                   <button
@@ -1230,7 +1233,7 @@ export default function ShopPage() {
                     onClick={() => shareProduct(product)}
                     aria-label={`شێرکردنی ${product.title}`}
                     title="شێرکردن"
-                    className="shakh-market-product-share"
+                    className="shakh-premium-product-card__share"
                   >
                     <Share2 size={15}/>
                     <span>شێرکردن</span>
