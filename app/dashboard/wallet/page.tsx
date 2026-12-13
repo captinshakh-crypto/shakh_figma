@@ -171,7 +171,7 @@ export default function WalletPage() {
   }
 
   return (
-    <main className="shakh-route-wallet min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-wallet shakh-route-wallet min-h-screen px-4 py-8" data-shakh-route="dashboard-wallet">
       <div className="mx-auto max-w-3xl">
         <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <h1 className="mt-6 text-3xl font-black">جزدان</h1>
