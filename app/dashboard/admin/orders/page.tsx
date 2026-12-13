@@ -120,7 +120,7 @@ export default function AdminOrdersPage() {
                 : order.status === "preparing" ? ["ready_for_pickup", "cancelled"]
                 : order.status === "ready_for_pickup" ? ["cancelled"] : [];
               return (
-                <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
+                <article key={order.id} className="shakh-order-workspace-card shakh-order-workspace-card--admin overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b p-5">
                     <b className="font-mono">{order.id.slice(0, 8).toUpperCase()}</b>
                     <span className="rounded-full bg-orange-50 px-3 py-1.5 text-sm font-bold text-orange-700">{labels[order.status] || order.status}</span>
