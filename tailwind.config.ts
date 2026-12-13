@@ -4,7 +4,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        shakh: { orange: "#F47721", blue: "#1769AA", ink: "#142B3B", mist: "#F4F8FB" }
+        shakh: { orange: "#FF6B00", blue: "#172554", ink: "#0F172A", mist: "#F8FAFC" }
       },
       boxShadow: { soft: "0 14px 40px rgba(20,43,59,.08)" }
     }
