@@ -7149,3 +7149,344 @@ body.shakh-premium .shakh-page-delete-account h2 {
     background: #111827;
   }
 }
+
+
+/* ==========================================================================
+   SHAKH STORE / DESIGN SYSTEM 04
+   Home discovery, store directory and role landing overview.
+   ========================================================================== */
+
+/* Merchant store directory: photographic cover + floating identity badge. */
+body.shakh-premium .shakh-merchant-directory-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #E2E8F0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15,23,42,.06);
+  text-align: right;
+  text-decoration: none;
+  transition: transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+body.shakh-premium .shakh-merchant-directory-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,107,0,.42);
+  box-shadow: 0 20px 42px rgba(15,23,42,.12);
+}
+.shakh-merchant-directory-cover {
+  position: relative;
+  display: block;
+  height: clamp(130px,16vw,190px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 20%,rgba(255,255,255,.9),transparent 5rem),
+    linear-gradient(135deg,#172554,#263F76 62%,#FF6B00);
+}
+.shakh-merchant-directory-cover > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.shakh-merchant-directory-card:hover .shakh-merchant-directory-cover > img { transform: scale(1.06); }
+.shakh-merchant-directory-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(11,17,32,.04) 25%,rgba(11,17,32,.5) 100%);
+  pointer-events: none;
+}
+.shakh-merchant-directory-cover-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: rgba(255,255,255,.9);
+}
+.shakh-merchant-directory-logo {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 14px;
+  bottom: 12px;
+  display: grid;
+  width: 49px;
+  height: 49px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 16px;
+  color: #FF6B00;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(11,17,32,.18);
+}
+.shakh-merchant-directory-count {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 12px;
+  bottom: 17px;
+  max-width: calc(100% - 82px);
+  padding: 6px 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(11,17,32,.55);
+  font-size: 9px;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+.shakh-merchant-directory-copy {
+  display: grid;
+  gap: 8px;
+  padding: 17px 16px 16px;
+}
+.shakh-merchant-directory-copy > b {
+  display: block;
+  color: #172554;
+  font-size: 15px;
+  font-weight: 950;
+  line-height: 1.6;
+}
+.shakh-merchant-directory-address {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 6px;
+  color: #748197;
+  font-size: 10px;
+  line-height: 1.65;
+}
+.shakh-merchant-directory-address svg { flex: 0 0 auto; margin-top: 2px; color: #FF6B00; }
+.shakh-merchant-directory-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 11px;
+  border-top: 1px solid #EDF1F5;
+  color: #172554;
+  font-size: 11px;
+  font-weight: 950;
+}
+.shakh-merchant-directory-card:hover .shakh-merchant-directory-open { color: #E85D00; }
+@media (max-width: 640px) {
+  body.shakh-premium .shakh-merchant-directory-card { border-radius: 17px; }
+  .shakh-merchant-directory-cover { height: 124px; }
+  .shakh-merchant-directory-logo { width: 39px; height: 39px; border-radius: 13px; inset-inline-start: 9px; bottom: 9px; }
+  .shakh-merchant-directory-count { inset-inline-end: 8px; bottom: 13px; font-size: 8px; }
+  .shakh-merchant-directory-copy { gap: 6px; padding: 12px 10px; }
+  .shakh-merchant-directory-copy > b { font-size: 12px; }
+  .shakh-merchant-directory-address { font-size: 9px; }
+}
+
+/* Home store selector: unique visual tiles, not a row of repeated blank boxes. */
+body.shakh-premium .shakh-page-home .shakh-home-store-rail {
+  grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+  gap: 15px !important;
+}
+body.shakh-premium .shakh-page-home .shakh-home-store-card {
+  position: relative;
+  display: flex !important;
+  min-height: 235px !important;
+  align-items: stretch !important;
+  justify-content: flex-end !important;
+  padding: 18px !important;
+  border: 1px solid #E3E9F1 !important;
+  border-radius: 23px !important;
+  background:
+    radial-gradient(circle at 85% 10%,rgba(255,107,0,.08),transparent 8rem),
+    linear-gradient(165deg,#fff,#F8FAFC) !important;
+  text-align: right !important;
+}
+body.shakh-premium .shakh-page-home .shakh-home-store-card > span:first-child {
+  width: 74px !important;
+  height: 74px !important;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  margin-bottom: auto;
+  border-radius: 22px !important;
+  color: #FF6B00 !important;
+  background: linear-gradient(145deg,#FFF0E4,#EEF3FA) !important;
+}
+body.shakh-premium .shakh-page-home .shakh-home-store-card b {
+  margin-top: 17px !important;
+  color: #172554 !important;
+  font-size: 16px !important;
+  text-align: right;
+}
+body.shakh-premium .shakh-page-home .shakh-home-store-card small {
+  min-height: 36px;
+  color: #748197 !important;
+  text-align: right;
+}
+body.shakh-premium .shakh-page-home .shakh-home-store-card > span:last-child {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px !important;
+  padding-top: 11px;
+  border-top: 1px solid #E9EEF4;
+  color: #172554 !important;
+}
+body.shakh-premium .shakh-page-home .shakh-home-store-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(255,107,0,.4) !important;
+  background: linear-gradient(155deg,#fff,#FFF8F2) !important;
+}
+@media (max-width: 1040px) {
+  body.shakh-premium .shakh-page-home .shakh-home-store-rail {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  body.shakh-premium .shakh-page-home .shakh-home-store-rail {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 10px !important;
+  }
+  body.shakh-premium .shakh-page-home .shakh-home-store-card {
+    min-height: 195px !important;
+    padding: 13px !important;
+    border-radius: 18px !important;
+  }
+  body.shakh-premium .shakh-page-home .shakh-home-store-card > span:first-child {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 17px !important;
+  }
+  body.shakh-premium .shakh-page-home .shakh-home-store-card b { font-size: 13px !important; }
+  body.shakh-premium .shakh-page-home .shakh-home-store-card small { font-size: 9px !important; }
+}
+
+/* The signed-in role landing page is a real work hub with asymmetric shortcuts. */
+body.shakh-premium .shakh-overview-shell {
+  max-width: 1600px;
+  padding: clamp(20px,3vw,44px) clamp(14px,3vw,44px) 60px;
+}
+body.shakh-premium .shakh-overview-heading {
+  align-items: center;
+  margin-bottom: 27px;
+}
+body.shakh-premium .shakh-overview-heading h1 {
+  color: #172554 !important;
+  font-size: clamp(28px,3.4vw,42px) !important;
+}
+body.shakh-premium .shakh-overview-heading h1 strong { color: #FF6B00 !important; }
+body.shakh-premium .shakh-overview-eyebrow { color: #E85D00; }
+body.shakh-premium .shakh-overview-role {
+  border-color: #F4D5BE;
+  color: #A34400;
+  background: #FFF5EC;
+}
+body.shakh-premium .shakh-overview-hero {
+  min-height: 260px;
+  grid-template-columns: minmax(0,1.25fr) minmax(220px,.65fr);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 30px;
+  padding: clamp(25px,4vw,52px);
+  background:
+    radial-gradient(circle at 8% 100%,rgba(255,107,0,.32),transparent 19rem),
+    linear-gradient(125deg,#172554 0%,#101D42 65%,#0B1120 100%);
+  box-shadow: 0 23px 60px rgba(23,37,84,.18);
+}
+body.shakh-premium .shakh-overview-hero-copy h2 { font-size: clamp(25px,3vw,38px) !important; }
+body.shakh-premium .shakh-overview-hero-art {
+  transform: scale(1.08);
+}
+body.shakh-premium .shakh-overview-art-mark {
+  color: #fff;
+  background: linear-gradient(145deg,#FF6B00,#E95400);
+  box-shadow: 0 18px 50px rgba(255,107,0,.25);
+}
+body.shakh-premium .shakh-overview-primary-action {
+  color: #A94300 !important;
+  border-radius: 14px;
+}
+body.shakh-premium .shakh-overview-secondary-action {
+  border-radius: 14px;
+}
+body.shakh-premium .shakh-overview-section {
+  margin-top: 32px;
+}
+body.shakh-premium .shakh-overview-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+body.shakh-premium .shakh-overview-section-heading h2 {
+  color: #172554;
+  font-size: 22px;
+  font-weight: 950;
+}
+body.shakh-premium .shakh-overview-section-heading p { color: #7B899B; font-size: 11px; }
+body.shakh-premium .shakh-overview-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+body.shakh-premium .shakh-overview-card {
+  min-height: 118px;
+  grid-template-columns: 54px minmax(0,1fr) 22px;
+  gap: 14px;
+  padding: 19px !important;
+  border: 1px solid #E4EAF2 !important;
+  border-radius: 21px !important;
+  background: linear-gradient(145deg,#fff,#FBFCFE) !important;
+  box-shadow: 0 9px 25px rgba(15,23,42,.045) !important;
+}
+body.shakh-premium .shakh-overview-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,107,0,.35) !important;
+  box-shadow: 0 18px 36px rgba(15,23,42,.085) !important;
+}
+body.shakh-premium .shakh-overview-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  color: #FF6B00;
+  background: #FFF0E5;
+}
+body.shakh-premium .shakh-overview-card-copy b { color: #172554; font-size: 14px; }
+body.shakh-premium .shakh-overview-card-copy small { color: #77869A; font-size: 10px; }
+body.shakh-premium .shakh-overview-card-arrow { color: #FF6B00; }
+@media (max-width: 980px) {
+  body.shakh-premium .shakh-overview-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  body.shakh-premium .shakh-overview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  body.shakh-premium .shakh-overview-hero {
+    min-height: 0;
+    grid-template-columns: minmax(0,1fr);
+    padding: 23px;
+  }
+  body.shakh-premium .shakh-overview-hero-art { display: none; }
+  body.shakh-premium .shakh-overview-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  body.shakh-premium .shakh-overview-card { min-height: 92px; padding: 14px !important; }
+  body.shakh-premium .shakh-overview-section-heading { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-color-scheme: dark) {
+  body.shakh-premium .shakh-merchant-directory-card,
+  body.shakh-premium .shakh-page-home .shakh-home-store-card,
+  body.shakh-premium .shakh-overview-card,
+  body.shakh-premium .shakh-overview-role,
+  body.shakh-premium .shakh-overview-help {
+    border-color: #293548 !important;
+    background: #111827 !important;
+    color: #E5E7EB !important;
+  }
+  body.shakh-premium .shakh-merchant-directory-copy > b,
+  body.shakh-premium .shakh-overview-heading h1,
+  body.shakh-premium .shakh-overview-section-heading h2,
+  body.shakh-premium .shakh-overview-card-copy b { color: #F8FAFC !important; }
+  body.shakh-premium .shakh-merchant-directory-open { border-color: #293548; color: #FDBA74; }
+  body.shakh-premium .shakh-page-home .shakh-home-store-card b { color: #F8FAFC !important; }
+}
