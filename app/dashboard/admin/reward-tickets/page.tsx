@@ -324,7 +324,7 @@ export default function AdminRewardTicketsPage() {
   }
 
   return (
-    <main className="shakh-route-admin-reward-tickets min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-admin-reward-tickets shakh-route-admin-reward-tickets min-h-screen px-4 py-8" data-shakh-route="dashboard-admin-reward-tickets">
       <div className="shakh-raffle-controls mx-auto max-w-6xl print:hidden">
         <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← سوپەر ئەدمین</Link>
 
