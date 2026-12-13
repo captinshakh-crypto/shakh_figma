@@ -111,11 +111,11 @@ function FeaturedProductsRail() {
     <section className="shakh-home-featured-products mx-auto max-w-[1480px] px-4 py-8 sm:px-7 lg:px-10" dir="rtl">
       <div className="mb-5 flex items-end justify-between gap-3">
         <div className="text-right">
-          <p className="text-xs font-black text-[#f47721]">تازەترین زیادکراوەکان</p>
+          <p className="text-xs font-black text-[#FF7900]">تازەترین زیادکراوەکان</p>
           <h2 className="mt-1 text-xl font-black text-[#102f4e] sm:text-2xl">پۆست و بەرهەمە نوێکان</h2>
           <p className="mt-1 text-xs text-slate-500">بەرهەمە بەردەست و پەسەندکراوەکانی دوکانەکان.</p>
         </div>
-        <Link href="/shop" className="shrink-0 text-xs font-black text-[#1769aa] hover:text-[#f47721]">هەمووی ببینە ←</Link>
+        <Link href="/shop" className="shrink-0 text-xs font-black text-[#38A9F5] hover:text-[#FF7900]">هەمووی ببینە ←</Link>
       </div>
       {loading ? (
         <div className="flex gap-3 overflow-hidden">
@@ -140,7 +140,7 @@ function FeaturedProductsRail() {
                   <Link href={productHref} className="shakh-home-featured-image-link" aria-label={`بینینی ${product.title}`}>
                     {imageUrl
                       ? <img src={imageUrl} alt={product.title} loading="lazy" />
-                      : <Store size={30} className="text-[#f47721]" />}
+                      : <Store size={30} className="text-[#FF7900]" />}
                   </Link>
                   <div className="shakh-home-featured-toolbar" dir="ltr">
                     <Link href={productHref} className="shakh-home-featured-toolbar-control is-cart" aria-label={`کردنەوەی ${product.title} بۆ داواکردن`} title="بینینی بەرهەم و زیادکردن بۆ سەبەتە">
@@ -236,11 +236,11 @@ export default function HomePage() {
 
   return (
     <main className="shakh-rebuilt-page shakh-page-home shakh-landing-v3 min-h-screen overflow-hidden bg-[#f5f8fc] text-[#102f49]" data-shakh-route="home">
-      <div className="bg-[#f47721] px-4 py-2 text-center text-[11px] font-black text-white sm:text-xs">
+      <div className="bg-[#FF7900] px-4 py-2 text-center text-[11px] font-black text-white sm:text-xs">
         شاخ ستۆر · بازاڕی ئۆنلاین و خزمەتی گەیاندن لە یەک شوێن
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#082b58] text-white shadow-[0_12px_35px_rgba(4,29,61,.2)]">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#142B45] text-white shadow-[0_12px_35px_rgba(4,29,61,.2)]">
         <div className="shakh-home-header-content mx-auto flex flex-wrap max-w-[1480px] items-center justify-between gap-3 px-3 py-2 sm:px-6 lg:px-8">
           <div className="rounded-b-2xl rounded-t-lg bg-gradient-to-br from-[#ff9b21] to-[#ed5b16] px-3 py-2 shadow-lg sm:px-4">
             <ShakhBrand size="md" onDark />
@@ -268,14 +268,14 @@ export default function HomePage() {
               href={accountHref}
               aria-label={profile ? "داشبۆرد" : accountLabel}
               title={profile ? "چوونە ناو داشبۆرد" : accountLabel}
-              className="inline-flex h-10 min-h-10 items-center justify-center gap-2 rounded-xl border border-[#ffb37c]/50 bg-[#f47721] px-3 text-white shadow-md shadow-orange-950/10 transition hover:-translate-y-0.5 hover:bg-[#e96316]"
+              className="inline-flex h-10 min-h-10 items-center justify-center gap-2 rounded-xl border border-[#ffb37c]/50 bg-[#FF7900] px-3 text-white shadow-md shadow-orange-950/10 transition hover:-translate-y-0.5 hover:bg-[#e96316]"
             >
               {profile ? <LayoutDashboard size={17}/> : <UserRound size={17}/>}
               <span className="whitespace-nowrap text-xs font-black">{profile ? "داشبۆرد" : "چوونەژوورەوە"}</span>
             </Link>
           </div>
         </div>
-        <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#f47721] to-[#1769aa]"/>
+        <div className="h-[3px] bg-gradient-to-l from-[#ffb21d] via-[#FF7900] to-[#38A9F5]"/>
       </header>
 
       <section id="shakh-store-feature" className="shakh-store-feature-wrap px-4 pt-5 sm:px-7 sm:pt-8 lg:px-10">
@@ -303,11 +303,11 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1480px] px-4 py-8 sm:px-7 sm:py-11 lg:px-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div dir="rtl" className="text-right">
-              <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">بازاڕی شاخ</p>
-              <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">دوکانەکانت هەڵبژێرە</h2>
+              <p className="text-xs font-black tracking-widest text-[#FF7900] sm:text-sm">بازاڕی شاخ</p>
+              <h2 className="mt-2 text-2xl font-black text-[#142B45] sm:text-3xl">دوکانەکانت هەڵبژێرە</h2>
               <p className="mt-2 text-sm leading-7 text-slate-500">سەرەتا دوکان هەڵبژێرە؛ پاشان تەنها بەش و کاتەگۆرییەکانی هەمان دوکان دەبینیت.</p>
             </div>
-            <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-sm font-black text-[#1769aa] transition hover:bg-blue-100">
+            <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-sm font-black text-[#38A9F5] transition hover:bg-blue-100">
               بینینی بازاڕ <ArrowLeft size={15}/>
             </Link>
           </div>
@@ -321,16 +321,16 @@ export default function HomePage() {
                 <Link
                   key={group.value}
                   href={href}
-                  className="shakh-home-store-card group flex min-h-40 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-[0_8px_24px_rgba(8,43,88,.05)] transition duration-300 hover:-translate-y-1 hover:border-[#f47721]/60 hover:shadow-[0_16px_34px_rgba(8,43,88,.12)] sm:min-h-48 sm:p-5"
+                  className="shakh-home-store-card group flex min-h-40 flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-4 text-center shadow-[0_8px_24px_rgba(8,43,88,.05)] transition duration-300 hover:-translate-y-1 hover:border-[#FF7900]/60 hover:shadow-[0_16px_34px_rgba(8,43,88,.12)] sm:min-h-48 sm:p-5"
                 >
-                  <span className="grid h-20 w-20 place-items-center rounded-[1.65rem] bg-gradient-to-br from-orange-50 to-blue-50 text-[#f47721] ring-1 ring-orange-100 transition group-hover:scale-105">
+                  <span className="grid h-20 w-20 place-items-center rounded-[1.65rem] bg-gradient-to-br from-orange-50 to-blue-50 text-[#FF7900] ring-1 ring-orange-100 transition group-hover:scale-105">
                     {group.value === "shakh_store"
                       ? <img src="/shakh-app-icon.png" alt="" loading="eager" className="h-16 w-16 rounded-2xl object-contain"/>
                       : <Icon size={38} strokeWidth={1.8}/>}
                   </span>
-                  <b className="mt-4 text-base font-black text-[#0a2d50] sm:text-lg">{group.label}</b>
+                  <b className="mt-4 text-base font-black text-[#142B45] sm:text-lg">{group.label}</b>
                   <small className="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500">{group.detail}</small>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-black text-[#1769aa] transition group-hover:text-[#f47721]">
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-black text-[#38A9F5] transition group-hover:text-[#FF7900]">
                     کردنەوەی دوکان <ArrowLeft size={13}/>
                   </span>
                 </Link>
@@ -345,7 +345,7 @@ export default function HomePage() {
       <HeroAdvertisementBanner>
         <div className="relative mx-auto flex min-h-[460px] max-w-[1480px] items-center px-4 py-10 sm:px-7 md:min-h-[480px] lg:min-h-[560px] lg:px-10 lg:py-14">
           <div dir="rtl" className="w-full max-w-5xl text-right">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-[#FF7900]/15 px-4 py-2 text-xs font-black text-[#ffbc7e] sm:text-sm">
               <Sparkles size={15}/> شاخ ستۆر · هەموو پێویستییەکانت
             </div>
             <h1 id="home-hero-title" className="mt-5 text-4xl font-black leading-[1.35] tracking-tight text-white sm:text-5xl md:text-[2.65rem] md:leading-[1.25] lg:text-[3.65rem] lg:leading-[1.35]">
@@ -357,7 +357,7 @@ export default function HomePage() {
               لە چێشتخانە و سوپەرمارکێت تا گۆشت و بەقالی، کاڵای دڵخوازت هەڵبژێرە و بە ئاسانی داواکارییەکەت بگەیەنە ماڵەوە.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-[0_12px_30px_rgba(244,119,33,.28)] transition hover:-translate-y-1 hover:bg-[#e76416] sm:text-base">
+              <Link href="/shop" className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-6 py-3.5 text-sm font-black text-white shadow-[0_12px_30px_rgba(244,119,33,.28)] transition hover:-translate-y-1 hover:bg-[#e76416] sm:text-base">
                 دەستپێکردنی بازاڕ <ArrowLeft size={18}/>
               </Link>
               <Link href={accountHref} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-black text-white transition hover:bg-white/20 sm:text-base">
@@ -384,7 +384,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
-            <Link href="/shop" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#f47721] px-5 py-3 text-sm font-black text-white transition hover:bg-[#e96316] sm:flex-none">بینینی کاڵاکان <ArrowLeft size={15}/></Link>
+            <Link href="/shop" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF7900] px-5 py-3 text-sm font-black text-white transition hover:bg-[#e96316] sm:flex-none">بینینی کاڵاکان <ArrowLeft size={15}/></Link>
             <Link href="/dashboard/rewards" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:bg-white/20 sm:flex-none">هەژماری خەڵات <Gift size={15}/></Link>
           </div>
         </div>
@@ -392,40 +392,40 @@ export default function HomePage() {
 
       <section id="benefits" className="mx-auto max-w-[1480px] px-4 py-12 sm:px-7 sm:py-16 lg:px-10">
         <div className="mb-7 text-center">
-          <p className="text-xs font-black tracking-widest text-[#f47721] sm:text-sm">بۆ هەمووان</p>
-          <h2 className="mt-2 text-2xl font-black text-[#0a2d50] sm:text-3xl">خزمەتگوزارییەکی تەواو و ڕێکخراو</h2>
+          <p className="text-xs font-black tracking-widest text-[#FF7900] sm:text-sm">بۆ هەمووان</p>
+          <h2 className="mt-2 text-2xl font-black text-[#142B45] sm:text-3xl">خزمەتگوزارییەکی تەواو و ڕێکخراو</h2>
           <p className="mt-2 text-sm text-slate-500">هەموو قۆناغەکانی داواکاری لە یەک پلاتفۆرمدا.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {benefits.map(({ icon: Icon, title, description }, index) => (
             <article key={title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:rounded-3xl">
               <div className="flex items-center justify-between">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#fff0e2] text-[#f47721]"><Icon size={23}/></span>
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#fff0e2] text-[#FF7900]"><Icon size={23}/></span>
                 <b className="text-xs font-black text-slate-300">0{index+1}</b>
               </div>
-              <h3 className="mt-4 text-base font-black text-[#0a2d50]">{title}</h3>
+              <h3 className="mt-4 text-base font-black text-[#142B45]">{title}</h3>
               <p className="mt-2 text-xs leading-7 text-slate-600">{description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="dashboard-preview" className="overflow-hidden bg-[#082b58] py-14 text-white sm:py-20">
+      <section id="dashboard-preview" className="overflow-hidden bg-[#142B45] py-14 text-white sm:py-20">
         <div className="mx-auto grid max-w-[1480px] items-center gap-10 px-4 sm:px-7 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
           <div dir="rtl" className="text-right">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffb276]"><LayoutDashboard size={15}/> داشبۆردی تایبەتی شاخ</p>
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#FF7900]/15 px-4 py-2 text-xs font-black text-[#ffb276]"><LayoutDashboard size={15}/> داشبۆردی تایبەتی شاخ</p>
             <h2 className="mt-5 text-3xl font-black leading-[1.5] sm:text-4xl">هەموو کارەکانت<br/><span className="text-[#ff9a38]">لە ژێر چاودێریی تۆدا</span></h2>
             <p className="mt-4 max-w-lg text-sm leading-8 text-blue-100">داشبۆردی شاخ هەموو بەشە گرنگەکان لە یەک شوێن ڕێکدەخات؛ داواکاری، پۆست، جزدان و گەیاندن بە شێوەیەکی ئاسان ببینە و بەڕێوەببە.</p>
-            <Link href={accountHref} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-1 hover:bg-[#e76517]">
+            <Link href={accountHref} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-1 hover:bg-[#e76517]">
               چوونە ناو داشبۆرد <ArrowLeft size={17}/>
             </Link>
           </div>
           <div className="relative min-h-[410px] sm:min-h-[470px]">
-            <div className="shakh-preview-laptop absolute left-0 right-10 top-4 overflow-hidden rounded-[1.5rem] border-[7px] border-[#cad6e3] bg-white p-2 text-[#0a2d50] shadow-[0_30px_60px_rgba(0,0,0,.32)] sm:right-6 sm:top-0">
+            <div className="shakh-preview-laptop absolute left-0 right-10 top-4 overflow-hidden rounded-[1.5rem] border-[7px] border-[#cad6e3] bg-white p-2 text-[#142B45] shadow-[0_30px_60px_rgba(0,0,0,.32)] sm:right-6 sm:top-0">
               <div className="rounded-xl border border-slate-100 bg-[#f5f8fc] p-3 sm:p-4">
                 <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                  <div dir="rtl" className="flex items-center gap-2 text-xs font-black"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#f47721] text-white">ش</span> شاخ ستۆر</div>
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-black text-[#1769aa]">پێشبینینی داشبۆرد</span>
+                  <div dir="rtl" className="flex items-center gap-2 text-xs font-black"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#FF7900] text-white">ش</span> شاخ ستۆر</div>
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-black text-[#38A9F5]">پێشبینینی داشبۆرد</span>
                 </div>
                 <div className="mt-3 grid grid-cols-4 gap-2">
                   {["داواکاری","بەرهەم","جزدان","گەیاندن"].map((label) => <div key={label} className="rounded-xl border border-slate-100 bg-white p-2 text-right"><span className="block text-[9px] font-bold text-slate-400">{label}</span><b className="mt-1 block text-sm font-black">—</b></div>)}
@@ -434,7 +434,7 @@ export default function HomePage() {
                   <div className="rounded-xl border border-slate-100 bg-white p-3">
                     <b className="text-[10px] font-black">چاودێریی کارکردن</b>
                     <div className="mt-3 flex h-28 items-end gap-2 border-b border-slate-100 px-1">
-                      {[38,62,48,76,57,91,70,82,56].map((height,index)=><span key={index} className="flex-1 rounded-t-md bg-gradient-to-t from-[#1769aa] to-[#69b7e7]" style={{height:height+"%"}}/>)}
+                      {[38,62,48,76,57,91,70,82,56].map((height,index)=><span key={index} className="flex-1 rounded-t-md bg-gradient-to-t from-[#38A9F5] to-[#69b7e7]" style={{height:height+"%"}}/>)}
                     </div>
                     <div className="mt-2 flex justify-between text-[8px] font-bold text-slate-400"><span>هەفتەی یەکەم</span><span>هەفتەی دووەم</span></div>
                   </div>
@@ -445,10 +445,10 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="shakh-preview-phone absolute bottom-0 left-0 z-10 w-[126px] rounded-[1.8rem] border-[5px] border-[#d7e1ea] bg-[#0a2d50] p-1.5 shadow-2xl sm:left-2 sm:w-[150px]">
-              <div className="overflow-hidden rounded-[1.35rem] bg-[#f6f8fc] p-2 text-[#0a2d50]">
+            <div className="shakh-preview-phone absolute bottom-0 left-0 z-10 w-[126px] rounded-[1.8rem] border-[5px] border-[#d7e1ea] bg-[#142B45] p-1.5 shadow-2xl sm:left-2 sm:w-[150px]">
+              <div className="overflow-hidden rounded-[1.35rem] bg-[#f6f8fc] p-2 text-[#142B45]">
                 <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-slate-300"/>
-                <div className="rounded-xl bg-[#f47721] p-2 text-right text-white"><b className="text-[10px]">شاخ ستۆر</b><p className="mt-1 text-[8px]">بازاڕ لە مۆبایلەکەت</p></div>
+                <div className="rounded-xl bg-[#FF7900] p-2 text-right text-white"><b className="text-[10px]">شاخ ستۆر</b><p className="mt-1 text-[8px]">بازاڕ لە مۆبایلەکەت</p></div>
                 <div className="mt-2 grid grid-cols-2 gap-1">
                   {["شاخ ستۆر","سوپەرمارکێت","چێشتخانە","گۆشت و سپیاتی","بەقالی"].map((v,i)=><div key={v} className="rounded-lg bg-white p-2 text-center text-[8px] font-black shadow-sm"><span className="block text-base">{["🛍️","🛒","🍽️","🥩","🥬"][i]}</span>{v}</div>)}
                 </div>
@@ -466,12 +466,12 @@ export default function HomePage() {
         <ShakhBrand size="md" className="mx-auto justify-center"/>
         <p className="mt-2 text-xs font-bold text-slate-500">بازاڕی ئۆنلاین و گەیاندن · شاخ ستۆر</p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-slate-500">
-          <Link href="/shop" className="hover:text-[#f47721]">بازاڕ</Link>
-          <Link href="/cart" className="hover:text-[#f47721]">سەبەتە</Link>
-          <Link href="/support" className="hover:text-[#f47721]">پشتگیری</Link>
-          <Link href="/privacy" className="hover:text-[#f47721]">پاراستنی تایبەتمەندی</Link>
-          <Link href="/delete-account" className="hover:text-[#f47721]">سڕینەوەی هەژمار</Link>
-          <Link href={accountHref} className="hover:text-[#f47721]">هەژمار</Link>
+          <Link href="/shop" className="hover:text-[#FF7900]">بازاڕ</Link>
+          <Link href="/cart" className="hover:text-[#FF7900]">سەبەتە</Link>
+          <Link href="/support" className="hover:text-[#FF7900]">پشتگیری</Link>
+          <Link href="/privacy" className="hover:text-[#FF7900]">پاراستنی تایبەتمەندی</Link>
+          <Link href="/delete-account" className="hover:text-[#FF7900]">سڕینەوەی هەژمار</Link>
+          <Link href={accountHref} className="hover:text-[#FF7900]">هەژمار</Link>
         </div>
         <p className="mt-3 text-[10px] text-slate-400">وێنەی گەیاندن: Adhitya Sibikumar / Unsplash</p>
       </footer>
