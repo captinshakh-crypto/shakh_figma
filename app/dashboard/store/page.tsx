@@ -1382,7 +1382,7 @@ export default function StorePage() {
                        ? Math.min(...product.variants.map((variant) => variant.price_iqd))
                        : product.price_iqd;
                     return (
-                      <article key={product.id} className="shakh-store-manage-product-card">
+                      <article key={product.id} className="shakh-store-manage-product-card shakh-store-manage-product-card--editorial">
                         <div className="shakh-store-manage-product-main">
                           <div className="shakh-store-manage-product-image">
                             {publicImage ? <img src={publicImage} alt={product.title} loading="lazy"/> : <span><Store size={34}/></span>}
