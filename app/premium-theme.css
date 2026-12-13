@@ -5764,3 +5764,353 @@ body.shakh-premium:has(.shakh-product-detail-backdrop) {
     min-height: 50px !important;
   }
 }
+
+
+/* ==========================================================================
+   SHAKH STORE — 2026 complete application design language
+   Refined command surfaces, distinct card compositions and responsive canvas.
+   Presentation only: no data, server actions, Supabase, or routing selectors.
+   ========================================================================== */
+:root {
+  --shakh-brand-orange: #FF6B00;
+  --shakh-brand-navy: #172554;
+  --shakh-brand-graphite: #0F172A;
+  --shakh-canvas-light: #F8FAFC;
+  --shakh-canvas-dark: #0B1120;
+  --shakh-surface-dark: #111827;
+  --shakh-stroke: #E4EAF2;
+  --shakh-copy-muted: #64748B;
+  --shakh-radius-panel: 26px;
+  --shakh-radius-card: 22px;
+  --shakh-shadow-elevated: 0 18px 48px rgba(15,23,42,.085);
+}
+html { background: var(--shakh-canvas-light); }
+body.shakh-premium {
+  color: var(--shakh-brand-graphite);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255,107,0,.045), transparent 30rem),
+    var(--shakh-canvas-light);
+}
+body.shakh-premium :is(h1,h2,h3,h4) {
+  color: var(--shakh-brand-navy);
+  letter-spacing: -.03em;
+}
+body.shakh-premium :is(button,input,select,textarea) { font-family: inherit; }
+
+/* Role workspaces are intentionally composed as editorial control rooms. */
+.shakh-dashboard-shell {
+  --shakh-dashboard-sidebar-width: 286px;
+  background: var(--shakh-canvas-light);
+}
+.shakh-dashboard-sidebar {
+  width: var(--shakh-dashboard-sidebar-width);
+  padding: 22px 16px 16px;
+  gap: 18px;
+  color: #F8FAFC;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255,107,0,.22), transparent 17rem),
+    linear-gradient(155deg, #172554 0%, #101D42 55%, #0B1120 100%);
+  box-shadow: 18px 0 52px rgba(15,23,42,.16);
+  border-inline-end: 1px solid rgba(255,255,255,.07);
+}
+.shakh-dashboard-brand {
+  min-height: 62px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: linear-gradient(120deg,#FF6B00,#F45100);
+  box-shadow: 0 12px 28px rgba(255,107,0,.22);
+}
+.shakh-dashboard-account {
+  padding: 15px 13px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  background: linear-gradient(130deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+}
+.shakh-dashboard-account-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #fff;
+  background: rgba(255,107,0,.2);
+}
+.shakh-dashboard-nav-heading {
+  margin: 0 12px 9px;
+  color: #A9B8D5;
+  font-size: 10px;
+  letter-spacing: .09em;
+}
+.shakh-dashboard-nav-list { gap: 5px; }
+.shakh-dashboard-nav-link {
+  min-height: 48px;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  color: #D5DDF0;
+  font-size: 13px;
+  font-weight: 750;
+}
+.shakh-dashboard-nav-link:hover {
+  transform: translateX(-2px);
+  color: #fff;
+  background: rgba(255,255,255,.085);
+}
+.shakh-dashboard-nav-link.is-active {
+  border-color: rgba(255,107,0,.28);
+  background: linear-gradient(100deg,rgba(255,107,0,.27),rgba(255,255,255,.07));
+  box-shadow: inset 3px 0 0 #FF6B00;
+}
+.shakh-dashboard-nav-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: #C6D6F4;
+  background: rgba(255,255,255,.07);
+}
+.shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
+  color: #fff;
+  background: #FF6B00;
+}
+.shakh-dashboard-sidebar-footer {
+  gap: 7px;
+  padding-top: 13px;
+}
+.shakh-dashboard-support-link,
+.shakh-dashboard-logout {
+  min-height: 45px;
+  border-radius: 13px;
+  padding: 9px 11px;
+  font-size: 12px;
+}
+
+/* A new dashboard command bar replaces the old mobile-only header pattern. */
+.shakh-dashboard-commandbar {
+  position: sticky;
+  top: 0;
+  z-index: 75;
+  display: flex;
+  min-height: 86px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px clamp(18px,3vw,42px);
+  border-bottom: 1px solid rgba(226,232,240,.85);
+  background: rgba(248,250,252,.91);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.shakh-dashboard-commandbar__identity,
+.shakh-dashboard-commandbar__actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
+.shakh-dashboard-commandbar__brand {
+  display: inline-flex;
+  align-items: center;
+  max-width: 155px;
+}
+.shakh-dashboard-commandbar__separator {
+  width: 1px;
+  height: 38px;
+  background: #DCE4EF;
+}
+.shakh-dashboard-commandbar__heading {
+  display: grid;
+  gap: 3px;
+}
+.shakh-dashboard-commandbar__heading span {
+  color: #8290A5;
+  font-size: 10px;
+  font-weight: 800;
+}
+.shakh-dashboard-commandbar__heading strong {
+  color: #172554;
+  font-size: 18px;
+  font-weight: 950;
+}
+.shakh-dashboard-commandbar__role {
+  padding: 8px 12px;
+  border: 1px solid #F3D4BE;
+  border-radius: 999px;
+  color: #A94300;
+  background: #FFF4EB;
+  font-size: 11px;
+  font-weight: 900;
+}
+.shakh-dashboard-commandbar__link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 13px;
+  color: #334155;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 850;
+}
+.shakh-dashboard-commandbar__link:hover {
+  color: #E85E00;
+  border-color: #FFC18F;
+  transform: translateY(-1px);
+}
+.shakh-dashboard-mobilebar { display: none !important; }
+.shakh-dashboard-main { margin-inline-start: var(--shakh-dashboard-sidebar-width); }
+.shakh-dashboard-page { min-height: calc(100vh - 86px); }
+
+/* Distinct card archetypes. Avoid blanket styling of every rounded div. */
+body.shakh-premium .shakh-premium-product-card,
+body.shakh-premium .shakh-store-manage-product-card,
+body.shakh-premium .shakh-admin-post-card,
+body.shakh-premium .shakh-home-featured-card {
+  border: 1px solid #E6EBF2 !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 28px rgba(15,23,42,.055) !important;
+}
+body.shakh-premium .shakh-premium-product-card:hover,
+body.shakh-premium .shakh-store-manage-product-card:hover,
+body.shakh-premium .shakh-admin-post-card:hover,
+body.shakh-premium .shakh-home-featured-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,107,0,.32) !important;
+  box-shadow: 0 20px 42px rgba(15,23,42,.105) !important;
+}
+body.shakh-premium .shakh-premium-product-card__image,
+body.shakh-premium .shakh-home-featured-image,
+body.shakh-premium .shakh-store-manage-product-image,
+body.shakh-premium .shakh-admin-post-image {
+  border-radius: 17px !important;
+  background: #F1F5F9 !important;
+}
+body.shakh-premium .shakh-premium-product-card__action,
+body.shakh-premium .shakh-premium-product-card__cart,
+body.shakh-premium .shakh-home-featured-toolbar-control.is-cart {
+  background: linear-gradient(110deg,#FF6B00,#F05200) !important;
+}
+
+/* Store identity surfaces use a wider editorial cover and separate logo well. */
+body.shakh-premium .shakh-home-store-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 21px !important;
+  background: linear-gradient(155deg,#fff,#F8FAFC) !important;
+}
+body.shakh-premium .shakh-home-store-card:hover { transform: translateY(-5px); }
+
+/* Role-specific content containers stay wide and readable, with responsive rhythm. */
+.shakh-dashboard-page main[class*="min-h-screen"] {
+  padding: clamp(18px,3vw,42px) !important;
+  background: transparent !important;
+}
+.shakh-dashboard-page main[class*="min-h-screen"] > div {
+  max-width: 1540px;
+  margin-inline: auto;
+}
+.shakh-dashboard-page main[class*="min-h-screen"] > div > h1 {
+  display: block;
+  margin: 0 0 26px !important;
+  padding: 0 0 15px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #172554 !important;
+  font-size: clamp(24px,2.3vw,34px) !important;
+  line-height: 1.25 !important;
+}
+.shakh-dashboard-page main[class*="min-h-screen"] article,
+.shakh-dashboard-page main[class*="min-h-screen"] section.rounded-2xl,
+.shakh-dashboard-page main[class*="min-h-screen"] section.rounded-3xl {
+  border-color: #E5EAF1 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 26px rgba(15,23,42,.045) !important;
+}
+.shakh-dashboard-page main[class*="min-h-screen"] article:hover {
+  border-color: #F2C7A8 !important;
+  box-shadow: 0 16px 34px rgba(15,23,42,.075) !important;
+}
+
+/* Approved brand palette also applies to the dark appearance without changing data. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+  html { background: var(--shakh-canvas-dark); }
+  body.shakh-premium {
+    color: #E5E7EB;
+    background: var(--shakh-canvas-dark);
+  }
+  .shakh-dashboard-commandbar {
+    border-color: rgba(148,163,184,.15);
+    background: rgba(11,17,32,.9);
+  }
+  .shakh-dashboard-commandbar__heading strong { color: #F8FAFC; }
+  .shakh-dashboard-commandbar__separator { background: #334155; }
+  .shakh-dashboard-commandbar__link {
+    border-color: #263248;
+    color: #E2E8F0;
+    background: #111827;
+  }
+  .shakh-dashboard-commandbar__role {
+    border-color: rgba(255,107,0,.25);
+    color: #FDBA74;
+    background: rgba(255,107,0,.12);
+  }
+}
+
+/* Responsive behavior changes the workspace composition, not just its scale. */
+@media (max-width: 1023px) {
+  .shakh-dashboard-shell { --shakh-dashboard-sidebar-width: 0px; }
+  .shakh-dashboard-sidebar {
+    width: min(310px,88vw);
+    transform: translateX(110%);
+    transition: transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .shakh-dashboard-sidebar.is-open { transform: translateX(0); }
+  .shakh-dashboard-main { margin-inline-start: 0; }
+  .shakh-dashboard-commandbar { min-height: 72px; padding: 10px 16px; }
+  .shakh-dashboard-commandbar__brand,
+  .shakh-dashboard-commandbar__separator { display: none; }
+  .shakh-dashboard-commandbar__heading strong { font-size: 16px; }
+  .shakh-dashboard-commandbar__actions { gap: 8px; }
+}
+@media (max-width: 640px) {
+  .shakh-dashboard-commandbar {
+    min-height: 66px;
+    gap: 8px;
+    padding: 9px 12px;
+  }
+  .shakh-dashboard-commandbar__identity { flex: 1 1 auto; }
+  .shakh-dashboard-commandbar__actions { gap: 6px; }
+  .shakh-dashboard-commandbar__role,
+  .shakh-dashboard-commandbar__link { display: none; }
+  .shakh-dashboard-commandbar__heading span { font-size: 9px; }
+  .shakh-dashboard-commandbar__heading strong { font-size: 15px; }
+  .shakh-dashboard-menu-button {
+    min-height: 41px;
+    padding: 0 11px;
+    border-radius: 12px;
+    color: #172554;
+    background: #fff;
+  }
+  .shakh-dashboard-page main[class*="min-h-screen"] {
+    padding: 16px 12px 26px !important;
+  }
+  .shakh-dashboard-page main[class*="min-h-screen"] > div > h1 {
+    margin-bottom: 18px !important;
+    font-size: 23px !important;
+  }
+  body.shakh-premium :is(.shakh-premium-product-card,.shakh-store-manage-product-card,.shakh-admin-post-card,.shakh-home-featured-card) {
+    border-radius: 18px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shakh-dashboard-sidebar,
+  body.shakh-premium :is(.shakh-premium-product-card,.shakh-store-manage-product-card,.shakh-admin-post-card,.shakh-home-featured-card) {
+    transition: none !important;
+  }
+}
