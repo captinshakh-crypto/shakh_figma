@@ -816,7 +816,7 @@ export default function ShopPage() {
         <header className="flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#1769aa] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
+            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#38A9F5] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
             <button type="button" onClick={shareAllProducts}
               className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-bold text-orange-800 transition hover:bg-orange-100">
               <Share2 size={17}/> شێرکردنی هەموو کاڵاکان
@@ -845,7 +845,7 @@ export default function ShopPage() {
           <section dir="rtl" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-gradient-to-l from-[#fff5e9] via-white to-[#edf5fb] p-4 shadow-[0_10px_28px_rgba(8,43,88,.06)]">
             <div>
               <p className="text-xs font-black text-[#d95e12]">{selectedStoreId === "shakh_store" ? "SHAKH STORE" : "دوکانی هاوبەش"}</p>
-              <h2 className="mt-1 text-lg font-black text-[#0a2d50]">{selectedStoreName}</h2>
+              <h2 className="mt-1 text-lg font-black text-[#142B45]">{selectedStoreName}</h2>
               <p className="mt-1 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "هەموو پۆست و کاڵاکانی دوکانی فەرمی شاخ" : selectedStoreAddress || "هەموو پۆست و کاڵاکانی ئەم دوکانە"}</p>
             </div>
             <Link href={selectedStoreBackHref} className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-black text-[#d95e12] transition hover:bg-orange-50">
@@ -860,7 +860,7 @@ export default function ShopPage() {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-black text-shakh-orange">دوکانە هاوبەشەکان</p>
-                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">دوکانەکانی {typeLabels[storeType]}</h2>
+                <h2 className="mt-1 text-lg font-black text-[#142B45]">دوکانەکانی {typeLabels[storeType]}</h2>
                 <p className="mt-1 text-xs text-slate-500">دوکانێک هەڵبژێرە بۆ بینینی تەنها کاتەگۆری و پۆستە چالاکەکانی خۆی.</p>
               </div>
               <span className="text-xs font-semibold text-slate-400">{merchantDirectory.length.toLocaleString("en-US")} دوکان</span>
@@ -909,7 +909,7 @@ export default function ShopPage() {
                 <p className="text-xs font-black text-shakh-orange">
                   {selectedStoreId === "shakh_store" ? "بەشەکانی ناو شاخ ستۆر" : "پۆلێنی تایبەت بە دوکان"}
                 </p>
-                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">
+                <h2 className="mt-1 text-lg font-black text-[#142B45]">
                   {selectedStoreId === "shakh_store" ? "دوکان و بەشە بەردەستەکانی شاخ ستۆر" : "کاتەگۆرییەکانی " + selectedStoreName}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
