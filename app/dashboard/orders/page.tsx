@@ -372,7 +372,7 @@ export default function OrdersPage() {
               const events = history.filter((entry) => entry.order_id === order.id);
               const actions = allowedActions(order);
               return (
-                <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
+                <article key={order.id} className="shakh-order-workspace-card overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
                     <div><p className="text-xs text-slate-400">ژمارەی داواکاری</p><b className="font-mono text-sm">{order.id.slice(0, 8).toUpperCase()}</b></div>
                     <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${["delivered","accepted"].includes(order.status) ? "bg-green-50 text-green-700" : ["rejected","cancelled"].includes(order.status) ? "bg-red-50 text-red-700" : "bg-orange-50 text-orange-700"}`}>{statusLabels[order.status] || order.status}</span>
