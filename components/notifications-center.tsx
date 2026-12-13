@@ -362,7 +362,7 @@ export function NotificationsHeaderBell() {
       type="button"
       onClick={() => window.dispatchEvent(new Event("shakh:open-notifications"))}
       aria-label="ئاگادارییەکان"
-      className="hidden md:inline-flex relative h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-shakh-blue shadow-sm transition hover:border-orange-300 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47721]"
+      className="hidden md:inline-flex relative h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-shakh-blue shadow-sm transition hover:border-orange-300 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7900]"
     >
       <Bell size={21}/>
       {unread > 0 && (
