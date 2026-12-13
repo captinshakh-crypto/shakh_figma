@@ -261,37 +261,6 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             </button>
           </div>
         </header>
-          <div className="shakh-dashboard-topbar-brand">
-            <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" className="min-w-0 rounded-lg transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
-              <ShakhBrand size="sm" />
-            </Link>
-            <span className="shakh-dashboard-topbar-divider" aria-hidden="true"/>
-            <div className="shakh-dashboard-topbar-title" dir="rtl">
-              <span>پانێڵی بەڕێوەبردن</span>
-              <b>{pageTitle}</b>
-            </div>
-          </div>
-          <div className="shakh-dashboard-topbar-actions">
-            <span className="shakh-dashboard-role-pill">{roleLabels[role] || "بەکارهێنەر"}</span>
-            <Link href="/shop" className="shakh-dashboard-topbar-link">
-              <ShoppingBag size={17}/>
-              <span>بازاڕ</span>
-            </Link>
-            <Link href="/support" className="shakh-dashboard-topbar-link">
-              <Headset size={17}/>
-              <span>یارمەتی</span>
-            </Link>
-            <button
-              type="button"
-              className="shakh-dashboard-menu-button"
-              aria-label="کردنەوەی مینۆی داشبۆرد"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen(true)}
-            >
-              <Menu size={21} />
-              <span>مینۆ</span>
-            </button>
-          </div>
         </header>
         <div className="shakh-dashboard-page">{children}</div>
       </div>
