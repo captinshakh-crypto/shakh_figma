@@ -102,7 +102,7 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-black text-[#9a3b08]">پەیوەندی و داواکاری</h2>
           <p className="mt-2 text-sm leading-8 text-slate-700">بۆ پرسیاری تایبەتمەندی یان داواکارییەکانی داتا، پەیوەندی بە پشتگیری شاخ ستۆر بکە.</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/delete-account" className="rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white">داوای سڕینەوەی هەژمار</Link>
+            <Link href="/delete-account" className="rounded-xl bg-[#FF7900] px-4 py-3 text-sm font-black text-white">داوای سڕینەوەی هەژمار</Link>
             <a href="https://wa.me/9647504796924" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-orange-200 bg-white px-4 py-3 text-sm font-black text-[#9a3b08]">پەیوەندی بە پشتگیری</a>
           </div>
         </section>
