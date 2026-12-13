@@ -172,7 +172,7 @@ export default function CaptainsPage() {
   }
 
   return (
-    <main className="shakh-route-admin-captains min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-admin-captains shakh-route-admin-captains min-h-screen px-4 py-8" data-shakh-route="dashboard-admin-captains">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← سوپەر ئەدمین</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
