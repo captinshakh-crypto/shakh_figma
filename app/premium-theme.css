@@ -8110,3 +8110,50 @@ body.shakh-premium .shakh-page-home #partner-stores h2 {
     padding: 15px !important;
   }
 }
+
+
+/* KPI strips shared by admin, captain and customer order workspaces. */
+.shakh-admin-kpi-grid,.shakh-captain-kpi-grid,.shakh-orders-kpi-grid {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:20px 0;
+}
+.shakh-admin-kpi-grid article,.shakh-captain-kpi-grid article,.shakh-orders-kpi-grid article {
+  position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto auto;
+  align-items:center;column-gap:11px;min-width:0;min-height:94px;padding:15px;
+  border:1px solid #e6edf4;border-radius:16px;background:#fff;
+  box-shadow:0 7px 22px rgba(20,43,69,.04);
+}
+.shakh-admin-kpi-grid article > span,.shakh-captain-kpi-grid article > span,.shakh-orders-kpi-grid article > span {
+  grid-row:1 / span 3;display:grid;place-items:center;width:42px;height:42px;
+  border-radius:13px;color:#168bca;background:#edf7ff;
+}
+.shakh-admin-kpi-grid article:nth-child(2) > span,
+.shakh-orders-kpi-grid article:nth-child(2) > span { color:#e97812;background:#fff3e7; }
+.shakh-admin-kpi-grid article:nth-child(3) > span,
+.shakh-captain-kpi-grid article:nth-child(4) > span { color:#16966c;background:#eaf8f2; }
+.shakh-admin-kpi-grid article:nth-child(4) > span,
+.shakh-orders-kpi-grid article:nth-child(4) > span { color:#8b68c8;background:#f4efff; }
+.shakh-admin-kpi-grid article small,.shakh-captain-kpi-grid article small,.shakh-orders-kpi-grid article small {
+  min-width:0;color:#7a8a9c;font-size:10px;font-weight:800;line-height:1.5;
+}
+.shakh-admin-kpi-grid article b,.shakh-captain-kpi-grid article b,.shakh-orders-kpi-grid article b {
+  overflow:hidden;color:#142b45;font-size:clamp(16px,1.7vw,23px);font-weight:950;line-height:1.3;text-overflow:ellipsis;white-space:nowrap;
+}
+.shakh-admin-kpi-grid article em { color:#9aa7b5;font-size:9px;font-style:normal;line-height:1.4; }
+.shakh-captain-kpi-grid article,.shakh-orders-kpi-grid article { min-height:84px; }
+.shakh-orders-kpi-grid article > span {
+  font-size:22px;font-weight:950;
+}
+@media(max-width:900px) {
+  .shakh-admin-kpi-grid,.shakh-captain-kpi-grid,.shakh-orders-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:520px) {
+  .shakh-admin-kpi-grid,.shakh-captain-kpi-grid,.shakh-orders-kpi-grid { gap:8px; }
+  .shakh-admin-kpi-grid article,.shakh-captain-kpi-grid article,.shakh-orders-kpi-grid article {
+    grid-template-columns:34px minmax(0,1fr);column-gap:8px;min-height:76px;padding:10px;
+  }
+  .shakh-admin-kpi-grid article > span,.shakh-captain-kpi-grid article > span,.shakh-orders-kpi-grid article > span {
+    width:34px;height:34px;border-radius:10px;
+  }
+  .shakh-admin-kpi-grid article small,.shakh-captain-kpi-grid article small,.shakh-orders-kpi-grid article small { font-size:9px; }
+  .shakh-admin-kpi-grid article b,.shakh-captain-kpi-grid article b,.shakh-orders-kpi-grid article b { font-size:15px; }
+}
