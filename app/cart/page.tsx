@@ -496,7 +496,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="shakh-cart-page min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-cart shakh-cart-page min-h-screen px-4 py-8" data-shakh-route="cart">
       <div className="mx-auto max-w-3xl">
         <div className="mb-5"><ShakhBrand size="sm" /></div>
         <Link href="/shop" className="font-bold text-shakh-blue">← گەڕانەوە بۆ بازاڕ</Link>
@@ -510,13 +510,13 @@ export default function CartPage() {
           <>
             <section className="mt-6 space-y-4">
               {storeGroups.map((group) => (
-                <div key={group.storeId} className="rounded-2xl bg-white p-5 shadow-soft">
+                <div key={group.storeId} className="shakh-cart-store-card rounded-2xl bg-white p-5 shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                     <h2 className="font-black text-shakh-blue">{group.storeName}</h2>
                     <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-shakh-orange">ئۆردەری سەربەخۆ</span>
                   </div>
                   {group.items.map((item) => (
-                    <div key={`${item.product_id}:${item.variant_id || "base"}`} className="flex items-center justify-between gap-3 border-b py-3">
+                    <div key={`${item.product_id}:${item.variant_id || "base"}`} className="shakh-cart-line-item flex items-center justify-between gap-3 border-b py-3">
                       <div className="flex min-w-0 items-center gap-3">
                         {item.variant_image_path ? <img src={createClient().storage.from("product-images").getPublicUrl(item.variant_image_path).data.publicUrl} alt={item.variant_label || item.title} className="h-14 w-14 shrink-0 rounded-xl border bg-white object-contain p-1"/> : null}
                         <div className="min-w-0">

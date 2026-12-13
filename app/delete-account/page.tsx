@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function DeleteAccountPage() {
   return (
-    <main dir="rtl" className="shakh-content-page min-h-screen bg-[#f5f8fc] text-[#102f49]">
+    <main dir="rtl" className="shakh-rebuilt-page shakh-page-delete-account shakh-content-page min-h-screen bg-[#f5f8fc] text-[#102f49]" data-shakh-route="delete-account">
       <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
           <ShakhBrand size="md" />
@@ -38,7 +38,7 @@ export default function DeleteAccountPage() {
           <p className="mt-4 text-sm leading-7 text-slate-600">داواکارییەکە بە دەستی لەلایەن سوپەر ئەدمینەوە پێداچوونەوەی بۆ دەکرێت. تا پێداچوونەوە تەواو نەبێت، داواکارییەکە بە مانای سڕینەوەی خۆکاری و دەستبەجێ نییە.</p>
         </section>
 
-        <p className="mt-5 text-center text-sm text-slate-500">بۆ وردەکاریی زیاتر، <Link href="/privacy" className="font-black text-[#1769aa] underline">سیاسەتی پاراستنی تایبەتمەندی</Link> بخوێنەوە.</p>
+        <p className="mt-5 text-center text-sm text-slate-500">بۆ وردەکاریی زیاتر، <Link href="/privacy" className="font-black text-[#38A9F5] underline">سیاسەتی پاراستنی تایبەتمەندی</Link> بخوێنەوە.</p>
       </div>
     </main>
   );

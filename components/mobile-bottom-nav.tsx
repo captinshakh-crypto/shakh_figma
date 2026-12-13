@@ -130,11 +130,11 @@ export default function MobileBottomNav() {
         const Icon = item.icon;
         const content = (
           <>
-            <span className={"relative grid h-7 w-10 place-items-center rounded-xl transition " + (item.active ? "bg-orange-50 text-[#f47721]" : "text-slate-500")}>
+            <span className={"relative grid h-7 w-10 place-items-center rounded-xl transition " + (item.active ? "bg-orange-50 text-[#FF7900]" : "text-slate-500")}>
               <Icon size={21} strokeWidth={item.active ? 2.5 : 2}/>
               {item.count ? <span className="absolute -right-1 -top-1 min-w-[17px] rounded-full bg-[#e54848] px-1 text-center text-[9px] font-black leading-[17px] text-white">{item.count > 99 ? "99+" : item.count}</span> : null}
             </span>
-            <span className={"mt-1 text-[10px] font-bold " + (item.active ? "text-[#f47721]" : "text-slate-500")}>{item.label}</span>
+            <span className={"mt-1 text-[10px] font-bold " + (item.active ? "text-[#FF7900]" : "text-slate-500")}>{item.label}</span>
           </>
         );
         return item.onClick ? (

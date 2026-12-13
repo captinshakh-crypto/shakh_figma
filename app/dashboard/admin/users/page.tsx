@@ -113,10 +113,10 @@ export default function AdminUsersPage() {
   }, [query, users]);
 
   return (
-    <main dir="rtl" className="shakh-route-admin-users min-h-screen bg-[#f5f8fc] px-4 py-8 text-[#102f49]">
+    <main dir="rtl" className="shakh-rebuilt-page shakh-page-dashboard-admin-users shakh-route-admin-users min-h-screen bg-[#f5f8fc] px-4 py-8 text-[#102f49]" data-shakh-route="dashboard-admin-users">
       <div className="mx-auto max-w-6xl">
-        <Link href="/dashboard/admin" className="inline-flex items-center gap-2 font-bold text-[#1769aa]"><ArrowRight size={17}/> گەڕانەوە بۆ سوپەر ئەدمین</Link>
-        <header className="mt-6 overflow-hidden rounded-[1.75rem] bg-gradient-to-l from-[#082b58] via-[#104674] to-[#f47721] p-6 text-white shadow-xl sm:p-8">
+        <Link href="/dashboard/admin" className="inline-flex items-center gap-2 font-bold text-[#38A9F5]"><ArrowRight size={17}/> گەڕانەوە بۆ سوپەر ئەدمین</Link>
+        <header className="mt-6 overflow-hidden rounded-[1.75rem] bg-gradient-to-l from-[#142B45] via-[#104674] to-[#FF7900] p-6 text-white shadow-xl sm:p-8">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15"><Users size={25}/></span>
             <div>
@@ -128,8 +128,8 @@ export default function AdminUsersPage() {
         </header>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><UserRound className="text-[#1769aa]"/><p className="mt-2 text-xs text-slate-500">کۆی بەکارهێنەران</p><b className="text-2xl">{users.length}</b></div>
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><Store className="text-[#f47721]"/><p className="mt-2 text-xs text-slate-500">جۆری ڕۆڵی دوکان</p><b className="text-2xl">٤</b></div>
+          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><UserRound className="text-[#38A9F5]"/><p className="mt-2 text-xs text-slate-500">کۆی بەکارهێنەران</p><b className="text-2xl">{users.length}</b></div>
+          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><Store className="text-[#FF7900]"/><p className="mt-2 text-xs text-slate-500">جۆری ڕۆڵی دوکان</p><b className="text-2xl">٤</b></div>
           <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><Truck className="text-emerald-600"/><p className="mt-2 text-xs text-slate-500">کاپتنی شاخ</p><b className="text-2xl">١</b></div>
         </div>
 
@@ -142,7 +142,7 @@ export default function AdminUsersPage() {
           <div><b className="text-lg">لیستی بەکارهێنەران</b><p className="mt-1 text-xs text-slate-500">ڕۆڵ دیاری بکە و پاشان پاشەکەوتی بکە.</p></div>
           <label className="relative w-full sm:max-w-xs">
             <Search size={17} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"/>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="گەڕان بە ناو یان ئیمەیڵ..." className="w-full rounded-xl border border-slate-200 py-2.5 pe-10 ps-3 text-sm outline-none focus:border-[#f47721]"/>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="گەڕان بە ناو یان ئیمەیڵ..." className="w-full rounded-xl border border-slate-200 py-2.5 pe-10 ps-3 text-sm outline-none focus:border-[#FF7900]"/>
           </label>
         </div>
 
@@ -169,7 +169,7 @@ export default function AdminUsersPage() {
                   {!protectedAdmin && (
                     <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
                       <label className="block text-xs font-black text-slate-600">ڕۆڵی نوێ
-                        <select value={draft.role} onChange={(event) => updateDraft(row.id, { role: event.target.value as Role })} className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-800 outline-none focus:border-[#f47721]">
+                        <select value={draft.role} onChange={(event) => updateDraft(row.id, { role: event.target.value as Role })} className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-800 outline-none focus:border-[#FF7900]">
                           <optgroup label="بەکارهێنەر و گەیاندن">
                             {roleOptions.filter((option) => option.group === "base").map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                           </optgroup>
@@ -183,10 +183,10 @@ export default function AdminUsersPage() {
                       </label>
                       {merchantRoles.has(draft.role) ? (
                         <label className="block text-xs font-black text-slate-600">ناوی دوکان
-                          <input value={draft.businessName} onChange={(event) => updateDraft(row.id, { businessName: event.target.value })} maxLength={120} placeholder="ناوی فرۆشگا" className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm font-medium text-slate-800 outline-none focus:border-[#f47721]"/>
+                          <input value={draft.businessName} onChange={(event) => updateDraft(row.id, { businessName: event.target.value })} maxLength={120} placeholder="ناوی فرۆشگا" className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm font-medium text-slate-800 outline-none focus:border-[#FF7900]"/>
                         </label>
                       ) : <div className="hidden md:block text-xs leading-6 text-slate-400">دوای پاشەکەوتکردن، ڕۆڵەکە نوێ دەبێتەوە.</div>}
-                      <button type="button" onClick={() => void saveRole(row)} disabled={!changed || savingId !== null} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white shadow-md shadow-orange-100 transition hover:bg-[#e76517] disabled:cursor-not-allowed disabled:opacity-40">
+                      <button type="button" onClick={() => void saveRole(row)} disabled={!changed || savingId !== null} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#FF7900] px-4 py-3 text-sm font-black text-white shadow-md shadow-orange-100 transition hover:bg-[#e76517] disabled:cursor-not-allowed disabled:opacity-40">
                         <Save size={16}/>{savingId === row.id ? "پاشەکەوت..." : "پاشەکەوت"}
                       </button>
                     </div>

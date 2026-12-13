@@ -100,7 +100,7 @@ export default function AdminOrdersPage() {
   }
 
   return (
-    <main className="shakh-route-admin-orders min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-admin-orders shakh-route-admin-orders min-h-screen px-4 py-8" data-shakh-route="dashboard-admin-orders">
       <div className="mx-auto max-w-5xl">
         <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← سوپەر ئەدمین</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
@@ -120,7 +120,7 @@ export default function AdminOrdersPage() {
                 : order.status === "preparing" ? ["ready_for_pickup", "cancelled"]
                 : order.status === "ready_for_pickup" ? ["cancelled"] : [];
               return (
-                <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
+                <article key={order.id} className="shakh-order-workspace-card shakh-order-workspace-card--admin overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b p-5">
                     <b className="font-mono">{order.id.slice(0, 8).toUpperCase()}</b>
                     <span className="rounded-full bg-orange-50 px-3 py-1.5 text-sm font-bold text-orange-700">{labels[order.status] || order.status}</span>

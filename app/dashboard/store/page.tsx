@@ -944,10 +944,10 @@ export default function StorePage() {
   const recentOrderMax = Math.max(1, ...recentOrders.map((order) => Number(order.total_iqd || 0)));
 
   return (
-    <main className="shakh-route-merchant-store shakh-merchant-v3 min-h-screen px-3 py-5 sm:px-5 sm:py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-store shakh-route-merchant-store shakh-merchant-v3 min-h-screen px-3 py-5 sm:px-5 sm:py-8" data-shakh-route="dashboard-store">
       <div className="mx-auto grid max-w-[1600px] gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="shakh-merchant-sidebar hidden h-fit flex-col rounded-[1.8rem] bg-[#082b58] p-5 text-white shadow-[0_20px_45px_rgba(8,43,88,.18)] lg:sticky lg:top-5 lg:flex">
-          <div className="rounded-2xl bg-gradient-to-br from-[#f47721] to-[#e45b15] px-3 py-3">
+        <aside className="shakh-merchant-sidebar hidden h-fit flex-col rounded-[1.8rem] bg-[#142B45] p-5 text-white shadow-[0_20px_45px_rgba(8,43,88,.18)] lg:sticky lg:top-5 lg:flex">
+          <div className="rounded-2xl bg-gradient-to-br from-[#FF7900] to-[#E96900] px-3 py-3">
             <ShakhBrand size="sm" onDark />
           </div>
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-3" dir="rtl">
@@ -973,7 +973,7 @@ export default function StorePage() {
           </div>
         </aside>
         <div className="mx-auto w-full min-w-0 max-w-6xl">
-        <header className="shakh-store-banner relative mt-1 overflow-hidden rounded-[1.8rem] bg-gradient-to-l from-[#082b58] via-[#0d477b] to-[#1769aa] p-5 text-white shadow-[0_22px_55px_rgba(8,43,88,.2)] sm:p-8">
+        <header className="shakh-store-banner relative mt-1 overflow-hidden rounded-[1.8rem] bg-gradient-to-l from-[#142B45] via-[#1A527C] to-[#38A9F5] p-5 text-white shadow-[0_22px_55px_rgba(8,43,88,.2)] sm:p-8">
           <div className="pointer-events-none absolute -left-10 -top-20 h-72 w-72 rounded-full border-[32px] border-white/10"/>
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full border-[26px] border-orange-300/15"/>
           <div className="shakh-store-banner-content" dir="rtl">
@@ -988,7 +988,7 @@ export default function StorePage() {
             </div>
             <div className="shakh-store-banner-actions">
               <Link href="/dashboard/orders" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-black text-white transition hover:bg-white/20"><ClipboardList size={16}/> داواکارییەکان</Link>
-              {!isAdmin && <Link href="/dashboard/store/zones" className="inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-600"><MapPin size={16}/> زۆنی گەیاندن</Link>}
+              {!isAdmin && <Link href="/dashboard/store/zones" className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-4 py-3 text-xs font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-600"><MapPin size={16}/> زۆنی گەیاندن</Link>}
               <Link href="/dashboard/wallet" className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-black text-white transition hover:bg-white/20"><Wallet size={16}/> جزدان</Link>
             </div>
           </div>
@@ -1036,8 +1036,8 @@ export default function StorePage() {
           <>
             <section id="store-overview" className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
               <article className="shakh-store-stat rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:p-5">
-                <div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-[#1769aa]"><Store size={19}/></span><span className="text-[10px] font-black text-slate-400">01</span></div>
-                <p className="mt-3 text-xs font-bold text-slate-500">کۆی کاڵاکان</p><b className="mt-1 block text-2xl font-black text-[#0a2d50] tabular-nums">{products.length.toLocaleString("en-US")}</b>
+                <div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-[#38A9F5]"><Store size={19}/></span><span className="text-[10px] font-black text-slate-400">01</span></div>
+                <p className="mt-3 text-xs font-bold text-slate-500">کۆی کاڵاکان</p><b className="mt-1 block text-2xl font-black text-[#142B45] tabular-nums">{products.length.toLocaleString("en-US")}</b>
                 <span className="mt-1 block text-[10px] font-semibold text-slate-400">هەموو پۆستەکانی تۆمارکراو</span>
               </article>
               <article className="shakh-store-stat rounded-2xl border border-green-100 bg-white p-4 shadow-sm sm:p-5">
@@ -1046,8 +1046,8 @@ export default function StorePage() {
                 <span className="mt-1 block text-[10px] font-semibold text-slate-400">بەردەست بۆ کڕیاران</span>
               </article>
               <article className="shakh-store-stat rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-5">
-                <div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-50 text-[#f47721]"><PackagePlus size={19}/></span><span className="text-[10px] font-black text-slate-400">03</span></div>
-                <p className="mt-3 text-xs font-bold text-slate-500">کۆگای کەم</p><b className="mt-1 block text-2xl font-black text-[#f47721] tabular-nums">{lowStockCount.toLocaleString("en-US")}</b>
+                <div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-50 text-[#FF7900]"><PackagePlus size={19}/></span><span className="text-[10px] font-black text-slate-400">03</span></div>
+                <p className="mt-3 text-xs font-bold text-slate-500">کۆگای کەم</p><b className="mt-1 block text-2xl font-black text-[#FF7900] tabular-nums">{lowStockCount.toLocaleString("en-US")}</b>
                 <span className="mt-1 block text-[10px] font-semibold text-slate-400">٥ دانە یان کەمتر</span>
               </article>
               <article className="shakh-store-stat rounded-2xl border border-purple-100 bg-white p-4 shadow-sm sm:p-5">
@@ -1067,8 +1067,8 @@ export default function StorePage() {
             <section className="mt-5 grid gap-4 xl:grid-cols-[1.15fr_.85fr]">
               <div className="shakh-store-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3" dir="rtl">
-                  <div><p className="text-[10px] font-black text-[#f47721]">چاودێریی فرۆشتن</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">داواکارییە تازەکان</h2><p className="mt-1 text-[11px] text-slate-500">نرخی کۆی داواکارییە تازەکان بە دینار</p></div>
-                  <Link href="/dashboard/orders" className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-3 py-2 text-[11px] font-black text-[#1769aa] transition hover:bg-blue-100">بینینی هەموو <ChevronLeft size={14}/></Link>
+                  <div><p className="text-[10px] font-black text-[#FF7900]">چاودێریی فرۆشتن</p><h2 className="mt-1 text-lg font-black text-[#142B45]">داواکارییە تازەکان</h2><p className="mt-1 text-[11px] text-slate-500">نرخی کۆی داواکارییە تازەکان بە دینار</p></div>
+                  <Link href="/dashboard/orders" className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-3 py-2 text-[11px] font-black text-[#38A9F5] transition hover:bg-blue-100">بینینی هەموو <ChevronLeft size={14}/></Link>
                 </div>
                 {recentOrders.length > 0 ? (
                   <div className="mt-5">
@@ -1078,7 +1078,7 @@ export default function StorePage() {
                         const height = Math.max(9, Math.round((amount / recentOrderMax) * 100));
                         return <div key={order.id} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-2">
                           <span className="text-[9px] font-bold text-slate-500">{amount.toLocaleString("en-US")}</span>
-                          <div className="w-full max-w-[38px] rounded-t-xl bg-gradient-to-t from-[#1769aa] to-[#61b9e8] shadow-sm" style={{height: height + "%"}}/>
+                          <div className="w-full max-w-[38px] rounded-t-xl bg-gradient-to-t from-[#38A9F5] to-[#61b9e8] shadow-sm" style={{height: height + "%"}}/>
                           <span className="text-[8px] font-bold text-slate-400">{new Date(order.placed_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
                         </div>;
                       })}
@@ -1094,15 +1094,15 @@ export default function StorePage() {
 
               <div className="shakh-store-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                 <div className="flex items-start justify-between gap-3" dir="rtl">
-                  <div><p className="text-[10px] font-black text-[#f47721]">پێداچوونەوە</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">دوایین داواکارییەکان</h2></div>
+                  <div><p className="text-[10px] font-black text-[#FF7900]">پێداچوونەوە</p><h2 className="mt-1 text-lg font-black text-[#142B45]">دوایین داواکارییەکان</h2></div>
                   <span className="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-black text-[#e96916]">{recentOrders.length} نوێترین</span>
                 </div>
                 {recentOrders.length > 0 ? (
                   <div className="mt-4 space-y-2">
                     {recentOrders.slice(0,5).map((order) => (
                       <div key={order.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5" dir="rtl">
-                        <div className="min-w-0"><b className="block font-mono text-[10px] text-[#0a2d50]">#{order.id.slice(0,8).toUpperCase()}</b><span className="mt-1 block text-[10px] font-semibold text-slate-500">{new Date(order.placed_at).toLocaleDateString("en-US")}</span></div>
-                        <div className="text-left"><b className="block text-xs font-black text-[#0a2d50]">{Number(order.total_iqd || 0).toLocaleString("en-US")} د.ع</b><span className="mt-1 inline-flex rounded-full bg-white px-2 py-1 text-[9px] font-bold text-slate-600">{dashboardOrderLabels[order.status] || order.status}</span></div>
+                        <div className="min-w-0"><b className="block font-mono text-[10px] text-[#142B45]">#{order.id.slice(0,8).toUpperCase()}</b><span className="mt-1 block text-[10px] font-semibold text-slate-500">{new Date(order.placed_at).toLocaleDateString("en-US")}</span></div>
+                        <div className="text-left"><b className="block text-xs font-black text-[#142B45]">{Number(order.total_iqd || 0).toLocaleString("en-US")} د.ع</b><span className="mt-1 inline-flex rounded-full bg-white px-2 py-1 text-[9px] font-bold text-slate-600">{dashboardOrderLabels[order.status] || order.status}</span></div>
                       </div>
                     ))}
                   </div>
@@ -1112,8 +1112,8 @@ export default function StorePage() {
           ) : (
             <section className="shakh-store-panel mt-5 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3" dir="rtl">
-                <div><p className="text-[10px] font-black text-[#f47721]">ڕاپۆرتی گشتی</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">داواکاری و داهاتی هەموو دوکانەکان</h2><p className="mt-1 text-xs leading-6 text-slate-500">ڕاپۆرتی گشتی، ئۆردەرەکان و کۆمسیۆنەکان لە پانێڵی سوپەر ئەدمین بەردەستن.</p></div>
-                <Link href="/dashboard/admin/orders" className="inline-flex items-center gap-2 rounded-xl bg-[#1769aa] px-4 py-3 text-xs font-black text-white transition hover:bg-[#0b568f]"><ClipboardList size={15}/> چوون بۆ ئۆردەرەکان</Link>
+                <div><p className="text-[10px] font-black text-[#FF7900]">ڕاپۆرتی گشتی</p><h2 className="mt-1 text-lg font-black text-[#142B45]">داواکاری و داهاتی هەموو دوکانەکان</h2><p className="mt-1 text-xs leading-6 text-slate-500">ڕاپۆرتی گشتی، ئۆردەرەکان و کۆمسیۆنەکان لە پانێڵی سوپەر ئەدمین بەردەستن.</p></div>
+                <Link href="/dashboard/admin/orders" className="inline-flex items-center gap-2 rounded-xl bg-[#38A9F5] px-4 py-3 text-xs font-black text-white transition hover:bg-[#0b568f]"><ClipboardList size={15}/> چوون بۆ ئۆردەرەکان</Link>
               </div>
             </section>
           )}
@@ -1121,8 +1121,8 @@ export default function StorePage() {
             <section className="mt-5 grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
               <div className="shakh-store-panel overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" dir="rtl">
                 <div className="flex items-start justify-between gap-3">
-                  <div><p className="text-[10px] font-black text-[#f47721]">گەیاندن و ناوچە</p><h2 className="mt-1 text-lg font-black text-[#0a2d50]">زۆنی گەیاندن</h2><p className="mt-1 text-[11px] leading-6 text-slate-500">{isAdmin ? "زۆنە گشتییەکان و سنووری خزمەتی گەیاندن بەڕێوەببە." : "شوێن و کرێی گەیاندنی دوکانەکەت لە بەشی تایبەت ڕێکبخە."}</p></div>
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-[#1769aa]"><MapPin size={20}/></span>
+                  <div><p className="text-[10px] font-black text-[#FF7900]">گەیاندن و ناوچە</p><h2 className="mt-1 text-lg font-black text-[#142B45]">زۆنی گەیاندن</h2><p className="mt-1 text-[11px] leading-6 text-slate-500">{isAdmin ? "زۆنە گشتییەکان و سنووری خزمەتی گەیاندن بەڕێوەببە." : "شوێن و کرێی گەیاندنی دوکانەکەت لە بەشی تایبەت ڕێکبخە."}</p></div>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-[#38A9F5]"><MapPin size={20}/></span>
                 </div>
                 <div className="relative mt-4 h-36 overflow-hidden rounded-xl bg-[#edf5f3]">
                   <div className="absolute inset-0 opacity-70" style={{backgroundImage:"linear-gradient(rgba(23,105,170,.08) 1px, transparent 1px),linear-gradient(90deg,rgba(23,105,170,.08) 1px, transparent 1px)",backgroundSize:"22px 22px"}}/>
@@ -1131,24 +1131,24 @@ export default function StorePage() {
                     <path d="M-15 108 C65 80 84 30 156 43 S260 124 430 46" fill="none" stroke="#c7d8e6" strokeWidth="2.5" strokeLinecap="round"/>
                     <path d="M92 -5 C107 45 201 50 214 155 M305 -10 C282 42 323 74 371 155" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round"/>
                     <path d="M92 -5 C107 45 201 50 214 155 M305 -10 C282 42 323 74 371 155" fill="none" stroke="#c7d8e6" strokeWidth="2" strokeLinecap="round"/>
-                    <path d="M52 118 C110 75 154 33 210 60 S305 119 356 38" fill="none" stroke="#f47721" strokeWidth="4" strokeDasharray="6 7" strokeLinecap="round"/>
-                    <circle cx="52" cy="118" r="8" fill="#1769aa" stroke="#fff" strokeWidth="4"/>
-                    <circle cx="356" cy="38" r="9" fill="#f47721" stroke="#fff" strokeWidth="4"/>
+                    <path d="M52 118 C110 75 154 33 210 60 S305 119 356 38" fill="none" stroke="#FF7900" strokeWidth="4" strokeDasharray="6 7" strokeLinecap="round"/>
+                    <circle cx="52" cy="118" r="8" fill="#38A9F5" stroke="#fff" strokeWidth="4"/>
+                    <circle cx="356" cy="38" r="9" fill="#FF7900" stroke="#fff" strokeWidth="4"/>
                   </svg>
-                  <span className="absolute bottom-2 right-2 rounded-lg bg-white/90 px-2.5 py-1 text-[9px] font-black text-[#1769aa] shadow-sm">دوکان</span>
-                  <span className="absolute left-2 top-2 rounded-lg bg-white/90 px-2.5 py-1 text-[9px] font-black text-[#f47721] shadow-sm">زۆنی گەیاندن</span>
+                  <span className="absolute bottom-2 right-2 rounded-lg bg-white/90 px-2.5 py-1 text-[9px] font-black text-[#38A9F5] shadow-sm">دوکان</span>
+                  <span className="absolute left-2 top-2 rounded-lg bg-white/90 px-2.5 py-1 text-[9px] font-black text-[#FF7900] shadow-sm">زۆنی گەیاندن</span>
                 </div>
-                <Link href={isAdmin ? "/dashboard/admin/zones" : "/dashboard/store/zones"} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-xs font-black text-[#1769aa] transition hover:bg-blue-100">بەڕێوەبردنی زۆنەکان <ChevronLeft size={15}/></Link>
+                <Link href={isAdmin ? "/dashboard/admin/zones" : "/dashboard/store/zones"} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#edf4fa] px-4 py-2.5 text-xs font-black text-[#38A9F5] transition hover:bg-blue-100">بەڕێوەبردنی زۆنەکان <ChevronLeft size={15}/></Link>
                 <p className="mt-2 text-[9px] text-slate-400">نەخشەکە پێشبینینی ڕووکارییە؛ بۆ گۆڕینی زۆنە ڕاستەقینەکان بچۆ بۆ بەشی زۆنەکان.</p>
               </div>
               <div className="shakh-store-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" dir="rtl">
-                <p className="text-[10px] font-black text-[#f47721]">دەستگەیشتنی خێرا</p>
-                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">بەشە گرنگەکان</h2>
+                <p className="text-[10px] font-black text-[#FF7900]">دەستگەیشتنی خێرا</p>
+                <h2 className="mt-1 text-lg font-black text-[#142B45]">بەشە گرنگەکان</h2>
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <Link href="#product-form" className="flex flex-col items-start rounded-xl border border-orange-100 bg-orange-50 p-3 text-right transition hover:-translate-y-1 hover:bg-orange-100"><Store size={19} className="text-[#f47721]"/><b className="mt-3 text-xs font-black text-[#0a2d50]">زیادکردنی کاڵا</b><span className="mt-1 text-[9px] text-slate-500">پۆستی نوێ</span></Link>
-                  <Link href="/dashboard/orders" className="flex flex-col items-start rounded-xl border border-blue-100 bg-blue-50 p-3 text-right transition hover:-translate-y-1 hover:bg-blue-100"><ClipboardList size={19} className="text-[#1769aa]"/><b className="mt-3 text-xs font-black text-[#0a2d50]">ئۆردەرەکان</b><span className="mt-1 text-[9px] text-slate-500">پێداچوونەوە</span></Link>
-                  <Link href="/dashboard/wallet" className="flex flex-col items-start rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-right transition hover:-translate-y-1 hover:bg-emerald-100"><Wallet size={19} className="text-emerald-700"/><b className="mt-3 text-xs font-black text-[#0a2d50]">جزدان</b><span className="mt-1 text-[9px] text-slate-500">باڵانس و مامەڵە</span></Link>
-                  <Link href="/dashboard/rewards" className="flex flex-col items-start rounded-xl border border-purple-100 bg-purple-50 p-3 text-right transition hover:-translate-y-1 hover:bg-purple-100"><Gift size={19} className="text-purple-700"/><b className="mt-3 text-xs font-black text-[#0a2d50]">شێر و خەڵات</b><span className="mt-1 text-[9px] text-slate-500">لینک و خەڵات</span></Link>
+                  <Link href="#product-form" className="flex flex-col items-start rounded-xl border border-orange-100 bg-orange-50 p-3 text-right transition hover:-translate-y-1 hover:bg-orange-100"><Store size={19} className="text-[#FF7900]"/><b className="mt-3 text-xs font-black text-[#142B45]">زیادکردنی کاڵا</b><span className="mt-1 text-[9px] text-slate-500">پۆستی نوێ</span></Link>
+                  <Link href="/dashboard/orders" className="flex flex-col items-start rounded-xl border border-blue-100 bg-blue-50 p-3 text-right transition hover:-translate-y-1 hover:bg-blue-100"><ClipboardList size={19} className="text-[#38A9F5]"/><b className="mt-3 text-xs font-black text-[#142B45]">ئۆردەرەکان</b><span className="mt-1 text-[9px] text-slate-500">پێداچوونەوە</span></Link>
+                  <Link href="/dashboard/wallet" className="flex flex-col items-start rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-right transition hover:-translate-y-1 hover:bg-emerald-100"><Wallet size={19} className="text-emerald-700"/><b className="mt-3 text-xs font-black text-[#142B45]">جزدان</b><span className="mt-1 text-[9px] text-slate-500">باڵانس و مامەڵە</span></Link>
+                  <Link href="/dashboard/rewards" className="flex flex-col items-start rounded-xl border border-purple-100 bg-purple-50 p-3 text-right transition hover:-translate-y-1 hover:bg-purple-100"><Gift size={19} className="text-purple-700"/><b className="mt-3 text-xs font-black text-[#142B45]">شێر و خەڵات</b><span className="mt-1 text-[9px] text-slate-500">لینک و خەڵات</span></Link>
                 </div>
               </div>
             </section>
@@ -1382,7 +1382,7 @@ export default function StorePage() {
                        ? Math.min(...product.variants.map((variant) => variant.price_iqd))
                        : product.price_iqd;
                     return (
-                      <article key={product.id} className="shakh-store-manage-product-card">
+                      <article key={product.id} className="shakh-store-manage-product-card shakh-store-manage-product-card--editorial">
                         <div className="shakh-store-manage-product-main">
                           <div className="shakh-store-manage-product-image">
                             {publicImage ? <img src={publicImage} alt={product.title} loading="lazy"/> : <span><Store size={34}/></span>}

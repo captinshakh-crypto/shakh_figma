@@ -425,7 +425,7 @@ export default function AdminFinancePage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-3 py-6 sm:px-5 sm:py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-admin-finance min-h-screen bg-slate-50 px-3 py-6 sm:px-5 sm:py-8" data-shakh-route="dashboard-admin-finance">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

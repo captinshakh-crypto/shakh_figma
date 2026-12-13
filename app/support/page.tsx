@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <main dir="rtl" className="shakh-content-page min-h-screen bg-[#f5f8fc] text-[#102f49]">
+    <main dir="rtl" className="shakh-rebuilt-page shakh-page-support shakh-content-page min-h-screen bg-[#f5f8fc] text-[#102f49]" data-shakh-route="support">
       <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <ShakhBrand size="md"/>
@@ -35,7 +35,7 @@ export default function SupportPage() {
       <SupportContactSection/>
 
       <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
-        <Link href="/shop" className="mx-auto inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-5 py-3 font-black text-white shadow-md shadow-orange-100 transition hover:bg-orange-600">
+        <Link href="/shop" className="mx-auto inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-5 py-3 font-black text-white shadow-md shadow-orange-100 transition hover:bg-orange-600">
           <ShoppingBag size={18}/> گەڕان لە بازاڕ
         </Link>
       </div>

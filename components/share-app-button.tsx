@@ -66,7 +66,7 @@ export default function ShareAppButton() {
     <div className="shakh-share-control" dir="rtl">
       <button type="button" onClick={() => void share()}
         aria-label="شێرکردنی بەستەری شاخ ستۆر" title="شێرکردنی شاخ ستۆر"
-        className="inline-flex items-center gap-2 rounded-full border border-orange-300/70 bg-gradient-to-l from-[#ff9d13] via-[#ff7115] to-[#ef4b12] px-4 py-3 text-xs font-black text-white shadow-lg shadow-orange-300/40 transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47721]">
+        className="inline-flex items-center gap-2 rounded-full border border-orange-300/70 bg-gradient-to-l from-[#FF7900] via-[#FF8E1A] to-[#E96800] px-4 py-3 text-xs font-black text-white shadow-lg shadow-orange-300/40 transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7900]">
         {status === "copied" || status === "shared" ? <Check size={17}/> : <Share2 size={17}/>}
         <span>{label}</span>
       </button>

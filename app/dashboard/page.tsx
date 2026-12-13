@@ -82,13 +82,13 @@ export default function DashboardPage() {
     : "شوێنکەوتنی داواکارییەکان";
 
   return (
-    <main className="shakh-route-dashboard-home shakh-dashboard-overview min-h-screen" dir="rtl">
+    <main className="shakh-rebuilt-page shakh-page-dashboard shakh-route-dashboard-home shakh-dashboard-overview min-h-screen" data-shakh-route="dashboard" data-shakh-role={role} dir="rtl">
       <div className="shakh-overview-shell">
         <header className="shakh-overview-heading">
           <div className="shakh-overview-heading-copy">
             <span className="shakh-overview-eyebrow"><Activity size={14}/> پانێڵی بەڕێوەبردنی شاخ</span>
             <h1>بەخێربێیت، <strong>{profile?.full_name || "بەکارهێنەر"}</strong></h1>
-            <p>هەموو کار و خزمەتگوزارییەکانت لە شوێنێکی یەکگرتوودا بەڕێوەببە.</p>
+            <p>{role === "super_admin" ? "پوختەی داهات، بازاڕ، دوکان و بەکارهێنەران لە شوێنێکی یەکگرتوودا." : role === "captain" ? "گەیاندنە چالاکەکان، شوێنی کڕیار و دۆخی ئۆردەرەکانت بەڕێوەببە." : isMerchant ? "فرۆشتن، پۆستەکان، ئۆردەر و جزدانی " + roleLabel + " لە یەک شوێندا." : "داواکارییەکانت، شوێنی گەیاندن و مێژووی کڕینەکانت بە ئاسانی ببینە."}</p>
           </div>
           <div className="shakh-overview-heading-actions">
             <span className="shakh-overview-role"><span />{roleLabel}</span>
@@ -99,10 +99,10 @@ export default function DashboardPage() {
         <section className="shakh-overview-hero">
           <div className="shakh-overview-hero-copy">
             <span className="shakh-overview-hero-kicker"><BadgeCheck size={14}/> SHAKH WORKSPACE</span>
-            <h2>{role === "super_admin" ? "کۆنترۆڵی بازاڕ، لە یەک پانێڵدا" : "کارەکانت بە خێرایی بەڕێوەببە"}</h2>
+            <h2>{role === "super_admin" ? "کۆنترۆڵی بازاڕ، لە یەک پانێڵدا" : role === "captain" ? "هەموو گەیاندنەکانت لە یەک شوێندا" : isMerchant ? "فرۆشگاکەت بە شێوەیەکی زیرەکانە بەڕێوەببە" : "کڕین و داواکارییەکانت ئاسانتر بکە"}</h2>
             <p>{role === "super_admin"
               ? "پوختەی سیستەم، پۆستەکان، داواکارییەکان و بەڕێوەبردنی بەکارهێنەران لە شوێنێکی یەکگرتوودا."
-              : "بە یەک هەنگاو بگەڕێوە بۆ ئەو بەشەی کە هەموو ڕۆژێک پێویستت پێیەتی."}</p>
+              : role === "captain" ? "داواکارییە بەردەستەکان و ئۆردەرە دیاریکراوەکانت بە خێرایی ببینە و شوێنکەوتنی GPS بەکاربهێنە." : isMerchant ? "کاڵاکان زیاد و نوێ بکەرەوە، ئۆردەرەکانت جێبەجێ بکە و فرۆشتنەکانت چاودێری بکە." : "داواکارییەکانت بەدواداچوون بکە و زانیاری گەیاندنت بەڕۆژ بهێڵەوە."}</p>
             <div className="shakh-overview-hero-actions">
               <Link href={mainHref} className="shakh-overview-primary-action">{mainAction}<ArrowLeft size={17}/></Link>
               <Link href="/shop" className="shakh-overview-secondary-action"><ShoppingBag size={16}/> بینینی بازاڕ</Link>

@@ -271,7 +271,7 @@ export default function SystemOperationsPage() {
     }
   }
 
-  if (loading) return <main className="shakh-route-admin-system-ops min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-slate-500">بارکردنی ناوەندی کۆنترۆڵ...</div></main>;
+  if (loading) return <main className="shakh-rebuilt-page shakh-page-dashboard-admin-system-ops shakh-route-admin-system-ops min-h-screen px-4 py-10" data-shakh-route="dashboard-admin-system-ops"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-slate-500">بارکردنی ناوەندی کۆنترۆڵ...</div></main>;
   if (!authorized) return <main className="min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-red-700">{error || "دەسەڵات پشتڕاست دەکرێتەوە..."}</div></main>;
 
   return (
@@ -281,14 +281,14 @@ export default function SystemOperationsPage() {
           <div dir="rtl" className="text-right">
             <Link href="/dashboard/admin" className="text-sm font-bold text-blue-700">← گەڕانەوە بۆ داشبۆردی سوپەر ئەدمین</Link>
             <div className="mt-4 flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0a2d50] text-white"><Activity size={25}/></span>
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#142B45] text-white"><Activity size={25}/></span>
               <div>
-                <h1 className="text-2xl font-black text-[#0a2d50] sm:text-3xl">ناوەندی کۆنترۆڵ و چارەسەری خۆکاری شاخ</h1>
+                <h1 className="text-2xl font-black text-[#142B45] sm:text-3xl">ناوەندی کۆنترۆڵ و چارەسەری خۆکاری شاخ</h1>
                 <p className="mt-1 text-sm text-slate-500">Shakh Autonomous Operations & Recovery</p>
               </div>
             </div>
           </div>
-          <button type="button" onClick={() => void runScan()} disabled={scanning} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white shadow-sm disabled:opacity-60">
+          <button type="button" onClick={() => void runScan()} disabled={scanning} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FF7900] px-4 py-3 text-sm font-black text-white shadow-sm disabled:opacity-60">
             {scanning ? <LoaderCircle size={18} className="animate-spin"/> : <RefreshCw size={18}/>}
             {scanning ? "پشکنین دەکرێت..." : "پشکنینی دەستی ئێستا"}
           </button>
@@ -298,7 +298,7 @@ export default function SystemOperationsPage() {
         {message && <div role="status" className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm font-semibold text-green-800">{message}</div>}
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" dir="rtl">
-          <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm"><p className="text-xs font-bold text-slate-500">خزمەتگوزارییەکان</p><b className="mt-2 block text-3xl text-[#0a2d50]">{services.length}</b></div>
+          <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm"><p className="text-xs font-bold text-slate-500">خزمەتگوزارییەکان</p><b className="mt-2 block text-3xl text-[#142B45]">{services.length}</b></div>
           <div className="rounded-2xl border border-green-200 bg-green-50 p-4"><p className="text-xs font-bold text-green-700">ئاسایی</p><b className="mt-2 block text-3xl text-green-800">{counts.healthy}</b></div>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="text-xs font-bold text-amber-700">پێویستی بە پشکنین</p><b className="mt-2 block text-3xl text-amber-800">{counts.attention}</b></div>
           <div className="rounded-2xl border border-red-200 bg-red-50 p-4"><p className="text-xs font-bold text-red-700">شکستی فۆری</p><b className="mt-2 block text-3xl text-red-800">{counts.failed}</b></div>
@@ -308,7 +308,7 @@ export default function SystemOperationsPage() {
         <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm" dir="rtl">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><ShieldCheck size={20}/> کۆنترۆڵی ئەجێنت</h2>
+              <h2 className="flex items-center gap-2 text-lg font-black text-[#142B45]"><ShieldCheck size={20}/> کۆنترۆڵی ئەجێنت</h2>
               <p className="mt-1 text-sm text-slate-500">ئەجێنت بە Cron ـی Supabase هەر ٥ خولەک جارێک کار دەکات؛ تەنانەت ئەگەر پەڕەی شاخ داخرا بێت.</p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -336,13 +336,13 @@ export default function SystemOperationsPage() {
         </section>
 
         <section className="space-y-3" dir="rtl">
-          <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black text-[#0a2d50]">دۆخی خزمەتگوزارییەکان</h2><button type="button" onClick={() => void load()} disabled={refreshing} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700">{refreshing ? <LoaderCircle size={14} className="animate-spin"/> : <RefreshCw size={14}/>} نوێکردنەوە</button></div>
+          <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black text-[#142B45]">دۆخی خزمەتگوزارییەکان</h2><button type="button" onClick={() => void load()} disabled={refreshing} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700">{refreshing ? <LoaderCircle size={14} className="animate-spin"/> : <RefreshCw size={14}/>} نوێکردنەوە</button></div>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => {
               const meta = details(service.safe_details);
               return <article key={service.service_key} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="font-black text-[#0a2d50]">{serviceLabels[service.service_key] || service.display_name}</h3>
+                  <h3 className="font-black text-[#142B45]">{serviceLabels[service.service_key] || service.display_name}</h3>
                   <span className={"rounded-full border px-2.5 py-1 text-[11px] font-black " + (statusStyles[service.status] || statusStyles.unknown)}>{statusLabels[service.status] || statusLabels.unknown}</span>
                 </div>
                 {service.last_error && <p className="mt-3 text-xs leading-6 text-red-700">{service.last_error}</p>}
@@ -357,7 +357,7 @@ export default function SystemOperationsPage() {
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir="rtl">
-          <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-600"/><h2 className="text-lg font-black text-[#0a2d50]">کێشە و ئاگادارییەکان ({incidents.length})</h2></div>
+          <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-600"/><h2 className="text-lg font-black text-[#142B45]">کێشە و ئاگادارییەکان ({incidents.length})</h2></div>
           {incidents.length === 0 ? <p className="mt-4 rounded-xl bg-green-50 p-4 text-sm text-green-800">هیچ کێشەیەکی کراوە نییە.</p> : <div className="mt-4 space-y-3">
             {incidents.map((incident) => <article key={incident.id} className="rounded-xl border border-slate-200 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -379,7 +379,7 @@ export default function SystemOperationsPage() {
 
         <section className="rounded-2xl border border-orange-200 bg-white p-5 shadow-sm" dir="rtl">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><CircleDollarSign size={20} className="text-orange-600"/> پارەدان و ڕێگەپێدان ({payments.length})</h2><p className="mt-1 text-xs leading-6 text-slate-500">هەر داواکارییەک لەگەڵ بڕ، دراو، هۆکار، فاکتور و کاریگەریی نەدانی پارە پیشان دەدرێت. کلیکی ڕێگەدان تەنها مۆڵەت تۆمار دەکات؛ پارە بە خۆکاری ناکێشرێت.</p></div>
+            <div><h2 className="flex items-center gap-2 text-lg font-black text-[#142B45]"><CircleDollarSign size={20} className="text-orange-600"/> پارەدان و ڕێگەپێدان ({payments.length})</h2><p className="mt-1 text-xs leading-6 text-slate-500">هەر داواکارییەک لەگەڵ بڕ، دراو، هۆکار، فاکتور و کاریگەریی نەدانی پارە پیشان دەدرێت. کلیکی ڕێگەدان تەنها مۆڵەت تۆمار دەکات؛ پارە بە خۆکاری ناکێشرێت.</p></div>
             <button type="button" onClick={() => setShowPaymentForm((value) => !value)} className="rounded-lg bg-orange-600 px-3 py-2 text-xs font-black text-white">{showPaymentForm ? "داخستنی فۆڕم" : "تۆمارکردنی داواکاری پارەدان"}</button>
           </div>
 
@@ -416,7 +416,7 @@ export default function SystemOperationsPage() {
             </label>
             <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
               <p className="text-[11px] leading-6 text-slate-500">تۆمارکردن پارە خەرج ناکات؛ دوای پشکنینی زانیارییەکان، داواکارییەکە بە جیاوازی ڕێگەپێدان وەردەگرێت.</p>
-              <button type="submit" disabled={savingPayment} className="rounded-xl bg-[#f47721] px-5 py-3 text-sm font-black text-white disabled:opacity-50">{savingPayment ? "پاشەکەوت دەکرێت..." : "تۆمارکردنی داواکاری"}</button>
+              <button type="submit" disabled={savingPayment} className="rounded-xl bg-[#FF7900] px-5 py-3 text-sm font-black text-white disabled:opacity-50">{savingPayment ? "پاشەکەوت دەکرێت..." : "تۆمارکردنی داواکاری"}</button>
             </div>
           </form>}
 
@@ -425,7 +425,7 @@ export default function SystemOperationsPage() {
               <article key={payment.id} className="rounded-xl border border-slate-200 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div><div className="flex flex-wrap items-center gap-2"><b className="text-sm text-slate-900">{payment.provider} · {payment.description}</b><span className={"rounded-full border px-2 py-1 text-[10px] font-black " + (payment.status === "pending" ? statusStyles.warning : payment.status === "authorized" ? statusStyles.healthy : payment.status === "rejected" ? statusStyles.failed : statusStyles.unknown)}>{payment.status === "pending" ? "چاوەڕوانی ڕێگەپێدان" : payment.status === "authorized" ? "ڕێگەپێدراو · چاوەڕوانی پارەدان" : payment.status === "rejected" ? "ڕەتکراوەتەوە" : payment.status === "paid" ? "پارە دراوە" : "بەسەرچووە"}</span></div>
-                    <p className="mt-2 text-sm font-black text-[#0a2d50]">{Number(payment.amount).toLocaleString("en-US")} {payment.currency}{Number(payment.fee_amount) > 0 ? " + " + Number(payment.fee_amount).toLocaleString("en-US") + " " + payment.currency + " کرێ" : ""}</p>
+                    <p className="mt-2 text-sm font-black text-[#142B45]">{Number(payment.amount).toLocaleString("en-US")} {payment.currency}{Number(payment.fee_amount) > 0 ? " + " + Number(payment.fee_amount).toLocaleString("en-US") + " " + payment.currency + " کرێ" : ""}</p>
                     <p className="mt-1 text-xs leading-6 text-slate-600">{payment.reason}</p>
                     {payment.impact_if_unpaid && <p className="mt-1 text-xs text-amber-800">کاریگەریی نەدانی پارە: {payment.impact_if_unpaid}</p>}
                     <p className="mt-1 text-[11px] text-slate-400">فاکتور: {payment.request_reference || "ژمارەی فاکتور نییە"} · کاتی داوا: {formatDate(payment.created_at)} · کۆتایی: {formatDate(payment.due_at)}</p>
@@ -444,7 +444,7 @@ export default function SystemOperationsPage() {
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir="rtl">
-          <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><Wrench size={20}/> مێژووی کردارە خۆکارەکان</h2>
+          <h2 className="flex items-center gap-2 text-lg font-black text-[#142B45]"><Wrench size={20}/> مێژووی کردارە خۆکارەکان</h2>
           {actions.length === 0 ? <p className="mt-4 text-sm text-slate-500">هێشتا کردارێک تۆمار نەکراوە.</p> : <div className="mt-3 divide-y divide-slate-100">
             {actions.map((action) => <div key={action.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div className="min-w-0"><b className="block text-sm text-slate-800">{action.summary}</b><span className="mt-1 block text-[10px] text-slate-400">{action.action_type} · {formatDate(action.started_at)}</span></div>
@@ -457,11 +457,11 @@ export default function SystemOperationsPage() {
           <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-700"/><h2 className="text-lg font-black text-amber-950">پەیوەندییە تەکنیکییە ماوەکان</h2></div>
           <p className="mt-2 text-xs leading-6 text-amber-900">چاودێریی گشتی ئێستا کار دەکات؛ بۆ ئەوەی ئەجێنت بتوانێت کردارەکانی بەڕێوەبردنی Vercel، Resend و GitHub بە خۆکاری زیاتر ئەنجام بدات، ئەم کلیلانە لە شوێنی نهێنییەکانی Supabase دابنێ. کلیلەکان لەم پەڕەیەدا پیشان نادرێن.</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">VERCEL_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Deployments: read بۆ دۆخی Production.</p></div>
-            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">RESEND_API_KEY</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Domains: read بۆ پشتڕاستکردنەوەی دۆمەین و ئیمەیڵ.</p></div>
-            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">GITHUB_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">Contents: read و Actions: write بۆ Retry ـی Workflow ـی شکستخواردوو.</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#142B45]">VERCEL_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Deployments: read بۆ دۆخی Production.</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#142B45]">RESEND_API_KEY</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Domains: read بۆ پشتڕاستکردنەوەی دۆمەین و ئیمەیڵ.</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#142B45]">GITHUB_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">Contents: read و Actions: write بۆ Retry ـی Workflow ـی شکستخواردوو.</p></div>
           </div>
-          <a href="https://supabase.com/dashboard/project/zafspwzqxxddbfmtjziq/functions/secrets" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0a2d50] px-4 py-3 text-xs font-black text-white">کردنەوەی شوێنی Secret ـەکانی Edge Functions <ExternalLink size={15}/></a>
+          <a href="https://supabase.com/dashboard/project/zafspwzqxxddbfmtjziq/functions/secrets" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#142B45] px-4 py-3 text-xs font-black text-white">کردنەوەی شوێنی Secret ـەکانی Edge Functions <ExternalLink size={15}/></a>
         </section>
 
         <p className="rounded-xl bg-slate-50 p-4 text-xs leading-7 text-slate-500" dir="rtl">

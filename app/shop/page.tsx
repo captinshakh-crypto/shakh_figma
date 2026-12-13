@@ -811,12 +811,12 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="shakh-marketplace min-h-screen">
+    <main className="shakh-rebuilt-page shakh-page-shop shakh-marketplace min-h-screen" data-shakh-route="shop">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#1769aa] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
+            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#38A9F5] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
             <button type="button" onClick={shareAllProducts}
               className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-bold text-orange-800 transition hover:bg-orange-100">
               <Share2 size={17}/> شێرکردنی هەموو کاڵاکان
@@ -845,7 +845,7 @@ export default function ShopPage() {
           <section dir="rtl" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-gradient-to-l from-[#fff5e9] via-white to-[#edf5fb] p-4 shadow-[0_10px_28px_rgba(8,43,88,.06)]">
             <div>
               <p className="text-xs font-black text-[#d95e12]">{selectedStoreId === "shakh_store" ? "SHAKH STORE" : "دوکانی هاوبەش"}</p>
-              <h2 className="mt-1 text-lg font-black text-[#0a2d50]">{selectedStoreName}</h2>
+              <h2 className="mt-1 text-lg font-black text-[#142B45]">{selectedStoreName}</h2>
               <p className="mt-1 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "هەموو پۆست و کاڵاکانی دوکانی فەرمی شاخ" : selectedStoreAddress || "هەموو پۆست و کاڵاکانی ئەم دوکانە"}</p>
             </div>
             <Link href={selectedStoreBackHref} className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-black text-[#d95e12] transition hover:bg-orange-50">
@@ -860,7 +860,7 @@ export default function ShopPage() {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-black text-shakh-orange">دوکانە هاوبەشەکان</p>
-                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">دوکانەکانی {typeLabels[storeType]}</h2>
+                <h2 className="mt-1 text-lg font-black text-[#142B45]">دوکانەکانی {typeLabels[storeType]}</h2>
                 <p className="mt-1 text-xs text-slate-500">دوکانێک هەڵبژێرە بۆ بینینی تەنها کاتەگۆری و پۆستە چالاکەکانی خۆی.</p>
               </div>
               <span className="text-xs font-semibold text-slate-400">{merchantDirectory.length.toLocaleString("en-US")} دوکان</span>
@@ -876,19 +876,22 @@ export default function ShopPage() {
                   <Link
                     key={merchant.id}
                     href={"/shop?store=" + encodeURIComponent(merchant.id)}
-                    className="group rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-shakh-orange/50 hover:shadow-md sm:p-4"
+                    className="shakh-merchant-directory-card group"
                   >
-                    <span className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-orange-50 to-blue-50 text-shakh-blue">
+                    <span className="shakh-merchant-directory-cover">
                       {coverPath ? (
-                        <img src={createClient().storage.from("product-images").getPublicUrl(coverPath).data.publicUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full object-cover"/>
+                        <img src={createClient().storage.from("product-images").getPublicUrl(coverPath).data.publicUrl} alt={merchant.business_name} loading="lazy"/>
                       ) : (
-                        <Store size={34}/>
+                        <span className="shakh-merchant-directory-cover-fallback"><Store size={38}/></span>
                       )}
+                      <span className="shakh-merchant-directory-logo" aria-hidden="true"><Store size={21}/></span>
+                      <span className="shakh-merchant-directory-count">{productCount.toLocaleString("en-US")} پۆستی چالاک</span>
                     </span>
-                    <b className="mt-3 block line-clamp-2 text-sm font-black text-slate-800">{merchant.business_name}</b>
-                    {merchant.address && <span className="mt-1 block line-clamp-1 text-[10px] text-slate-500">{merchant.address}</span>}
-                    <span className="mt-2 inline-flex rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-black text-orange-800">{productCount.toLocaleString("en-US")} پۆستی چالاک</span>
-                    <span className="mt-3 flex items-center justify-center gap-1 text-xs font-black text-shakh-blue">بینینی دوکان <ArrowLeft size={12}/></span>
+                    <span className="shakh-merchant-directory-copy">
+                      <b>{merchant.business_name}</b>
+                      {merchant.address && <span className="shakh-merchant-directory-address"><MapPin size={12}/>{merchant.address}</span>}
+                      <span className="shakh-merchant-directory-open">بینینی دوکان <ArrowLeft size={13}/></span>
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -906,7 +909,7 @@ export default function ShopPage() {
                 <p className="text-xs font-black text-shakh-orange">
                   {selectedStoreId === "shakh_store" ? "بەشەکانی ناو شاخ ستۆر" : "پۆلێنی تایبەت بە دوکان"}
                 </p>
-                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">
+                <h2 className="mt-1 text-lg font-black text-[#142B45]">
                   {selectedStoreId === "shakh_store" ? "دوکان و بەشە بەردەستەکانی شاخ ستۆر" : "کاتەگۆرییەکانی " + selectedStoreName}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
@@ -1214,7 +1217,7 @@ export default function ShopPage() {
                 : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || "فرۆشیاری شاخ";
 
               return (
-                <article key={product.id} className="shakh-premium-product-card">
+                <article key={product.id} className="shakh-premium-product-card shakh-premium-product-card--story">
                   <div className="shakh-premium-product-card__image">
                     <button
                       type="button"

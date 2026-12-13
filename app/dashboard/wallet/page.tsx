@@ -171,12 +171,12 @@ export default function WalletPage() {
   }
 
   return (
-    <main className="shakh-route-wallet min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-wallet shakh-route-wallet min-h-screen px-4 py-8" data-shakh-route="dashboard-wallet">
       <div className="mx-auto max-w-3xl">
         <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <h1 className="mt-6 text-3xl font-black">جزدان</h1>
 
-        <section className="mt-6 rounded-3xl bg-gradient-to-l from-shakh-blue to-[#0e477b] p-7 text-white">
+        <section className="shakh-wallet-balance-hero mt-6 rounded-3xl bg-gradient-to-l from-shakh-blue to-[#0e477b] p-7 text-white">
           <p className="text-blue-100">کۆی باڵانسی جزدان</p>
           <p className="mt-2 text-4xl font-black">{formatIQD(balance)}</p>
           <p className="mt-3 text-sm text-blue-100">جزدان تۆماری ناوخۆییە؛ پارەدانی کاش بە دەستی سوپەر ئەدمین پشتڕاست دەکرێتەوە.</p>
@@ -184,7 +184,7 @@ export default function WalletPage() {
 
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-4 text-sm text-blue-800">{message}</p>}
 
-        <section className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
+        <section className="shakh-wallet-action-panel mt-6 rounded-2xl bg-white p-6 shadow-soft">
           <h2 className="text-xl font-black">داواکاری پڕکردنەوەی جزدان</h2>
           <p className="mt-1 text-sm leading-7 text-slate-500">
             پارە بنێرە بۆ ژمارەکە و وەسڵ باربکە. هیچ باڵانسێک زیاد ناکرێت تا سوپەر ئەدمین وەسڵەکە بپشکنێت.
@@ -213,7 +213,7 @@ export default function WalletPage() {
 
         {isRewardOwner && (
           <section className="mt-6 overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-soft">
-            <div className="bg-gradient-to-l from-[#6d28d9] via-[#9333ea] to-[#f47721] p-5 text-white">
+            <div className="bg-gradient-to-l from-[#6d28d9] via-[#9333ea] to-[#FF7900] p-5 text-white">
               <p className="text-sm font-bold text-purple-100">جزدانی تایبەتی شێر و خەڵات</p>
               <h2 className="mt-1 text-3xl font-black">{formatIQD(referralBalance)}</h2>
               <p className="mt-1 text-sm text-white/85">باڵانسی خەڵاتی کۆکراوە لە کڕینی بە لینکەکەتەوە</p>
@@ -257,7 +257,7 @@ export default function WalletPage() {
                 </select>
               </label>
               <button disabled={payoutBusy || availableReferral <= 0} onClick={() => void requestReferralPayout()}
-                className="w-full rounded-xl bg-gradient-to-l from-[#6d28d9] to-[#f47721] px-5 py-3 font-black text-white shadow-md disabled:cursor-not-allowed disabled:opacity-45">
+                className="w-full rounded-xl bg-gradient-to-l from-[#6d28d9] to-[#FF7900] px-5 py-3 font-black text-white shadow-md disabled:cursor-not-allowed disabled:opacity-45">
                 {payoutBusy ? "تکایە چاوەڕێ بکە..." : "داوای کاشکردنی تەواوی باڵانس بکە"}
               </button>
             </div>

@@ -263,7 +263,7 @@ export default function DeliveriesPage() {
   }
 
   return (
-    <main className="shakh-route-captain-deliveries min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-deliveries shakh-route-captain-deliveries min-h-screen px-4 py-8" data-shakh-route="dashboard-deliveries">
       <div className="mx-auto max-w-4xl">
         <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
@@ -272,6 +272,12 @@ export default function DeliveriesPage() {
         </div>
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
         {trackingMessage && <p role="status" className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-sky-800">{trackingMessage}</p>}
+        <section className="shakh-captain-kpi-grid" aria-label="پوختەی گەیاندنەکان">
+          <article><span><Package size={18}/></span><small>کۆی گەیاندنەکان</small><b>{loading ? "—" : orders.length.toLocaleString("en-US")}</b></article>
+          <article><span><Clock3 size={18}/></span><small>چاوەڕوانی وەرگرتن</small><b>{loading ? "—" : orders.filter(order => order.status === "ready_for_pickup").length.toLocaleString("en-US")}</b></article>
+          <article><span><Navigation size={18}/></span><small>لە ڕێگادا</small><b>{loading ? "—" : orders.filter(order => ["assigned","picked_up"].includes(order.status)).length.toLocaleString("en-US")}</b></article>
+          <article><span><CheckCircle2 size={18}/></span><small>گەیەنراو</small><b>{loading ? "—" : orders.filter(order => order.status === "delivered").length.toLocaleString("en-US")}</b></article>
+        </section>
         {loading ? <p className="mt-6 text-slate-500">بارکردن...</p> : orders.length === 0 ? (
           <div className="mt-6 rounded-2xl bg-white p-9 text-center text-slate-500">هێشتا هیچ گەیاندنێکت بۆ دیاری نەکراوە.</div>
         ) : (

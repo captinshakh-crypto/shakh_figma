@@ -99,9 +99,9 @@ a { color: inherit; text-decoration: none; }
 
 /* SHAKH refreshed visual system — landing page and all role dashboards. */
 .shakh-home {
-  --shakh-orange: #f47721;
-  --shakh-blue: #0a2d50;
-  --shakh-sky: #1769aa;
+  --shakh-orange: #FF7900;
+  --shakh-blue: #142B45;
+  --shakh-sky: #38A9F5;
   background:
     radial-gradient(circle at 6% 8%, rgba(255, 178, 29, .09), transparent 25rem),
     linear-gradient(180deg, #f8fbff 0%, #f3f7fb 100%);
@@ -167,7 +167,7 @@ a { color: inherit; text-decoration: none; }
 }
 .shakh-hero-secondary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(10,45,80,.09);
+  box-shadow: 0 12px 24px rgba(20,43,69,.09);
 }
 .shakh-category-card { position: relative; isolation: isolate; overflow: hidden; }
 .shakh-category-card::after {
@@ -188,7 +188,7 @@ a { color: inherit; text-decoration: none; }
 .shakh-home article { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .shakh-home article:hover {
   transform: translateY(-3px);
-  border-color: rgba(244,119,33,.34);
+  border-color: rgba(255,121,0,.34);
   box-shadow: 0 18px 38px rgba(12,44,75,.11);
 }
 
@@ -198,8 +198,8 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] {
   isolation: isolate;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 2% 4%, rgba(244,119,33,.10), transparent 24rem),
-    radial-gradient(circle at 96% 12%, rgba(23,105,170,.09), transparent 25rem),
+    radial-gradient(circle at 2% 4%, rgba(255,121,0,.10), transparent 24rem),
+    radial-gradient(circle at 96% 12%, rgba(56,169,245,.09), transparent 25rem),
     linear-gradient(180deg, #f8fbff 0%, #f1f6fb 100%);
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div { position: relative; z-index: 1; }
@@ -210,11 +210,11 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] > div > h1 {
   margin-top: 1.35rem;
   padding: .78rem 1rem;
   border: 1px solid rgba(196,215,232,.78);
-  border-inline-start: 4px solid #f47721;
+  border-inline-start: 4px solid #FF7900;
   border-radius: 1rem;
   background: linear-gradient(110deg,#fff 0%,#fffaf4 100%);
-  box-shadow: 0 12px 28px rgba(10,45,80,.065);
-  color: #0a2d50;
+  box-shadow: 0 12px 28px rgba(20,43,69,.065);
+  color: #142B45;
   letter-spacing: -.025em;
   line-height: 1.3;
 }
@@ -224,12 +224,12 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] article {
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] article {
   border-color: rgba(214,226,237,.9);
-  box-shadow: 0 8px 22px rgba(10,45,80,.055);
+  box-shadow: 0 8px 22px rgba(20,43,69,.055);
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-2xl,
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] section.rounded-3xl {
   border: 1px solid rgba(214,226,237,.82);
-  box-shadow: 0 12px 30px rgba(10,45,80,.055);
+  box-shadow: 0 12px 30px rgba(20,43,69,.055);
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] a[class*="rounded-"],
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button {
@@ -238,7 +238,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button {
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] a[class*="rounded-"]:hover,
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button:not(:disabled):hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(10,45,80,.10);
+  box-shadow: 0 10px 22px rgba(20,43,69,.10);
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] button:active,
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] a[class*="rounded-"]:active {
@@ -254,17 +254,17 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] :is(input,select,texta
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] :is(input,select,textarea):focus {
   border-color: #f5a15d;
-  box-shadow: 0 0 0 3px rgba(244,119,33,.13);
+  box-shadow: 0 0 0 3px rgba(255,121,0,.13);
   outline: none;
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] :is(a,button,input,select,textarea,summary):focus-visible,
 .shakh-home :is(a,button):focus-visible {
-  outline: 3px solid rgba(23,105,170,.42);
+  outline: 3px solid rgba(56,169,245,.42);
   outline-offset: 3px;
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] [role="status"] { border-radius: 1rem; }
-main[class*="min-h-screen"][class*="px-4"][class*="py-8"] th { color: #0a2d50; font-weight: 900; }
-main[class*="min-h-screen"][class*="px-4"][class*="py-8"] .shadow-soft { box-shadow: 0 10px 26px rgba(10,45,80,.07); }
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] th { color: #142B45; font-weight: 900; }
+main[class*="min-h-screen"][class*="px-4"][class*="py-8"] .shadow-soft { box-shadow: 0 10px 26px rgba(20,43,69,.07); }
 @keyframes shakh-fade-up {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
@@ -300,13 +300,13 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-xl
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-2xl"][class*="p-"],
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3xl"][class*="p-"] {
   border-color: rgba(214,226,237,.9);
-  box-shadow: 0 8px 22px rgba(10,45,80,.055);
+  box-shadow: 0 8px 22px rgba(20,43,69,.055);
   transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
 }
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-xl"][class*="p-"]:hover,
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-2xl"][class*="p-"]:hover,
 main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3xl"][class*="p-"]:hover {
-  border-color: rgba(244,119,33,.28);
+  border-color: rgba(255,121,0,.28);
 }
 
 
@@ -318,7 +318,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   min-height: 490px;
   isolation: isolate;
   background-image:
-    radial-gradient(circle at 80% 15%, rgba(23,105,170,.2), transparent 23rem),
+    radial-gradient(circle at 80% 15%, rgba(56,169,245,.2), transparent 23rem),
     linear-gradient(180deg, rgba(5,34,73,.1), rgba(5,34,73,.08));
 }
 .shakh-v3-hero::after {
@@ -346,7 +346,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 }
 .shakh-category-photo:hover::after {
   border-color: rgba(255,255,255,.75);
-  box-shadow: inset 0 0 0 2px rgba(244,119,33,.38);
+  box-shadow: inset 0 0 0 2px rgba(255,121,0,.38);
 }
 .shakh-preview-laptop {
   transform: perspective(1300px) rotateY(-5deg) rotateX(2deg);
@@ -366,8 +366,8 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 /* Merchant dashboard is an actual two-column work surface, not a decorative animation layer. */
 .shakh-merchant-v3 {
   background:
-    radial-gradient(circle at 2% 2%, rgba(244,119,33,.08), transparent 23rem),
-    radial-gradient(circle at 96% 8%, rgba(23,105,170,.08), transparent 25rem),
+    radial-gradient(circle at 2% 2%, rgba(255,121,0,.08), transparent 23rem),
+    radial-gradient(circle at 96% 8%, rgba(56,169,245,.08), transparent 25rem),
     linear-gradient(180deg,#f8fbff 0%,#f0f5fa 100%);
 }
 .shakh-merchant-sidebar {
@@ -406,8 +406,8 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 .shakh-store-stat:hover,
 .shakh-store-panel:hover {
   transform: translateY(-3px);
-  border-color: rgba(244,119,33,.28);
-  box-shadow: 0 18px 38px rgba(10,45,80,.10);
+  border-color: rgba(255,121,0,.28);
+  box-shadow: 0 18px 38px rgba(20,43,69,.10);
 }
 .shakh-merchant-v3 :is(input,select,textarea) {
   border-color: #d8e3ee;
@@ -415,12 +415,12 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 }
 .shakh-merchant-v3 :is(input,select,textarea):focus {
   border-color: #f5a15d;
-  box-shadow: 0 0 0 3px rgba(244,119,33,.13);
+  box-shadow: 0 0 0 3px rgba(255,121,0,.13);
   outline: none;
 }
 .shakh-merchant-v3 :is(a,button,input,select,textarea,summary):focus-visible,
 .shakh-landing-v3 :is(a,button):focus-visible {
-  outline: 3px solid rgba(23,105,170,.42);
+  outline: 3px solid rgba(56,169,245,.42);
   outline-offset: 3px;
 }
 .shakh-merchant-v3 button:not(:disabled) {
@@ -428,7 +428,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 }
 .shakh-merchant-v3 button:not(:disabled):hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(10,45,80,.10);
+  box-shadow: 0 10px 22px rgba(20,43,69,.10);
 }
 @media (max-width: 767px) {
   .shakh-v3-hero { min-height: 590px; }
@@ -455,7 +455,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   --shakh-dashboard-sidebar-width: 278px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 0 0, rgba(244,119,33,.055), transparent 24rem),
+    radial-gradient(circle at 0 0, rgba(255,121,0,.055), transparent 24rem),
     #f4f8fc;
   direction: rtl;
 }
@@ -472,9 +472,9 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(circle at 0 0, rgba(244,119,33,.18), transparent 15rem),
-    linear-gradient(165deg, #082b58 0%, #0b3b6a 52%, #082644 100%);
-  box-shadow: 14px 0 38px rgba(8,43,88,.12);
+    radial-gradient(circle at 0 0, rgba(255,121,0,.18), transparent 15rem),
+    linear-gradient(165deg, #142B45 0%, #0b3b6a 52%, #082644 100%);
+  box-shadow: 14px 0 38px rgba(20,43,69,.12);
   border-inline-end: 1px solid rgba(255,255,255,.08);
 }
 .shakh-dashboard-brand {
@@ -484,7 +484,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   justify-content: space-between;
   border-radius: 1rem;
   padding: .55rem .7rem;
-  background: linear-gradient(115deg, #f47721, #e85b13);
+  background: linear-gradient(115deg, #FF7900, #e85b13);
 }
 .shakh-dashboard-brand a { justify-content: flex-start; }
 .shakh-dashboard-account {
@@ -547,7 +547,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 .shakh-dashboard-nav-link.is-active {
   color: #fff;
   border-color: rgba(255,181,120,.24);
-  background: linear-gradient(100deg, rgba(244,119,33,.3), rgba(255,255,255,.1));
+  background: linear-gradient(100deg, rgba(255,121,0,.3), rgba(255,255,255,.1));
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
 }
 .shakh-dashboard-nav-icon {
@@ -562,7 +562,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 }
 .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
   color: #fff;
-  background: #f47721;
+  background: #FF7900;
 }
 .shakh-dashboard-nav-indicator {
   width: 6px;
@@ -620,7 +620,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   gap: .45rem;
   border: 1px solid #e2eaf2;
   border-radius: .85rem;
-  color: #0a2d50;
+  color: #142B45;
   background: #fff;
   font-size: .78rem;
   font-weight: 900;
@@ -643,14 +643,14 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 .shakh-dashboard-shell main[class*="min-h-screen"] a[class*="rounded-2xl"][class*="p-"],
 .shakh-dashboard-shell main[class*="min-h-screen"] article[class*="rounded-2xl"],
 .shakh-dashboard-shell main[class*="min-h-screen"] section[class*="rounded-2xl"] {
-  box-shadow: 0 10px 26px rgba(10,45,80,.065);
+  box-shadow: 0 10px 26px rgba(20,43,69,.065);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] a[class*="rounded-2xl"][class*="p-"]:hover,
 .shakh-dashboard-shell main[class*="min-h-screen"] article[class*="rounded-2xl"]:hover {
   transform: translateY(-2px);
-  border-color: rgba(244,119,33,.35);
-  box-shadow: 0 16px 34px rgba(10,45,80,.1);
+  border-color: rgba(255,121,0,.35);
+  box-shadow: 0 16px 34px rgba(20,43,69,.1);
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] button[class*="rounded-"] {
   min-height: 38px;
@@ -659,7 +659,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] button[class*="rounded-"]:not(:disabled):hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(10,45,80,.1);
+  box-shadow: 0 8px 18px rgba(20,43,69,.1);
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] button:disabled {
   cursor: not-allowed;
@@ -670,19 +670,19 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   border-radius: .8rem;
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea):focus {
-  border-color: #f47721;
-  box-shadow: 0 0 0 3px rgba(244,119,33,.13);
+  border-color: #FF7900;
+  box-shadow: 0 0 0 3px rgba(255,121,0,.13);
   outline: none;
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] :is(a, button, input, select, textarea, summary):focus-visible,
 .shakh-dashboard-sidebar :is(a, button):focus-visible,
 .shakh-dashboard-mobilebar button:focus-visible {
-  outline: 3px solid rgba(23,105,170,.5);
+  outline: 3px solid rgba(56,169,245,.5);
   outline-offset: 3px;
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] table { border-collapse: separate; border-spacing: 0; }
 .shakh-dashboard-shell main[class*="min-h-screen"] th {
-  color: #0a2d50;
+  color: #142B45;
   font-weight: 900;
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] [role="status"] { border-radius: .9rem; }
@@ -749,7 +749,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
     padding: .6rem .9rem;
     border-bottom: 1px solid rgba(211,224,237,.85);
     background: rgba(255,255,255,.94);
-    box-shadow: 0 5px 20px rgba(10,45,80,.055);
+    box-shadow: 0 5px 20px rgba(20,43,69,.055);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
@@ -881,7 +881,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   width: 100%;
   padding: 1rem 1rem 0;
   background:
-    radial-gradient(circle at 4% 0, rgba(244,119,33,.09), transparent 24rem),
+    radial-gradient(circle at 4% 0, rgba(255,121,0,.09), transparent 24rem),
     #f5f8fc;
 }
 .shakh-home-ad-banner {
@@ -896,7 +896,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   border: 1px solid rgba(255,255,255,.65);
   border-radius: 1.45rem;
   background: #0a315d;
-  box-shadow: 0 16px 42px rgba(10,45,80,.12);
+  box-shadow: 0 16px 42px rgba(20,43,69,.12);
 }
 .shakh-home-ad-image,
 .shakh-home-ad-overlay {
@@ -933,7 +933,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   border-radius: 999px;
   padding: .35rem .7rem;
   color: #fff2df;
-  background: rgba(244,119,33,.23);
+  background: rgba(255,121,0,.23);
   font-size: .68rem;
   font-weight: 900;
 }
@@ -961,7 +961,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
   border-radius: .8rem;
   padding: .65rem 1rem;
   color: #fff;
-  background: #f47721;
+  background: #FF7900;
   font-size: .75rem;
   font-weight: 900;
   box-shadow: 0 8px 22px rgba(0,0,0,.15);
@@ -1038,7 +1038,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 /* Integrated homepage hero: text and live sponsored placements share one balanced layout. */
 .shakh-v3-hero {
   background:
-    radial-gradient(circle at 12% 18%, rgba(244,119,33,.18), transparent 27rem),
+    radial-gradient(circle at 12% 18%, rgba(255,121,0,.18), transparent 27rem),
     linear-gradient(135deg, #06264e 0%, #073563 55%, #082b59 100%);
 }
 .shakh-v3-hero-grid { position: relative; z-index: 1; }
@@ -1153,13 +1153,13 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 /* SHAKH dashboard visual finish — consistent surfaces across all role dashboards. */
 .shakh-dashboard-shell {
   background:
-    radial-gradient(ellipse at 100% 0, rgba(244,119,33,.085), transparent 28rem),
-    radial-gradient(ellipse at 0 72%, rgba(23,105,170,.055), transparent 32rem),
+    radial-gradient(ellipse at 100% 0, rgba(255,121,0,.085), transparent 28rem),
+    radial-gradient(ellipse at 0 72%, rgba(56,169,245,.055), transparent 32rem),
     #f4f8fc;
 }
 .shakh-dashboard-sidebar {
   background:
-    radial-gradient(ellipse at 0 0, rgba(244,119,33,.22), transparent 18rem),
+    radial-gradient(ellipse at 0 0, rgba(255,121,0,.22), transparent 18rem),
     linear-gradient(155deg, #07284e 0%, #0b3d6d 54%, #071f3d 100%);
 }
 .shakh-dashboard-brand {
@@ -1176,7 +1176,7 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 }
 .shakh-dashboard-nav-link.is-active {
   border-color: rgba(255,181,120,.34);
-  background: linear-gradient(105deg, rgba(244,119,33,.38), rgba(255,255,255,.105));
+  background: linear-gradient(105deg, rgba(255,121,0,.38), rgba(255,255,255,.105));
   box-shadow: 0 8px 20px rgba(2,17,36,.13), inset 0 1px 0 rgba(255,255,255,.09);
 }
 .shakh-dashboard-main {
@@ -1184,14 +1184,14 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
 }
 .shakh-dashboard-mobilebar {
   border-bottom-color: rgba(207,221,235,.9);
-  box-shadow: 0 8px 24px rgba(8,43,88,.07);
+  box-shadow: 0 8px 24px rgba(20,43,69,.07);
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] :is(h1,h2,h3) {
   text-wrap: pretty;
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] :is(article,section)[class*="bg-white"] {
   border: 1px solid rgba(214,226,238,.92);
-  box-shadow: 0 10px 28px rgba(8,43,88,.055);
+  box-shadow: 0 10px 28px rgba(20,43,69,.055);
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] :is(input,select,textarea) {
   min-height: 42px;
@@ -1210,10 +1210,10 @@ main[class*="min-h-screen"][class*="px-4"][class*="py-8"] div[class*="rounded-3x
    Shared visual primitives for the real marketplace routes.
    ========================================================= */
 :root {
-  --shakh-orange: #f47721;
+  --shakh-orange: #FF7900;
   --shakh-orange-deep: #e96316;
   --shakh-navy: #092b4b;
-  --shakh-blue: #1769aa;
+  --shakh-blue: #38A9F5;
   --shakh-ink: #142a3e;
   --shakh-muted: #718096;
   --shakh-canvas: #f5f7fa;
@@ -1226,7 +1226,7 @@ body { background: var(--shakh-canvas); color: var(--shakh-ink); }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 img { max-width: 100%; }
 :is(a,button,input,select,textarea,summary,[role="button"]):focus-visible {
-  outline: 3px solid rgba(23,105,170,.48);
+  outline: 3px solid rgba(56,169,245,.48);
   outline-offset: 3px;
 }
 
@@ -1278,7 +1278,7 @@ img { max-width: 100%; }
   transition: box-shadow .22s ease, transform .22s ease;
 }
 .shakh-store-orbit:hover .shakh-store-orbit-image {
-  box-shadow: 0 0 0 2px rgba(244,119,33,.5), 0 12px 25px rgba(9,43,75,.12);
+  box-shadow: 0 0 0 2px rgba(255,121,0,.5), 0 12px 25px rgba(9,43,75,.12);
 }
 .shakh-store-orbit-image img {
   display: block;
@@ -1318,7 +1318,7 @@ img { max-width: 100%; }
   flex-basis: 112px;
   border: 3px solid #fff;
   background: linear-gradient(145deg,#ff9b35,#ea5b13 72%,#0c3d67);
-  box-shadow: 0 0 0 2px rgba(244,119,33,.35), 0 10px 25px rgba(244,119,33,.2);
+  box-shadow: 0 0 0 2px rgba(255,121,0,.35), 0 10px 25px rgba(255,121,0,.2);
 }
 .shakh-store-brand-mark {
   display: grid;
@@ -1406,7 +1406,7 @@ img { max-width: 100%; }
 }
 .shakh-home-product-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(244,119,33,.35);
+  border-color: rgba(255,121,0,.35);
   box-shadow: 0 16px 34px rgba(9,43,75,.12);
 }
 .shakh-home-product-image-wrap {
@@ -1426,7 +1426,7 @@ img { max-width: 100%; }
 }
 .shakh-home-product-card:hover .shakh-home-product-image-wrap {
   border-color: #fff3e9;
-  box-shadow: 0 0 0 2px rgba(244,119,33,.28), 0 11px 24px rgba(9,43,75,.12);
+  box-shadow: 0 0 0 2px rgba(255,121,0,.28), 0 11px 24px rgba(9,43,75,.12);
 }
 .shakh-home-product-image-wrap > img,
 .shakh-home-product-image {
@@ -1467,7 +1467,7 @@ img { max-width: 100%; }
   min-height: 100vh;
   padding: clamp(14px,2.6vw,30px) clamp(12px,3vw,32px) 48px;
   background:
-    radial-gradient(circle at 4% 0,rgba(244,119,33,.055),transparent 22rem),
+    radial-gradient(circle at 4% 0,rgba(255,121,0,.055),transparent 22rem),
     #f5f7fa;
 }
 .shakh-marketplace > div { max-width: 1440px; }
@@ -1518,7 +1518,7 @@ img { max-width: 100%; }
 }
 .shakh-market-product-grid > article:hover {
   transform: translateY(-4px);
-  border-color: rgba(244,119,33,.38);
+  border-color: rgba(255,121,0,.38);
   box-shadow: 0 17px 35px rgba(9,43,75,.11);
 }
 .shakh-market-product-grid > article > div:first-child { background: #f3f6f9; }
@@ -1538,12 +1538,12 @@ img { max-width: 100%; }
 .shakh-dashboard-brand {
   border-radius: 14px;
   background: linear-gradient(120deg,#fb8428,#e95f16);
-  box-shadow: 0 8px 22px rgba(244,119,33,.18);
+  box-shadow: 0 8px 22px rgba(255,121,0,.18);
 }
 .shakh-dashboard-nav-link { min-height: 46px; border-radius: 12px; }
 .shakh-dashboard-nav-link.is-active {
   border-color: rgba(255,255,255,.12);
-  background: linear-gradient(100deg,rgba(244,119,33,.36),rgba(255,255,255,.09));
+  background: linear-gradient(100deg,rgba(255,121,0,.36),rgba(255,255,255,.09));
 }
 .shakh-dashboard-account {
   border-radius: 14px;
@@ -1645,8 +1645,8 @@ img { max-width: 100%; }
 .shakh-auth-page {
   padding: 28px 16px;
   background:
-    radial-gradient(circle at 12% 10%,rgba(244,119,33,.13),transparent 22rem),
-    radial-gradient(circle at 90% 88%,rgba(23,105,170,.1),transparent 24rem),
+    radial-gradient(circle at 12% 10%,rgba(255,121,0,.13),transparent 22rem),
+    radial-gradient(circle at 90% 88%,rgba(56,169,245,.1),transparent 24rem),
     linear-gradient(140deg,#f8fafc,#eef3f8);
 }
 .shakh-auth-page > :is(div,section) {
@@ -1666,7 +1666,7 @@ img { max-width: 100%; }
 }
 .shakh-auth-page input:focus {
   border-color: var(--shakh-orange);
-  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+  box-shadow: 0 0 0 4px rgba(255,121,0,.12);
   outline: none;
 }
 .shakh-auth-page form button,
@@ -1674,14 +1674,14 @@ img { max-width: 100%; }
   min-height: 48px;
   border-radius: 12px;
   background: linear-gradient(105deg,#fa8128,#e96116);
-  box-shadow: 0 9px 20px rgba(244,119,33,.19);
+  box-shadow: 0 9px 20px rgba(255,121,0,.19);
   font-weight: 900;
 }
 .shakh-auth-page form button:hover { filter: brightness(.98); }
 .shakh-cart-page {
   padding-block: clamp(18px,3vw,38px);
   background:
-    radial-gradient(circle at 3% 0,rgba(244,119,33,.06),transparent 23rem),
+    radial-gradient(circle at 3% 0,rgba(255,121,0,.06),transparent 23rem),
     #f4f6f9;
 }
 .shakh-cart-page > div { max-width: 820px; }
@@ -1700,14 +1700,14 @@ img { max-width: 100%; }
 }
 .shakh-cart-page :is(input,textarea,select):focus {
   border-color: var(--shakh-orange);
-  box-shadow: 0 0 0 3px rgba(244,119,33,.12);
+  box-shadow: 0 0 0 3px rgba(255,121,0,.12);
   outline: none;
 }
 .shakh-cart-page form > button[type="submit"] {
   min-height: 50px;
   border-radius: 13px;
   background: linear-gradient(105deg,#fb8128,#e96116);
-  box-shadow: 0 10px 24px rgba(244,119,33,.18);
+  box-shadow: 0 10px 24px rgba(255,121,0,.18);
   font-weight: 900;
 }
 .shakh-content-page { background: #f4f6f9 !important; }
@@ -1729,21 +1729,21 @@ img { max-width: 100%; }
 .shakh-content-page > div > div:first-child h1 { color: #fff; }
 
 /* Role tinting keeps the same brand system while differentiating workflows. */
-.shakh-dashboard-role-super_admin { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
-.shakh-dashboard-role-admin { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
+.shakh-dashboard-role-super_admin { --role-accent: #FF7900; --role-accent-soft: rgba(255,121,0,.16); }
+.shakh-dashboard-role-admin { --role-accent: #FF7900; --role-accent-soft: rgba(255,121,0,.16); }
 .shakh-dashboard-role-captain { --role-accent: #39a1c8; --role-accent-soft: rgba(57,161,200,.16); }
-.shakh-dashboard-role-customer { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
+.shakh-dashboard-role-customer { --role-accent: #FF7900; --role-accent-soft: rgba(255,121,0,.16); }
 .shakh-dashboard-role-restaurant,
 .shakh-dashboard-role-supermarket,
 .shakh-dashboard-role-butcher_poultry,
-.shakh-dashboard-role-grocery { --role-accent: #f47721; --role-accent-soft: rgba(244,119,33,.16); }
+.shakh-dashboard-role-grocery { --role-accent: #FF7900; --role-accent-soft: rgba(255,121,0,.16); }
 .shakh-dashboard-shell[class*="shakh-dashboard-role-"] .shakh-dashboard-nav-link.is-active {
   border-color: color-mix(in srgb,var(--role-accent) 28%,transparent);
   background: linear-gradient(100deg,var(--role-accent-soft),rgba(255,255,255,.075));
 }
 .shakh-dashboard-shell[class*="shakh-dashboard-role-"] .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
   color: #fff;
-  background: var(--role-accent,#f47721);
+  background: var(--role-accent,#FF7900);
 }
 .shakh-dashboard-role-captain .shakh-dashboard-account-mark {
   color: #bdeeff;
@@ -1762,24 +1762,24 @@ img { max-width: 100%; }
 
 
 /* Explicit route contexts: each role page receives a tuned content rhythm. */
-.shakh-route-admin-overview { --route-accent: #f47721; }
+.shakh-route-admin-overview { --route-accent: #FF7900; }
 .shakh-route-admin-account-deletions,
 .shakh-route-admin-captain-applications,
 .shakh-route-admin-captains,
-.shakh-route-admin-users { --route-accent: #1769aa; }
+.shakh-route-admin-users { --route-accent: #38A9F5; }
 .shakh-route-admin-advertisements,
 .shakh-route-admin-categories,
-.shakh-route-admin-products { --route-accent: #f47721; }
+.shakh-route-admin-products { --route-accent: #FF7900; }
 .shakh-route-admin-orders,
-.shakh-route-admin-zones { --route-accent: #1769aa; }
+.shakh-route-admin-zones { --route-accent: #38A9F5; }
 .shakh-route-admin-system-ops { --route-accent: #0e7490; }
 .shakh-route-captain-deliveries { --route-accent: #1686a8; }
 .shakh-route-merchant-store,
-.shakh-route-merchant-zones { --route-accent: #f47721; }
+.shakh-route-merchant-zones { --route-accent: #FF7900; }
 .shakh-route-orders,
-.shakh-route-wallet { --route-accent: #1769aa; }
+.shakh-route-wallet { --route-accent: #38A9F5; }
 .shakh-route-dashboard-home,
-.shakh-route-profile { --route-accent: #f47721; }
+.shakh-route-profile { --route-accent: #FF7900; }
 .shakh-route-rewards { --route-accent: #d97706; }
 .shakh-dashboard-shell main[class*="shakh-route-"] > div > h1 {
   position: relative;
@@ -1846,7 +1846,7 @@ img { max-width: 100%; }
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.12);
   background:
-    radial-gradient(circle at 4% 0,rgba(244,119,33,.23),transparent 18rem),
+    radial-gradient(circle at 4% 0,rgba(255,121,0,.23),transparent 18rem),
     linear-gradient(112deg,#082b4b,#0e456f);
   box-shadow: 0 18px 46px rgba(9,43,75,.14);
 }
@@ -1874,7 +1874,7 @@ img { max-width: 100%; }
 .shakh-shop-loading {
   min-height: 100vh;
   padding: clamp(16px,3vw,36px);
-  background: radial-gradient(circle at 5% 0,rgba(244,119,33,.07),transparent 22rem),#f5f7fa;
+  background: radial-gradient(circle at 5% 0,rgba(255,121,0,.07),transparent 22rem),#f5f7fa;
 }
 .shakh-loading-page > div,
 .shakh-shop-loading > div { max-width: 1440px; }
@@ -1982,13 +1982,13 @@ img { max-width: 100%; }
 .shakh-dashboard-role-super_admin .shakh-dashboard-sidebar,
 .shakh-dashboard-role-admin .shakh-dashboard-sidebar {
   background:
-    radial-gradient(circle at 8% 0,rgba(244,119,33,.22),transparent 15rem),
+    radial-gradient(circle at 8% 0,rgba(255,121,0,.22),transparent 15rem),
     linear-gradient(165deg,#071f3c 0%,#0b355e 58%,#061c34 100%);
 }
 .shakh-dashboard-role-super_admin .shakh-dashboard-account-mark,
 .shakh-dashboard-role-admin .shakh-dashboard-account-mark {
   color: #ffd0a8;
-  background: rgba(244,119,33,.2);
+  background: rgba(255,121,0,.2);
 }
 .shakh-dashboard-role-captain .shakh-dashboard-sidebar {
   background:
@@ -2054,7 +2054,7 @@ img { max-width: 100%; }
 .shakh-home-search input:focus-visible { outline: 0; }
 .shakh-home-search:focus-within {
   border-color: #ffad6d;
-  box-shadow: 0 0 0 3px rgba(244,119,33,.2);
+  box-shadow: 0 0 0 3px rgba(255,121,0,.2);
 }
 .shakh-home-search button {
   min-height: 33px;
@@ -2063,7 +2063,7 @@ img { max-width: 100%; }
   border: 0;
   border-radius: 9px;
   color: #fff;
-  background: #f47721;
+  background: #FF7900;
   font-size: .72rem;
   font-weight: 900;
   cursor: pointer;
@@ -2181,8 +2181,8 @@ img { max-width: 100%; }
   border: 0;
   border-radius: 11px;
   color: #fff;
-  background: linear-gradient(105deg,#f47721,#e76618);
-  box-shadow: 0 5px 13px rgba(244,119,33,.19);
+  background: linear-gradient(105deg,#FF7900,#e76618);
+  box-shadow: 0 5px 13px rgba(255,121,0,.19);
   font-size: 11px;
   font-weight: 900;
   white-space: nowrap;
@@ -2274,7 +2274,7 @@ img { max-width: 100%; }
   border: 2px solid #edf1f5;
   border-radius: 999px;
   background: linear-gradient(145deg,#fffaf5,#edf4fa);
-  box-shadow: 0 4px 12px rgba(10,45,80,.06);
+  box-shadow: 0 4px 12px rgba(20,43,69,.06);
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 .shakh-market-category-circle img {
@@ -2284,8 +2284,8 @@ img { max-width: 100%; }
   object-fit: contain;
 }
 .shakh-market-category-card.is-active .shakh-market-category-circle {
-  border: 3px solid #f47721;
-  box-shadow: 0 0 0 4px rgba(244,119,33,.12), 0 7px 16px rgba(10,45,80,.10);
+  border: 3px solid #FF7900;
+  box-shadow: 0 0 0 4px rgba(255,121,0,.12), 0 7px 16px rgba(20,43,69,.10);
   transform: translateY(-2px);
 }
 .shakh-market-category-label {
@@ -2406,7 +2406,7 @@ img { max-width: 100%; }
   display: -webkit-box;
   width: 100%;
   overflow: hidden;
-  color: #0a2d50;
+  color: #142B45;
   font-size: 13px;
   font-weight: 900;
   line-height: 1.6;
@@ -2490,11 +2490,11 @@ img { max-width: 100%; }
    ========================================================================== */
 :root {
   color-scheme: light;
-  --shakh-brand-orange: #f47721;
+  --shakh-brand-orange: #FF7900;
   --shakh-brand-orange-strong: #e96517;
   --shakh-brand-orange-soft: #fff1e7;
   --shakh-brand-navy: #102f4e;
-  --shakh-brand-blue: #1769aa;
+  --shakh-brand-blue: #38A9F5;
   --shakh-brand-blue-soft: #edf5fc;
   --shakh-surface: #ffffff;
   --shakh-canvas: #f5f8fc;
@@ -2523,7 +2523,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .shakh-landing-v3 {
   color: var(--shakh-brand-navy);
   background:
-    radial-gradient(ellipse at 4% 3%, rgba(244,119,33,.075), transparent 27rem),
+    radial-gradient(ellipse at 4% 3%, rgba(255,121,0,.075), transparent 27rem),
     linear-gradient(180deg, #fff 0%, #f6f9fc 54%, #f2f6fb 100%);
 }
 .shakh-landing-v3 > header {
@@ -2532,7 +2532,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border-bottom-color: rgba(255,255,255,.09) !important;
 }
 .shakh-landing-v3 > header > div:last-child {
-  box-shadow: 0 2px 8px rgba(244,119,33,.14);
+  box-shadow: 0 2px 8px rgba(255,121,0,.14);
 }
 .shakh-landing-v3 .shakh-home-search {
   border-color: rgba(255,255,255,.2);
@@ -2541,14 +2541,14 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .shakh-landing-v3 .shakh-home-search button {
   background: linear-gradient(135deg, #ff922f, #ed6418);
-  box-shadow: 0 4px 10px rgba(244,119,33,.18);
+  box-shadow: 0 4px 10px rgba(255,121,0,.18);
 }
 .shakh-landing-v3 .shakh-home-location {
   border-radius: 13px;
 }
 .shakh-landing-v3 .shakh-store-section {
   background:
-    radial-gradient(circle at 95% 0, rgba(244,119,33,.055), transparent 20rem),
+    radial-gradient(circle at 95% 0, rgba(255,121,0,.055), transparent 20rem),
     linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
 }
 .shakh-landing-v3 .shakh-store-section a {
@@ -2558,7 +2558,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 9px 25px rgba(16,47,78,.055);
 }
 .shakh-landing-v3 .shakh-store-section a:hover {
-  border-color: rgba(244,119,33,.48);
+  border-color: rgba(255,121,0,.48);
   box-shadow: 0 18px 38px rgba(16,47,78,.105);
 }
 .shakh-landing-v3 .shakh-store-section a > span:first-child {
@@ -2572,7 +2572,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(255,255,255,.16);
   border-radius: 28px;
   background:
-    radial-gradient(circle at 4% 0, rgba(244,119,33,.28), transparent 19rem),
+    radial-gradient(circle at 4% 0, rgba(255,121,0,.28), transparent 19rem),
     linear-gradient(112deg, #102f4e 0%, #164d78 100%);
   box-shadow: 0 20px 48px rgba(16,47,78,.15);
 }
@@ -2584,13 +2584,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* Shared dashboard shell: calm work canvas, premium sidebar, clear navigation. */
 .shakh-dashboard-shell {
   background:
-    radial-gradient(circle at 2% 0, rgba(244,119,33,.075), transparent 25rem),
-    radial-gradient(circle at 98% 6%, rgba(23,105,170,.065), transparent 28rem),
+    radial-gradient(circle at 2% 0, rgba(255,121,0,.075), transparent 25rem),
+    radial-gradient(circle at 98% 6%, rgba(56,169,245,.065), transparent 28rem),
     #f5f8fc;
 }
 .shakh-dashboard-sidebar {
   background:
-    radial-gradient(circle at 0 0, rgba(244,119,33,.23), transparent 17rem),
+    radial-gradient(circle at 0 0, rgba(255,121,0,.23), transparent 17rem),
     linear-gradient(160deg, #102f4e 0%, #123e66 58%, #0b2946 100%);
   border-inline-end: 1px solid rgba(255,255,255,.1);
   box-shadow: 12px 0 40px rgba(9,35,61,.15);
@@ -2599,8 +2599,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   min-height: 58px;
   border: 1px solid rgba(255,255,255,.18);
   border-radius: 17px;
-  background: linear-gradient(125deg, #ff9639 0%, #f47721 52%, #e96117 100%);
-  box-shadow: 0 9px 22px rgba(244,119,33,.19);
+  background: linear-gradient(125deg, #ff9639 0%, #FF7900 52%, #e96117 100%);
+  box-shadow: 0 9px 22px rgba(255,121,0,.19);
 }
 .shakh-dashboard-account {
   border-radius: 17px;
@@ -2611,7 +2611,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(255,190,137,.18);
   border-radius: 14px;
   color: #ffc18e;
-  background: rgba(244,119,33,.18);
+  background: rgba(255,121,0,.18);
 }
 .shakh-dashboard-nav-heading {
   margin-bottom: .65rem;
@@ -2630,7 +2630,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .shakh-dashboard-nav-link.is-active {
   border-color: rgba(255,181,120,.28);
-  background: linear-gradient(100deg, rgba(244,119,33,.38), rgba(255,255,255,.095));
+  background: linear-gradient(100deg, rgba(255,121,0,.38), rgba(255,255,255,.095));
   box-shadow: inset 3px 0 0 #ff9a42, 0 7px 16px rgba(0,0,0,.08);
 }
 .shakh-dashboard-nav-icon {
@@ -2644,7 +2644,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .shakh-dashboard-nav-link.is-active .shakh-dashboard-nav-icon {
   color: #fff;
-  background: rgba(244,119,33,.38);
+  background: rgba(255,121,0,.38);
 }
 .shakh-dashboard-sidebar-footer {
   border-top: 1px solid rgba(255,255,255,.1);
@@ -2686,8 +2686,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .shakh-dashboard-shell main[class*="shakh-route-"] textarea { min-height: 108px; }
 .shakh-dashboard-shell main[class*="shakh-route-"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea):focus {
-  border-color: #f47721;
-  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+  border-color: #FF7900;
+  box-shadow: 0 0 0 4px rgba(255,121,0,.12);
 }
 .shakh-dashboard-shell main[class*="shakh-route-"] button:not(:disabled),
 .shakh-dashboard-shell main[class*="shakh-route-"] a[class*="rounded-"] {
@@ -2713,7 +2713,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 26px;
   background:
-    radial-gradient(circle at 5% 10%, rgba(244,119,33,.30), transparent 18rem),
+    radial-gradient(circle at 5% 10%, rgba(255,121,0,.30), transparent 18rem),
     linear-gradient(112deg, #102f4e 0%, #174f7a 100%);
   box-shadow: 0 18px 42px rgba(16,47,78,.16);
 }
@@ -2736,7 +2736,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .shakh-dashboard-shell main.shakh-route-dashboard-home a[class*="rounded-2xl"]:hover,
 .shakh-dashboard-shell main.shakh-route-dashboard-home a[class*="rounded-3xl"]:hover {
-  border-color: rgba(244,119,33,.35);
+  border-color: rgba(255,121,0,.35);
   box-shadow: var(--shakh-shadow-md);
 }
 
@@ -2762,7 +2762,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 7px 20px rgba(16,47,78,.055);
 }
 .shakh-market-product-card:hover {
-  border-color: rgba(244,119,33,.38);
+  border-color: rgba(255,121,0,.38);
   box-shadow: 0 15px 28px rgba(16,47,78,.1);
 }
 .shakh-market-product-circle {
@@ -2807,7 +2807,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 767px) {
   .shakh-dashboard-sidebar {
     background:
-      radial-gradient(circle at 0 0, rgba(244,119,33,.24), transparent 16rem),
+      radial-gradient(circle at 0 0, rgba(255,121,0,.24), transparent 16rem),
       linear-gradient(160deg, #102f4e 0%, #123e66 60%, #0b2946 100%);
   }
   .shakh-dashboard-page { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
@@ -2849,7 +2849,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background:
     radial-gradient(circle at 9% 12%, rgba(255,255,255,.18), transparent 14rem),
     radial-gradient(circle at 84% 110%, rgba(255,191,129,.28), transparent 20rem),
-    linear-gradient(112deg, #f47721 0%, #f16c1a 47%, #db5514 100%);
+    linear-gradient(112deg, #FF7900 0%, #f16c1a 47%, #db5514 100%);
   box-shadow: 0 20px 44px rgba(214,91,21,.2), inset 0 1px 0 rgba(255,255,255,.24);
 }
 .shakh-store-feature::before {
@@ -3209,8 +3209,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .shakh-dashboard-shell {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 95% 0, rgba(23,105,170,.06), transparent 34rem),
-    radial-gradient(ellipse at 5% 2%, rgba(244,119,33,.07), transparent 30rem),
+    radial-gradient(ellipse at 95% 0, rgba(56,169,245,.06), transparent 34rem),
+    radial-gradient(ellipse at 5% 2%, rgba(255,121,0,.07), transparent 30rem),
     #f3f6fa;
 }
 .shakh-dashboard-sidebar {
@@ -3218,7 +3218,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   padding: 17px 13px 13px;
   gap: 15px;
   background:
-    radial-gradient(circle at 12% 0, rgba(244,119,33,.24), transparent 18rem),
+    radial-gradient(circle at 12% 0, rgba(255,121,0,.24), transparent 18rem),
     linear-gradient(165deg,#0b2b49 0%,#103e65 54%,#082541 100%);
 }
 .shakh-dashboard-main {
@@ -3293,17 +3293,17 @@ a, button { -webkit-tap-highlight-color: transparent; }
   select,
   textarea
 ):focus {
-  border-color: #f47721;
+  border-color: #FF7900;
   outline: 0;
-  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+  box-shadow: 0 0 0 4px rgba(255,121,0,.12);
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] button[class*="bg-shakh-orange"],
-.shakh-dashboard-shell main[class*="min-h-screen"] button[class*="bg-[#f47721]"],
+.shakh-dashboard-shell main[class*="min-h-screen"] button[class*="bg-[#FF7900]"],
 .shakh-dashboard-shell main[class*="min-h-screen"] a[class*="bg-shakh-orange"] {
   border: 1px solid rgba(255,255,255,.14);
   border-radius: 13px;
-  background: linear-gradient(115deg,#ff9137 0%,#f47721 58%,#e96217 100%);
-  box-shadow: 0 7px 17px rgba(244,119,33,.17);
+  background: linear-gradient(115deg,#ff9137 0%,#FF7900 58%,#e96217 100%);
+  box-shadow: 0 7px 17px rgba(255,121,0,.17);
   font-weight: 900;
 }
 .shakh-dashboard-shell main[class*="min-h-screen"] button[class*="bg-shakh-blue"] {
@@ -3349,7 +3349,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   padding: clamp(23px,3vw,38px);
   border-radius: 27px;
   background:
-    radial-gradient(circle at 95% 0,rgba(244,119,33,.28),transparent 19rem),
+    radial-gradient(circle at 95% 0,rgba(255,121,0,.28),transparent 19rem),
     linear-gradient(112deg,#0d3152 0%,#15527d 100%) !important;
   box-shadow: 0 20px 45px rgba(9,43,75,.15);
 }
@@ -3397,7 +3397,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .shakh-merchant-v3 {
   color: #143653;
   background:
-    radial-gradient(circle at 0 0,rgba(244,119,33,.055),transparent 22rem),
+    radial-gradient(circle at 0 0,rgba(255,121,0,.055),transparent 22rem),
     #f3f6fa;
 }
 .shakh-merchant-v3 > div:first-child {
@@ -3407,7 +3407,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(255,255,255,.1);
   border-radius: 24px;
   background:
-    radial-gradient(circle at 0 0,rgba(244,119,33,.23),transparent 17rem),
+    radial-gradient(circle at 0 0,rgba(255,121,0,.23),transparent 17rem),
     linear-gradient(160deg,#0b2c4b,#11466e 58%,#082642) !important;
   box-shadow: 0 17px 42px rgba(9,43,75,.15) !important;
 }
@@ -3416,7 +3416,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .shakh-merchant-v3 .shakh-merchant-sidebar a[aria-current="page"],
 .shakh-merchant-v3 .shakh-merchant-sidebar a[class*="bg-white/15"] {
-  background: linear-gradient(100deg,rgba(244,119,33,.42),rgba(255,255,255,.1)) !important;
+  background: linear-gradient(100deg,rgba(255,121,0,.42),rgba(255,255,255,.1)) !important;
   box-shadow: inset 3px 0 #ff9b43;
 }
 .shakh-merchant-v3 main,
@@ -3437,14 +3437,14 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: #fff;
 }
 .shakh-merchant-v3 :is(input,select,textarea):focus {
-  border-color: #f47721;
+  border-color: #FF7900;
   outline: 0;
-  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+  box-shadow: 0 0 0 4px rgba(255,121,0,.12);
 }
 .shakh-merchant-v3 button[class*="bg-shakh-orange"] {
   border-radius: 13px;
   background: linear-gradient(110deg,#ff9137,#e96316);
-  box-shadow: 0 8px 17px rgba(244,119,33,.17);
+  box-shadow: 0 8px 17px rgba(255,121,0,.17);
 }
 
 /* Captain and order workflows: clear status, location and action hierarchy. */
@@ -3474,7 +3474,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .shakh-marketplace {
   padding: clamp(12px,2vw,28px) clamp(12px,2.8vw,38px) 56px;
   background:
-    radial-gradient(ellipse at 5% 0,rgba(244,119,33,.075),transparent 26rem),
+    radial-gradient(ellipse at 5% 0,rgba(255,121,0,.075),transparent 26rem),
     linear-gradient(180deg,#f9fbfd 0%,#f1f5f9 100%);
 }
 .shakh-marketplace > div { max-width: 1500px; }
@@ -3510,9 +3510,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: #fff;
 }
 .shakh-marketplace :is(input,select):focus {
-  border-color: #f47721;
+  border-color: #FF7900;
   outline: none;
-  box-shadow: 0 0 0 4px rgba(244,119,33,.11);
+  box-shadow: 0 0 0 4px rgba(255,121,0,.11);
 }
 .shakh-marketplace .shakh-market-category-card {
   border: 1px solid #e3eaf1;
@@ -3521,9 +3521,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 6px 17px rgba(9,43,75,.045);
 }
 .shakh-marketplace .shakh-market-category-card.is-active {
-  border-color: #f47721;
+  border-color: #FF7900;
   background: linear-gradient(145deg,#fff7f1,#fff);
-  box-shadow: 0 8px 20px rgba(244,119,33,.12);
+  box-shadow: 0 8px 20px rgba(255,121,0,.12);
 }
 .shakh-marketplace .shakh-market-product-row {
   min-height: 122px;
@@ -3582,7 +3582,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .shakh-cart-page {
   padding: clamp(16px,3vw,38px) 14px 64px;
   background:
-    radial-gradient(ellipse at 4% 0,rgba(244,119,33,.075),transparent 23rem),
+    radial-gradient(ellipse at 4% 0,rgba(255,121,0,.075),transparent 23rem),
     linear-gradient(180deg,#f9fbfd 0%,#f1f5f9 100%);
 }
 .shakh-cart-page > div { max-width: 900px; }
@@ -3604,15 +3604,15 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: #fcfdfe;
 }
 .shakh-cart-page :is(input,select,textarea):focus {
-  border-color: #f47721;
+  border-color: #FF7900;
   outline: 0;
-  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+  box-shadow: 0 0 0 4px rgba(255,121,0,.12);
 }
 .shakh-cart-page button[type="submit"] {
   min-height: 52px;
   border-radius: 14px;
   background: linear-gradient(110deg,#ff9137,#e96316);
-  box-shadow: 0 10px 22px rgba(244,119,33,.18);
+  box-shadow: 0 10px 22px rgba(255,121,0,.18);
   font-weight: 950;
 }
 
@@ -3620,8 +3620,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .shakh-auth-page {
   padding: 24px 14px;
   background:
-    radial-gradient(circle at 15% 12%,rgba(244,119,33,.25),transparent 23rem),
-    radial-gradient(circle at 92% 88%,rgba(23,105,170,.2),transparent 22rem),
+    radial-gradient(circle at 15% 12%,rgba(255,121,0,.25),transparent 23rem),
+    radial-gradient(circle at 92% 88%,rgba(56,169,245,.2),transparent 22rem),
     linear-gradient(145deg,#082844 0%,#0e3c61 60%,#092c4c 100%);
 }
 .shakh-auth-page > div,
@@ -3642,16 +3642,16 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: #fbfcfe;
 }
 .shakh-auth-page input:focus {
-  border-color: #f47721;
+  border-color: #FF7900;
   outline: 0;
-  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+  box-shadow: 0 0 0 4px rgba(255,121,0,.12);
 }
 .shakh-auth-page button,
 .shakh-auth-page a[class*="bg-shakh-orange"] {
   min-height: 48px;
   border-radius: 13px;
   background: linear-gradient(110deg,#ff9137,#e96316);
-  box-shadow: 0 9px 20px rgba(244,119,33,.17);
+  box-shadow: 0 9px 20px rgba(255,121,0,.17);
   font-weight: 950;
 }
 .shakh-content-page {
@@ -3671,7 +3671,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 25px;
   background:
-    radial-gradient(circle at 8% 0,rgba(244,119,33,.25),transparent 18rem),
+    radial-gradient(circle at 8% 0,rgba(255,121,0,.25),transparent 18rem),
     linear-gradient(115deg,#0b2e4e,#15527d) !important;
   box-shadow: 0 18px 40px rgba(9,43,75,.13);
 }
@@ -3693,7 +3693,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   text-rendering: optimizeLegibility;
 }
 :where(a,button,input,select,textarea,[role="button"]):focus-visible {
-  outline: 3px solid rgba(23,105,170,.46);
+  outline: 3px solid rgba(56,169,245,.46);
   outline-offset: 3px;
 }
 :where(button,a) { -webkit-tap-highlight-color: transparent; }

@@ -346,7 +346,7 @@ export default function OrdersPage() {
     : "داواکارییەکانی دوکان";
 
   return (
-    <main className="shakh-route-orders min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-orders shakh-route-orders min-h-screen px-4 py-8" data-shakh-route="dashboard-orders">
       <div className="mx-auto max-w-5xl">
         <Link href={role === "super_admin" ? "/dashboard/admin" : "/dashboard"} className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
@@ -355,6 +355,13 @@ export default function OrdersPage() {
         </div>
 
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
+
+        <section className="shakh-orders-kpi-grid" aria-label="پوختەی داواکارییەکان">
+          <article><span>◎</span><small>کۆی داواکارییەکان</small><b>{loading ? "—" : orders.length.toLocaleString("en-US")}</b></article>
+          <article><span>◷</span><small>لە جێبەجێکردندا</small><b>{loading ? "—" : orders.filter(order => !["delivered","cancelled","rejected"].includes(order.status)).length.toLocaleString("en-US")}</b></article>
+          <article><span>✓</span><small>گەیەنراو</small><b>{loading ? "—" : orders.filter(order => order.status === "delivered").length.toLocaleString("en-US")}</b></article>
+          <article><span>×</span><small>هەڵوەشاوە / ڕەتکراوە</small><b>{loading ? "—" : orders.filter(order => ["cancelled","rejected"].includes(order.status)).length.toLocaleString("en-US")}</b></article>
+        </section>
 
         {!loading && ["captain","supermarket","restaurant","butcher_poultry","grocery"].includes(role) && <section className="mt-5 rounded-2xl bg-white p-5 shadow-soft"><h2 className="font-black">پوختەی حسابی ڕۆژانەی کۆمسیۆنی پۆست</h2><p className="mt-1 text-xs text-slate-500">تەنها ئۆردەرە تەواوبوو و داخراوەکان هەژمار دەکرێن.</p><div className="mt-3 space-y-2">{Object.entries(orders.filter(o=>!!o.settled_at).reduce((acc,o)=>{const day=new Date(o.settled_at!).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});const amount=items.filter(i=>i.order_id===o.id).reduce((n,i)=>n+Number(i.merchant_commission_line_snapshot_iqd||0),0);acc[day]=(acc[day]||0)+amount;return acc;},{} as Record<string,number>)).sort((a,b)=>b[0].localeCompare(a[0])).map(([day,total])=><div key={day} className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm"><span>{new Date(day+"T12:00:00").toLocaleDateString("ckb-IQ")}</span><b className="text-orange-700">{total.toLocaleString("en-US")} د.ع</b></div>)}</div></section>}
         {loading ? <p className="mt-6 text-slate-500">بارکردنی داواکارییەکان...</p> : orders.length === 0 ? (
@@ -372,7 +379,7 @@ export default function OrdersPage() {
               const events = history.filter((entry) => entry.order_id === order.id);
               const actions = allowedActions(order);
               return (
-                <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
+                <article key={order.id} className="shakh-order-workspace-card overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
                     <div><p className="text-xs text-slate-400">ژمارەی داواکاری</p><b className="font-mono text-sm">{order.id.slice(0, 8).toUpperCase()}</b></div>
                     <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${["delivered","accepted"].includes(order.status) ? "bg-green-50 text-green-700" : ["rejected","cancelled"].includes(order.status) ? "bg-red-50 text-red-700" : "bg-orange-50 text-orange-700"}`}>{statusLabels[order.status] || order.status}</span>
