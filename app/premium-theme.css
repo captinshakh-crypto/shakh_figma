@@ -8194,3 +8194,33 @@ body.shakh-premium .shakh-dashboard-shell main[data-shakh-route][class*="min-h-s
     font-size:clamp(21px,6vw,27px) !important;
   }
 }
+
+
+/* Desktop navigation stays fixed in the RTL inline-start rail; content offsets once. */
+@media(min-width:1200px) {
+  .shakh-dashboard-shell {
+    display:block !important;
+    --shakh-dashboard-sidebar-width:260px;
+  }
+  .shakh-dashboard-sidebar {
+    position:fixed !important;
+    inset-block:0 !important;
+    inset-inline-start:0 !important;
+    width:var(--shakh-dashboard-sidebar-width) !important;
+    height:100vh !important;
+    align-self:auto !important;
+  }
+  .shakh-dashboard-main {
+    display:flex; flex-direction:column; min-height:100vh;
+    margin-inline-start:var(--shakh-dashboard-sidebar-width) !important;
+  }
+}
+@media(min-width:768px) and (max-width:1199px) {
+  .shakh-dashboard-shell { display:block !important; }
+  .shakh-dashboard-sidebar { position:fixed !important; }
+  .shakh-dashboard-main { margin-inline-start:var(--shakh-dashboard-sidebar-width) !important; }
+}
+@media(max-width:767px) {
+  .shakh-dashboard-shell { display:block !important; }
+  .shakh-dashboard-main { margin-inline-start:0 !important; }
+}
