@@ -811,7 +811,7 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="shakh-marketplace min-h-screen">
+    <main className="shakh-rebuilt-page shakh-page-shop shakh-marketplace min-h-screen" data-shakh-route="shop">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
