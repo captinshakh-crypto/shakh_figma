@@ -356,6 +356,13 @@ export default function OrdersPage() {
 
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
 
+        <section className="shakh-orders-kpi-grid" aria-label="پوختەی داواکارییەکان">
+          <article><span>◎</span><small>کۆی داواکارییەکان</small><b>{loading ? "—" : orders.length.toLocaleString("en-US")}</b></article>
+          <article><span>◷</span><small>لە جێبەجێکردندا</small><b>{loading ? "—" : orders.filter(order => !["delivered","cancelled","rejected"].includes(order.status)).length.toLocaleString("en-US")}</b></article>
+          <article><span>✓</span><small>گەیەنراو</small><b>{loading ? "—" : orders.filter(order => order.status === "delivered").length.toLocaleString("en-US")}</b></article>
+          <article><span>×</span><small>هەڵوەشاوە / ڕەتکراوە</small><b>{loading ? "—" : orders.filter(order => ["cancelled","rejected"].includes(order.status)).length.toLocaleString("en-US")}</b></article>
+        </section>
+
         {!loading && ["captain","supermarket","restaurant","butcher_poultry","grocery"].includes(role) && <section className="mt-5 rounded-2xl bg-white p-5 shadow-soft"><h2 className="font-black">پوختەی حسابی ڕۆژانەی کۆمسیۆنی پۆست</h2><p className="mt-1 text-xs text-slate-500">تەنها ئۆردەرە تەواوبوو و داخراوەکان هەژمار دەکرێن.</p><div className="mt-3 space-y-2">{Object.entries(orders.filter(o=>!!o.settled_at).reduce((acc,o)=>{const day=new Date(o.settled_at!).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});const amount=items.filter(i=>i.order_id===o.id).reduce((n,i)=>n+Number(i.merchant_commission_line_snapshot_iqd||0),0);acc[day]=(acc[day]||0)+amount;return acc;},{} as Record<string,number>)).sort((a,b)=>b[0].localeCompare(a[0])).map(([day,total])=><div key={day} className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm"><span>{new Date(day+"T12:00:00").toLocaleDateString("ckb-IQ")}</span><b className="text-orange-700">{total.toLocaleString("en-US")} د.ع</b></div>)}</div></section>}
         {loading ? <p className="mt-6 text-slate-500">بارکردنی داواکارییەکان...</p> : orders.length === 0 ? (
           <div className="mt-6 rounded-2xl bg-white p-10 text-center text-slate-500">هێشتا هیچ داواکارییەک نییە.</div>
