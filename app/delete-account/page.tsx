@@ -38,7 +38,7 @@ export default function DeleteAccountPage() {
           <p className="mt-4 text-sm leading-7 text-slate-600">داواکارییەکە بە دەستی لەلایەن سوپەر ئەدمینەوە پێداچوونەوەی بۆ دەکرێت. تا پێداچوونەوە تەواو نەبێت، داواکارییەکە بە مانای سڕینەوەی خۆکاری و دەستبەجێ نییە.</p>
         </section>
 
-        <p className="mt-5 text-center text-sm text-slate-500">بۆ وردەکاریی زیاتر، <Link href="/privacy" className="font-black text-[#1769aa] underline">سیاسەتی پاراستنی تایبەتمەندی</Link> بخوێنەوە.</p>
+        <p className="mt-5 text-center text-sm text-slate-500">بۆ وردەکاریی زیاتر، <Link href="/privacy" className="font-black text-[#38A9F5] underline">سیاسەتی پاراستنی تایبەتمەندی</Link> بخوێنەوە.</p>
       </div>
     </main>
   );
