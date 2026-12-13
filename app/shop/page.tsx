@@ -876,19 +876,22 @@ export default function ShopPage() {
                   <Link
                     key={merchant.id}
                     href={"/shop?store=" + encodeURIComponent(merchant.id)}
-                    className="group rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-shakh-orange/50 hover:shadow-md sm:p-4"
+                    className="shakh-merchant-directory-card group"
                   >
-                    <span className="mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-orange-50 to-blue-50 text-shakh-blue">
+                    <span className="shakh-merchant-directory-cover">
                       {coverPath ? (
-                        <img src={createClient().storage.from("product-images").getPublicUrl(coverPath).data.publicUrl} alt={merchant.business_name} loading="lazy" className="h-full w-full object-cover"/>
+                        <img src={createClient().storage.from("product-images").getPublicUrl(coverPath).data.publicUrl} alt={merchant.business_name} loading="lazy"/>
                       ) : (
-                        <Store size={34}/>
+                        <span className="shakh-merchant-directory-cover-fallback"><Store size={38}/></span>
                       )}
+                      <span className="shakh-merchant-directory-logo" aria-hidden="true"><Store size={21}/></span>
+                      <span className="shakh-merchant-directory-count">{productCount.toLocaleString("en-US")} پۆستی چالاک</span>
                     </span>
-                    <b className="mt-3 block line-clamp-2 text-sm font-black text-slate-800">{merchant.business_name}</b>
-                    {merchant.address && <span className="mt-1 block line-clamp-1 text-[10px] text-slate-500">{merchant.address}</span>}
-                    <span className="mt-2 inline-flex rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-black text-orange-800">{productCount.toLocaleString("en-US")} پۆستی چالاک</span>
-                    <span className="mt-3 flex items-center justify-center gap-1 text-xs font-black text-shakh-blue">بینینی دوکان <ArrowLeft size={12}/></span>
+                    <span className="shakh-merchant-directory-copy">
+                      <b>{merchant.business_name}</b>
+                      {merchant.address && <span className="shakh-merchant-directory-address"><MapPin size={12}/>{merchant.address}</span>}
+                      <span className="shakh-merchant-directory-open">بینینی دوکان <ArrowLeft size={13}/></span>
+                    </span>
                   </Link>
                 ))}
               </div>
