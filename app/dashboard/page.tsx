@@ -82,7 +82,7 @@ export default function DashboardPage() {
     : "شوێنکەوتنی داواکارییەکان";
 
   return (
-    <main className="shakh-route-dashboard-home shakh-dashboard-overview min-h-screen" dir="rtl">
+    <main className="shakh-rebuilt-page shakh-page-dashboard shakh-route-dashboard-home shakh-dashboard-overview min-h-screen" data-shakh-route="dashboard" dir="rtl">
       <div className="shakh-overview-shell">
         <header className="shakh-overview-heading">
           <div className="shakh-overview-heading-copy">
