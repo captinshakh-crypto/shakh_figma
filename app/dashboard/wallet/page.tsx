@@ -213,7 +213,7 @@ export default function WalletPage() {
 
         {isRewardOwner && (
           <section className="mt-6 overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-soft">
-            <div className="bg-gradient-to-l from-[#6d28d9] via-[#9333ea] to-[#f47721] p-5 text-white">
+            <div className="bg-gradient-to-l from-[#6d28d9] via-[#9333ea] to-[#FF7900] p-5 text-white">
               <p className="text-sm font-bold text-purple-100">جزدانی تایبەتی شێر و خەڵات</p>
               <h2 className="mt-1 text-3xl font-black">{formatIQD(referralBalance)}</h2>
               <p className="mt-1 text-sm text-white/85">باڵانسی خەڵاتی کۆکراوە لە کڕینی بە لینکەکەتەوە</p>
@@ -257,7 +257,7 @@ export default function WalletPage() {
                 </select>
               </label>
               <button disabled={payoutBusy || availableReferral <= 0} onClick={() => void requestReferralPayout()}
-                className="w-full rounded-xl bg-gradient-to-l from-[#6d28d9] to-[#f47721] px-5 py-3 font-black text-white shadow-md disabled:cursor-not-allowed disabled:opacity-45">
+                className="w-full rounded-xl bg-gradient-to-l from-[#6d28d9] to-[#FF7900] px-5 py-3 font-black text-white shadow-md disabled:cursor-not-allowed disabled:opacity-45">
                 {payoutBusy ? "تکایە چاوەڕێ بکە..." : "داوای کاشکردنی تەواوی باڵانس بکە"}
               </button>
             </div>
