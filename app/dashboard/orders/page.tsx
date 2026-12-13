@@ -346,7 +346,7 @@ export default function OrdersPage() {
     : "داواکارییەکانی دوکان";
 
   return (
-    <main className="shakh-route-orders min-h-screen px-4 py-8">
+    <main className="shakh-rebuilt-page shakh-page-dashboard-orders shakh-route-orders min-h-screen px-4 py-8" data-shakh-route="dashboard-orders">
       <div className="mx-auto max-w-5xl">
         <Link href={role === "super_admin" ? "/dashboard/admin" : "/dashboard"} className="font-bold text-shakh-blue">← داشبۆرد</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
