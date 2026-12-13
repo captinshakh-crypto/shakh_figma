@@ -1214,7 +1214,7 @@ export default function ShopPage() {
                 : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || "فرۆشیاری شاخ";
 
               return (
-                <article key={product.id} className="shakh-premium-product-card">
+                <article key={product.id} className="shakh-premium-product-card shakh-premium-product-card--story">
                   <div className="shakh-premium-product-card__image">
                     <button
                       type="button"
