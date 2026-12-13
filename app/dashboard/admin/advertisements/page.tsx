@@ -329,11 +329,11 @@ export default function AdminHeroAdvertisementsPage() {
         <header className="mt-5 flex flex-wrap items-end justify-between gap-4">
           <div dir="rtl" className="text-right">
             <span className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1.5 text-xs font-black text-orange-700"><Megaphone size={14}/> بەڕێوەبردنی ڕیکلام</span>
-            <h1 className="mt-3 text-2xl font-black text-[#0a2d50] sm:text-3xl">ڕیکلامی سەرەوەی پەڕەی یەکەم</h1>
+            <h1 className="mt-3 text-2xl font-black text-[#142B45] sm:text-3xl">ڕیکلامی سەرەوەی پەڕەی یەکەم</h1>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">ڕیکلامەکان لە ژێر هێدەر پیشان دەدرێن. تەنها ڕیکلامی چالاک و لە ماوەی دیاریکراودا بۆ خەڵک دەردەکەوێت.</p>
           </div>
-          <div className="rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm font-bold text-[#0a2d50] shadow-sm">
-            <span className="text-[#1769aa]">{ads.filter((ad) => ad.is_active).length}</span> ڕیکلامی چالاک
+          <div className="rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm font-bold text-[#142B45] shadow-sm">
+            <span className="text-[#38A9F5]">{ads.filter((ad) => ad.is_active).length}</span> ڕیکلامی چالاک
             <span className="mx-2 text-slate-300">|</span>
             <span className="text-slate-500">{ads.length}</span> کۆی ڕیکلامەکان
           </div>
@@ -346,8 +346,8 @@ export default function AdminHeroAdvertisementsPage() {
 
         <section className="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-soft">
           <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-[#f7fafe] px-5 py-4" dir="rtl">
-            <div><h2 className="font-black text-[#0a2d50]">{editing ? "دەستکاریکردنی ڕیکلام" : "زیادکردنی ڕیکلامی نوێ"}</h2><p className="mt-1 text-xs text-slate-500">وێنەی بانەر، دەق و لینکی دوگمە دیاری بکە.</p></div>
-            {editing ? <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 rounded-lg border bg-white px-3 py-2 text-xs font-bold text-slate-600"><X size={14}/> هەڵوەشاندنەوە</button> : <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-[#f47721]"><Plus size={20}/></span>}
+            <div><h2 className="font-black text-[#142B45]">{editing ? "دەستکاریکردنی ڕیکلام" : "زیادکردنی ڕیکلامی نوێ"}</h2><p className="mt-1 text-xs text-slate-500">وێنەی بانەر، دەق و لینکی دوگمە دیاری بکە.</p></div>
+            {editing ? <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 rounded-lg border bg-white px-3 py-2 text-xs font-bold text-slate-600"><X size={14}/> هەڵوەشاندنەوە</button> : <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-[#FF7900]"><Plus size={20}/></span>}
           </div>
           <form onSubmit={saveAdvertisement} className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_320px]" dir="rtl">
             <div className="grid min-w-0 gap-4 sm:grid-cols-2">
@@ -392,7 +392,7 @@ export default function AdminHeroAdvertisementsPage() {
               </div>
               <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setSelectedFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-xs text-slate-600 file:ml-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:font-bold file:text-blue-800"/>
               {editing && <p className="mt-2 text-[11px] text-slate-400">ئەگەر وێنەی نوێ هەڵنەبژێریت، وێنەی ئێستا دەمێنێتەوە.</p>}
-              <button type="submit" disabled={saving} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f47721] px-5 py-3.5 text-sm font-black text-white shadow-md transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60">
+              <button type="submit" disabled={saving} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF7900] px-5 py-3.5 text-sm font-black text-white shadow-md transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60">
                 {saving ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white"/> پاشەکەوتکردن...</> : <><Save size={17}/> {editing ? "پاشەکەوتی گۆڕانکاری" : "زیادکردنی ڕیکلام"}</>}
               </button>
             </div>
@@ -400,7 +400,7 @@ export default function AdminHeroAdvertisementsPage() {
         </section>
 
         <section className="mt-7" dir="rtl">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-black text-[#0a2d50]">لیستی ڕیکلامەکان</h2><p className="mt-1 text-xs text-slate-500">ڕیزبەندی بچووکتر پێشتر پیشان دەدرێت؛ چالاککردن بەڵگەی دەستپێک و کۆتایی لەبەرچاو دەگرێت.</p></div><span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-black text-blue-800">{ads.length} ڕیکلام</span></div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-black text-[#142B45]">لیستی ڕیکلامەکان</h2><p className="mt-1 text-xs text-slate-500">ڕیزبەندی بچووکتر پێشتر پیشان دەدرێت؛ چالاککردن بەڵگەی دەستپێک و کۆتایی لەبەرچاو دەگرێت.</p></div><span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-black text-blue-800">{ads.length} ڕیکلام</span></div>
           {ads.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500"><Megaphone size={30} className="mx-auto text-slate-300"/><p className="mt-3 font-bold">هێشتا هیچ ڕیکلامێک زیاد نەکراوە.</p><p className="mt-1 text-xs">فۆڕمی سەرەوە پڕ بکەرەوە بۆ زیادکردنی یەکەم ڕیکلام.</p></div>
           ) : (
@@ -408,7 +408,7 @@ export default function AdminHeroAdvertisementsPage() {
               {ads.map((ad) => (
                 <article key={ad.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                   <div className="relative"><img src={imageUrl(ad.image_path)} alt={ad.image_alt || ad.title} className="aspect-[16/9] w-full object-cover"/><span className={"absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-black " + (ad.is_active ? "bg-green-100 text-green-800" : "bg-slate-900/75 text-white")}>{ad.is_active ? "چالاک" : "ناچالاک"}</span><span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-black text-slate-700">#{ad.sort_order}</span></div>
-                  <div className="p-4"><h3 className="font-black text-[#0a2d50]">{ad.title}</h3>{ad.subtitle && <p className="mt-1 line-clamp-2 text-xs leading-6 text-slate-500">{ad.subtitle}</p>}<p className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500"><CalendarClock size={13}/> {displayDate(ad.starts_at)} – {displayDate(ad.ends_at)}</p><p className="mt-1 truncate text-[11px] text-blue-700" dir="ltr">{ad.cta_url}</p></div>
+                  <div className="p-4"><h3 className="font-black text-[#142B45]">{ad.title}</h3>{ad.subtitle && <p className="mt-1 line-clamp-2 text-xs leading-6 text-slate-500">{ad.subtitle}</p>}<p className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500"><CalendarClock size={13}/> {displayDate(ad.starts_at)} – {displayDate(ad.ends_at)}</p><p className="mt-1 truncate text-[11px] text-blue-700" dir="ltr">{ad.cta_url}</p></div>
                   <div className="flex flex-wrap gap-2 border-t border-slate-100 p-3">
                     <button type="button" disabled={busyId === ad.id} onClick={() => startEditing(ad)} className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-blue-50 px-3 py-2 text-xs font-black text-blue-800 disabled:opacity-50"><Edit3 size={14}/> دەستکاری</button>
                     <button type="button" disabled={busyId === ad.id} onClick={() => void toggleAdvertisement(ad)} className={"inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs font-black disabled:opacity-50 " + (ad.is_active ? "bg-amber-50 text-amber-800" : "bg-green-50 text-green-800")}>{ad.is_active ? <><Pause size={14}/> ناچالاککردن</> : <><Play size={14}/> چالاککردن</>}</button>
