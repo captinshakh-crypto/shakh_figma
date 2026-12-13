@@ -6749,3 +6749,403 @@ body.shakh-premium main[class*="min-h-screen"] :is(input,select,textarea):focus 
   body.shakh-premium .shakh-admin-post-card--review,
   body.shakh-premium .shakh-order-workspace-card { transition: none !important; }
 }
+
+
+/* ==========================================================================
+   SHAKH STORE / DESIGN SYSTEM 03
+   Route shell, navigation, accessibility and complete light/dark surfaces.
+   ========================================================================== */
+body.shakh-premium {
+  --shakh-orange: #FF6B00;
+  --shakh-navy: #172554;
+  --shakh-graphite: #0F172A;
+  --shakh-light: #F8FAFC;
+  --shakh-dark: #0B1120;
+  --shakh-dark-card: #111827;
+  --shakh-divider: #E4EAF2;
+  background-color: var(--shakh-light);
+  color: var(--shakh-graphite);
+}
+body.shakh-premium :is(
+  .bg-shakh-orange,
+  [class*="bg-[#f47721]"],
+  [class*="bg-[#F47721]"],
+  [class*="bg-[#e96517]"]
+) {
+  background-color: var(--shakh-orange) !important;
+}
+body.shakh-premium :is(
+  .text-shakh-orange,
+  [class*="text-[#f47721]"],
+  [class*="text-[#e96517]"]
+) { color: var(--shakh-orange) !important; }
+body.shakh-premium :is(.bg-shakh-blue,[class*="bg-[#1769aa]"],[class*="bg-[#0a3157]"]) {
+  background-color: var(--shakh-navy) !important;
+}
+body.shakh-premium :is(.text-shakh-blue,[class*="text-[#1769aa]"]) {
+  color: var(--shakh-navy) !important;
+}
+
+/* Every one of the 30 route pages receives the same baseline grid and RTL logic. */
+body.shakh-premium .shakh-rebuilt-page {
+  --page-gutter: clamp(14px,3vw,38px);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding-inline: var(--page-gutter);
+  color: var(--shakh-graphite);
+  background:
+    radial-gradient(ellipse at 3% 0%,rgba(255,107,0,.045),transparent 24rem),
+    radial-gradient(ellipse at 100% 8%,rgba(23,37,84,.035),transparent 26rem),
+    var(--shakh-light);
+  direction: rtl;
+}
+body.shakh-premium .shakh-rebuilt-page > div {
+  position: relative;
+  z-index: 1;
+}
+body.shakh-premium .shakh-rebuilt-page > div > h1,
+body.shakh-premium .shakh-rebuilt-page > div > header h1 {
+  color: var(--shakh-navy) !important;
+  font-size: clamp(25px,2.7vw,38px) !important;
+  font-weight: 950 !important;
+  letter-spacing: -.04em;
+  line-height: 1.22;
+}
+body.shakh-premium .shakh-rebuilt-page > div > header {
+  margin-bottom: 22px;
+}
+body.shakh-premium .shakh-rebuilt-page > div > header p,
+body.shakh-premium .shakh-rebuilt-page > div > p {
+  line-height: 1.85;
+}
+body.shakh-premium .shakh-rebuilt-page > div > section {
+  margin-block: 19px;
+}
+body.shakh-premium .shakh-rebuilt-page :is(
+  article[class*="rounded-"],
+  section[class*="rounded-"],
+  div[class*="rounded-2xl"][class*="bg-white"],
+  div[class*="rounded-3xl"][class*="bg-white"]
+) {
+  border-color: var(--shakh-divider);
+}
+body.shakh-premium .shakh-rebuilt-page :is(input,select,textarea) {
+  border: 1px solid #DCE4EE !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+}
+body.shakh-premium .shakh-rebuilt-page :is(button,a[class*="rounded-"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+body.shakh-premium .shakh-rebuilt-page button:not(:disabled):focus-visible,
+body.shakh-premium .shakh-rebuilt-page a:focus-visible,
+body.shakh-premium .shakh-rebuilt-page input:focus-visible,
+body.shakh-premium .shakh-rebuilt-page select:focus-visible,
+body.shakh-premium .shakh-rebuilt-page textarea:focus-visible {
+  outline: 3px solid rgba(255,107,0,.28);
+  outline-offset: 3px;
+}
+
+/* All page-level table views become clear data surfaces with a visible header. */
+body.shakh-premium .shakh-rebuilt-page table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid #E4EAF2;
+  border-radius: 16px;
+  background: #fff;
+}
+body.shakh-premium .shakh-rebuilt-page thead {
+  color: #172554;
+  background: #F1F5F9;
+}
+body.shakh-premium .shakh-rebuilt-page :is(th,td) {
+  padding: 12px 14px;
+  border-bottom: 1px solid #EDF1F5;
+  text-align: right;
+  font-size: 12px;
+}
+body.shakh-premium .shakh-rebuilt-page tbody tr:last-child td { border-bottom: 0; }
+
+/* Merchant, captain, customer and admin lists share one information hierarchy. */
+body.shakh-premium .shakh-page-dashboard-admin-captains :is(article,li),
+body.shakh-premium .shakh-page-dashboard-admin-categories :is(article,li),
+body.shakh-premium .shakh-page-dashboard-admin-users :is(article,li),
+body.shakh-premium .shakh-page-dashboard-admin-captain-applications :is(article,li),
+body.shakh-premium .shakh-page-dashboard-deliveries :is(article,li),
+body.shakh-premium .shakh-page-dashboard-profile :is(article,li) {
+  border-color: #E3E9F1;
+  border-radius: 18px;
+}
+body.shakh-premium .shakh-page-dashboard-admin :is(section,article) {
+  border-radius: 22px;
+}
+body.shakh-premium .shakh-page-dashboard-admin > div > section[aria-label] > div {
+  min-height: 188px;
+  padding: 21px !important;
+  border: 1px solid #E5EAF1;
+  border-radius: 20px !important;
+  background: linear-gradient(150deg,#fff,#F8FAFC) !important;
+  box-shadow: 0 9px 27px rgba(15,23,42,.045);
+}
+body.shakh-premium .shakh-page-dashboard-admin > div > section[aria-label] > div h2 {
+  margin-bottom: 7px;
+  color: #172554;
+  font-size: 16px;
+}
+body.shakh-premium .shakh-page-dashboard-admin > div > section[aria-label] > div a {
+  border-radius: 11px !important;
+  border: 1px solid #E8EDF3;
+  background: #fff !important;
+  padding: 11px 12px !important;
+  font-size: 11px;
+}
+body.shakh-premium .shakh-page-dashboard-admin > div > section[aria-label] > div a:hover {
+  color: #E85D00;
+  border-color: #F5C6A4;
+}
+
+/* Finance analytics: emphasize important totals and visually separate drill-downs. */
+body.shakh-premium .shakh-page-dashboard-admin-finance .grid > div[class*="rounded-"] {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #E4EAF2;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 7px 22px rgba(15,23,42,.045);
+}
+body.shakh-premium .shakh-page-dashboard-admin-finance .grid > div[class*="rounded-"] b {
+  color: #172554;
+  font-size: clamp(18px,2vw,25px);
+}
+body.shakh-premium .shakh-page-dashboard-admin-finance section {
+  border: 1px solid #E3E9F1;
+  border-radius: 22px !important;
+  background: #fff;
+  box-shadow: 0 9px 28px rgba(15,23,42,.045);
+}
+body.shakh-premium .shakh-page-dashboard-admin-finance section > h2 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EDF1F5;
+  color: #172554;
+}
+
+/* Auth screens: focused access panels, generous whitespace and clearer grouping. */
+body.shakh-premium .shakh-page-login,
+body.shakh-premium .shakh-page-forgot-password,
+body.shakh-premium .shakh-page-reset-password {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-block: clamp(24px,6vh,72px);
+  background:
+    radial-gradient(circle at 8% 12%,rgba(255,107,0,.13),transparent 22rem),
+    radial-gradient(circle at 92% 82%,rgba(23,37,84,.11),transparent 25rem),
+    #F8FAFC;
+}
+body.shakh-premium .shakh-page-login > div,
+body.shakh-premium .shakh-page-forgot-password > div,
+body.shakh-premium .shakh-page-reset-password > div {
+  width: min(100%,500px);
+  margin-inline: auto;
+  padding: clamp(24px,4vw,42px) !important;
+  border: 1px solid #E2E8F0;
+  border-radius: 28px !important;
+  background: #fff;
+  box-shadow: 0 25px 75px rgba(23,37,84,.10);
+}
+body.shakh-premium :is(.shakh-page-login,.shakh-page-forgot-password,.shakh-page-reset-password) h1 {
+  color: #172554 !important;
+  font-size: 27px !important;
+}
+
+/* Public policy/support pages — reading width and distinct section rhythm. */
+body.shakh-premium .shakh-page-privacy > div,
+body.shakh-premium .shakh-page-delete-account > div,
+body.shakh-premium .shakh-page-support > div {
+  max-width: 1120px;
+}
+body.shakh-premium .shakh-page-privacy > div > div:first-child,
+body.shakh-premium .shakh-page-delete-account > div > div:first-child,
+body.shakh-premium .shakh-page-support > div > div:first-child {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 27px !important;
+  background:
+    radial-gradient(circle at 12% 15%,rgba(255,107,0,.28),transparent 16rem),
+    linear-gradient(125deg,#172554,#0B1120) !important;
+  box-shadow: 0 22px 55px rgba(23,37,84,.16);
+}
+body.shakh-premium :is(.shakh-page-privacy,.shakh-page-delete-account,.shakh-page-support) h1 {
+  color: #fff !important;
+}
+body.shakh-premium .shakh-page-privacy > div > div:not(:first-child) {
+  border: 1px solid #E4EAF2;
+  border-radius: 18px;
+  padding: clamp(16px,2.5vw,24px);
+  background: #fff;
+}
+body.shakh-premium .shakh-page-privacy h2,
+body.shakh-premium .shakh-page-delete-account h2 {
+  color: #172554;
+}
+
+/* Main navigation — a floating dock designed for thumb reach and RTL. */
+@media (max-width: 767px) {
+  body.shakh-premium .shakh-mobile-nav {
+    position: fixed !important;
+    z-index: 95 !important;
+    inset-inline: 12px !important;
+    bottom: calc(9px + env(safe-area-inset-bottom)) !important;
+    display: flex !important;
+    width: auto !important;
+    min-height: 0 !important;
+    height: 70px !important;
+    max-height: 70px !important;
+    align-items: stretch !important;
+    justify-content: space-around !important;
+    gap: 4px !important;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
+    overflow: hidden;
+    border: 1px solid rgba(226,232,240,.9) !important;
+    border-radius: 22px !important;
+    background: rgba(255,255,255,.94) !important;
+    box-shadow: 0 14px 42px rgba(15,23,42,.16) !important;
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) {
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    padding: 3px 1px !important;
+    border: 0 !important;
+    border-radius: 15px !important;
+    background: transparent !important;
+    text-decoration: none !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button):hover,
+  body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] {
+    background: #FFF3E9 !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:first-child {
+    display: grid !important;
+    width: 36px !important;
+    height: 30px !important;
+    place-items: center !important;
+    border-radius: 10px !important;
+    color: #738197 !important;
+    background: transparent !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] > span:first-child {
+    color: #FF6B00 !important;
+    background: #FFE8D7 !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:last-child {
+    margin: 0 !important;
+    color: #66758A !important;
+    font-size: 9px !important;
+    font-weight: 850 !important;
+    line-height: 1.2 !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] > span:last-child {
+    color: #C84C00 !important;
+  }
+  body.shakh-premium { padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* Very narrow phones keep all destinations tappable; the admin extra link stays compact. */
+@media (max-width: 380px) {
+  body.shakh-premium .shakh-mobile-nav { inset-inline: 7px !important; gap: 1px !important; padding-inline: 4px !important; }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:last-child { font-size: 8px !important; }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:first-child { width: 31px !important; }
+}
+
+/* Dark mode: apply the approved #0B1120 canvas and #111827 cards throughout. */
+@media (prefers-color-scheme: dark) {
+  body.shakh-premium .shakh-rebuilt-page {
+    color: #E5E7EB !important;
+    background:
+      radial-gradient(ellipse at 0% 0%,rgba(255,107,0,.075),transparent 25rem),
+      #0B1120 !important;
+  }
+  body.shakh-premium .shakh-rebuilt-page :is(
+    article[class*="rounded-"],
+    section[class*="rounded-"],
+    div[class*="rounded-2xl"][class*="bg-white"],
+    div[class*="rounded-3xl"][class*="bg-white"]
+  ) {
+    border-color: #293548 !important;
+    background-color: #111827 !important;
+    color: #E5E7EB;
+    box-shadow: 0 10px 30px rgba(0,0,0,.22) !important;
+  }
+  body.shakh-premium .shakh-rebuilt-page :is(h1,h2,h3,h4,b,strong) {
+    color: #F8FAFC;
+  }
+  body.shakh-premium .shakh-rebuilt-page :is(p,span,label,small) {
+    --tw-text-opacity: 1;
+  }
+  body.shakh-premium .shakh-rebuilt-page :is(input,select,textarea) {
+    border-color: #334155 !important;
+    color: #E5E7EB !important;
+    background: #0B1120 !important;
+  }
+  body.shakh-premium .shakh-rebuilt-page :is(input,select,textarea)::placeholder { color: #8A98AB; }
+  body.shakh-premium .shakh-rebuilt-page table { border-color: #293548; background: #111827; }
+  body.shakh-premium .shakh-rebuilt-page thead { color: #E2E8F0; background: #172554; }
+  body.shakh-premium .shakh-rebuilt-page :is(th,td) { border-color: #293548; }
+  body.shakh-premium .shakh-premium-product-card--story,
+  body.shakh-premium .shakh-home-featured-card--editorial,
+  body.shakh-premium .shakh-store-manage-product-card--editorial,
+  body.shakh-premium .shakh-admin-post-card--review,
+  body.shakh-premium .shakh-order-workspace-card,
+  body.shakh-premium .shakh-cart-store-card,
+  body.shakh-premium .shakh-wallet-action-panel {
+    border-color: #293548 !important;
+    background: #111827 !important;
+  }
+  body.shakh-premium .shakh-premium-product-card--story .shakh-premium-product-card__body,
+  body.shakh-premium .shakh-premium-product-card--story .shakh-premium-product-card__footer,
+  body.shakh-premium .shakh-store-manage-product-card--editorial .shakh-store-manage-product-details,
+  body.shakh-premium .shakh-store-manage-product-card--editorial .shakh-store-manage-product-actions,
+  body.shakh-premium .shakh-admin-post-card--review > .flex:last-child,
+  body.shakh-premium .shakh-order-workspace-card aside {
+    border-color: #293548 !important;
+    background: #0B1120 !important;
+  }
+  body.shakh-premium .shakh-premium-product-card--story :is(.shakh-premium-product-card__title-button,.shakh-premium-product-card__merchant),
+  body.shakh-premium .shakh-store-manage-product-card--editorial .shakh-store-manage-product-heading h3,
+  body.shakh-premium .shakh-admin-post-card--review .shakh-admin-post-body h2 {
+    color: #F8FAFC !important;
+  }
+  body.shakh-premium .shakh-mobile-nav {
+    border-color: #263248 !important;
+    background: rgba(17,24,39,.95) !important;
+    box-shadow: 0 12px 38px rgba(0,0,0,.45) !important;
+  }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] { background: rgba(255,107,0,.12) !important; }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button) > span:last-child { color: #CBD5E1 !important; }
+  body.shakh-premium .shakh-mobile-nav > :is(a,button)[aria-current="page"] > span:last-child { color: #FDBA74 !important; }
+  body.shakh-premium .shakh-page-login > div,
+  body.shakh-premium .shakh-page-forgot-password > div,
+  body.shakh-premium .shakh-page-reset-password > div {
+    border-color: #293548;
+    background: #111827;
+  }
+  body.shakh-premium .shakh-page-privacy > div > div:not(:first-child),
+  body.shakh-premium .shakh-page-delete-account > div > section {
+    border-color: #293548;
+    background: #111827;
+  }
+}
