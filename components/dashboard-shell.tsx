@@ -261,7 +261,6 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             </button>
           </div>
         </header>
-        </header>
         <div className="shakh-dashboard-page">{children}</div>
       </div>
     </div>
