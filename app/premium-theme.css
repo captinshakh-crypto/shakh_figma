@@ -8224,3 +8224,27 @@ body.shakh-premium .shakh-dashboard-shell main[data-shakh-route][class*="min-h-s
   .shakh-dashboard-shell { display:block !important; }
   .shakh-dashboard-main { margin-inline-start:0 !important; }
 }
+
+
+/* Persistent install chip: available without blocking the storefront on every visit. */
+.shakh-pwa-install-control {
+  position:fixed;
+  z-index:85;
+  inset-inline-end:16px;
+  bottom:22px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  max-width:min(180px,calc(100vw - 32px));
+}
+.shakh-pwa-install-control > button,
+.shakh-pwa-install-control > span { max-width:100%; }
+@media(max-width:767px) {
+  .shakh-pwa-install-control {
+    inset-inline-end:12px;
+    bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  }
+  body:has(.shakh-dashboard-shell) .shakh-pwa-install-control {
+    bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  }
+}
