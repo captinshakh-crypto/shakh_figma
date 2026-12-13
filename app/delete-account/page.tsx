@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function DeleteAccountPage() {
   return (
-    <main dir="rtl" className="shakh-content-page min-h-screen bg-[#f5f8fc] text-[#102f49]">
+    <main dir="rtl" className="shakh-rebuilt-page shakh-page-delete-account shakh-content-page min-h-screen bg-[#f5f8fc] text-[#102f49]" data-shakh-route="delete-account">
       <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
           <ShakhBrand size="md" />
