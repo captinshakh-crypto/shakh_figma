@@ -154,7 +154,7 @@ export default function RewardsPage() {
     <main className="shakh-rebuilt-page shakh-page-dashboard-rewards shakh-route-rewards min-h-screen bg-[#f5f8fc] px-4 py-8" data-shakh-route="dashboard-rewards">
       <div className="mx-auto max-w-4xl">
         <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
-        <div className="mt-6 overflow-hidden rounded-3xl bg-gradient-to-l from-[#4c1d95] via-[#7e22ce] to-[#f47721] p-6 text-white shadow-xl sm:p-8">
+        <div className="mt-6 overflow-hidden rounded-3xl bg-gradient-to-l from-[#4c1d95] via-[#7e22ce] to-[#FF7900] p-6 text-white shadow-xl sm:p-8">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15"><Gift size={27}/></span>
             <div>
@@ -199,7 +199,7 @@ export default function RewardsPage() {
             placeholder="وەسف (ئارەزوومەندانە)" maxLength={300}
             className="mt-3 w-full rounded-xl border border-slate-200 p-3"/>
           <button disabled={busy} onClick={() => void createCampaign()}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-purple-700 to-[#f47721] px-5 py-3 font-black text-white disabled:opacity-50">
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-purple-700 to-[#FF7900] px-5 py-3 font-black text-white disabled:opacity-50">
             <Gift size={18}/>{busy ? "دروست دەکرێت..." : "دروستکردنی لینکی خەڵات"}
           </button>
         </section>
@@ -234,7 +234,7 @@ export default function RewardsPage() {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button onClick={() => void shareLink(campaign.id, campaign.title)}
                       disabled={!campaign.is_active}
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-purple-700 to-[#f47721] px-4 py-2.5 text-sm font-black text-white disabled:opacity-40">
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-purple-700 to-[#FF7900] px-4 py-2.5 text-sm font-black text-white disabled:opacity-40">
                       <Share2 size={16}/> شێرکردن بۆ سۆشیال میدیا
                     </button>
                     <button onClick={() => void copyLink(campaign.id)}
