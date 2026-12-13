@@ -235,7 +235,7 @@ export default function HomePage() {
   const accountLabel = authLoading ? "..." : profile ? profile.full_name : "چوونەژوورەوە";
 
   return (
-    <main className="shakh-rebuilt-page shakh-page-page.tsx shakh-landing-v3 min-h-screen overflow-hidden bg-[#f5f8fc] text-[#102f49]" data-shakh-route="page.tsx">
+    <main className="shakh-rebuilt-page shakh-page-home shakh-landing-v3 min-h-screen overflow-hidden bg-[#f5f8fc] text-[#102f49]" data-shakh-route="home">
       <div className="bg-[#f47721] px-4 py-2 text-center text-[11px] font-black text-white sm:text-xs">
         شاخ ستۆر · بازاڕی ئۆنلاین و خزمەتی گەیاندن لە یەک شوێن
       </div>
