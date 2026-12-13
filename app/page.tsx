@@ -135,7 +135,7 @@ function FeaturedProductsRail() {
               : null;
             const productHref = "/shop?product=" + encodeURIComponent(product.id);
             return (
-              <article key={product.id} className="shakh-home-featured-card">
+              <article key={product.id} className="shakh-home-featured-card shakh-home-featured-card--editorial">
                 <div className="shakh-home-featured-image">
                   <Link href={productHref} className="shakh-home-featured-image-link" aria-label={`بینینی ${product.title}`}>
                     {imageUrl
