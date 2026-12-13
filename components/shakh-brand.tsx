@@ -6,13 +6,13 @@ export default function ShakhBrand({ size = "md", className = "", onDark = false
   const dimensions = size === "lg"
     ? { mark: "h-12 w-12", title: "text-xl", latin: "text-[11px]" }
     : { mark: "h-10 w-10", title: "text-lg", latin: "text-[10px]" };
-  const primaryText = onDark ? "text-white" : "text-[#102f49]";
-  const latinText = onDark ? "text-[#ffb36f]" : "text-[#f47721]";
+  const primaryText = onDark ? "text-white" : "text-[#0F172A]";
+  const latinText = onDark ? "text-[#FFB16A]" : "text-[#FF6B00]";
 
   return (
     <Link href="/" aria-label="شاخ ستۆر – SHAKH STORE"
       className={"inline-flex min-w-0 items-center justify-center gap-2 " + className} dir="rtl">
-      <span aria-hidden="true" className={"grid shrink-0 place-items-center overflow-hidden rounded-[.82rem] bg-[#f47721] shadow-sm ring-1 ring-orange-200 " + dimensions.mark}>
+      <span aria-hidden="true" className={"grid shrink-0 place-items-center overflow-hidden rounded-[.82rem] bg-[#FF6B00] shadow-sm ring-1 ring-orange-200 " + dimensions.mark}>
         <img src="/icon?v=20261204-box-only" alt="" className="h-full w-full object-cover"/>
       </span>
       <span className="min-w-0 text-center leading-none">
