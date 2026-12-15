@@ -1222,6 +1222,8 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminProducts.rejectPost": "ڕەتکردنەوەی پۆست",
     "adminProducts.reapprove": "دووبارە پەسەندکردن",
     "adminProducts.approve": "پەسەندکردن",
+    "adminProducts.shareAria": "شێرکردنی",
+    "adminProducts.reject": "ڕەتکردنەوە",
 
   },
   ar: {
@@ -2450,6 +2452,8 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminProducts.rejectPost": "رفض المنشور",
     "adminProducts.reapprove": "إعادة الاعتماد",
     "adminProducts.approve": "اعتماد",
+    "adminProducts.shareAria": "مشاركة",
+    "adminProducts.reject": "رفض",
 
   },
   en: {
@@ -3678,6 +3682,8 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminProducts.rejectPost": "Reject post",
     "adminProducts.reapprove": "Re-approve",
     "adminProducts.approve": "Approve",
+    "adminProducts.shareAria": "Share",
+    "adminProducts.reject": "Reject",
 
   },
 };
