@@ -12,8 +12,13 @@ drop policy if exists topups_insert_self on public.wallet_topup_requests;
 
 -- 2) Remove direct table mutation privileges. Reads remain available through
 -- the existing owner/Super-Admin SELECT policies. Trusted RPCs are unaffected.
-revoke insert, update on table public.payout_requests from anon, authenticated;
-revoke insert, update on table public.wallet_topup_requests from anon, authenticated;
+revoke all on table public.payout_requests from anon, authenticated;
+revoke all on table public.wallet_topup_requests from anon, authenticated;
+
+-- These two request tables are read-only through the Data API for logged-in
+-- users. All mutations go through the validated SECURITY DEFINER RPCs.
+grant select on table public.payout_requests to authenticated;
+grant select on table public.wallet_topup_requests to authenticated;
 
 -- Direct Super-Admin UPDATEs could change payout status without atomically
 -- debiting the referral wallet and writing the corresponding ledger entries.
