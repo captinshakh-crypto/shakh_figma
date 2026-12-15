@@ -9,6 +9,14 @@ type TikTokProductShareInput = {
 
 export type TikTokProductShareResult = "shared" | "prepared" | "cancelled";
 
+declare global {
+  interface Window {
+    ShakhNative?: {
+      shareImage?: (title: string, text: string, imageUrl: string) => void;
+    };
+  }
+}
+
 const TIKTOK_UPLOAD_URL = "https://www.tiktok.com/upload?lang=en";
 
 async function copyText(value: string) {
@@ -79,15 +87,21 @@ function downloadImage(file: File) {
 }
 
 /**
- * Shares the product photo and its caption through the device share sheet.
- * TikTok is selectable when it is installed and registered as a target for
- * the shared image. Browsers without file sharing fall back to copying the
- * caption/link and downloading the image for manual upload in TikTok.
+ * Shares product media as image/* instead of text/plain. The Shakh Android
+ * wrapper uses a native ACTION_SEND image intent, while browsers use Web Share.
  */
 export async function shareProductToTikTok(
   input: TikTokProductShareInput,
 ): Promise<TikTokProductShareResult> {
   const shareText = [input.caption, input.url].filter(Boolean).join("\n");
+
+  // The native Android wrapper must share an image MIME type. Its previous
+  // text/plain bridge caused TikTok to be filtered out of Xiaomi's share list.
+  if (input.imageUrl && typeof window !== "undefined" && window.ShakhNative?.shareImage) {
+    window.ShakhNative.shareImage(input.title, shareText, input.imageUrl);
+    return "shared";
+  }
+
   const fileShareSupported = (() => {
     try {
       if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
