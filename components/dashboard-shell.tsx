@@ -152,7 +152,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0];
   const activeHref = activeItem?.href;
-  const pageTitle = activeItem?.label || "داشبۆردی شاخ";
+  const pageTitle = t(activeItem?.label || "داشبۆردی شاخ");
 
   async function logout() {
     await createClient().auth.signOut();
@@ -178,7 +178,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                 className={"shakh-dashboard-nav-link" + (active ? " is-active" : "")}
               >
                 <span className="shakh-dashboard-nav-icon"><Icon size={18} strokeWidth={active ? 2.5 : 2} /></span>
-                <span className="min-w-0 flex-1">{label}</span>
+                <span className="min-w-0 flex-1">{t(label)}</span>
                 {active && <span className="shakh-dashboard-nav-indicator" aria-hidden="true" />}
               </Link>
             );
@@ -218,14 +218,14 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           <span className="shakh-dashboard-account-mark"><UserRound size={19} /></span>
           <span className="min-w-0 flex-1">
             <b className="block truncate text-sm">{fullName || "بەخێربێیت"}</b>
-            <span className="mt-1 block text-[11px] text-blue-100">{roleLabels[role] || "بەکارهێنەر"}</span>
+            <span className="mt-1 block text-[11px] text-blue-100">{t(roleLabels[role] || "بەکارهێنەر")}</span>
           </span>
         </div>
 
         <div className="shakh-dashboard-nav-scroll">
-          {renderGroup("سەرەکی", primaryItems)}
-          {renderGroup(role === "super_admin" ? "بەڕێوەبردنی سیستەم" : "کار و خزمەتگوزاری", managementItems)}
-          {renderGroup("هەژمار و دارایی", accountItems)}
+          {renderGroup(t("سەرەکی"), primaryItems)}
+          {renderGroup(t(role === "super_admin" ? "بەڕێوەبردنی سیستەم" : "کار و خزمەتگوزاری"), managementItems)}
+          {renderGroup(t("هەژمار و دارایی"), accountItems)}
         </div>
 
         <div className="shakh-dashboard-sidebar-footer">
