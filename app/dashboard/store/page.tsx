@@ -1162,21 +1162,21 @@ export default function StorePage() {
 <section id="product-form" className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
               <div className="flex items-center gap-2">
                 {editing ? <Pencil className="text-shakh-orange"/> : <PackagePlus className="text-shakh-orange"/>}
-                <h2 className="text-xl font-black">{editing ? "دەستکاریکردنی کاڵا" : isAdmin ? "زیادکردن بۆ شاخ ستۆر" : "زیادکردنی کاڵای نوێ"}</h2>
+                <h2 className="text-xl font-black">{editing ? t("store.editProduct") : isAdmin ? t("store.addToShakh") : t("store.addNewProduct")}</h2>
               </div>
               <form onSubmit={saveProduct} className="mt-5 space-y-4">
-                <label className="shakh-required-label block text-sm font-bold">ناوی کاڵا <span aria-hidden="true" className="text-red-600">*</span>
-                  <input required maxLength={180} value={form.title} onChange={(event) => setForm((old) => ({ ...old, title: event.target.value }))} placeholder="بۆ نموونە: برنجی باسماتی، قۆزی، بسکویت..." className="mt-2 w-full rounded-xl border border-slate-200 p-3.5"/>
+                <label className="shakh-required-label block text-sm font-bold">{t("store.productName")} <span aria-hidden="true" className="text-red-600">*</span>
+                  <input required maxLength={180} value={form.title} onChange={(event) => setForm((old) => ({ ...old, title: event.target.value }))} placeholder={t("store.productNamePlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 p-3.5"/>
                 </label>
 
                 <section className="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/90 to-white p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-[11px] font-black uppercase tracking-wide text-shakh-orange">هەنگاوی ١</p>
-                      <h3 className="shakh-required-choice-label mt-1 text-base font-black">بەشی کاڵا هەڵبژێرە <span aria-hidden="true">*</span></h3>
-                      <p className="mt-1 text-xs text-slate-500">بەشەکان بە شێوەی ئاسۆیی بخزێنە بۆ بینینی هەموویان.</p>
+                      <p className="text-[11px] font-black uppercase tracking-wide text-shakh-orange">{t("store.step1")}</p>
+                      <h3 className="shakh-required-choice-label mt-1 text-base font-black">{t("store.chooseCategory")} <span aria-hidden="true">*</span></h3>
+                      <p className="mt-1 text-xs text-slate-500">{t("store.horizontalScroll")}</p>
                     </div>
-                    <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-500">{formCategories.length} بەش</span>
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-500">{formCategories.length} {t("store.categoryCount")}</span>
                   </div>
 
                   <div className="-mx-1 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-3">
@@ -1203,12 +1203,12 @@ export default function StorePage() {
                             ) : (
                               <span className="grid h-full w-full place-items-center bg-gradient-to-br from-blue-50 to-orange-50 text-5xl">{visual.icon}</span>
                             )}
-                            <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-black text-slate-700 shadow-sm">{childCount} ژێربەش</span>
+                            <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-black text-slate-700 shadow-sm">{childCount} {t("store.subcategoryCount")}</span>
                             {selected && <span className="absolute left-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-shakh-blue text-sm font-black text-white shadow">✓</span>}
                           </span>
                           <span className="block min-w-0 p-3">
-                            <b className={`block truncate text-sm font-black ${selected ? "text-shakh-blue" : "text-slate-900"}`}>{item.name}</b>
-                            <small className="mt-1 block min-h-8 text-[11px] leading-5 text-slate-500">{visual.hint}</small>
+                            <b className={`block truncate text-sm font-black ${selected ? "text-shakh-blue" : "text-slate-900"}`}>{categoryLabel(item.category_key, item.name)}</b>
+                            <small className="mt-1 block min-h-8 text-[11px] leading-5 text-slate-500">{categoryLabel(item.category_key, visual.hint)}</small>
                           </span>
                         </button>
                       );
@@ -1219,10 +1219,10 @@ export default function StorePage() {
                     <div className="border-t border-blue-100 pt-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-[11px] font-black text-shakh-orange">هەنگاوی ٢</p>
-                          <h4 className="shakh-required-choice-label mt-1 text-sm font-black">ژێربەش هەڵبژێرە <span aria-hidden="true">*</span></h4>
+                          <p className="text-[11px] font-black text-shakh-orange">{t("store.step2")}</p>
+                          <h4 className="shakh-required-choice-label mt-1 text-sm font-black">{t("store.chooseSubcategory")} <span aria-hidden="true">*</span></h4>
                         </div>
-                        <span className="text-xs font-bold text-slate-500">{formSubcategories.length} هەڵبژاردە</span>
+                        <span className="text-xs font-bold text-slate-500">{formSubcategories.length} {t("store.variantChoices")}</span>
                       </div>
                       <div className="-mx-1 mt-3 flex snap-x gap-2 overflow-x-auto px-1 pb-2">
                         {formSubcategories.map((item) => {
@@ -1235,7 +1235,7 @@ export default function StorePage() {
                               onClick={() => setForm((old) => ({ ...old, subcategoryId: item.id }))}
                               className={`shrink-0 snap-start rounded-full border px-4 py-2.5 text-xs font-bold transition ${selected ? "border-shakh-orange bg-shakh-orange text-white shadow-sm" : "border-slate-200 bg-white text-slate-700 hover:border-orange-200 hover:bg-orange-50"}`}
                             >
-                              {item.name}
+                              {categoryLabel(item.subcategory_key, item.name)}
                             </button>
                           );
                         })}
@@ -1244,74 +1244,74 @@ export default function StorePage() {
                   )}
 
                   {form.categoryId && formSubcategories.length === 0 && (
-                    <p className="mt-3 border-t border-blue-100 pt-3 text-xs text-slate-500">ئەم بەشە ژێربەشی چالاکی نییە؛ دەتوانیت بە شێوەی ڕاستەوخۆ کاڵا پۆست بکەیت.</p>
+                    <p className="mt-3 border-t border-blue-100 pt-3 text-xs text-slate-500">{t("store.noSubcategory")}</p>
                   )}
                 </section>
-                <label className="block text-sm font-bold">وردەکاری کاڵا
-                  <textarea maxLength={1000} rows={3} value={form.description} onChange={(event) => setForm((old) => ({ ...old, description: event.target.value }))} placeholder="پێناسە و زانیاریی کاڵا..." className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                <label className="block text-sm font-bold">{t("store.productDetails")}
+                  <textarea maxLength={1000} rows={3} value={form.description} onChange={(event) => setForm((old) => ({ ...old, description: event.target.value }))} placeholder={t("store.productDescription")} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                 </label>
                 <div className={`grid gap-4 ${isAdmin ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
-                  {isAdmin && <label className="shakh-required-label block text-sm font-bold">نرخی کڕین (د.ع) <span aria-hidden="true" className="text-red-600">*</span>
-                    <input required type="number" min="0" step="1" value={form.costPrice} onChange={(event) => setForm((old) => ({ ...old, costPrice: event.target.value }))} placeholder="نرخی کڕین" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                  {isAdmin && <label className="shakh-required-label block text-sm font-bold">{t("store.purchaseCost")} <span aria-hidden="true" className="text-red-600">*</span>
+                    <input required type="number" min="0" step="1" value={form.costPrice} onChange={(event) => setForm((old) => ({ ...old, costPrice: event.target.value }))} placeholder={t("store.purchaseCost")} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                   </label>}
-                  <label className="shakh-required-label block text-sm font-bold">نرخ بە دیناری عێراقی <span aria-hidden="true" className="text-red-600">*</span>
+                  <label className="shakh-required-label block text-sm font-bold">{t("store.price")} <span aria-hidden="true" className="text-red-600">*</span>
                     <input required type="number" min="1" step="1" value={form.price} onChange={(event) => setForm((old) => ({ ...old, price: event.target.value }))} placeholder="١٠٠٠" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                   </label>
-                  <label className="block text-sm font-bold">یەکەی فرۆشتن
+                  <label className="block text-sm font-bold">{t("store.unit")}
                     <select value={form.unit} onChange={(event) => setForm((old) => ({ ...old, unit: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 p-3">
                       {formUnits.map((unit) => <option key={unit.value} value={unit.value}>{unit.label}</option>)}
                     </select>
-                    {form.unit === "kg" && <small className="mt-1 block text-xs font-medium leading-5 text-slate-500">لە بازاڕ و سەبەتەدا بڕی کاڵای کیلۆیی بە هەنگاوی نیو کیلۆ (٠.٥) زیاد و کەم دەکرێت؛ نرخ بۆ هەر کیلۆیەکە.</small>}
+                    {form.unit === "kg" && <small className="mt-1 block text-xs font-medium leading-5 text-slate-500">{t("store.kgStep")}</small>}
                   </label>
-                  <label className="block text-sm font-black text-purple-800">خەڵاتی شێر بۆ هەر دانە (ئارەزوومەندانە)
-                    <input type="number" min="0" step="1" value={form.referralCommission} onChange={(event) => setForm((old) => ({ ...old, referralCommission: event.target.value }))} placeholder="٠ = بێ خەڵات · نموونە: ٥٠٠ د.ع" className="mt-2 w-full rounded-xl border-2 border-purple-200 bg-purple-50 p-3 text-base font-black text-purple-900 focus:border-purple-500 focus:outline-none"/>
-                    <small className="mt-2 block text-xs font-medium leading-6 text-slate-500">٠ دابنێ ئەگەر ناتەوێت ئەم کاڵایە خەڵاتی شێری هەبێت. تەنها کاتێک بڕێکی زیاتر لە سفر دابنێیت، ئەم کاڵایە لە پرۆگرامی شێر و خەڵاتدا دەردەکەوێت؛ خەڵاتەکە دوای گەیاندنی داواکاری زیاد دەکرێت.</small>
+                  <label className="block text-sm font-black text-purple-800">{t("store.referralReward")}
+                    <input type="number" min="0" step="1" value={form.referralCommission} onChange={(event) => setForm((old) => ({ ...old, referralCommission: event.target.value }))} placeholder={t("store.rewardZero")} className="mt-2 w-full rounded-xl border-2 border-purple-200 bg-purple-50 p-3 text-base font-black text-purple-900 focus:border-purple-500 focus:outline-none"/>
+                    <small className="mt-2 block text-xs font-medium leading-6 text-slate-500">{t("store.rewardHelp")}</small>
                   </label>
-                  <label className="block text-sm font-bold">بڕی کۆگای هەموو ڕەنگەکان (بەتاڵ = بێ سنوور)
-                    <input type="number" min="0" step="0.001" value={form.stock} onChange={(event) => setForm((old) => ({ ...old, stock: event.target.value }))} placeholder="بۆ نموونە: ٢٥" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
-                    {variantDrafts.length > 0 && <small className="mt-1 block text-xs font-medium text-slate-500">کۆگا بۆ هەموو ڕەنگەکان یەکە؛ سیستەم بڕی فرۆشراو لە کۆگای هاوبەشی کاڵاکە کەم دەکاتەوە.</small>}
+                  <label className="block text-sm font-bold">{t("store.stockAllVariants")}
+                    <input type="number" min="0" step="0.001" value={form.stock} onChange={(event) => setForm((old) => ({ ...old, stock: event.target.value }))} placeholder={t("store.stockPlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                    {variantDrafts.length > 0 && <small className="mt-1 block text-xs font-medium text-slate-500">{t("store.sharedStockNote")}</small>}
                   </label>
                 </div>
-                {loadingVariants && <p className="rounded-xl bg-blue-50 p-3 text-xs font-bold text-blue-800">بارکردنی جۆرەکانی ئەم کاڵایە...</p>}
+                {loadingVariants && <p className="rounded-xl bg-blue-50 p-3 text-xs font-bold text-blue-800">{t("store.loadingVariants")}</p>}
                 <section className="rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-black text-slate-900">ڕەنگە جیاوازەکانی کاڵا</h3>
-                      <p className="mt-1 text-xs leading-6 text-slate-600">هەر ڕەنگێک تەنها ناو، وێنە، نرخی کڕین و نرخی فرۆشتنی تایبەتی خۆی هەیە؛ قەبارە و ناوەڕۆک و یەکەکەی هەموویان هاوبەشە.</p>
+                      <h3 className="font-black text-slate-900">{t("store.variantsTitle")}</h3>
+                      <p className="mt-1 text-xs leading-6 text-slate-600">{t("store.variantsHelp")}</p>
                     </div>
                     <button type="button" onClick={() => setVariantDrafts((current) => [...current, { variant_label: "", price: form.price, costPrice: "", image_path: null, image_file: null, image_preview: null }])} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-shakh-blue px-4 text-sm font-bold text-white">
-                      <Plus size={16}/> زیادکردنی جۆر
+                      <Plus size={16}/> {t("store.addVariant")}
                     </button>
                   </div>
                   {variantDrafts.length > 0 && <div className="mt-4 space-y-3">
                     {variantDrafts.map((variant, index) => (
                       <div key={variant.id || index} className="rounded-xl border border-slate-200 bg-white p-3">
                         <div className="flex items-center justify-between gap-2">
-                          <b className="text-sm">جۆری ژمارە {index + 1}</b>
-                          <button type="button" onClick={() => setVariantDrafts((current) => current.filter((_, rowIndex) => rowIndex !== index))} className="rounded-lg border border-red-100 p-2 text-red-600" aria-label="سڕینەوەی جۆر"><Trash2 size={15}/></button>
+                          <b className="text-sm">{t("store.variantNumber")} {index + 1}</b>
+                          <button type="button" onClick={() => setVariantDrafts((current) => current.filter((_, rowIndex) => rowIndex !== index))} className="rounded-lg border border-red-100 p-2 text-red-600" aria-label={t("store.removeVariant")}><Trash2 size={15}/></button>
                         </div>
                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
                           <div className="sm:col-span-2 rounded-xl border border-dashed border-blue-200 bg-blue-50/60 p-3">
                             <div className="flex items-center gap-3">
-                              {variant.image_preview ? <img src={variant.image_preview} alt={`وێنەی جۆری ${index + 1}`} className="h-20 w-20 rounded-lg border bg-white object-contain p-1"/> : <div className="grid h-20 w-20 shrink-0 place-items-center rounded-lg border bg-white text-slate-300"><ImagePlus size={26}/></div>}
+                              {variant.image_preview ? <img src={variant.image_preview} alt={`${t("store.variantImage")} ${index + 1}`} className="h-20 w-20 rounded-lg border bg-white object-contain p-1"/> : <div className="grid h-20 w-20 shrink-0 place-items-center rounded-lg border bg-white text-slate-300"><ImagePlus size={26}/></div>}
                               <div className="min-w-0 flex-1">
-                                <label className={`block text-xs font-black ${!variant.id && !variant.image_path && !variant.image_file ? "shakh-required-label" : ""}`}>وێنەی ئەم ڕەنگە {!variant.id && !variant.image_path && !variant.image_file && <span aria-hidden="true" className="text-red-600">*</span>}
+                                <label className={`block text-xs font-black ${!variant.id && !variant.image_path && !variant.image_file ? "shakh-required-label" : ""}`}>{t("store.variantImage")} {!variant.id && !variant.image_path && !variant.image_file && <span aria-hidden="true" className="text-red-600">*</span>}
                                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setVariantImage(index, event.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-medium"/>
                                 </label>
-                                <p className="mt-1 text-[11px] text-slate-500">وێنەی ئەم ڕەنگە؛ JPG / PNG / WebP تا ١٠MB</p>
+                                <p className="mt-1 text-[11px] text-slate-500">{t("store.variantImageHint")}</p>
                                 {variant.image_file && <p className="mt-1 truncate text-[11px] font-bold text-green-700">{variant.image_file.name}</p>}
-                                {variant.image_path && !variant.image_file && <p className="mt-1 text-[11px] text-green-700">وێنەی پاشەکەوتکراو</p>}
+                                {variant.image_path && !variant.image_file && <p className="mt-1 text-[11px] text-green-700">{t("store.savedImage")}</p>}
                               </div>
-                              {(variant.image_path || variant.image_file) && <button type="button" onClick={() => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, image_path: null, image_file: null, image_preview: null } : row))} className="rounded-lg border border-red-200 p-2 text-red-600" aria-label="لابردنی وێنەی جۆر"><X size={16}/></button>}
+                              {(variant.image_path || variant.image_file) && <button type="button" onClick={() => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, image_path: null, image_file: null, image_preview: null } : row))} className="rounded-lg border border-red-200 p-2 text-red-600" aria-label={t("store.removeVariantImage")}><X size={16}/></button>}
                             </div>
                           </div>
-                          <label className="shakh-required-label text-xs font-bold">ناوی ڕەنگ / جۆر (پێویستە) <span aria-hidden="true" className="text-red-600">*</span>
-                            <input required maxLength={160} value={variant.variant_label} onChange={(event) => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, variant_label: event.target.value } : row))} placeholder="نموونە: ڕەش، سپی، سوور" className="mt-1 w-full rounded-lg border p-2.5 text-sm"/>
+                          <label className="shakh-required-label text-xs font-bold">{t("store.variantLabel")} <span aria-hidden="true" className="text-red-600">*</span>
+                            <input required maxLength={160} value={variant.variant_label} onChange={(event) => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, variant_label: event.target.value } : row))} placeholder={t("store.variantPlaceholder")} className="mt-1 w-full rounded-lg border p-2.5 text-sm"/>
                           </label>
-                          {isAdmin && <label className="shakh-required-label text-xs font-bold">نرخی کڕین (د.ع) <span aria-hidden="true" className="text-red-600">*</span>
+                          {isAdmin && <label className="shakh-required-label text-xs font-bold">{t("store.purchaseCost")} <span aria-hidden="true" className="text-red-600">*</span>
                             <input required type="number" min="0" step="1" value={variant.costPrice} onChange={(event) => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, costPrice: event.target.value } : row))} className="mt-1 w-full rounded-lg border p-2.5 text-sm"/>
                           </label>}
-                          <label className="shakh-required-label text-xs font-bold">نرخی فرۆشتن (د.ع) <span aria-hidden="true" className="text-red-600">*</span>
+                          <label className="shakh-required-label text-xs font-bold">{t("store.salePrice")} <span aria-hidden="true" className="text-red-600">*</span>
                             <input required type="number" min="1" step="1" value={variant.price} onChange={(event) => setVariantDrafts((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, price: event.target.value } : row))} className="mt-1 w-full rounded-lg border p-2.5 text-sm"/>
                           </label>
                         </div>
@@ -1321,8 +1321,8 @@ export default function StorePage() {
                 </section>
                 <div className="block text-sm font-bold">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="flex items-center gap-2"><ImagePlus size={18}/> وێنەی کاڵا</span>
-                    <span className="text-xs font-medium text-slate-500">JPG، PNG یان WebP · تا ١٠MB</span>
+                    <span className="flex items-center gap-2"><ImagePlus size={18}/> {t("store.productImage")}</span>
+                    <span className="text-xs font-medium text-slate-500">{t("store.imageLimits")}</span>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     <label className="group relative flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-shakh-blue/30 bg-blue-50 px-3 py-4 text-center transition hover:border-shakh-blue hover:bg-blue-100 focus-within:ring-2 focus-within:ring-shakh-blue">
@@ -1331,54 +1331,54 @@ export default function StorePage() {
                         accept="image/*"
                         onChange={(event) => setImage(event.target.files?.[0] || null)}
                         className="sr-only"
-                        aria-label="هەڵبژاردنی وێنە لە گەلەری یان فایلەکان"
+                        aria-label={t("store.chooseImage")}
                       />
                       <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-shakh-blue shadow-sm transition group-hover:scale-105">
                         <ImagePlus size={23} strokeWidth={2.2}/>
                       </span>
-                      <span className="text-sm font-black text-shakh-blue">هەڵبژاردنی وێنە</span>
-                      <span className="text-[11px] font-medium text-slate-500">گەلەری مۆبایل / فایلەکان</span>
+                      <span className="text-sm font-black text-shakh-blue">{t("store.chooseImage")}</span>
+                      <span className="text-[11px] font-medium text-slate-500">{t("store.mobileGallery")}</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => { setCameraError(""); setCameraReady(false); setCameraOpen(true); }}
                       className="group relative flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-shakh-orange/40 bg-orange-50 px-3 py-4 text-center transition hover:border-shakh-orange hover:bg-orange-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shakh-orange"
-                      aria-label="کردنەوەی کامێرای پشتەوە بۆ وێنگرتنی کاڵا"
+                      aria-label={t("store.takePhoto")}
                     >
                       <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-shakh-orange shadow-sm transition group-hover:scale-105">
                         <Camera size={23} strokeWidth={2.2}/>
                       </span>
-                      <span className="text-sm font-black text-shakh-orange">وێنگرتن بە کامێرا</span>
-                      <span className="text-[11px] font-medium text-slate-500">گرتنی وێنەی نوێ بە کامێرای پشتەوە</span>
+                      <span className="text-sm font-black text-shakh-orange">{t("store.takePhoto")}</span>
+                      <span className="text-[11px] font-medium text-slate-500">{t("store.backCameraHint")}</span>
                     </button>
                   </div>
-                  {image && <p className="mt-3 flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 text-xs font-bold text-green-800"><ImagePlus size={15}/> وێنە هەڵبژێردرا: <span className="min-w-0 truncate" dir="auto">{image.name}</span></p>}
-                  {editing?.image_path && !image && <small className="mt-2 block text-xs font-medium text-slate-500">وێنەی ئێستا دەمێنێتەوە؛ بۆ گۆڕینی، یەکێک لە دوو هەڵبژاردەکە بەکاربهێنە.</small>}
+                  {image && <p className="mt-3 flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 text-xs font-bold text-green-800"><ImagePlus size={15}/> {t("store.imageSelected")} <span className="min-w-0 truncate" dir="auto">{image.name}</span></p>}
+                  {editing?.image_path && !image && <small className="mt-2 block text-xs font-medium text-slate-500">{t("store.keepCurrentImage")}</small>}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button disabled={saving || loadingVariants || !form.title.trim() || !form.price || !form.categoryId || (formSubcategories.length > 0 && !form.subcategoryId) || (!isAdmin && walletBalance <= 0)} className="inline-flex items-center gap-2 rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">
-                    <Save size={17}/>{saving ? "پاشەکەوت دەکرێت..." : editing ? "پاشەکەوتکردنی گۆڕانکاری" : "زیادکردنی کاڵا"}
+                    <Save size={17}/>{saving ? t("wallet.sending") : editing ? t("store.saveChanges") : t("store.addProduct")}
                   </button>
-                  {editing && <button type="button" onClick={resetProductForm} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700"><X size={17}/> هەڵوەشاندنەوە</button>}
+                  {editing && <button type="button" onClick={resetProductForm} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700"><X size={17}/> {t("store.cancel")}</button>}
                 </div>
               </form>
             </section>
 
             <section id="products" className="shakh-store-products mt-8">
               <div className="flex flex-wrap items-end justify-between gap-3">
-                <div><h2 className="text-xl font-black">کاڵاکان ({products.length})</h2><p className="mt-1 text-sm text-slate-500">نرخ و کۆگا و بەردەستبوون لێرە بەڕێوەببە.</p></div>
-                <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="گەڕان بە ناوی کاڵا..." className="w-full max-w-xs rounded-xl border border-slate-200 bg-white p-3"/>
+                <div><h2 className="text-xl font-black">{t("store.productList")} ({products.length})</h2><p className="mt-1 text-sm text-slate-500">{t("store.manageProductsHint")}</p></div>
+                <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("store.searchProduct")} className="w-full max-w-xs rounded-xl border border-slate-200 bg-white p-3"/>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                {([{value:"all",label:"هەموو"},{value:"available",label:"بەردەست"},{value:"unavailable",label:"ناچالاک / تەواوبوو"}] as const).map((filter) => (
+                {([{value:"all",label:t("store.filter.all")},{value:"available",label:t("store.filter.available")},{value:"unavailable",label:t("store.filter.unavailable")}] as const).map((filter) => (
                   <button key={filter.value} onClick={() => setAvailabilityFilter(filter.value)} className={`rounded-full px-4 py-2 text-sm font-bold ${availabilityFilter === filter.value ? "bg-shakh-blue text-white" : "bg-white text-slate-600"}`}>{filter.label}</button>
                 ))}
               </div>
 
-              {loading ? <p className="mt-5 text-slate-500">بارکردن...</p> : filteredProducts.length === 0 ? (
-                <div className="mt-5 rounded-2xl bg-white p-8 text-center text-slate-500">{products.length === 0 ? "هێشتا هیچ کاڵایەک زیاد نەکراوە." : "هیچ کاڵایەک لەگەڵ ئەم گەڕانەدا نەدۆزرایەوە."}</div>
+              {loading ? <p className="mt-5 text-slate-500">{t("store.loading")}</p> : filteredProducts.length === 0 ? (
+                <div className="mt-5 rounded-2xl bg-white p-8 text-center text-slate-500">{products.length === 0 ? t("store.noProductsYet") : t("store.noProductsFound")}</div>
               ) : (
-                <div className="shakh-store-manage-product-grid mt-5" dir={direction} aria-label="پۆست و بەرهەمەکان">
+                <div className="shakh-store-manage-product-grid mt-5" dir={direction} aria-label={t("store.productGrid")}>
                   {filteredProducts.map((product) => {
                     const publicImage = product.image_path
                       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
@@ -1393,29 +1393,29 @@ export default function StorePage() {
                           <div className="shakh-store-manage-product-image">
                             {publicImage ? <img src={publicImage} alt={product.title} loading="lazy"/> : <span><Store size={34}/></span>}
                             <div className="shakh-store-manage-product-toolbar" dir="ltr">
-                              <Link href={`/shop?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control is-preview" aria-label={`پیشاندانی ${product.title} لە بازاڕ`} title="بینینی پۆست لە بازاڕ">
+                              <Link href={`/shop?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control is-preview" aria-label={`${t("store.viewInMarket")} ${product.title}`} title={t("store.viewPost")}>
                                 <ShoppingCart size={17}/>
                               </Link>
-                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`} title="ناردنی وێنە و زانیاری بۆ TikTok">
+                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`${t("shop.shareProductAlt")} ${product.title}; ${t("store.shareCount")} ${Number(shareCounts[product.id] || 0)}`} title={t("store.sendTikTok")}>
                                 <Share2 size={15}/><span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
                               </button>
-                              {isAdmin && product.approval_status === "approved" && product.is_available && !outOfStock && <Link href={`/dashboard/admin/tiktok?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control" aria-label={`ئامادەکردنی پۆستی ${product.title} بۆ TikTok`} title="بڵاوکردنەوەی پۆستی تەواو لە TikTok">
+                              {isAdmin && product.approval_status === "approved" && product.is_available && !outOfStock && <Link href={`/dashboard/admin/tiktok?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control" aria-label={`${t("store.publishTikTok")} ${product.title}`} title={t("store.publishTikTok")}>
                                 <Video size={15}/>
                               </Link>}
-                              <span className="shakh-store-manage-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
+                              <span className="shakh-store-manage-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} ${t("store.views")}`}>
                                 <Eye size={15}/><span>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
                               </span>
                             </div>
-                            <span className="shakh-store-manage-product-source">{product.is_shakh_store ? "SHAKH STORE" : "دوکانی شاخ"}</span>
+                            <span className="shakh-store-manage-product-source">{product.is_shakh_store ? "SHAKH STORE" : t("store.storeSource")}</span>
                           </div>
                           <div className="shakh-store-manage-product-copy">
                             <div className="shakh-store-manage-product-heading">
                               <h3 title={product.title}>{product.title}</h3>
-                              <span className={`shakh-store-product-status ${product.approval_status === "pending" ? "is-pending" : product.approval_status === "rejected" ? "is-rejected" : product.is_available && !outOfStock ? "is-available" : "is-disabled"}`}>{product.approval_status === "pending" ? "چاوەڕوانی پەسەندکردن" : product.approval_status === "rejected" ? "ڕەفزکراو" : outOfStock ? "کۆگا تەواو بووە" : product.is_available ? "بەردەست" : "ناچالاک"}</span>
+                              <span className={`shakh-store-product-status ${product.approval_status === "pending" ? "is-pending" : product.approval_status === "rejected" ? "is-rejected" : product.is_available && !outOfStock ? "is-available" : "is-disabled"}`}>{product.approval_status === "pending" ? t("store.approval.pending") : product.approval_status === "rejected" ? t("store.approval.rejected") : outOfStock ? t("store.stockEmpty") : product.is_available ? t("store.available") : t("store.inactive")}</span>
                             </div>
-                            <div className="shakh-store-manage-product-price">{product.variants.length > 0 ? "لە " : ""}{formatIQD(lowestVariantPrice)} <small>/ {localizedUnits.find((unit) => unit.value === product.unit)?.label || product.unit}</small></div>
-                            <div className="shakh-store-manage-product-stock">کۆگا: <b>{product.stock_quantity === null ? "بێ سنوور" : product.stock_quantity.toLocaleString("en-US") + " " + (units.find((unit) => unit.value === product.unit)?.label || product.unit)}</b></div>
-                            {isAdmin && !product.is_shakh_store && <p className="shakh-store-manage-product-owner">خاوەنی پۆست: {merchantNames[product.merchant_id || ""] || "دوکانداری نەناسراو"}</p>}
+                            <div className="shakh-store-manage-product-price">{product.variants.length > 0 ? t("store.from") : ""}{formatIQD(lowestVariantPrice)} <small>/ {localizedUnits.find((unit) => unit.value === product.unit)?.label || product.unit}</small></div>
+                            <div className="shakh-store-manage-product-stock">{t("store.stock")} <b>{product.stock_quantity === null ? t("store.unlimited") : product.stock_quantity.toLocaleString("en-US") + " " + (localizedUnits.find((unit) => unit.value === product.unit)?.label || product.unit)}</b></div>
+                            {isAdmin && !product.is_shakh_store && <p className="shakh-store-manage-product-owner">{t("store.postOwner")} {merchantNames[product.merchant_id || ""] || t("store.unknownMerchant")}</p>}
                           </div>
                         </div>
                         <div className="shakh-store-manage-product-details">
@@ -1423,20 +1423,20 @@ export default function StorePage() {
                             ? `${product.variants.length} ڕەنگی جیاواز · تێچوو و قازانج بەپێی نرخی کڕینی هەر ڕەنگ تۆمار دەکرێت`
                             : `نرخی کڕین: ${product.cost_price_iqd === null ? "تۆمار نەکراوە" : formatIQD(product.cost_price_iqd)} · قازانجی هەر دانە: ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd)}`}</p>}
                           {product.referral_commission_iqd > 0
-                            ? <p className="is-reward">خەڵاتی شێر بۆ هەر دانە: <b>{formatIQD(product.referral_commission_iqd)}</b></p>
-                            : <p className="is-muted">ئەم کاڵایە بە شێوەی ئاسایی دەفرۆشرێت؛ شێر و خەڵاتی نییە.</p>}
+                            ? <p className="is-reward">{t("store.rewardPerUnit")} <b>{formatIQD(product.referral_commission_iqd)}</b></p>
+                            : <p className="is-muted">{t("store.noReward")}</p>}
                           {product.description && <p className="shakh-store-manage-product-description">{product.description}</p>}
-                          {product.rejection_reason && <p className="is-rejected">هۆکاری ڕەفز: {product.rejection_reason}</p>}
+                          {product.rejection_reason && <p className="is-rejected">{t("store.rejectionReason")} {product.rejection_reason}</p>}
                         </div>
                         <div className="shakh-store-manage-product-actions">
                           {(!isAdmin || product.is_shakh_store) && product.referral_commission_iqd > 0 && product.approval_status === "approved" && product.is_available && !outOfStock && (
-                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="is-reward"><Gift size={15}/> شێر و خەڵات</button>
+                            <button disabled={saving} onClick={() => void shareProductReward(product)} className="is-reward"><Gift size={15}/> {t("store.rewardButton")}</button>
                           )}
                           {(!isAdmin || product.is_shakh_store) && <>
-                            <button disabled={saving} onClick={() => startEditing(product)} className="is-edit"><Pencil size={15}/> دەستکاری</button>
-                            <button disabled={saving || (!product.is_available && product.stock_quantity === 0)} onClick={() => void toggleAvailability(product)} title={!product.is_available && product.stock_quantity === 0 ? "سەرەتا کۆگا زیاد بکە" : undefined} className="is-toggle">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? "ناچالاککردن" : product.stock_quantity === 0 ? "کۆگا تەواوە" : "چالاککردن"}</button>
+                            <button disabled={saving} onClick={() => startEditing(product)} className="is-edit"><Pencil size={15}/> {t("store.edit")}</button>
+                            <button disabled={saving || (!product.is_available && product.stock_quantity === 0)} onClick={() => void toggleAvailability(product)} title={!product.is_available && product.stock_quantity === 0 ? "سەرەتا کۆگا زیاد بکە" : undefined} className="is-toggle">{product.is_available ? <EyeOff size={15}/> : <Eye size={15}/>} {product.is_available ? t("store.disable") : product.stock_quantity === 0 ? t("store.stockFinished") : t("store.activate")}</button>
                           </>}
-                          <button disabled={saving} onClick={() => void removeProduct(product)} className="is-delete"><Trash2 size={15}/> سڕینەوە</button>
+                          <button disabled={saving} onClick={() => void removeProduct(product)} className="is-delete"><Trash2 size={15}/> {t("store.delete")}</button>
                         </div>
                       </article>
                     );
@@ -1449,7 +1449,7 @@ export default function StorePage() {
 
         {role && !isAdmin && !merchant && role !== "customer" && (
           <section className="mt-6 rounded-2xl bg-white p-6 text-slate-600 shadow-soft">
-            ئەم هەژمارە بەشی دوکان نییە. تەنها دوکانداری پەسەندکراو یان سوپەر ئەدمین دەتوانێت کاڵا بەڕێوەببات.
+            {t("store.invalidRole")}
           </section>
         )}
         </div>
@@ -1460,14 +1460,14 @@ export default function StorePage() {
           <section role="dialog" aria-modal="true" aria-labelledby="shakh-camera-title" className="w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl">
             <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-4">
               <div>
-                <h2 id="shakh-camera-title" className="font-black text-slate-900">وێنگرتنی کاڵا</h2>
-                <p className="mt-1 text-xs text-slate-500">کامێرای پشتەوەی مۆبایل بەکاربهێنە بۆ وێنەی ڕوون</p>
+                <h2 id="shakh-camera-title" className="font-black text-slate-900">{t("store.cameraTitle")}</h2>
+                <p className="mt-1 text-xs text-slate-500">{t("store.cameraSubtitle")}</p>
               </div>
               <button
                 type="button"
                 onClick={() => { setCameraReady(false); setCameraOpen(false); setCameraError(""); }}
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700"
-                aria-label="داخستنی کامێرا"
+                aria-label={t("store.closeCamera")}
               >
                 <X size={20}/>
               </button>
@@ -1479,14 +1479,14 @@ export default function StorePage() {
                 autoPlay
                 playsInline
                 muted
-                aria-label="پێشبینینی کامێرا"
+                aria-label={t("store.cameraPreview")}
                 className="max-h-[65vh] w-full bg-black object-contain"
               />
               {!cameraReady && !cameraError && (
                 <div className="absolute inset-0 grid place-items-center bg-black/75 px-6 text-center text-sm font-bold text-white">
                   <div>
                     <Camera className="mx-auto mb-3" size={34}/>
-                    کامێرا دەکرێتەوە؛ مۆڵەت بدە و چاوەڕێ بکە...
+                    {t("store.cameraOpening")}
                   </div>
                 </div>
               )}
@@ -1494,7 +1494,7 @@ export default function StorePage() {
                 <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-slate-950/90 px-6 text-center">
                   <Camera className="text-orange-400" size={38}/>
                   <p className="text-sm font-bold leading-7 text-white">{cameraError}</p>
-                  <p className="text-xs leading-6 text-slate-300">دڵنیابە لەوەی سایت بە HTTPS کراوەتەوە و مۆڵەتی کامێرا بۆ وێبگەڕ چالاکە.</p>
+                  <p className="text-xs leading-6 text-slate-300">{t("store.cameraHttps")}</p>
                 </div>
               )}
             </div>
