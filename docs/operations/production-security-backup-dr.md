@@ -99,7 +99,7 @@ The bucket MIME allow-list and size limit are configured, but a complete content
 ### 2.3 Edge Functions and API
 
 Four deployed functions were listed:
-- `send-web-push`: JWT verification is disabled at the gateway, but the code performs its own authorization using a Vault-backed webhook secret, the database-originated service-role bearer token, or a verified Super Admin session. It handles expired push subscriptions. It currently uses wildcard CORS; authorization is separate from CORS, but origin restriction and request throttling should be reviewed.
+- `send-web-push`: JWT verification is disabled at the gateway, but the code performs its own authorization using a Vault-backed webhook secret, the database-originated service-role bearer token, or a verified Super Admin session. It handles expired push subscriptions. The existing user-session check required the `super_admin` role but did not require `is_active = true`; this assessment branch updates the function to require both, matching the server route policy. This branch-only change is not live until the Edge Function is deployed through a separately approved rollout. It currently uses wildcard CORS; authorization is separate from CORS, but origin restriction and request throttling should be reviewed.
 - `send-auth-email`: gateway JWT verification is disabled; request authenticity is checked with the Standard Webhooks signature and a server-side hook secret. Keep this signature validation mandatory.
 - `shakh-ops-monitor`: gateway JWT verification is disabled; the function uses a custom secret and origin allow-list. Keep its secret comparison server-side and do not expose monitoring credentials to the browser.
 - `send-wallet-email`: gateway JWT verification is enabled.
