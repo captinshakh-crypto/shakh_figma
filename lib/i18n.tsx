@@ -1971,6 +1971,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "home.dashboardPreviewEyebrow": "داشبۆردی تایبەتی شاخ",
     "home.brandName": "شاخ ستۆر",
     "home.photoCredit": "وێنەی گەیاندن: Adhitya Sibikumar / Unsplash",
+    "currency.iqd": "د.ع",
 
   },
   ar: {
@@ -3948,6 +3949,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "home.dashboardPreviewEyebrow": "لوحة تحكم شاخ الخاصة",
     "home.brandName": "متجر شاخ",
     "home.photoCredit": "صورة التوصيل: Adhitya Sibikumar / Unsplash",
+    "currency.iqd": "د.ع",
 
   },
   en: {
@@ -5925,6 +5927,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "home.dashboardPreviewEyebrow": "Your Shakh dashboard",
     "home.brandName": "Shakh Store",
     "home.photoCredit": "Delivery image: Adhitya Sibikumar / Unsplash",
+    "currency.iqd": "IQD",
 
   },
 };
