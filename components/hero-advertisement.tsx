@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Megaphone, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/supabase/database.types";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type HeroAdvertisement = Tables<"hero_advertisements">;
 
@@ -44,6 +45,7 @@ function getSafeCta(ad: HeroAdvertisement) {
 }
 
 export default function HeroAdvertisementBanner({ children }: { children: ReactNode }) {
+  const { t, direction } = useShakhLanguage();
   const [ads, setAds] = useState<HeroAdvertisement[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [heroEnabled, setHeroEnabled] = useState(true);
@@ -93,7 +95,7 @@ export default function HeroAdvertisementBanner({ children }: { children: ReactN
   const cta = ad ? getSafeCta(ad) : null;
 
   return (
-    <section aria-label={showAdvertisement ? "ڕیکلامی شاخ" : "هیرۆی شاخ"} className="shakh-v3-hero relative isolate overflow-hidden bg-[#062b59]">
+    <section aria-label={showAdvertisement ? t("heroAd.ariaAd") : t("heroAd.ariaHero")} className="shakh-v3-hero relative isolate overflow-hidden bg-[#062b59]">
       {loading ? (
         <div className="mx-auto max-w-[1480px] px-4 py-8 sm:px-7 lg:px-10 lg:py-12">
           <div className="grid min-h-[360px] animate-pulse overflow-hidden rounded-[2rem] bg-white/10 md:grid-cols-2">
@@ -103,7 +105,7 @@ export default function HeroAdvertisementBanner({ children }: { children: ReactN
         </div>
       ) : ad ? (
         <div className="mx-auto max-w-[1480px] px-4 py-7 sm:px-7 sm:py-9 lg:px-10 lg:py-12">
-          <article key={ad.id} dir="rtl" className="shakh-ad-slide relative isolate grid overflow-hidden rounded-[1.65rem] border border-white/15 bg-[#082b58] shadow-[0_28px_80px_rgba(0,0,0,.28)] md:min-h-[360px] md:grid-cols-[1.08fr_.92fr] lg:min-h-[410px] lg:rounded-[2rem]">
+          <article key={ad.id} dir={direction} className="shakh-ad-slide relative isolate grid overflow-hidden rounded-[1.65rem] border border-white/15 bg-[#082b58] shadow-[0_28px_80px_rgba(0,0,0,.28)] md:min-h-[360px] md:grid-cols-[1.08fr_.92fr] lg:min-h-[410px] lg:rounded-[2rem]">
             <div className="shakh-ad-slide-image relative min-h-[230px] overflow-hidden bg-[#123e69] sm:min-h-[290px] md:min-h-[360px] lg:min-h-[410px]">
               <img src={imageUrl} alt={ad.image_alt || ad.title} className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#061c37]/55 via-transparent to-[#061c37]/10 md:bg-gradient-to-l md:from-transparent md:to-[#061c37]/15" />
@@ -111,7 +113,7 @@ export default function HeroAdvertisementBanner({ children }: { children: ReactN
                 <Megaphone size={15} className="text-[#ffad62}" /> پێشکەشی تایبەتی شاخ
               </div>
               <div className="absolute bottom-4 right-4 rounded-full border border-white/20 bg-black/25 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-md sm:bottom-6 sm:right-6">
-                ڕیکلامی {String(activeIndex + 1).padStart(2, "0")} / {String(ads.length).padStart(2, "0")}
+                {t("heroAd.counter")}{String(activeIndex + 1).padStart(2, "0")} / {String(ads.length).padStart(2, "0")}
               </div>
             </div>
 
@@ -126,7 +128,7 @@ export default function HeroAdvertisementBanner({ children }: { children: ReactN
               {cta && (
                 cta.external ? (
                   <a href={cta.href} target="_blank" rel="noopener noreferrer" className="relative mt-6 inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-xl bg-gradient-to-l from-[#ff9a38] to-[#f47721] px-6 py-3 text-sm font-black text-white shadow-[0_12px_28px_rgba(244,119,33,.28)] transition hover:-translate-y-0.5 hover:brightness-105">
-                    {ad.cta_label || "بینینی زیاتر"} <ArrowLeft size={17} />
+                    {ad.cta_label || t("heroAd.more")} <ArrowLeft size={17} />
                   </a>
                 ) : (
                   <Link href={cta.href} className="relative mt-6 inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-xl bg-gradient-to-l from-[#ff9a38] to-[#f47721] px-6 py-3 text-sm font-black text-white shadow-[0_12px_28px_rgba(244,119,33,.28)] transition hover:-translate-y-0.5 hover:brightness-105">
@@ -136,7 +138,7 @@ export default function HeroAdvertisementBanner({ children }: { children: ReactN
               )}
               <div className="relative mt-7 flex items-center gap-2 text-[11px] font-bold text-blue-100/65">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ff9a38] shadow-[0_0_12px_#ff9a38]" />
-                شاخ ستۆر · هەموو پێویستییەکانت لە یەک شوێن
+                {t("heroAd.brandline")}
               </div>
             </div>
 
