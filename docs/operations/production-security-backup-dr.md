@@ -197,7 +197,7 @@ The proposed targets are objectives, not achieved service levels. Supabase's doc
 
 A Supabase Edge Function named `shakh-ops-monitor` is deployed. It checks site/database/Auth health and connected GitHub/Vercel/Resend dependencies where credentials are configured. Its presence does not prove alert delivery, schedule freshness, or complete coverage.
 
-Verified Vercel runtime errors include 13 occurrences of an OpenGraph generation failure affecting 4 users on `/opengraph-image`. A live endpoint check returned HTTP 200 with `content-length: 0`, so the image response is empty despite the status code. Treat this as an unresolved production bug.
+Verified Vercel runtime errors include an OpenGraph generation failure on `/opengraph-image` with the message `lookupType: 5 - substFormat: 3 is not yet supported`; the latest observed production error was on 2026-12-15. A live endpoint check returned HTTP 200 with `content-length: 0`, so the image response is empty despite the status code. The assessment branch now replaces the generated Kurdish/Arabic text in this image with Latin-script copy to avoid the unsupported complex-script font-shaping path. This is a mitigation under validation, not yet a verified production fix.
 
 The following live endpoints returned HTTP 200:
 - `/manifest.webmanifest`
@@ -221,7 +221,7 @@ Do not mark Production Ready until each gate has evidence:
 - [ ] Configure encrypted off-site database and Storage backups.
 - [ ] Record a last-successful-backup timestamp and checksum manifest.
 - [ ] Complete a restore rehearsal in an isolated environment.
-- [ ] Resolve the empty OpenGraph image response and verify a non-empty PNG response.
+- [ ] Verify the assessment-branch OpenGraph mitigation serves a non-empty PNG on preview, then confirm it on production only after explicit release approval.
 - [ ] Run role-based end-to-end tests for Super Admin, merchant, captain, and customer.
 - [ ] Test Android, iPhone, tablet, desktop, Kurdish/Arabic/English, and RTL/LTR.
 - [ ] Confirm Vercel rollback readiness and validate the previous deployment with the current database.
