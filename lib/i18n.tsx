@@ -1949,6 +1949,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "home.nav.privacy": "پاراستنی تایبەتمەندی",
     "home.nav.delete": "سڕینەوەی هەژمار",
     "home.nav.account": "هەژمار",
+    "home.topBanner": "شاخ ستۆر · بازاڕی ئۆنلاین و خزمەتی گەیاندن لە یەک شوێن",
 
   },
   ar: {
@@ -3904,6 +3905,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "home.nav.privacy": "الخصوصية",
     "home.nav.delete": "حذف الحساب",
     "home.nav.account": "الحساب",
+    "home.topBanner": "متجر شاخ · سوق إلكتروني وخدمة توصيل في مكان واحد",
 
   },
   en: {
@@ -5859,6 +5861,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "home.nav.privacy": "Privacy",
     "home.nav.delete": "Delete account",
     "home.nav.account": "Account",
+    "home.topBanner": "Shakh Store · Online marketplace and delivery in one place",
 
   },
 };
