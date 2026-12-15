@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import { ZoneBoundaryEditor, type ZoneBoundary } from "@/components/zone-boundary-editor";
 import { ZoneCircleEditor } from "@/components/zone-circle-editor";
@@ -35,6 +36,7 @@ const initialForm = {
 };
 
 export default function ZonesPage() {
+  const { t, direction } = useShakhLanguage();
   const [zones, setZones] = useState<Zone[]>([]);
   const [form, setForm] = useState(initialForm);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -75,8 +77,8 @@ export default function ZonesPage() {
   }
 
   useEffect(() => {
-    load().catch(() => { setMessage("نەتوانرا زۆنەکان باربکرێن."); setLoading(false); });
-  }, []);
+    load().catch(() => { setMessage(t("adminZones.loadError")); setLoading(false); });
+  }, [t]);
 
   function editZone(zone: Zone) {
     setEditingId(zone.id);
@@ -113,17 +115,17 @@ export default function ZonesPage() {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!isSplitValid) {
-      setMessage("کۆی بەشی شاخ و کاپتن دەبێت یەکسان بێت بە کرێی گەیاندن.");
+      setMessage(t("adminZones.feeSplitInvalid"));
       return;
     }
     const parsedOuterRadiusKm = Number(outerRadiusKm);
     if (zoneType === "circle") {
       if (!effectiveCircleCenter) {
-        setMessage("تکایە ناوەندی دوکان لەسەر نەخشە دیاری بکە.");
+        setMessage(t("adminZones.centerRequired"));
         return;
       }
       if (!Number.isFinite(parsedOuterRadiusKm) || parsedOuterRadiusKm <= innerRadiusM / 1000 || parsedOuterRadiusKm > 100) {
-        setMessage("کۆتایی مەودای بازنە دەبێت لە کۆتایی زۆنی پێشوو زیاتر و لە ١٠٠ کیلۆمەتر کەمتر بێت.");
+        setMessage(t("adminZones.radiusInvalid"));
         return;
       }
     }
@@ -149,27 +151,27 @@ export default function ZonesPage() {
         };
         const { data: savedZoneId, error } = await supabase.rpc("admin_save_service_zone_circle", circleArgs);
         if (error) throw error;
-        if (!savedZoneId) throw new Error("ناسنامەی زۆنی بازنەیی وەرنەگیرا.");
-        setMessage(editingId ? "زۆنی بازنەیی و مەوداکەی نوێ کرایەوە." : "زۆنی بازنەیی زیاد کرا؛ لە زۆنی پێشووەوە بەردەوامە.");
+        if (!savedZoneId) throw new Error(t("adminZones.circleIdMissing"));
+        setMessage(editingId ? t("adminZones.circleUpdated") : t("adminZones.circleCreated"));
       } else {
         const { data: savedZoneId, error } = editingId
           ? await supabase.rpc("admin_save_service_zone", { ...args, p_zone_id: editingId })
           : await supabase.rpc("admin_save_service_zone", args);
         if (error) throw error;
         const zoneId = editingId || savedZoneId;
-        if (!zoneId) throw new Error("ناسنامەی زۆن وەرنەگیرا.");
+        if (!zoneId) throw new Error(t("adminZones.zoneIdMissing"));
         const { error: boundaryError } = await supabase.rpc("admin_save_service_zone_boundary", {
           p_zone_id: zoneId,
           p_boundary_geojson: boundary,
         });
         if (boundaryError) throw boundaryError;
-        setMessage(editingId ? "زۆن و سنووری پۆلیگۆن نوێ کرانەوە." : "زۆنی پۆلیگۆن زیاد کرا.");
+        setMessage(editingId ? t("adminZones.polygonUpdated") : t("adminZones.polygonCreated"));
       }
       resetForm();
       if (zoneType === "circle") setOuterRadiusKm(String(Math.round((parsedOuterRadiusKm + 1) * 10) / 10));
       await load();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "پاشەکەوتکردنی زۆن سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("adminZones.saveError"));
     } finally {
       setSaving(false);
     }
@@ -188,13 +190,13 @@ export default function ZonesPage() {
       p_is_active: !zone.is_active,
     });
     setSaving(false);
-    setMessage(error?.message || (zone.is_active ? "زۆن ناچالاک کرا." : "زۆن چالاک کرایەوە."));
+    setMessage(error?.message || (zone.is_active ? t("adminZones.deactivated") : t("adminZones.activated")));
     if (!error) await load();
   }
 
 async function deleteZone(zone: Zone) {
     const confirmed = window.confirm(
-      `دڵنیایت لە سڕینەوەی زۆنی «${zone.name}»؟ ئەم کردارە ناگەڕێتەوە.`
+      `${t("adminZones.deleteConfirm")}${zone.name}${t("adminZones.deleteConfirm2")}`
     );
     if (!confirmed) return;
 
@@ -221,20 +223,20 @@ async function deleteZone(zone: Zone) {
         setBoundaryEditorVersion((version) => version + 1);
       }
 
-      setMessage("زۆن بە سەرکەوتوویی سڕایەوە.");
+      setMessage(t("adminZones.deleted"));
       await load().catch(() => {
-        setMessage("زۆن سڕایەوە، بەڵام نوێکردنەوەی لیستی زۆنەکان سەرکەوتوو نەبوو.");
+        setMessage(t("adminZones.refreshAfterDeleteError"));
       });
     } catch (error) {
       const reason = error instanceof Error ? error.message.toLowerCase() : "";
       if (reason.includes("existing orders") || reason.includes("order history")) {
-        setMessage("ئەم زۆنە لە ئۆردەری پێشوودا بەکارهاتووە؛ بۆ پاراستنی مێژووی ئۆردەر ناتوانرێت بسڕدرێتەوە. تکایە ناچالاکی بکە.");
+        setMessage(t("adminZones.inUse"));
       } else if (reason.includes("merchant")) {
-        setMessage("ئەم زۆنە بە دوکانێکەوە بەستراوەتەوە. سەرەتا پەیوەندیی زۆن لە دوکانەکە لاببە، پاشان بیسڕەوە.");
+        setMessage(t("adminZones.merchantAttached"));
       } else if (reason.includes("outermost") || reason.includes("later circular")) {
-        setMessage("تەنها دەرەوەترین هەڵقەی زۆنی بازنەیی دەتوانرێت بسڕدرێتەوە. سەرەتا هەڵقە دەرەکییەکان بسڕەوە یان ئەم زۆنە ناچالاک بکە.");
+        setMessage(t("adminZones.outermostOnly"));
       } else {
-        setMessage(error instanceof Error ? error.message : "سڕینەوەی زۆن سەرکەوتوو نەبوو.");
+        setMessage(error instanceof Error ? error.message : t("adminZones.deleteError"));
       }
     } finally {
       setSaving(false);
@@ -259,15 +261,15 @@ async function deleteZone(zone: Zone) {
   const activeCount = useMemo(() => zones.filter((zone) => zone.is_active).length, [zones]);
 
   return (
-    <main className="shakh-route-admin-zones min-h-screen px-4 py-8">
+    <main dir={direction} className="shakh-route-admin-zones min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
-        <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← سوپەر ئەدمین</Link>
+        <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← {t("adminZones.back")}</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-3xl font-black">زۆنەکانی گەیاندن</h1>
-            <p className="mt-2 text-sm text-slate-500">کرێی گەیاندن و دابەشکردنی بڕەکە بۆ شاخ و کاپتن بۆ هەر زۆنێک بە جیاوازی</p>
+            <h1 className="text-3xl font-black">{t("adminZones.title")}</h1>
+            <p className="mt-2 text-sm text-slate-500">{t("adminZones.subtitle")}</p>
           </div>
-          <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-shakh-blue">{activeCount} زۆنی چالاک</span>
+          <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-shakh-blue">{activeCount} {t("adminZones.activeCount")}</span>
         </div>
 
         {message && <p role="status" className="mt-5 rounded-xl bg-blue-50 p-4 text-sm text-blue-800">{message}</p>}
@@ -275,47 +277,47 @@ async function deleteZone(zone: Zone) {
         <section className="mt-6 rounded-2xl bg-white p-6 shadow-soft">
           <div className="flex items-center gap-2">
             {editingId ? <Pencil className="text-shakh-orange"/> : <Plus className="text-shakh-orange"/>}
-            <h2 className="text-xl font-black">{editingId ? "دەستکاریکردنی زۆن" : "زیادکردنی زۆنی نوێ"}</h2>
+            <h2 className="text-xl font-black">{editingId ? t("adminZones.editTitle") : t("adminZones.addTitle")}</h2>
           </div>
           <form onSubmit={save} className="mt-5 space-y-4">
             <div className="grid gap-4 md:grid-cols-2">
-              <label className="block text-sm font-bold">ناوی زۆن / گەڕەک
-                <input required maxLength={120} value={form.name} onChange={(event) => setForm((old) => ({ ...old, name: event.target.value }))} placeholder="بۆ نموونە: عەنکاوە" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
+              <label className="block text-sm font-bold">{t("adminZones.name")}
+                <input required maxLength={120} value={form.name} onChange={(event) => setForm((old) => ({ ...old, name: event.target.value }))} placeholder={t("adminZones.namePlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
               </label>
-              <label className="block text-sm font-bold">تێبینی (ئارەزوومەندانە)
-                <input maxLength={500} value={form.description} onChange={(event) => setForm((old) => ({ ...old, description: event.target.value }))} placeholder="سنووری ناوچە یان وردەکاری" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
+              <label className="block text-sm font-bold">{t("adminZones.description")}
+                <input maxLength={500} value={form.description} onChange={(event) => setForm((old) => ({ ...old, description: event.target.value }))} placeholder={t("adminZones.descriptionPlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
               </label>
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
-              <label className="block text-sm font-bold">کرێی گەیاندن (د.ع)
+              <label className="block text-sm font-bold">{t("adminZones.deliveryFee")}
                 <input required type="number" min="0" step="1" value={form.fee} onChange={(event) => setForm((old) => ({ ...old, fee: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
               </label>
-              <label className="block text-sm font-bold">بەشی شاخ (د.ع)
+              <label className="block text-sm font-bold">{t("adminZones.shakhShare")}
                 <input required type="number" min="0" step="1" value={form.shakh} onChange={(event) => setForm((old) => ({ ...old, shakh: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
               </label>
-              <label className="block text-sm font-bold">بەشی کاپتن (د.ع)
+              <label className="block text-sm font-bold">{t("adminZones.captainShare")}
                 <input required type="number" min="0" step="1" value={form.captain} onChange={(event) => setForm((old) => ({ ...old, captain: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
               </label>
             </div>
 
             <div className={`rounded-xl p-4 text-sm ${isSplitValid ? "bg-green-50 text-green-800" : "bg-amber-50 text-amber-800"}`}>
-              <b>{isSplitValid ? "دابەشکردنی پارە دروستە" : "دابەشکردنی پارە یەکسان نییە"}</b>
+              <b>{isSplitValid ? t("adminZones.splitValid") : t("adminZones.splitInvalid")}</b>
               <p className="mt-1">
-                شاخ: {validAmounts ? shakh.toLocaleString("en-US") : "—"} د.ع
+                {t("adminZones.shakhShare")}: {validAmounts ? shakh.toLocaleString("en-US") : "—"} د.ع
                 {" · "}
-                کاپتن: {validAmounts ? captain.toLocaleString("en-US") : "—"} د.ع
+                {t("adminZones.captainShare")}: {validAmounts ? captain.toLocaleString("en-US") : "—"} د.ع
                 {" · "}
-                کۆی گشتی: {validAmounts ? (shakh + captain).toLocaleString("en-US") : "—"} د.ع
+                {t("adminZones.total")} {validAmounts ? (shakh + captain).toLocaleString("en-US") : "—"} د.ع
               </p>
-              {!isSplitValid && <p className="mt-1">جیاوازی: {Number.isFinite(remaining) ? remaining.toLocaleString("en-US") : "—"} د.ع؛ کۆی دوو بەشەکە دەبێت کرێی گەیاندن بێت.</p>}
+              {!isSplitValid && <p className="mt-1">{t("adminZones.difference")} {Number.isFinite(remaining) ? remaining.toLocaleString("en-US") : "—"} د.ع؛ {t("adminZones.splitHelp")}</p>}
             </div>
 
             {!editingId && (
-              <label className="block text-sm font-bold">شێوەی زۆن
+              <label className="block text-sm font-bold">{t("adminZones.zoneType")}
                 <select value={zoneType} onChange={(event) => setZoneType(event.target.value as "circle" | "polygon")} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3">
-                  <option value="circle">بازنەیی / هەڵقەیی (پێشنیارکراو)</option>
-                  <option value="polygon">پۆلیگۆن / سنووری دەستی</option>
+                  <option value="circle">{t("adminZones.circle")}</option>
+                  <option value="polygon">{t("adminZones.polygon")}</option>
                 </select>
               </label>
             )}
@@ -323,11 +325,11 @@ async function deleteZone(zone: Zone) {
               <div className="space-y-3">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-xl bg-blue-50 p-4">
-                    <p className="text-xs font-bold text-blue-800">سەرەتای ئەم زۆنە</p>
+                    <p className="text-xs font-bold text-blue-800">{t("adminZones.innerStart")}</p>
                     <p className="mt-1 text-xl font-black text-blue-900">{(innerRadiusM / 1000).toFixed(2)} کم</p>
-                    <p className="mt-1 text-xs text-blue-700">کۆتایی زۆنی پێشوو؛ بۆشایی لە نێوان زۆنەکاندا نییە.</p>
+                    <p className="mt-1 text-xs text-blue-700">{t("adminZones.previousEnd")}</p>
                   </div>
-                  <label className="block text-sm font-bold">کۆتایی بازنە (کم)
+                  <label className="block text-sm font-bold">{t("adminZones.outerRadius")}
                     <input type="number" required min={Math.max(0.001, innerRadiusM / 1000 + 0.001)} max="100" step="0.001" value={outerRadiusKm} onChange={(event) => setOuterRadiusKm(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
                   </label>
                 </div>
@@ -351,24 +353,24 @@ async function deleteZone(zone: Zone) {
 
             <div className="flex flex-wrap gap-2">
               <button disabled={saving || !isSplitValid || !form.name.trim() || (zoneType === "circle" && (!effectiveCircleCenter || Number(outerRadiusKm) * 1000 <= innerRadiusM || Number(outerRadiusKm) > 100))} className="inline-flex items-center gap-2 rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">
-                <Save size={17}/>{saving ? "پاشەکەوت دەکرێت..." : editingId ? "پاشەکەوتکردنی گۆڕانکاری" : "زیادکردنی زۆن"}
+                <Save size={17}/>{saving ? t("adminZones.saving") : editingId ? t("adminZones.saveChanges") : t("adminZones.addZone")}
               </button>
-              {editingId && <button type="button" onClick={resetForm} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700"><X size={17}/> هەڵوەشاندنەوە</button>}
+              {editingId && <button type="button" onClick={resetForm} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-700"><X size={17}/> {t("adminZones.cancel")}</button>}
             </div>
           </form>
         </section>
 
         <section className="mt-7">
-          <h2 className="text-xl font-black">هەموو زۆنەکان ({zones.length})</h2>
-          {loading ? <p className="mt-4 text-sm text-slate-500">بارکردن...</p> : zones.length === 0 ? (
-            <p className="mt-4 rounded-2xl bg-white p-8 text-center text-slate-500">هێشتا هیچ زۆنێک زیاد نەکراوە. لەسەرەوە یەکەم زۆن زیاد بکە.</p>
+          <h2 className="text-xl font-black">{t("adminZones.allZones")} ({zones.length})</h2>
+          {loading ? <p className="mt-4 text-sm text-slate-500">{t("adminZones.loading")}</p> : zones.length === 0 ? (
+            <p className="mt-4 rounded-2xl bg-white p-8 text-center text-slate-500">{t("adminZones.empty")}</p>
           ) : zones.map((zone) => (
             <article key={zone.id} className="mt-3 rounded-2xl bg-white p-5 shadow-soft">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-lg font-black">{zone.name}</h3>
-                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${zone.is_active ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>{zone.is_active ? "چالاک" : "ناچالاک"}</span>
+                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${zone.is_active ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>{zone.is_active ? t("adminZones.active") : t("adminZones.inactive")}</span>
                   </div>
                   {zone.description && <p className="mt-1 text-sm text-slate-500">{zone.description}</p>}
                   {zone.zone_type === "circle" ? (
@@ -376,15 +378,15 @@ async function deleteZone(zone: Zone) {
                       {(() => {
                         const previous = circleZones.filter((item) => (item.circle_ring_order || 0) < (zone.circle_ring_order || 0));
                         const inner = previous.reduce((max, item) => Math.max(max, item.circle_outer_radius_m || 0), 0);
-                        return `بازنەی ${(inner / 1000).toFixed(2)} تا ${((zone.circle_outer_radius_m || 0) / 1000).toFixed(2)} کم · ناوەندی هاوبەش`;
+                        return ``${t("adminZones.circleRange")} ${(inner / 1000).toFixed(2)} ${locale === "en" ? "to" : locale === "ar" ? "إلى" : "تا"} ${((zone.circle_outer_radius_m || 0) / 1000).toFixed(2)} کم · ${t("adminZones.sharedCenter")}``;
                       })()}
                     </p>
                   ) : (
-                    <p className={`mt-2 text-xs font-bold ${zone.boundary_geojson ? "text-emerald-700" : "text-amber-700"}`}>{zone.boundary_geojson ? "سنووری پۆلیگۆن تۆمار کراوە" : "سنووری نەخشە دیاری نەکراوە — ئۆردەر وەرناگیرێت"}</p>
+                    <p className={`mt-2 text-xs font-bold ${zone.boundary_geojson ? "text-emerald-700" : "text-amber-700"}`}>{zone.boundary_geojson ? t("adminZones.polygonSaved") : t("adminZones.polygonMissing")}</p>
                   )}
                 </div>
                 <div className="text-left">
-                  <p className="text-xs text-slate-500">کرێی گەیاندن</p>
+                  <p className="text-xs text-slate-500">{t("adminZones.fee")}</p>
                   <b className="text-xl">{zone.delivery_fee_iqd.toLocaleString("en-US")} د.ع</b>
                 </div>
               </div>
@@ -393,8 +395,8 @@ async function deleteZone(zone: Zone) {
                 <div><p className="text-xs text-slate-500">بەشی کاپتن</p><b className="text-lg text-shakh-blue">{zone.captain_delivery_share_iqd.toLocaleString("en-US")} د.ع</b></div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <button disabled={saving} onClick={() => editZone(zone)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-50">دەستکاری</button>
-                <button disabled={saving} onClick={() => void toggleZone(zone)} className="rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold disabled:opacity-50">{zone.is_active ? "ناچالاککردن" : "چالاککردن"}</button>
+                <button disabled={saving} onClick={() => editZone(zone)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-50">{t("adminZones.edit")}</button>
+                <button disabled={saving} onClick={() => void toggleZone(zone)} className="rounded-lg bg-slate-100 px-4 py-2 text-sm font-bold disabled:opacity-50">{zone.is_active ? t("adminZones.deactivate") : t("adminZones.activate")}</button>
                 <button
                   disabled={saving || (zone.zone_type === "circle" && zones.some((item) =>
                     item.zone_type === "circle" &&
@@ -407,14 +409,14 @@ async function deleteZone(zone: Zone) {
                     item.circle_ring_order !== null &&
                     zone.circle_ring_order !== null &&
                     item.circle_ring_order > zone.circle_ring_order
-                  ) ? "تەنها دەرەوەترین هەڵقە دەتوانرێت بسڕدرێتەوە" : "سڕینەوەی زۆن"}
+                  ) ? "{t("adminZones.deleteOutermostHint")}" : t("adminZones.deleteZone")}
                   onClick={() => void deleteZone(zone)}
                   className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <Trash2 size={15}/> سڕینەوە
+                  <Trash2 size={15}/> {t("adminZones.deleteZone")}
                 </button>
               </div>
-              <p className="mt-2 text-[11px] leading-5 text-slate-400">ئەگەر زۆنێک لە ئۆردەری پێشوودا بەکارهاتووە، بۆ پاراستنی مێژووی ئۆردەر تەنها ناچالاکی بکە و مەیسڕەوە.</p>
+              <p className="mt-2 text-[11px] leading-5 text-slate-400">{t("adminZones.historyWarning")}</p>
             </article>
           ))}
         </section>
