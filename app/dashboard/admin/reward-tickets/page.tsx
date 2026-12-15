@@ -456,7 +456,7 @@ export default function AdminRewardTicketsPage() {
       {loaded && entries.length > 0 && (
         <div className="shakh-print-area" aria-label={t("adminTickets.preview")}>
           {pages.map((page, pageIndex) => (
-            <section className="shakh-raffle-page" key={pageIndex} dir="rtl">
+            <section className="shakh-raffle-page" key={pageIndex} dir={direction}>
               <div className="shakh-raffle-grid">
                 {page.map((entry, index) => {
                   const ticketNumber = pageIndex * TICKETS_PER_PAGE + index + 1;
