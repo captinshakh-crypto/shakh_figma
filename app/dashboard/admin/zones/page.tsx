@@ -36,7 +36,7 @@ const initialForm = {
 };
 
 export default function ZonesPage() {
-  const { t, direction } = useShakhLanguage();
+  const { t, direction, locale } = useShakhLanguage();
   const [zones, setZones] = useState<Zone[]>([]);
   const [form, setForm] = useState(initialForm);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -409,7 +409,7 @@ async function deleteZone(zone: Zone) {
                     item.circle_ring_order !== null &&
                     zone.circle_ring_order !== null &&
                     item.circle_ring_order > zone.circle_ring_order
-                  ) ? "{t("adminZones.deleteOutermostHint")}" : t("adminZones.deleteZone")}
+                  ) ? t("adminZones.deleteOutermostHint") : t("adminZones.deleteZone")}
                   onClick={() => void deleteZone(zone)}
                   className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 disabled:cursor-not-allowed disabled:opacity-40"
                 >
