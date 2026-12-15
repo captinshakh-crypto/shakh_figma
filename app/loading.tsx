@@ -1,6 +1,11 @@
+"use client";
+
+import { useShakhLanguage } from "@/lib/i18n";
+
 export default function RouteLoading() {
+  const { t, direction } = useShakhLanguage();
   return (
-    <main className="shakh-loading-page min-h-screen bg-[#f5f8fc] px-4 py-8" aria-label="بارکردنی لاپەڕە">
+    <main dir={direction} className="shakh-loading-page min-h-screen bg-[#f5f8fc] px-4 py-8" aria-label={t("app.loading")}>
       <div className="mx-auto max-w-7xl">
         <header className="flex items-center justify-between gap-3 rounded-2xl bg-[#0a2d50] px-4 py-4">
           <div className="h-9 w-32 animate-pulse rounded-lg bg-white/20"/>
