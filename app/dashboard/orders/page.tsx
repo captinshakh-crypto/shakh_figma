@@ -90,7 +90,7 @@ const actionLabels: Record<string, string> = {
 };
 
 const allStatuses = ["placed", "accepted", "preparing", "ready_for_pickup", "assigned", "picked_up", "delivered"];
-const formatIQD = (value: number) => value.toLocaleString("en-US") + " د.ع";
+const formatIQD = (value: number, locale: string) => value.toLocaleString("en-US") + (locale === "en" ? " IQD" : " د.ع");
 
 export default function OrdersPage() {
   const { t, direction, locale } = useShakhLanguage();
@@ -283,7 +283,7 @@ export default function OrdersPage() {
     const recipient = normalizeWhatsAppRecipient(merchant.phone);
     const total = Number(order.total_iqd ?? order.subtotal_iqd + order.delivery_fee_iqd);
     const itemLines = orderItems.map((item) =>
-      `• ${item.product_title_snapshot} × ${Number(item.quantity).toLocaleString("en-US", { maximumFractionDigits: 3 })} | ${t("orders.unit")} ${formatIQD(item.unit_price_iqd)} | ${t("orders.itemTotal")} ${formatIQD(item.line_total_iqd)}`
+      `• ${item.product_title_snapshot} × ${Number(item.quantity).toLocaleString("en-US", { maximumFractionDigits: 3 })} | ${t("orders.unit")} ${formatIQD(item.unit_price_iqd, locale)} | ${t("orders.itemTotal")} ${formatIQD(item.line_total_iqd, locale)}`
     );
     const receipt = [
       t("orders.receiptTitle"),
@@ -297,9 +297,9 @@ export default function OrdersPage() {
       t("orders.itemList"),
       ...(itemLines.length ? itemLines : [t("orders.noItems")]),
       "",
-      `${t("orders.itemsTotal")} ${formatIQD(order.subtotal_iqd)}`,
-      `${t("orders.deliveryFee")} ${formatIQD(order.delivery_fee_iqd)}`,
-      `${t("orders.orderTotal")} ${formatIQD(total)}`,
+      `${t("orders.itemsTotal")} ${formatIQD(order.subtotal_iqd, locale)}`,
+      `${t("orders.deliveryFee")} ${formatIQD(order.delivery_fee_iqd, locale)}`,
+      `${t("orders.orderTotal")} ${formatIQD(total, locale)}`,
       "",
       `${t("orders.customerPhone")} ${order.delivery_phone}`,
       `${t("orders.deliveryAddress")} ${order.delivery_address}`,
@@ -360,7 +360,7 @@ export default function OrdersPage() {
 
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
 
-        {!loading && ["captain","supermarket","restaurant","butcher_poultry","grocery"].includes(role) && <section className="mt-5 rounded-2xl bg-white p-5 shadow-soft"><h2 className="font-black">{t("orders.dailyTitle")}</h2><p className="mt-1 text-xs text-slate-500">{t("orders.dailyNote")}</p><div className="mt-3 space-y-2">{Object.entries(orders.filter(o=>!!o.settled_at).reduce((acc,o)=>{const day=new Date(o.settled_at!).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});const amount=items.filter(i=>i.order_id===o.id).reduce((n,i)=>n+Number(i.merchant_commission_line_snapshot_iqd||0),0);acc[day]=(acc[day]||0)+amount;return acc;},{} as Record<string,number>)).sort((a,b)=>b[0].localeCompare(a[0])).map(([day,total])=><div key={day} className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm"><span>{new Date(day+"T12:00:00") .toLocaleDateString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</span><b className="text-orange-700">{total.toLocaleString("en-US")} د.ع</b></div>)}</div></section>}
+        {!loading && ["captain","supermarket","restaurant","butcher_poultry","grocery"].includes(role) && <section className="mt-5 rounded-2xl bg-white p-5 shadow-soft"><h2 className="font-black">{t("orders.dailyTitle")}</h2><p className="mt-1 text-xs text-slate-500">{t("orders.dailyNote")}</p><div className="mt-3 space-y-2">{Object.entries(orders.filter(o=>!!o.settled_at).reduce((acc,o)=>{const day=new Date(o.settled_at!).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});const amount=items.filter(i=>i.order_id===o.id).reduce((n,i)=>n+Number(i.merchant_commission_line_snapshot_iqd||0),0);acc[day]=(acc[day]||0)+amount;return acc;},{} as Record<string,number>)).sort((a,b)=>b[0].localeCompare(a[0])).map(([day,total])=><div key={day} className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm"><span>{new Date(day+"T12:00:00") .toLocaleDateString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</span><b className="text-orange-700">{total.toLocaleString("en-US")} {t("currency.iqd")}</b></div>)}</div></section>}
         {loading ? <p className="mt-6 text-slate-500">{t("orders.loading")}</p> : orders.length === 0 ? (
           <div className="mt-6 rounded-2xl bg-white p-10 text-center text-slate-500">{t("orders.empty")}</div>
         ) : (
@@ -395,7 +395,7 @@ export default function OrdersPage() {
                         {orderItems.map((item) => (
                           <div key={item.id} className="flex justify-between gap-3 p-3 text-sm">
                             <span>{item.product_title_snapshot} × {item.quantity}</span>
-                            <div className="text-right"><b>{formatIQD(item.line_total_iqd)}</b>{role !== "customer" && item.merchant_commission_line_snapshot_iqd > 0 && <p className="mt-1 text-xs text-orange-700">{t("orders.commission")} {formatIQD(item.merchant_commission_line_snapshot_iqd)}</p>}</div>
+                            <div className="text-right"><b>{formatIQD(item.line_total_iqd, locale)}</b>{role !== "customer" && item.merchant_commission_line_snapshot_iqd > 0 && <p className="mt-1 text-xs text-orange-700">{t("orders.commission")} {formatIQD(item.merchant_commission_line_snapshot_iqd, locale)}</p>}</div>
                           </div>
                         ))}
                       </div>
@@ -454,9 +454,9 @@ export default function OrdersPage() {
                     <aside className="rounded-xl bg-shakh-mist p-4">
                       <h3 className="font-black">{t("orders.summary")}</h3>
                       <div className="mt-3 space-y-2 text-sm">
-                        <div className="flex justify-between"><span>{t("orders.subtotal")}</span><b>{formatIQD(order.subtotal_iqd)}</b></div>
-                        <div className="flex justify-between"><span>{t("orders.delivery")}</span><b>{formatIQD(order.delivery_fee_iqd)}</b></div>
-                        <div className="flex justify-between border-t border-slate-200 pt-3 font-black"><span>{t("orders.grandTotal")}</span><span>{formatIQD(order.total_iqd || order.subtotal_iqd + order.delivery_fee_iqd)}</span></div>
+                        <div className="flex justify-between"><span>{t("orders.subtotal")}</span><b>{formatIQD(order.subtotal_iqd, locale)}</b></div>
+                        <div className="flex justify-between"><span>{t("orders.delivery")}</span><b>{formatIQD(order.delivery_fee_iqd, locale)}</b></div>
+                        <div className="flex justify-between border-t border-slate-200 pt-3 font-black"><span>{t("orders.grandTotal")}</span><span>{formatIQD(order.total_iqd || order.subtotal_iqd + order.delivery_fee_iqd, locale)}</span></div>
                       </div>
                       {role === "super_admin" && order.merchant_id && (() => {
                         const receipt = merchantReceipt(order, orderItems);
