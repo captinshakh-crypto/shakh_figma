@@ -283,7 +283,7 @@ export default function HomePage() {
             <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[11px] font-black text-white">
               <Sparkles size={14}/> {t("home.storeFeatureTag")}
             </span>
-            <h1 className="mt-3 text-2xl font-black leading-tight text-white sm:text-4xl">شاخ ستۆر</h1>
+            <h1 className="mt-3 text-2xl font-black leading-tight text-white sm:text-4xl">{t("home.brandName")}</h1>
             <p className="mt-2 max-w-xl text-xs font-bold leading-7 text-orange-50 sm:text-sm sm:leading-8">{t("home.storeFeatureBody")}</p>
             <Link href="/shop?store=shakh_store" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#e96517] shadow-lg transition hover:-translate-y-0.5 hover:bg-orange-50 sm:min-h-12 sm:px-6 sm:text-sm">
               {t("home.storeFeatureButton")} <ArrowLeft size={16}/>
@@ -412,7 +412,7 @@ export default function HomePage() {
       <section id="dashboard-preview" className="overflow-hidden bg-[#082b58] py-14 text-white sm:py-20">
         <div className="mx-auto grid max-w-[1480px] items-center gap-10 px-4 sm:px-7 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
           <div dir={direction} className="text-right">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffb276]"><LayoutDashboard size={15}/> داشبۆردی تایبەتی شاخ</p>
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#f47721]/15 px-4 py-2 text-xs font-black text-[#ffb276]"><LayoutDashboard size={15}/> {t("home.dashboardPreviewEyebrow")}</p>
             <h2 className="mt-5 text-3xl font-black leading-[1.5] sm:text-4xl">{t("home.dashboardTitle1")}<br/><span className="text-[#ff9a38]">{t("home.dashboardTitle2")}</span></h2>
             <p className="mt-4 max-w-lg text-sm leading-8 text-blue-100">{t("home.dashboardBody")}</p>
             <Link href={accountHref} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#f47721] px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-1 hover:bg-[#e76517]">
@@ -423,7 +423,7 @@ export default function HomePage() {
             <div className="shakh-preview-laptop absolute left-0 right-10 top-4 overflow-hidden rounded-[1.5rem] border-[7px] border-[#cad6e3] bg-white p-2 text-[#0a2d50] shadow-[0_30px_60px_rgba(0,0,0,.32)] sm:right-6 sm:top-0">
               <div className="rounded-xl border border-slate-100 bg-[#f5f8fc] p-3 sm:p-4">
                 <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                  <div dir={direction} className="flex items-center gap-2 text-xs font-black"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#f47721] text-white">ش</span> شاخ ستۆر</div>
+                  <div dir={direction} className="flex items-center gap-2 text-xs font-black"><span className="grid h-8 w-8 place-items-center rounded-xl bg-[#f47721] text-white">ش</span> {t("home.brandName")}</div>
                   <span className="rounded-full bg-blue-50 px-3 py-1 text-[10px] font-black text-[#1769aa]">{t("home.mockPreview")}</span>
                 </div>
                 <div className="mt-3 grid grid-cols-4 gap-2">
@@ -449,7 +449,7 @@ export default function HomePage() {
                 <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-slate-300"/>
                 <div className="rounded-xl bg-[#f47721] p-2 text-right text-white"><b className="text-[10px]">شاخ ستۆر</b><p className="mt-1 text-[8px]">{t("home.mock.mobileMarket")}</p></div>
                 <div className="mt-2 grid grid-cols-2 gap-1">
-                  {["شاخ ستۆر","سوپەرمارکێت","چێشتخانە","گۆشت و سپیاتی","بەقالی"].map((v,i)=><div key={v} className="rounded-lg bg-white p-2 text-center text-[8px] font-black shadow-sm"><span className="block text-base">{["🛍️","🛒","🍽️","🥩","🥬"][i]}</span>{v}</div>)}
+                  {["shakh_store","supermarket","restaurant","butcher_poultry","grocery"].map((key,i)=><div key={key} className="rounded-lg bg-white p-2 text-center text-[8px] font-black shadow-sm"><span className="block text-base">{["🛍️","🛒","🍽️","🥩","🥬"][i]}</span>{t(`home.store.${key}`)}</div>)}
                 </div>
                 <div className="mt-2 rounded-lg bg-white p-2 text-right"><b className="text-[8px]">{t("home.mock.yourOrder")}</b><span className="mt-1 block text-[7px] text-green-700">{t("home.mock.deliveryStatus")}</span></div>
               </div>
@@ -472,7 +472,7 @@ export default function HomePage() {
           <Link href="/delete-account" className="hover:text-[#f47721]">{t("home.nav.delete")}</Link>
           <Link href={accountHref} className="hover:text-[#f47721]">{t("home.nav.account")}</Link>
         </div>
-        <p className="mt-3 text-[10px] text-slate-400">وێنەی گەیاندن: Adhitya Sibikumar / Unsplash</p>
+        <p className="mt-3 text-[10px] text-slate-400">{t("home.photoCredit")}</p>
       </footer>
     </main>
   );
