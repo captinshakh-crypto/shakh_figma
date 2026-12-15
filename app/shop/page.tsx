@@ -6,6 +6,7 @@ import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, Slider
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
+import { shareProductToTikTok } from "@/lib/share-to-tiktok";
 
 type ProductVariant = {
   id: string;
@@ -790,17 +791,29 @@ export default function ShopPage() {
     }
   }
 
-  function shareProduct(product: Product) {
+  async function shareProduct(product: Product) {
     const url = getShopShareUrl(product.id);
-    const text = product.title + " — " + product.price_iqd.toLocaleString("en-US") +
+    const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") +
       " د.ع. ئەم کاڵایە لە شاخ ستۆر ببینە و داوای بکە.";
-    void shareUrl(
-      url,
-      product.title + " | SHAKH STORE",
-      text,
-      "لینکی ئەم پۆستە شێر کرا.",
-      () => setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 })),
-    );
+    const imageUrl = product.image_path
+      ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
+      : null;
+
+    try {
+      const result = await shareProductToTikTok({
+        title: product.title + " | SHAKH STORE",
+        caption,
+        url,
+        imageUrl,
+      });
+      if (result === "cancelled") return;
+      setMessage(result === "shared"
+        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
+        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+      setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
+    } catch {
+      setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+    }
   }
 
   function shareAllProducts() {
@@ -1246,7 +1259,7 @@ export default function ShopPage() {
                         type="button"
                         onClick={() => shareProduct(product)}
                         aria-label={`شێرکردنی ${product.title}`}
-                        title="شێرکردن"
+                        title="ناردنی وێنە و زانیاری بۆ TikTok"
                         className="shakh-premium-product-card__toolbar-share"
                       >
                         <Share2 size={16}/>
