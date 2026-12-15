@@ -8,14 +8,14 @@ type Messages = Record<string, string>;
 
 const messages: Record<ShakhLocale, Messages> = {
   ckb: {
-    language: "زمان", home: "سەرەتا", marketplace: "بازاڕ", stores: "دوکانەکان", benefits: "تایبەتمەندییەکان",
+    mobileNavigation: "ناڤیگەیشنی مۆبایل", "سەرەتا": "سەرەتا", "بازاڕ": "بازاڕ", "سەبەتە": "سەبەتە", "ئاگاداری": "ئاگاداری", "داشبۆرد": "داشبۆرد", "چوونەژوورەوە": "چوونەژوورەوە", "ئەدمین": "ئەدمین", language: "زمان", home: "سەرەتا", marketplace: "بازاڕ", stores: "دوکانەکان", benefits: "تایبەتمەندییەکان",
     support: "پشتگیری", search: "گەڕان", cart: "سەبەتە", account: "هەژمار", dashboard: "داشبۆرد",
     logout: "دەرچوون لە هەژمار", help: "یارمەتی", main: "سەرەکی", system: "بەڕێوەبردنی سیستەم",
     work: "کار و خزمەتگوزاری", finance: "هەژمار و دارایی", notifications: "ئاگادارییەکان",
     welcome: "بەخێربێیت", backHome: "گەڕانەوە بۆ سەرەکی شاخ", panel: "پانێڵی بەڕێوەبردن",
   },
   ar: {
-    language: "اللغة", home: "الرئيسية", marketplace: "السوق", stores: "المتاجر", benefits: "المميزات",
+    mobileNavigation: "التنقل على الهاتف", "سەرەتا": "الرئيسية", "بازاڕ": "السوق", "سەبەتە": "السلة", "ئاگاداری": "الإشعارات", "داشبۆرد": "لوحة التحكم", "چوونەژوورەوە": "تسجيل الدخول", "ئەدمین": "المشرف", language: "اللغة", home: "الرئيسية", marketplace: "السوق", stores: "المتاجر", benefits: "المميزات",
     support: "الدعم", search: "بحث", cart: "السلة", account: "الحساب", dashboard: "لوحة التحكم",
     logout: "تسجيل الخروج", help: "المساعدة", main: "الرئيسية", system: "إدارة النظام",
     work: "العمل والخدمات", finance: "الحساب والمالية", notifications: "الإشعارات",
@@ -33,7 +33,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "هەژمار و دارایی": "الحساب والمالية", "مینۆ": "القائمة", "یارمەتی": "المساعدة",
   },
   en: {
-    language: "Language", home: "Home", marketplace: "Marketplace", stores: "Stores", benefits: "Features",
+    mobileNavigation: "Mobile navigation", "سەرەتا": "Home", "بازاڕ": "Marketplace", "سەبەتە": "Cart", "ئاگاداری": "Notifications", "داشبۆرد": "Dashboard", "چوونەژوورەوە": "Sign in", "ئەدمین": "Admin", language: "Language", home: "Home", marketplace: "Marketplace", stores: "Stores", benefits: "Features",
     support: "Support", search: "Search", cart: "Cart", account: "Account", dashboard: "Dashboard",
     logout: "Sign out", help: "Help", main: "Main", system: "System management",
     work: "Work & services", finance: "Account & finance", notifications: "Notifications",
