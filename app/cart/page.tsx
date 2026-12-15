@@ -524,9 +524,9 @@ export default function CartPage() {
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <button type="button" aria-label="aria-label={t("cart.decrease")}" onClick={() => changeQuantity(item, -1)} className="h-9 w-9 rounded-lg bg-slate-100">−</button>
+                        <button type="button" aria-label={t("cart.decrease")} onClick={() => changeQuantity(item, -1)} className="h-9 w-9 rounded-lg bg-slate-100">−</button>
                         <b className="min-w-16 text-center">{item.quantity.toLocaleString("en-US", { maximumFractionDigits: 3 })} {unitLabels[item.unit || "piece"] || item.unit}</b>
-                        <button type="button" aria-label="aria-label={t("cart.increase")}" disabled={!canIncreaseItem(item)} onClick={() => changeQuantity(item, 1)} className="h-9 w-9 rounded-lg bg-slate-100 disabled:opacity-40">+</button>
+                        <button type="button" aria-label={t("cart.increase")} disabled={!canIncreaseItem(item)} onClick={() => changeQuantity(item, 1)} className="h-9 w-9 rounded-lg bg-slate-100 disabled:opacity-40">+</button>
                       </div>
                     </div>
                   ))}
@@ -551,7 +551,7 @@ export default function CartPage() {
               <section className="rounded-2xl bg-white p-5 shadow-soft">
                 <h2 className="font-black">{t("cart.deliveryInfo")}</h2>
                 <label className="mt-4 block text-sm font-bold">{t("cart.address")}
-                  <textarea required minLength={8} maxLength={500} rows={3} value={deliveryAddress} onChange={(event) => setDeliveryAddress(event.target.value)} placeholder="{t("cart.addressPlaceholder")}" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                  <textarea required minLength={8} maxLength={500} rows={3} value={deliveryAddress} onChange={(event) => setDeliveryAddress(event.target.value)} placeholder={t("cart.addressPlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                 </label>
                 <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex items-start gap-3">
@@ -562,7 +562,7 @@ export default function CartPage() {
                       {deliveryCoordinates && <p className="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 size={14}/> GPS ±{Math.round(deliveryCoordinates.accuracy)} مەتر · {deliveryCoordinates.latitude.toFixed(5)}, {deliveryCoordinates.longitude.toFixed(5)}</p>}
                     </div>
                   </div>
-                  {deliveryCoordinates && <iframe title="title={t("cart.mapTitle")}" className="mt-3 h-56 w-full rounded-xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${deliveryCoordinates.longitude-0.006},${deliveryCoordinates.latitude-0.004},${deliveryCoordinates.longitude+0.006},${deliveryCoordinates.latitude+0.004}&layer=mapnik&marker=${deliveryCoordinates.latitude},${deliveryCoordinates.longitude}`} />}
+                  {deliveryCoordinates && <iframe title={t("cart.mapTitle")} className="mt-3 h-56 w-full rounded-xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${deliveryCoordinates.longitude-0.006},${deliveryCoordinates.latitude-0.004},${deliveryCoordinates.longitude+0.006},${deliveryCoordinates.latitude+0.004}&layer=mapnik&marker=${deliveryCoordinates.latitude},${deliveryCoordinates.longitude}`} />}
                   <button type="button" onClick={captureDeliveryLocation} disabled={locating} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-shakh-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
                     <LocateFixed size={17}/>{locating ? "{t("cart.gpsLoading")}" : deliveryCoordinates ? "{t("cart.gpsRefresh")}" : "{t("cart.gpsEnable")}"}
                   </button>
