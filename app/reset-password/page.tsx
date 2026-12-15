@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 
-export default function ResetPasswordPage() {
+export default function ResetPasswordPage() {\n  const { t, direction } = useShakhLanguage();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [ready, setReady] = useState<boolean | null>(null);
@@ -32,7 +33,7 @@ export default function ResetPasswordPage() {
       if (active) {
         setReady(false);
         setMessageError(true);
-        setMessage("پشکنینی لینکی گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو.");
+        setMessage("پشکنینی لینکی {t("reset.submit")} سەرکەوتوو نەبوو.");
       }
     });
 
@@ -52,7 +53,7 @@ export default function ResetPasswordPage() {
           ? "لینکی ئیمەیڵەکە کۆدی پشتڕاستکردنەوەی تێدا نییە."
           : error === "missing_token"
             ? "لینکی ئیمەیڵەکە ناسنامەی پشتڕاستکردنەوەی تێدا نییە."
-            : "کۆدی لینکی گۆڕینی وشەی نهێنی نەیتوانی سێشن دروست بکات. تکایە لینکی نوێ داوا بکە."
+            : "کۆدی لینکی {t("reset.submit")} نەیتوانی سێشن دروست بکات. تکایە لینکی نوێ داوا بکە."
       );
     }
   }, []);
@@ -77,7 +78,7 @@ export default function ResetPasswordPage() {
       const { error } = await createClient().auth.updateUser({ password });
       if (error) {
         setMessageError(true);
-        setMessage("گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو. تکایە لینکی نوێ داوا بکە.");
+        setMessage("{t("reset.submit")} سەرکەوتوو نەبوو. تکایە لینکی نوێ داوا بکە.");
       } else {
         setMessage("وشەی نهێنی بە سەرکەوتوویی گۆڕدرا.");
         window.setTimeout(() => window.location.replace("/dashboard"), 1200);
@@ -91,28 +92,28 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="shakh-auth-page grid min-h-screen place-items-center px-4 py-10">
+    <main dir={direction} className="shakh-auth-page grid min-h-screen place-items-center px-4 py-10">
       <section className="w-full max-w-md rounded-3xl bg-white p-7 shadow-soft">
-        <Link href="/login" className="font-bold text-shakh-blue">← گەڕانەوە بۆ چوونەژوورەوە</Link>
-        <h1 className="mt-7 text-2xl font-black">دانانی وشەی نهێنیی نوێ</h1>
+        <Link href="/login" className="font-bold text-shakh-blue">← {t("forgot.back")}</Link>
+        <h1 className="mt-7 text-2xl font-black">{t("reset.title")}</h1>
 
         {ready === null ? (
-          <p className="mt-4 text-sm text-slate-600">تکایە چاوەڕێ بکە، لینکی گۆڕینی وشەی نهێنی پشتڕاست دەکرێتەوە...</p>
+          <p className="mt-4 text-sm text-slate-600">{t("reset.wait")}</p>
         ) : !ready ? (
           <div className="mt-4 space-y-3">
-            <p className="text-sm text-slate-600">لینکی گۆڕینی وشەی نهێنی پشتڕاست نەکراوەتەوە یان بەسەرچووە.</p>
-            <Link className="inline-block rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white" href="/forgot-password">داواکردنی لینکی نوێ</Link>
+            <p className="text-sm text-slate-600">لینکی {t("reset.submit")} پشتڕاست نەکراوەتەوە یان بەسەرچووە.</p>
+            <Link className="inline-block rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white" href="/forgot-password">{t("reset.request")}</Link>
           </div>
         ) : (
           <form onSubmit={submit} className="mt-6 space-y-4">
-            <label className="block text-sm font-bold">وشەی نهێنیی نوێ
+            <label className="block text-sm font-bold">{t("auth.password")}
               <input required minLength={8} autoComplete="new-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
             </label>
-            <label className="block text-sm font-bold">دووبارە وشەی نهێنی
+            <label className="block text-sm font-bold">{t("reset.confirm")}
               <input required minLength={8} autoComplete="new-password" type="password" value={confirm} onChange={(event) => setConfirm(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
             </label>
             <button disabled={busy} className="w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
-              {busy ? "تکایە چاوەڕێ بکە..." : "گۆڕینی وشەی نهێنی"}
+              {busy ? "{t("auth.wait")}" : "{t("reset.submit")}"}
             </button>
           </form>
         )}
