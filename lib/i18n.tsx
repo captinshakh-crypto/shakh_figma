@@ -1466,6 +1466,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminAds.deactivate": "ناچالاککردن",
     "adminAds.activate": "چالاککردن",
     "adminAds.delete": "سڕینەوە",
+    "adminAds.deleteConfirmEnd": "»؟",
 
   },
   ar: {
@@ -2938,6 +2939,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminAds.deactivate": "تعطيل",
     "adminAds.activate": "تفعيل",
     "adminAds.delete": "حذف",
+    "adminAds.deleteConfirmEnd": "»؟",
 
   },
   en: {
@@ -4410,6 +4412,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminAds.deactivate": "Deactivate",
     "adminAds.activate": "Activate",
     "adminAds.delete": "Delete",
+    "adminAds.deleteConfirmEnd": "\"?",
 
   },
 };
