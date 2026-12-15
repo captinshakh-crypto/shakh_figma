@@ -1086,6 +1086,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminZones.deactivate": "ناچالاککردن",
     "adminZones.activate": "چالاککردن",
     "adminZones.historyWarning": "ئەگەر زۆنێک لە ئۆردەری پێشوودا بەکارهاتووە، بۆ پاراستنی مێژووی ئۆردەر تەنها ناچالاکی بکە و مەیسڕەوە.",
+    "units.km": "کم",
 
   },
   ar: {
@@ -2178,6 +2179,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminZones.deactivate": "تعطيل",
     "adminZones.activate": "تفعيل",
     "adminZones.historyWarning": "إذا استُخدمت المنطقة في طلبات سابقة، عطّلها فقط للحفاظ على سجل الطلبات ولا تحذفها.",
+    "units.km": "كم",
 
   },
   en: {
@@ -3270,6 +3272,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminZones.deactivate": "Deactivate",
     "adminZones.activate": "Activate",
     "adminZones.historyWarning": "If a zone has been used by previous orders, deactivate it instead of deleting it to preserve order history.",
+    "units.km": "km",
 
   },
 };
