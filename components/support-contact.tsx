@@ -34,13 +34,13 @@ export function SupportContactSection() {
           <a
             href={telephoneHref}
             className="group flex min-h-36 items-center gap-4 rounded-3xl border border-blue-100 bg-white p-5 shadow-[0_12px_34px_rgba(12,44,75,.07)] transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-6"
-            aria-label={`{t("support.phone")} بە ${supportNumber}`}
+            aria-label={`${t("support.phone")} بە ${supportNumber}`}
           >
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-50 text-[#1769aa] transition group-hover:bg-[#1769aa] group-hover:text-white">
               <PhoneCall size={25}/>
             </span>
             <span className="min-w-0">
-              <b className="block text-base font-black text-[#0a2d50] sm:text-lg">پەیوەندی تەلەفۆنی</b>
+              <b className="block text-base font-black text-[#0a2d50] sm:text-lg">{t("support.phone")}</b>
               <span dir="ltr" className="mt-2 block text-lg font-black tracking-wider text-[#1769aa]">{supportNumber}</span>
               <span className="mt-1 block text-xs font-semibold text-slate-500">{t("support.phoneAction")}</span>
             </span>
@@ -74,6 +74,7 @@ export function SupportContactSection() {
 }
 
 export function SupportLink({ className = "" }: { className?: string }) {
+  const { t } = useShakhLanguage();
   return (
     <Link
       href="/support"
