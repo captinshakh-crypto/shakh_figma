@@ -1421,7 +1421,7 @@ export default function StorePage() {
                         <div className="shakh-store-manage-product-details">
                           {isAdmin && <p>{product.variants.length > 0
                             ? `${product.variants.length} ڕەنگی جیاواز · تێچوو و قازانج بەپێی نرخی کڕینی هەر ڕەنگ تۆمار دەکرێت`
-                            : `نرخی کڕین: ${product.cost_price_iqd === null ? "تۆمار نەکراوە" : formatIQD(product.cost_price_iqd)} · قازانجی هەر دانە: ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd)}`}</p>}
+                            : `${t("store.purchasePriceLabel")} ${product.cost_price_iqd === null ? t("store.notRecorded") : formatIQD(product.cost_price_iqd)} · ${t("store.profitPerUnit")} ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd)}`}</p>}
                           {product.referral_commission_iqd > 0
                             ? <p className="is-reward">{t("store.rewardPerUnit")} <b>{formatIQD(product.referral_commission_iqd)}</b></p>
                             : <p className="is-muted">{t("store.noReward")}</p>}
