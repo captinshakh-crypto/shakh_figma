@@ -559,7 +559,7 @@ export default function CartPage() {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold">{t("cart.gpsTitle")}</p>
                       <p className="mt-1 text-xs leading-6 text-slate-500">{t("cart.gpsHelp")}</p>
-                      {deliveryCoordinates && <p className="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 size={14}/> GPS ±{Math.round(deliveryCoordinates.accuracy)} مەتر · {deliveryCoordinates.latitude.toFixed(5)}, {deliveryCoordinates.longitude.toFixed(5)}</p>}
+                      {deliveryCoordinates && <p className="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 size={14}/> GPS ±{Math.round(deliveryCoordinates.accuracy)} {t("units.meters")} · {deliveryCoordinates.latitude.toFixed(5)}, {deliveryCoordinates.longitude.toFixed(5)}</p>}
                     </div>
                   </div>
                   {deliveryCoordinates && <iframe title={t("cart.mapTitle")} className="mt-3 h-56 w-full rounded-xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${deliveryCoordinates.longitude-0.006},${deliveryCoordinates.latitude-0.004},${deliveryCoordinates.longitude+0.006},${deliveryCoordinates.latitude+0.004}&layer=mapnik&marker=${deliveryCoordinates.latitude},${deliveryCoordinates.longitude}`} />}
@@ -617,7 +617,7 @@ export default function CartPage() {
                     <b className="block">{t("cart.blockedTitle")}</b>
                     {accountRole
                       ? <>ڕۆڵی هەژمارەکەت «{roleLabels[accountRole] || accountRole}» ـە. {t("cart.blockedBody")}</>
-                      : <>هەژماری چالاکی کڕیار بۆ ئەم بەکارهێنەرە نەدۆزرایەوە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە یان پەیوەندی بە پشتگیرییەوە بکە.</>}
+                      : <>{t("cart.blockedUnknown")}</>}
                   </div>
                 )}
                 <button type="submit"
