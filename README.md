@@ -65,7 +65,7 @@ The super-admin dashboard includes an official-account publishing composer at `/
    - `TIKTOK_CLIENT_SECRET`
    - `TIKTOK_REDIRECT_URI=https://daim-post.online/api/tiktok/callback`
    - `TIKTOK_TOKEN_ENCRYPTION_KEY` — generate a 32-byte key with `openssl rand -base64 32`.
-6. Apply the additive migration `supabase/migrations/202612150001_shakh_tiktok_official_integration.sql`. It creates a separate encrypted-integration table and a dedicated video-media bucket; it does not alter products, orders, wallets, commissions, or existing merchant records.
+6. Apply the additive migration `supabase/migrations/202612150001_shakh_tiktok_official_integration.sql`. It creates a separate encrypted-integration table and a dedicated video-media bucket; it does not alter products, orders, wallets, commissions, or existing merchant records. A manual rollback script is provided at `supabase/rollback/202612150001_shakh_tiktok_official_integration.rollback.sql`; it deletes any uploaded TikTok video assets, so review before using.
 7. Sign in as an active super-admin, open **Dashboard → TikTok**, and connect the official Shakh Store TikTok account. The OAuth access and refresh tokens are encrypted before they are stored.
 
 ### Publishing safeguards
