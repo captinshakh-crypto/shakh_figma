@@ -297,7 +297,7 @@ export default function AdminHeroAdvertisementsPage() {
   }
 
   async function deleteAdvertisement(ad: HeroAd) {
-    if (!window.confirm(`${t("adminAds.deleteConfirm")}${ad.title}"?`)) return;
+    if (!window.confirm(`${t("adminAds.deleteConfirm")}${ad.title}${t("adminAds.deleteConfirmEnd")}`)) return;
     setBusyId(ad.id);
     setError("");
     setNotice("");
@@ -329,7 +329,7 @@ export default function AdminHeroAdvertisementsPage() {
       <div className="mx-auto max-w-6xl">
         <Link href="/dashboard/admin" className="inline-flex items-center gap-2 font-bold text-shakh-blue"><ArrowRight size={17}/> {t("adminAds.back")}</Link>
         <header className="mt-5 flex flex-wrap items-end justify-between gap-4">
-          <div dir="rtl" className="text-right">
+          <div dir={direction} className="text-right">
             <span className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1.5 text-xs font-black text-orange-700"><Megaphone size={14}/> {t("adminAds.manage")}</span>
             <h1 className="mt-3 text-2xl font-black text-[#0a2d50] sm:text-3xl">{t("adminAds.title")}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">{t("adminAds.subtitle")}</p>
@@ -389,7 +389,7 @@ export default function AdminHeroAdvertisementsPage() {
                 {filePreview || editing?.image_path ? (
                   <img src={filePreview || imageUrl(editing!.image_path)} alt=t("adminAds.preview") className="aspect-[16/10] w-full object-cover"/>
                 ) : (
-                  <div className="grid aspect-[16/10] place-items-center text-center text-slate-400"><div><ImagePlus size={34} className="mx-auto"/><p className="mt-2 text-xs">وێنەی ڕیکلام هەڵبژێرە</p></div></div>
+                  <div className="grid aspect-[16/10] place-items-center text-center text-slate-400"><div><ImagePlus size={34} className="mx-auto"/><p className="mt-2 text-xs">{t("adminAds.chooseImage")}</p></div></div>
                 )}
               </div>
               <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setSelectedFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-xs text-slate-600 file:ml-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:font-bold file:text-blue-800"/>
