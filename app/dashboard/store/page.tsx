@@ -174,8 +174,8 @@ async function compressProductImage(file: File, t: (key: string) => string): Pro
   }
 }
 
-function formatIQD(value: number) {
-  return value.toLocaleString("en-US") + " د.ع";
+function formatIQD(value: number, locale: string) {
+  return value.toLocaleString("en-US") + (locale === "en" ? " IQD" : " د.ع");
 }
 
 export default function StorePage() {
@@ -801,7 +801,7 @@ export default function StorePage() {
     const imageUrl = product.image_path
       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
       : null;
-    const caption = `${product.title} — ${formatIQD(product.price_iqd)}. ${t("store.shareCaption")}`;
+    const caption = `${product.title} — ${formatIQD(product.price_iqd, locale)}. ${t("store.shareCaption")}`;
 
     try {
       const result = await shareProductToTikTok({
@@ -1108,7 +1108,7 @@ export default function StorePage() {
                     {recentOrders.slice(0,5).map((order) => (
                       <div key={order.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5" dir={direction}>
                         <div className="min-w-0"><b className="block font-mono text-[10px] text-[#0a2d50]">#{order.id.slice(0,8).toUpperCase()}</b><span className="mt-1 block text-[10px] font-semibold text-slate-500">{new Date(order.placed_at).toLocaleDateString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</span></div>
-                        <div className="text-left"><b className="block text-xs font-black text-[#0a2d50]">{Number(order.total_iqd || 0).toLocaleString("en-US")} د.ع</b><span className="mt-1 inline-flex rounded-full bg-white px-2 py-1 text-[9px] font-bold text-slate-600">{orderStatusName(order.status)}</span></div>
+                        <div className="text-left"><b className="block text-xs font-black text-[#0a2d50]">{Number(order.total_iqd || 0).toLocaleString("en-US")} {t("currency.iqd")}</b><span className="mt-1 inline-flex rounded-full bg-white px-2 py-1 text-[9px] font-bold text-slate-600">{orderStatusName(order.status)}</span></div>
                       </div>
                     ))}
                   </div>
@@ -1255,7 +1255,7 @@ export default function StorePage() {
                     <input required type="number" min="0" step="1" value={form.costPrice} onChange={(event) => setForm((old) => ({ ...old, costPrice: event.target.value }))} placeholder={t("store.purchaseCost")} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                   </label>}
                   <label className="shakh-required-label block text-sm font-bold">{t("store.price")} <span aria-hidden="true" className="text-red-600">*</span>
-                    <input required type="number" min="1" step="1" value={form.price} onChange={(event) => setForm((old) => ({ ...old, price: event.target.value }))} placeholder="١٠٠٠" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                    <input required type="number" min="1" step="1" value={form.price} onChange={(event) => setForm((old) => ({ ...old, price: event.target.value }))} placeholder={locale === "en" ? "1000" : "١٠٠٠"} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                   </label>
                   <label className="block text-sm font-bold">{t("store.unit")}
                     <select value={form.unit} onChange={(event) => setForm((old) => ({ ...old, unit: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 p-3">
@@ -1413,7 +1413,7 @@ export default function StorePage() {
                               <h3 title={product.title}>{product.title}</h3>
                               <span className={`shakh-store-product-status ${product.approval_status === "pending" ? "is-pending" : product.approval_status === "rejected" ? "is-rejected" : product.is_available && !outOfStock ? "is-available" : "is-disabled"}`}>{product.approval_status === "pending" ? t("store.approval.pending") : product.approval_status === "rejected" ? t("store.approval.rejected") : outOfStock ? t("store.stockEmpty") : product.is_available ? t("store.available") : t("store.inactive")}</span>
                             </div>
-                            <div className="shakh-store-manage-product-price">{product.variants.length > 0 ? t("store.from") : ""}{formatIQD(lowestVariantPrice)} <small>/ {localizedUnits.find((unit) => unit.value === product.unit)?.label || product.unit}</small></div>
+                            <div className="shakh-store-manage-product-price">{product.variants.length > 0 ? t("store.from") : ""}{formatIQD(lowestVariantPrice, locale)} <small>/ {localizedUnits.find((unit) => unit.value === product.unit)?.label || product.unit}</small></div>
                             <div className="shakh-store-manage-product-stock">{t("store.stock")} <b>{product.stock_quantity === null ? t("store.unlimited") : product.stock_quantity.toLocaleString("en-US") + " " + (localizedUnits.find((unit) => unit.value === product.unit)?.label || product.unit)}</b></div>
                             {isAdmin && !product.is_shakh_store && <p className="shakh-store-manage-product-owner">{t("store.postOwner")} {merchantNames[product.merchant_id || ""] || t("store.unknownMerchant")}</p>}
                           </div>
@@ -1421,9 +1421,9 @@ export default function StorePage() {
                         <div className="shakh-store-manage-product-details">
                           {isAdmin && <p>{product.variants.length > 0
                             ? `${product.variants.length} ڕەنگی جیاواز · تێچوو و قازانج بەپێی نرخی کڕینی هەر ڕەنگ تۆمار دەکرێت`
-                            : `${t("store.purchasePriceLabel")} ${product.cost_price_iqd === null ? t("store.notRecorded") : formatIQD(product.cost_price_iqd)} · ${t("store.profitPerUnit")} ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd)}`}</p>}
+                            : `${t("store.purchasePriceLabel")} ${product.cost_price_iqd === null ? t("store.notRecorded") : formatIQD(product.cost_price_iqd, locale)} · ${t("store.profitPerUnit")} ${product.cost_price_iqd === null ? "—" : formatIQD(product.price_iqd - product.cost_price_iqd, locale)}`}</p>}
                           {product.referral_commission_iqd > 0
-                            ? <p className="is-reward">{t("store.rewardPerUnit")} <b>{formatIQD(product.referral_commission_iqd)}</b></p>
+                            ? <p className="is-reward">{t("store.rewardPerUnit")} <b>{formatIQD(product.referral_commission_iqd, locale)}</b></p>
                             : <p className="is-muted">{t("store.noReward")}</p>}
                           {product.description && <p className="shakh-store-manage-product-description">{product.description}</p>}
                           {product.rejection_reason && <p className="is-rejected">{t("store.rejectionReason")} {product.rejection_reason}</p>}
