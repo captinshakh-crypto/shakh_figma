@@ -383,7 +383,7 @@ export default function CartPage() {
             : `ببورە، گەیاندن بۆ شوێنی دیاریکراوت لە ${invalidMatch.group.storeName} بەردەست نییە.`);
         } else {
           const fee = matches.reduce((sum, match) => sum + (match.zone?.delivery_fee_iqd || 0), 0);
-          setMessage(`${t("cart.feeHere")}: ${fee.toLocaleString("en-US")} د.ع`);
+          setMessage(`${t("cart.feeHere")}: ${fee.toLocaleString("en-US")} {t("currency.iqd")}`);
         }
       },
       (error) => {
@@ -519,7 +519,7 @@ export default function CartPage() {
                         <div className="min-w-0">
                         <b>{item.title}</b>
                         {item.variant_label && <p className="mt-1 text-xs font-bold text-shakh-blue">{item.variant_label}</p>}
-                        <p className="text-sm text-shakh-orange">{item.price_iqd.toLocaleString("en-US")} د.ع / {unitLabels[item.unit || "piece"] || item.unit}</p>
+                        <p className="text-sm text-shakh-orange">{item.price_iqd.toLocaleString("en-US")} {t("currency.iqd")} / {unitLabels[item.unit || "piece"] || item.unit}</p>
                         {item.stock_quantity !== null && item.stock_quantity !== undefined && <p className="mt-1 text-xs text-slate-500">{t("cart.stock")}: {item.stock_quantity.toLocaleString("en-US")}</p>}
                         </div>
                       </div>
@@ -530,12 +530,12 @@ export default function CartPage() {
                       </div>
                     </div>
                   ))}
-                  <div className="mt-3 flex justify-between text-sm"><span>{t("cart.storeSubtotal")} {group.storeName}</span><b>{group.subtotal.toLocaleString("en-US")} د.ع</b></div>
-                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.storeDelivery")}</span><b>{(selectedZoneForGroup(group)?.delivery_fee_iqd || 0).toLocaleString("en-US")} د.ع</b></div>
+                  <div className="mt-3 flex justify-between text-sm"><span>{t("cart.storeSubtotal")} {group.storeName}</span><b>{group.subtotal.toLocaleString("en-US")} {t("currency.iqd")}</b></div>
+                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.storeDelivery")}</span><b>{(selectedZoneForGroup(group)?.delivery_fee_iqd || 0).toLocaleString("en-US")} {t("currency.iqd")}</b></div>
                 </div>
               ))}
               <div className="rounded-2xl bg-white p-5 shadow-soft">
-                <div className="flex justify-between text-lg font-black"><span>{t("cart.subtotal")}</span><span>{subtotal.toLocaleString("en-US")} د.ع</span></div>
+                <div className="flex justify-between text-lg font-black"><span>{t("cart.subtotal")}</span><span>{subtotal.toLocaleString("en-US")} {t("currency.iqd")}</span></div>
                 <p className="mt-2 text-xs text-slate-400">{t("cart.subtotalNote")}</p>
               </div>
             </section>
@@ -596,7 +596,7 @@ export default function CartPage() {
                         ) : selected ? (
                           <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-emerald-50 p-3">
                             <span className="text-xs font-bold text-emerald-900">{t("cart.feeHere")}</span>
-                            <b className="shrink-0 text-sm text-emerald-800">{selected.delivery_fee_iqd.toLocaleString("en-US")} د.ع</b>
+                            <b className="shrink-0 text-sm text-emerald-800">{selected.delivery_fee_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
                           </div>
                         ) : (
                           <p className="mt-3 rounded-lg bg-rose-50 p-3 text-xs leading-6 font-bold text-rose-800">
@@ -608,9 +608,9 @@ export default function CartPage() {
                   })}
                 </div>
                 <div className="mt-4 rounded-xl bg-shakh-mist p-4">
-                  <div className="flex justify-between text-sm"><span>{t("cart.subtotal")}</span><b>{subtotal.toLocaleString("en-US")} د.ع</b></div>
-                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.deliveryTotal")}</span><b>{deliveryFee === null ? t("cart.afterLocation") : `${deliveryFee.toLocaleString("en-US")} د.ع`}</b></div>
-                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>{t("cart.grandTotal")}</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} د.ع` : t("cart.chooseLocation")}</span></div>
+                  <div className="flex justify-between text-sm"><span>{t("cart.subtotal")}</span><b>{subtotal.toLocaleString("en-US")} {t("currency.iqd")}</b></div>
+                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.deliveryTotal")}</span><b>{deliveryFee === null ? t("cart.afterLocation") : `${deliveryFee.toLocaleString("en-US")} {t("currency.iqd")}`}</b></div>
+                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>{t("cart.grandTotal")}</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} {t("currency.iqd")}` : t("cart.chooseLocation")}</span></div>
                 </div>
                 {checkoutRoleBlocked && (
                   <div role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
