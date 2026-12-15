@@ -253,6 +253,7 @@ export default function AdminTikTokPage() {
       }
       setVideoFile(file);
       setVideoDuration(duration);
+      setCaption((current) => current.slice(0, 1800));
       setMessage("");
       setMessageError(false);
       setPublishResult(null);
