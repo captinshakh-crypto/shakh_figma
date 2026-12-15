@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Bell, Home, ShoppingBag, ShoppingCart, UserRound, ShieldCheck, LayoutDashboard } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import LanguageSwitcher from "@/components/language-switcher";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type CartEntry = { quantity?: number };
 
@@ -20,6 +22,7 @@ function readCartCount() {
 }
 
 export default function MobileBottomNav() {
+  const { direction, t } = useShakhLanguage();
   const pathname = usePathname();
   const [cartCount, setCartCount] = useState(0);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -125,7 +128,7 @@ export default function MobileBottomNav() {
   ];
 
   return (
-    <nav aria-label="ناڤیگەیشنی مۆبایل" dir="rtl" className="shakh-mobile-nav md:hidden">
+    <nav aria-label={t("mobileNavigation")} dir={direction} className="shakh-mobile-nav md:hidden">
       {links.map((item) => {
         const Icon = item.icon;
         const content = (
@@ -134,7 +137,7 @@ export default function MobileBottomNav() {
               <Icon size={21} strokeWidth={item.active ? 2.5 : 2}/>
               {item.count ? <span className="absolute -right-1 -top-1 min-w-[17px] rounded-full bg-[#e54848] px-1 text-center text-[9px] font-black leading-[17px] text-white">{item.count > 99 ? "99+" : item.count}</span> : null}
             </span>
-            <span className={"mt-1 text-[10px] font-bold " + (item.active ? "text-[#f47721]" : "text-slate-500")}>{item.label}</span>
+            <span className={"mt-1 text-[10px] font-bold " + (item.active ? "text-[#f47721]" : "text-slate-500")}>{t(item.label)}</span>
           </>
         );
         return item.onClick ? (
@@ -143,6 +146,7 @@ export default function MobileBottomNav() {
           <Link key={item.href} href={item.href!} aria-current={item.active ? "page" : undefined} className="flex min-w-0 flex-1 flex-col items-center justify-center py-2">{content}</Link>
         );
       })}
+      <div className="flex items-center justify-center px-1"><LanguageSwitcher /></div>
     </nav>
   );
 }
