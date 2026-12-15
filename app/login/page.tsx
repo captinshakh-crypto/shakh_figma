@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
+import { useShakhLanguage } from "@/lib/i18n";
 
 function getPostAuthPath() {
   if (typeof window === "undefined") return "/dashboard";
@@ -10,7 +11,7 @@ function getPostAuthPath() {
   return requested === "/cart" || requested === "/delete-account" ? requested : "/dashboard";
 }
 
-export default function LoginPage() {
+export default function LoginPage() {\n  const { t, direction } = useShakhLanguage();
   const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [name,setName]=useState("");
   const [mode,setMode]=useState<"login"|"signup">("login"); const [message,setMessage]=useState(""); const [busy,setBusy]=useState(false); const [showRecoveryLink,setShowRecoveryLink]=useState(false);
 
@@ -19,7 +20,7 @@ export default function LoginPage() {
     const authError = new URLSearchParams(window.location.search).get("auth_error");
     if (authError) {
       setMessage(authError === "verification"
-        ? "لینکی چوونەژوورەوە یان گۆڕینی وشەی نهێنی هەڵەیە یان بەسەرچووە. لینکی نوێ داوا بکە."
+        ? "لینکی چوونەژوورەوە {t("auth.or")} گۆڕینی {t("auth.password")} هەڵەیە {t("auth.or")} بەسەرچووە. لینکی نوێ داوا بکە."
         : "پشتڕاستکردنەوەی چوونەژوورەوە تەواو نەبوو. تکایە دووبارە هەوڵ بدەرەوە.");
       window.history.replaceState({}, "", window.location.pathname);
     }
@@ -49,7 +50,7 @@ export default function LoginPage() {
         : await supabase.auth.signUp({email:cleanEmail,password,options:{data:{full_name:name.trim()},emailRedirectTo:callback}});
       if(result.error) {
         if (mode === "login" && result.error.code === "invalid_credentials") {
-          setMessage("ئیمەیڵ یان وشەی نهێنی دروست نییە. وشەی نهێنییەکەت لەبیرچووە؟ لینکی گۆڕینی وشەی نهێنی بنێرە.");
+          setMessage("{t("auth.email")} {t("auth.or")} {t("auth.password")} دروست نییە. {t("auth.password")}یەکەت لەبیرچووە؟ لینکی گۆڕینی {t("auth.password")} بنێرە.");
           setShowRecoveryLink(true);
         } else if (result.error.status === 429) {
           setMessage("هەوڵی زۆر دراوە. تکایە کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەرەوە.");
@@ -60,7 +61,7 @@ export default function LoginPage() {
         }
       } else if(mode==="signup") {
         if(result.data.session) window.location.replace(nextPath);
-        else setMessage("هەژمارەکەت دروست کرا. تکایە ئیمەیڵەکەت بپشکنە و لینکی پشتڕاستکردنەوە بکەرەوە؛ دوای پشتڕاستکردنەوە پڕۆفایل و ڕۆڵەکەت پیشان دەدرێت.");
+        else setMessage("هەژمارەکەت دروست کرا. تکایە {t("auth.email")}ەکەت بپشکنە و لینکی پشتڕاستکردنەوە بکەرەوە؛ دوای پشتڕاستکردنەوە پڕۆفایل و ڕۆڵەکەت پیشان دەدرێت.");
       } else window.location.replace(nextPath);
     } catch { setMessage("پەیوەندی بە داتابەیس نەکرا. ڕێکخستنی پڕۆژە بپشکنە."); }
     finally { setBusy(false); }
@@ -88,5 +89,5 @@ export default function LoginPage() {
     }
   }
 
-  return <main className="shakh-auth-page grid min-h-screen place-items-center px-4 py-10"><div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-soft"><div className="flex justify-center"><ShakhBrand size="lg" /></div><h1 className="mt-7 text-3xl font-black">{mode==="login"?"بەخێربێیتەوە":"هەژماری شاخ دروست بکە"}</h1><p className="mt-2 text-sm text-slate-500">بۆ بەکارهێنانی بازاڕ و گەیاندن بچۆ ژوورەوە.</p><form onSubmit={submit} className="mt-7 space-y-4">{mode==="signup"&&<label className="block text-sm font-bold">ناوی تەواو<input required value={name} onChange={e=>setName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-shakh-blue"/></label>}<label className="block text-sm font-bold">ئیمەیڵ<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-shakh-blue"/></label><label className="block text-sm font-bold">وشەی نهێنی<input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-shakh-blue"/></label>{mode==="login"&&<div className="text-left"><Link href="/forgot-password" className="text-sm font-bold text-shakh-blue">وشەی نهێنیت لەبیرکردووە؟</Link></div>}<button disabled={busy} className="w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">{busy?"تکایە چاوەڕێ بکە...":mode==="login"?"چوونەژوورەوە":"دروستکردنی هەژمار"}</button></form><div className="my-5 flex items-center gap-3"><span className="h-px flex-1 bg-slate-200"/><span className="text-xs text-slate-400">یان</span><span className="h-px flex-1 bg-slate-200"/></div><button type="button" disabled={busy} onClick={signInWithGoogle} className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"><span aria-hidden="true" className="text-xl font-black text-[#4285F4]">G</span>{busy?"تکایە چاوەڕێ بکە...":"بەردەوام بە Google"}</button>{message&&<div role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800"><p>{message}</p>{showRecoveryLink && <Link href={`/forgot-password?email=${encodeURIComponent(email.trim().toLowerCase())}`} className="mt-2 inline-block font-black underline">ناردنی لینکی گۆڕینی وشەی نهێنی</Link>}</div>}<button onClick={()=>{setMode(mode==="login"?"signup":"login");setMessage("");setShowRecoveryLink(false);}} className="mt-5 w-full text-sm font-bold text-shakh-blue">{mode==="login"?"هەژمارت نییە؟ هەژمار دروست بکە":"پێشتر هەژمارت هەیە؟ بچۆ ژوورەوە"}</button><div className="mt-6 flex flex-wrap justify-center gap-4 text-xs font-bold text-slate-500"><Link href="/privacy" className="underline">سیاسەتی پاراستنی تایبەتمەندی</Link><Link href="/delete-account" className="underline">سڕینەوەی هەژمار</Link></div></div></main>;
+  return <main dir={direction} className="shakh-auth-page grid min-h-screen place-items-center px-4 py-10"><div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-soft"><div className="flex justify-center"><ShakhBrand size="lg" /></div><h1 className="mt-7 text-3xl font-black">{mode==="login"?t("auth.welcome"):t("auth.create")}</h1><p className="mt-2 text-sm text-slate-500">{t("auth.intro")}</p><form onSubmit={submit} className="mt-7 space-y-4">{mode==="signup"&&<label className="block text-sm font-bold">{t("auth.fullName")}<input required value={name} onChange={e=>setName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-shakh-blue"/></label>}<label className="block text-sm font-bold">{t("auth.email")}<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-shakh-blue"/></label><label className="block text-sm font-bold">{t("auth.password")}<input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-shakh-blue"/></label>{mode==="login"&&<div className="text-left"><Link href="/forgot-password" className="text-sm font-bold text-shakh-blue">{t("auth.password")}ت لەبیرکردووە؟</Link></div>}<button disabled={busy} className="w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">{busy?"{t("auth.wait")}":mode==="login"?t("auth.signIn"):t("auth.signUp")}</button></form><div className="my-5 flex items-center gap-3"><span className="h-px flex-1 bg-slate-200"/><span className="text-xs text-slate-400">{t("auth.or")}</span><span className="h-px flex-1 bg-slate-200"/></div><button type="button" disabled={busy} onClick={signInWithGoogle} className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"><span aria-hidden="true" className="text-xl font-black text-[#4285F4]">G</span>{busy?"{t("auth.wait")}":"{t("auth.google")}"}</button>{message&&<div role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800"><p>{message}</p>{showRecoveryLink && <Link href={`/forgot-password?email=${encodeURIComponent(email.trim().toLowerCase())}`} className="mt-2 inline-block font-black underline">ناردنی لینکی گۆڕینی {t("auth.password")}</Link>}</div>}<button onClick={()=>{setMode(mode==="login"?"signup":"login");setMessage("");setShowRecoveryLink(false);}} className="mt-5 w-full text-sm font-bold text-shakh-blue">{mode==="login"?t("auth.noAccount"):t("auth.hasAccount")}</button><div className="mt-6 flex flex-wrap justify-center gap-4 text-xs font-bold text-slate-500"><Link href="/privacy" className="underline">{t("auth.privacy")}</Link><Link href="/delete-account" className="underline">{t("auth.deleteAccount")}</Link></div></div></main>;
 }
