@@ -145,14 +145,14 @@ export default function ProfilePage() {
                 <p className="mt-1 font-bold">{profile.email || "—"}</p>
               </div>
               <span className="rounded-full bg-orange-50 px-4 py-2 text-sm font-black text-shakh-orange">
-                {roleNames[profile.role] || profile.role}
+                {({ super_admin: t("dash.admin"), customer: t("dash.customer"), captain: t("dash.captain"), supermarket: t("dash.supermarket"), restaurant: t("dash.restaurant"), butcher_poultry: t("dash.butcher"), grocery: t("dash.grocery") }[profile.role] || profile.role)}
               </span>
             </div>
             {profile.role === "captain" && captain && (
               <div className="mt-4 rounded-xl bg-blue-50 p-4 text-sm text-blue-900">
                 {captain.captain_type === "shakh"
-                  ? "{t("profile.shakhCaptain")} — دەتوانێت بۆ داواکارییەکانی هەموو دوکانەکان دیاری بکرێت."
-                  : `کاپتنی تایبەت بە دوکان — سنووردارە بە ${selectedStore || "دوکانی دیاریکراو"}.`}
+                  ? `${t("profile.captainShakhInfo")}`
+                  : `${t("profile.captainStoreInfo")} ${selectedStore || (locale === "en" ? "the selected store" : locale === "ar" ? "المتجر المحدد" : "دوکانی دیاریکراو")}.`}
               </div>
             )}
           </section>
@@ -167,7 +167,7 @@ export default function ProfilePage() {
                 <input type="tel" maxLength={30} value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="07xxxxxxxxx" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
               </label>
               <button disabled={saving} className="rounded-xl bg-shakh-blue px-5 py-3 font-bold text-white disabled:opacity-50">
-                {saving ? "{t("profile.wait")}" : "{t("profile.save")}"}
+                {saving ? t("profile.wait") : t("profile.save")}
               </button>
             </form>
           </section>
@@ -210,10 +210,10 @@ export default function ProfilePage() {
                   )}
 
                   <label className="block text-sm font-bold">{t("profile.note")}
-                    <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} maxLength={500} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3" placeholder="{t("profile.notePlaceholder")}"/>
+                    <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} maxLength={500} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3" placeholder={t("profile.notePlaceholder")}/>
                   </label>
                   <button disabled={saving || (captainType === "merchant" && !merchantId)} className="rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">
-                    {saving ? "{t("profile.wait")}" : "{t("profile.submit")}"}
+                    {saving ? "{t("profile.wait")}" : t("profile.submit")}
                   </button>
                 </form>
               )}
@@ -226,7 +226,7 @@ export default function ProfilePage() {
               {applications.map((application) => (
                 <div key={application.id} className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 py-3 last:border-0">
                   <div>
-                    <b>{application.captain_type === "shakh" ? "{t("profile.shakhCaptain")}" : "کاپتنی تایبەت بە دوکان"}</b>
+                    <b>{application.captain_type === "shakh" ? t("profile.shakhCaptain") : t("profile.storeCaptain")}</b>
                     <p className="mt-1 text-xs text-slate-500">{new Date(application.created_at).toLocaleDateString(locale === "ar" ? "ar-IQ" : locale === "en" ? "en-US" : "ckb-IQ")}</p>
                   </div>
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold">{application.status === "pending" ? t("profile.pendingStatus") : application.status === "approved" ? t("profile.approved") : application.status === "rejected" ? t("profile.rejected") : application.status}</span>
