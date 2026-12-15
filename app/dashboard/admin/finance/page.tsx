@@ -478,8 +478,8 @@ export default function AdminFinancePage() {
         <section className="grid gap-3 lg:grid-cols-2">
           <div className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-black text-slate-900">ئابونەی دوکانداران</h2>
-              <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">{subscriptionTotals.merchants.count} فاکتۆر</span>
+              <h2 className="font-black text-slate-900">{t("adminFinance.merchantSubscriptions")}</h2>
+              <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">{subscriptionTotals.merchants.count} {t("adminFinance.invoiceCount")}</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.invoiced")}</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.merchants.invoiced)}</b></div>
@@ -491,8 +491,8 @@ export default function AdminFinancePage() {
           </div>
           <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-black text-slate-900">ئابونەی کاپتن</h2>
-              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">{subscriptionTotals.captains.count} فاکتۆر</span>
+              <h2 className="font-black text-slate-900">{t("adminFinance.captainSubscriptions")}</h2>
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">{subscriptionTotals.captains.count} {t("adminFinance.invoiceCount")}</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.invoiced")}</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.captains.invoiced)}</b></div>
@@ -533,7 +533,7 @@ export default function AdminFinancePage() {
                     ))}
                     className="w-32 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left font-bold"
                   />
-                  <span className="text-xs text-slate-500">د.ع</span>
+                  <span className="text-xs text-slate-500">{t("adminFinance.iqd")}</span>
                   <button type="button" disabled={busy} onClick={() => void savePlan(plan)} className="rounded-lg bg-shakh-blue px-3 py-2 text-xs font-black text-white disabled:opacity-50">{t("adminFinance.save")}</button>
                 </div>
               </div>
