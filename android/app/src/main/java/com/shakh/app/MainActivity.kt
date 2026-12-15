@@ -3,6 +3,7 @@ package com.shakh.app
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -20,6 +21,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
@@ -31,7 +37,7 @@ class MainActivity : ComponentActivity() {
     private val filePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data
         val uris = if (result.resultCode == RESULT_OK && data != null) {
-            data.clipData?.let { clip -> Array(clip.itemCount) { index -> clip.getItemAt(index).uri } }
+            data.clipData?.let { clip -> Array(clip.itemCount) { index -> clip.itemAt(index).uri } }
                 ?: data.data?.let { arrayOf(it) }
         } else null
         fileChooserCallback?.onReceiveValue(uris)
@@ -139,6 +145,100 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun isAllowedShareImage(uri: Uri): Boolean {
+        if (uri.scheme != "https") return false
+        val host = uri.host?.lowercase() ?: return false
+        if (host == "daim-post.online" || host == "www.daim-post.online") return true
+        return host.endsWith(".supabase.co") &&
+            (uri.encodedPath ?: "").contains("/storage/v1/object/public/product-images/")
+    }
+
+    @Throws(IOException::class)
+    private fun openShareImageConnection(url: URL, redirectsLeft: Int = 3): HttpURLConnection {
+        val uri = Uri.parse(url.toString())
+        if (!isAllowedShareImage(uri)) throw IOException("Image host is not approved for sharing")
+
+        val connection = (url.openConnection() as HttpURLConnection).apply {
+            instanceFollowRedirects = false
+            connectTimeout = 15_000
+            readTimeout = 20_000
+            requestMethod = "GET"
+            setRequestProperty("User-Agent", "ShakhAndroidShare/1.0")
+        }
+        val status = connection.responseCode
+        if (status in 300..399) {
+            val redirect = connection.getHeaderField("Location")
+            connection.disconnect()
+            if (redirectsLeft <= 0 || redirect.isNullOrBlank()) {
+                throw IOException("Too many image redirects")
+            }
+            return openShareImageConnection(URL(url, redirect), redirectsLeft - 1)
+        }
+        if (status !in 200..299) {
+            connection.disconnect()
+            throw IOException("Image download failed with HTTP $status")
+        }
+        return connection
+    }
+
+    private fun shareImageWithAndroid(title: String, text: String, imageUrl: String) {
+        var cachedImage: File? = null
+        try {
+            val connection = openShareImageConnection(URL(imageUrl))
+            val mimeType = (connection.contentType ?: "").substringBefore(";").trim().lowercase()
+            if (!mimeType.startsWith("image/")) {
+                connection.disconnect()
+                throw IOException("The shared resource is not an image")
+            }
+            val extension = when (mimeType) {
+                "image/png" -> ".png"
+                "image/webp" -> ".webp"
+                "image/gif" -> ".gif"
+                else -> ".jpg"
+            }
+            val shareDirectory = File(cacheDir, "share").apply { mkdirs() }
+            cachedImage = File.createTempFile("shakh-share-", extension, shareDirectory)
+            val maxBytes = 15L * 1024L * 1024L
+            val input = connection.inputStream
+            input.use { source ->
+                cachedImage.outputStream().use { destination ->
+                    val buffer = ByteArray(8 * 1024)
+                    var totalBytes = 0L
+                    while (true) {
+                        val count = source.read(buffer)
+                        if (count < 0) break
+                        totalBytes += count
+                        if (totalBytes > maxBytes) throw IOException("Shared image is too large")
+                        destination.write(buffer, 0, count)
+                    }
+                }
+            }
+            connection.disconnect()
+
+            val contentUri = FileProvider.getUriForFile(
+                this,
+                "$packageName.fileprovider",
+                cachedImage
+            )
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "image/*"
+                putExtra(Intent.EXTRA_STREAM, contentUri)
+                putExtra(Intent.EXTRA_SUBJECT, title)
+                if (text.isNotBlank()) putExtra(Intent.EXTRA_TEXT, text)
+                clipData = ClipData.newUri(contentResolver, title, contentUri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            runOnUiThread {
+                startActivity(Intent.createChooser(shareIntent, "Share Shakh image"))
+            }
+        } catch (_: Exception) {
+            cachedImage?.delete()
+            runOnUiThread {
+                share(title, text, imageUrl)
+            }
+        }
+    }
+
     @Deprecated("Deprecated in Android, retained for permission callback compatibility")
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -179,6 +279,13 @@ class MainActivity : ComponentActivity() {
                 }
                 startActivity(Intent.createChooser(intent, "Share Shakh"))
             }
+        }
+
+        @JavascriptInterface
+        fun shareImage(title: String, text: String, imageUrl: String) {
+            Thread {
+                shareImageWithAndroid(title, text, imageUrl)
+            }.start()
         }
     }
 
