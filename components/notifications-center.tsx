@@ -23,7 +23,8 @@ function arrayBufferToBase64(value: ArrayBuffer): string {
   return window.btoa(binary);
 }
 
-export default function NotificationsCenter() {\n  const { t, direction, locale } = useShakhLanguage();
+export default function NotificationsCenter() {
+  const { t, direction, locale } = useShakhLanguage();
   const [userId, setUserId] = useState<string | null>(null);
   const [notices, setNotices] = useState<Notice[]>([]);
   const [open, setOpen] = useState(false);
