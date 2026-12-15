@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Share2, Check, Copy } from "lucide-react";
+import { Share2, Check } from "lucide-react";
+import { shareProductToTikTok } from "@/lib/share-to-tiktok";
 
 function getPublicShareUrl() {
   const current = new URL(window.location.href);
@@ -37,22 +38,19 @@ export default function ShareAppButton() {
 
   async function share() {
     const url = getPublicShareUrl();
-    const payload = {
-      title: "SHAKH STORE | شاخ ستۆر",
-      text: "شاخ ستۆر – بازاڕی ئۆنلاین و گەیاندنی چێشتخانە، سوپەرمارکێت، گۆشت و سپیاتی و بەقالی.",
-      url,
-    };
+    const caption = "شاخ ستۆر – بازاڕی ئۆنلاین و گەیاندنی چێشتخانە، سوپەرمارکێت، گۆشت و سپیاتی و بەقالی.";
+    const imageUrl = new URL("/opengraph-image", window.location.origin).toString();
     setStatus("idle");
     try {
-      if (typeof navigator.share === "function") {
-        await navigator.share(payload);
-        setStatus("shared");
-        return;
-      }
-      await copyText(url);
-      setStatus("copied");
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
+      const result = await shareProductToTikTok({
+        title: "SHAKH STORE | شاخ ستۆر",
+        caption,
+        url,
+        imageUrl,
+      });
+      if (result === "cancelled") return;
+      setStatus(result === "prepared" ? "copied" : "shared");
+    } catch {
       try { await copyText(url); setStatus("copied"); }
       catch { setStatus("error"); }
     }
