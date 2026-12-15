@@ -118,8 +118,12 @@ No restrictive Content Security Policy is being enforced in this change because 
 
 ### 2.5 Environment variables and repository hygiene
 
-- No production secret values were read or printed.
-- The inspected public API route uses the service-role key server-side to query a restricted public catalog; do not move that key into a client bundle.
+- No production secret values were decrypted, read, or printed. Vercel's non-decrypting environment inventory returned 19 visible variables and zero hidden production variables.
+- Sensitive variables observed by name include `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWT_SECRET`, direct PostgreSQL URLs/password, and `MAPBOX_ACCESS_TOKEN`; none use the `NEXT_PUBLIC_` prefix. No `NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY` or `NEXT_PUBLIC_SUPABASE_SECRET_KEY` variable was present in the inventory.
+- The browser Supabase client and middleware use only `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (fallback `NEXT_PUBLIC_SUPABASE_ANON_KEY`) with the public project URL. No service-role key is present in those client/middleware modules.
+- `SUPABASE_SERVICE_ROLE_KEY` is used by `app/api/public/catalog/route.ts`, which is server-side. It selects only an explicit allowlist of approved/available product fields and approved merchant fields, caps responses at 1,000 products, and returns public catalog data. It is not exposed to the browser by the inspected module. Because this is an unauthenticated service-role-backed route, keep its field allowlist and approval/availability filters intact and add rate limiting/abuse monitoring at the edge.
+- `NEXT_PUBLIC_VAPID_PUBLIC_KEY` is expected to be public key material; its paired private key must remain in Supabase Function Secrets/Vault.
+- An undocumented production-only variable named `Public_Key` has no description. Its owner and purpose must be identified before cleanup/rotation; do not assume it is safe to delete.
 - The repository tree did not contain a tracked `package-lock.json`, `pnpm-lock.yaml`, or `yarn.lock`. CI currently uses `npm install`, so transitive dependency resolution is not fully locked. Add and commit a reviewed lockfile before changing CI to `npm ci`.
 - The CI workflow previously swallowed dependency audit failures with `continue-on-error` and `|| true`. This assessment branch changes that step to a blocking `npm audit --audit-level=low`.
 - Secret values must be stored only in Vercel Environment Variables, Supabase Vault/Function Secrets, or GitHub Actions Secrets as appropriate. Never add them to this document, source code, logs, screenshots, or artifacts.
