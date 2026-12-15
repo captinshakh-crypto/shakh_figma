@@ -7,6 +7,7 @@ import type { Enums } from "@/lib/supabase/database.types";
 import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, Video, ShoppingCart, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
 import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { useShakhLanguage } from "@/lib/i18n";
 import MerchantShopLocationControl from "@/components/merchant-shop-location-control";
 import ShakhStoreLocationControl from "@/components/shakh-store-location-control";
 
@@ -147,9 +148,9 @@ function categoryVisual(categoryKey: string) {
   return categoryVisuals[categoryKey] || { icon: "📦", hint: "کاڵا و پێداویستییەکان" };
 }
 
-async function compressProductImage(file: File): Promise<File> {
+async function compressProductImage(file: File, t: (key: string) => string): Promise<File> {
   if (file.size > 10 * 1024 * 1024) {
-    throw new Error("قەبارەی وێنە نابێت لە ١٠MB زیاتر بێت.");
+    throw new Error(t("store.photoTooLarge"));
   }
   if (typeof createImageBitmap !== "function") return file;
   const bitmap = await createImageBitmap(file);
@@ -160,10 +161,10 @@ async function compressProductImage(file: File): Promise<File> {
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
     const context = canvas.getContext("2d");
-    if (!context) throw new Error("نەتوانرا وێنە ئامادە بکرێت.");
+    if (!context) throw new Error(t("store.cameraPrepare"));
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((value) => value ? resolve(value) : reject(new Error("کەمکردنەوەی قەبارەی وێنە سەرکەوتوو نەبوو.")), "image/webp", 0.82);
+      canvas.toBlob((value) => value ? resolve(value) : reject(new Error(t("store.photoCompressFailed"))), "image/webp", 0.82);
     });
     const extension = blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
     const baseName = file.name.replace(/\\.[^.]+$/, "") || "product-image";
@@ -178,6 +179,24 @@ function formatIQD(value: number) {
 }
 
 export default function StorePage() {
+  const { t, direction, locale } = useShakhLanguage();
+  const localizedMerchantTypes = merchantTypes.map((item) => ({ ...item, label: t(`shop.storeType.${item.value}`) }));
+  const localizedUnits = units.map((item) => ({ ...item, label: t(`shop.unit.${item.value}`) }));
+  const storeRoleName = (value: string) => {
+    const key = `shop.storeType.${value}`;
+    const translated = t(key);
+    return translated === key ? roleNames[value] || t("store.merchantRole") : translated;
+  };
+  const orderStatusName = (value: string) => {
+    const key = `orders.status.${value}`;
+    const translated = t(key);
+    return translated === key ? dashboardOrderLabels[value] || value : translated;
+  };
+  const categoryLabel = (value: string, fallback: string) => {
+    const key = `shop.cat.${value}`;
+    const translated = t(key);
+    return translated === key ? fallback : translated;
+  };
   const [role, setRole] = useState("");
   const [walletBalance, setWalletBalance] = useState(0);
   const [merchant, setMerchant] = useState<Merchant | null>(null);
@@ -212,7 +231,7 @@ export default function StorePage() {
   const isAdmin = role === "super_admin";
   const formCategories = catalogCategories.filter((item) => item.store_type === formStoreType && item.is_active);
   const formSubcategories = catalogSubcategories.filter((item) => item.category_id === form.categoryId && item.is_active);
-  const formUnits = getUnitsForCategory(formStoreType);
+  const formUnits = getUnitsForCategory(formStoreType).map((item) => ({ ...item, label: t(`shop.unit.${item.value}`) }));
 
   useEffect(() => {
     if (!cameraOpen) return;
@@ -221,7 +240,7 @@ export default function StorePage() {
     async function startCamera() {
       try {
         if (!navigator.mediaDevices?.getUserMedia) {
-          throw new Error("ئەم وێبگەڕە پشتگیری کامێرای ڕاستەوخۆ ناکات. لە Chrome نوێ و بە بەستەری HTTPS هەوڵ بدە.");
+          throw new Error(t("store.cameraUnsupported"));
         }
         const stream = await navigator.mediaDevices.getUserMedia({
           audio: false,
@@ -239,7 +258,7 @@ export default function StorePage() {
 
         cameraStreamRef.current = stream;
         const video = cameraVideoRef.current;
-        if (!video) throw new Error("کامێرا ئامادە نەبوو. تکایە دووبارە هەوڵ بدە.");
+        if (!video) throw new Error(t("store.cameraNotReady"));
         video.srcObject = stream;
         await video.play();
         if (!cancelled) setCameraReady(true);
@@ -250,13 +269,13 @@ export default function StorePage() {
 
         const errorName = error instanceof DOMException ? error.name : "";
         if (errorName === "NotAllowedError" || errorName === "SecurityError") {
-          setCameraError("مۆڵەتی بەکارهێنانی کامێرا نەدراوە. لە ڕێکخستنەکانی وێبگەڕدا مۆڵەتی کامێرا بۆ Shakh چالاک بکە.");
+          setCameraError(t("store.cameraPermission"));
         } else if (errorName === "NotFoundError") {
-          setCameraError("هیچ کامێرایەک لەم ئامێرەدا نەدۆزرایەوە.");
+          setCameraError(t("store.noCamera"));
         } else if (errorName === "NotReadableError") {
-          setCameraError("کامێرا لەلایەن ئەپێکی ترەوە بەکاردەهێنرێت. ئەو ئەپە دابخە و دووبارە هەوڵ بدە.");
+          setCameraError(t("store.cameraBusy"));
         } else {
-          setCameraError(error instanceof Error ? error.message : "کردنەوەی کامێرا سەرکەوتوو نەبوو. مۆڵەتی کامێرا بپشکنە و دووبارە هەوڵ بدە.");
+          setCameraError(error instanceof Error ? error.message : t("store.cameraOpenError"));
         }
       }
     }
@@ -275,7 +294,7 @@ export default function StorePage() {
   async function captureProductPhoto() {
     const video = cameraVideoRef.current;
     if (!video || video.videoWidth <= 0 || video.videoHeight <= 0) {
-      setCameraError("وێنەی کامێرا هێشتا ئامادە نییە. چەند چرکەیەک چاوەڕێ بکە و دووبارە هەوڵ بدە.");
+      setCameraError(t("store.cameraWait"));
       return;
     }
 
@@ -286,12 +305,12 @@ export default function StorePage() {
       canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
       canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
       const context = canvas.getContext("2d");
-      if (!context) throw new Error("نەتوانرا وێنەی کامێرا ئامادە بکرێت.");
+      if (!context) throw new Error(t("store.cameraPrepare"));
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
       const toJpeg = (quality: number) => new Promise<Blob>((resolve, reject) => {
         canvas.toBlob(
-          (blob) => blob ? resolve(blob) : reject(new Error("گرتنی وێنە سەرکەوتوو نەبوو.")),
+          (blob) => blob ? resolve(blob) : reject(new Error(t("store.captureError"))),
           "image/jpeg",
           quality
         );
@@ -300,7 +319,7 @@ export default function StorePage() {
       let blob = await toJpeg(0.88);
       if (blob.size > 10 * 1024 * 1024) blob = await toJpeg(0.72);
       if (blob.size > 10 * 1024 * 1024) {
-        throw new Error("قەبارەی وێنەکە زیاترە لە ١٠MB. تکایە لە دوورییەکی نزیکتر وێنە بگرە.");
+        throw new Error(t("store.photoTooLargeNear"));
       }
 
       const file = new File([blob], `shakh-product-${Date.now()}.jpg`, {
@@ -312,7 +331,7 @@ export default function StorePage() {
       setCameraOpen(false);
       setCameraError("");
     } catch (error) {
-      setCameraError(error instanceof Error ? error.message : "پاشەکەوتکردنی وێنەی کامێرا سەرکەوتوو نەبوو.");
+      setCameraError(error instanceof Error ? error.message : t("store.cameraSaveError"));
     }
   }
 
@@ -445,7 +464,7 @@ export default function StorePage() {
   }
 
   useEffect(() => {
-    load().catch(() => { setMessage("نەتوانرا بەشی فرۆشگا باربکرێت."); setLoading(false); });
+    load().catch(() => { setMessage(t("store.loadError")); setLoading(false); });
   }, []);
 
   // Keep the merchant inventory card and available/unavailable filters in sync
@@ -455,7 +474,7 @@ export default function StorePage() {
     const channel = supabase
       .channel("merchant-product-inventory-live")
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "products" }, () => {
-        void load().catch(() => setMessage("نوێکردنەوەی کۆگا سەرکەوتوو نەبوو."));
+        void load().catch(() => setMessage(t("store.inventoryRefreshError")));
       })
       .subscribe();
 
@@ -476,7 +495,7 @@ export default function StorePage() {
   function setVariantImage(index: number, file: File | null) {
     if (!file) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
-      setMessage("وێنەی جۆر دەبێت JPG یان PNG یان WebP بێت و قەبارەکەی زیاتر نەبێت لە ١٠MB.");
+      setMessage(t("store.variantImageInvalid"));
       return;
     }
     const reader = new FileReader();
@@ -525,7 +544,7 @@ export default function StorePage() {
           .eq("product_id", product.id).order("sort_order");
         if (requestId !== variantLoadRequest.current) return;
         if (error) {
-          setMessage("نەتوانرا جۆرەکانی کاڵا باربکرێن: " + error.message);
+          setMessage(t("store.variantLoadError") + error.message);
           return;
         }
         const activeVariants = ((data || []) as ProductVariant[]).filter((variant) => variant.is_active);
@@ -543,7 +562,7 @@ export default function StorePage() {
           image_preview: variant.image_path ? createClient().storage.from("product-images").getPublicUrl(variant.image_path).data.publicUrl : null,
         })));
       } catch {
-        if (requestId === variantLoadRequest.current) setMessage("هەڵەیەک ڕوویدا لە بارکردنی جۆرەکانی کاڵا.");
+        if (requestId === variantLoadRequest.current) setMessage(t("store.variantLoadFailed"));
       } finally {
         if (requestId === variantLoadRequest.current) setLoadingVariants(false);
       }
@@ -563,11 +582,11 @@ export default function StorePage() {
         p_address: address.trim(),
       });
       if (error) throw error;
-      setMessage("داواکاری دوکان نێردرا. دوای پەسەندکردنی سوپەر ئەدمین دەتوانیت کاڵا زیاد بکەیت.");
+      setMessage(t("store.applicationSent"));
       setBusiness("");
       await load();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "ناردنی داواکاری دوکان سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("store.applicationError"));
     } finally {
       setSaving(false);
     }
@@ -578,20 +597,20 @@ export default function StorePage() {
     const price = Number(form.price);
     const stock = form.stock.trim() === "" ? null : Number(form.stock);
     if (!Number.isSafeInteger(price) || price <= 0) {
-      setMessage("نرخ دەبێت ژمارەیەکی تەواوی زیاتر لە سفر بێت.");
+      setMessage(t("store.priceInvalid"));
       return;
     }
     if (loadingVariants) {
-      setMessage("تکایە چاوەڕێی بارکردنی جۆرەکانی کاڵا بکە پێش پاشەکەوتکردن.");
+      setMessage(t("store.variantsWait"));
       return;
     }
     if (!form.categoryId || !form.category) {
-      setMessage("تکایە کاتەگۆرییەکی چالاک هەڵبژێرە.");
+      setMessage(t("store.categoryRequired"));
       return;
     }
     const chosenCategory = catalogCategories.find((item) => item.id === form.categoryId && item.store_type === formStoreType && item.is_active);
     if (!chosenCategory) {
-      setMessage("کاتەگۆرییەکە لە لیستی ناوەندی چالاک نییە؛ دووبارە هەڵیبژێرە.");
+      setMessage(t("store.categoryInactive"));
       return;
     }
     const chosenSubcategory = catalogSubcategories.find((item) =>
@@ -601,25 +620,25 @@ export default function StorePage() {
       item.category_id === chosenCategory.id && item.is_active
     );
     if (hasActiveSubcategories && !chosenSubcategory) {
-      setMessage("تکایە ژێرکاتەگۆرییەکی گونجاو هەڵبژێرە بۆ ئەوەی کاڵاکە بە دروستی پۆلێن بکرێت.");
+      setMessage(t("store.subcategoryRequired"));
       return;
     }
     if (form.subcategoryId && !chosenSubcategory) {
-      setMessage("ژێرکاتەگۆرییەکە لەگەڵ کاتەگۆریی سەرەکی ناگونجێت؛ دووبارە هەڵیبژێرە.");
+      setMessage(t("store.subcategoryMismatch"));
       return;
     }
     const costPrice = form.costPrice.trim() === "" ? null : Number(form.costPrice);
     const referralCommission = Number(form.referralCommission || 0);
     if (!Number.isSafeInteger(referralCommission) || referralCommission < 0) {
-      setMessage("خەڵاتی شێر دەبێت سفر یان ژمارەیەکی تەواوی ئەرێنی بێت.");
+      setMessage(t("store.rewardInvalid"));
       return;
     }
     if (isAdmin && (costPrice === null || !Number.isSafeInteger(costPrice) || costPrice < 0)) {
-      setMessage("نرخی کڕین دەبێت ژمارەیەکی تەواوی سفر یان زیاتر بێت.");
+      setMessage(t("store.costInvalid"));
       return;
     }
     if (stock !== null && (!Number.isFinite(stock) || stock < 0 || stock > 100000000)) {
-      setMessage("بڕی کۆگا نابێت ژمارەیەکی نەرێنی یان نادروست بێت.");
+      setMessage(t("store.stockInvalid"));
       return;
     }
     const parsedVariants = variantDrafts.map((variant) => ({
@@ -632,24 +651,24 @@ export default function StorePage() {
     }));
     for (const variant of parsedVariants) {
       if (!variant.variant_label || !Number.isSafeInteger(variant.price_iqd) || variant.price_iqd <= 0) {
-        setMessage("هەر جۆرێک دەبێت ناو و نرخی دروستی هەبێت.");
+        setMessage(t("store.variantInvalid"));
         return;
       }
       if (isAdmin && (variant.cost_price_iqd === null || !Number.isSafeInteger(variant.cost_price_iqd) || variant.cost_price_iqd < 0)) {
-        setMessage("نرخی کڕینی هەر ڕەنگێک دەبێت سفر یان ژمارەیەکی تەواوی دروست بێت.");
+        setMessage(t("store.variantCostInvalid"));
         return;
       }
       if (!variant.image_path && !variant.image_file && !variant.id) {
-        setMessage("تکایە وێنەی هەر ڕەنگێکی نوێ زیاد بکە.");
+        setMessage(t("store.variantImageRequired"));
         return;
       }
       if (variant.image_file && (!["image/jpeg", "image/png", "image/webp"].includes(variant.image_file.type) || variant.image_file.size > 10 * 1024 * 1024)) {
-        setMessage("وێنەی هەر جۆرێک دەبێت JPG یان PNG یان WebP بێت و تا ١٠MB بێت.");
+        setMessage(t("store.variantImageFormat"));
         return;
       }
     }
     if (image && (!["image/jpeg", "image/png", "image/webp"].includes(image.type) || image.size > 10 * 1024 * 1024)) {
-      setMessage("وێنە دەبێت JPG یان PNG یان WebP بێت و قەبارەکەی زیاتر نەبێت لە ١٠MB.");
+      setMessage(t("store.imageFormat"));
       return;
     }
 
@@ -662,11 +681,11 @@ export default function StorePage() {
     let keepUploadedVariantPaths = false;
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error("تکایە دووبارە بچۆ ژوورەوە.");
+      if (!user) throw new Error(t("store.loginAgain"));
 
       if (image) {
-        const uploadFile = await compressProductImage(image);
-        if (uploadFile.size > 10 * 1024 * 1024) throw new Error("دوای گونجاندنیش قەبارەی وێنە لە ١٠MB زیاترە.");
+        const uploadFile = await compressProductImage(image, t);
+        if (uploadFile.size > 10 * 1024 * 1024) throw new Error(t("store.compressedTooLarge"));
         const extension = uploadFile.type === "image/png" ? "png" : uploadFile.type === "image/webp" ? "webp" : "jpg";
         uploadedPath = `${user.id}/${crypto.randomUUID()}.${extension}`;
         const { error: uploadError } = await supabase.storage.from("product-images").upload(uploadedPath, uploadFile, {
@@ -707,8 +726,8 @@ export default function StorePage() {
       if (parsedVariants.length) {
         for (const variant of parsedVariants) {
           if (!variant.image_file) continue;
-          const uploadFile = await compressProductImage(variant.image_file);
-          if (uploadFile.size > 10 * 1024 * 1024) throw new Error("دوای گونجاندنیش قەبارەی وێنەی جۆر لە ١٠MB زیاترە.");
+          const uploadFile = await compressProductImage(variant.image_file, t);
+          if (uploadFile.size > 10 * 1024 * 1024) throw new Error(t("store.variantCompressedTooLarge"));
           const extension = uploadFile.type === "image/png" ? "png" : uploadFile.type === "image/webp" ? "webp" : "jpg";
           const path = `${user.id}/variants/${crypto.randomUUID()}.${extension}`;
           const { error: uploadError } = await supabase.storage.from("product-images").upload(path, uploadFile, { contentType: uploadFile.type, upsert: false });
@@ -759,13 +778,13 @@ export default function StorePage() {
         await supabase.storage.from("product-images").remove([editing.image_path]);
       }
 
-      setMessage(editing ? "کاڵا و جۆرەکانی نوێ کرانەوە." : isAdmin ? "کاڵا و جۆرەکانی بۆ شاخ ستۆر زیاد کران." : "پۆستەکەت نێردرا بۆ سوپەر ئەدمین. تا دیاریکردنی کۆمسیۆن، ناچالاک و نادیار دەمێنێتەوە؛ ئاگادارکردنەوەش بۆت نێردرا.");
+      setMessage(editing ? t("store.savedEdit") : isAdmin ? t("store.savedAdmin") : t("store.savedSubmitted"));
       resetProductForm();
       await load();
     } catch (error) {
       if (uploadedPath && !keepUploadedPath) await supabase.storage.from("product-images").remove([uploadedPath]);
       if (uploadedVariantPaths.length && !keepUploadedVariantPaths) await supabase.storage.from("product-images").remove(uploadedVariantPaths);
-      setMessage(error instanceof Error ? error.message : "پاشەکەوتکردنی کاڵا سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("store.saveError"));
     } finally {
       setSaving(false);
     }
@@ -773,7 +792,7 @@ export default function StorePage() {
 
   async function shareProductLink(product: Product) {
     if (product.approval_status !== "approved" || !product.is_available || product.stock_quantity === 0) {
-      setMessage("تەنها پۆستی پەسەندکراو و بەردەست دەتوانرێت شێر بکرێت.");
+      setMessage(t("store.postShareNotAllowed"));
       return;
     }
 
@@ -782,7 +801,7 @@ export default function StorePage() {
     const imageUrl = product.image_path
       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
       : null;
-    const caption = `${product.title} — ${formatIQD(product.price_iqd)}. ئەم کاڵایە لە شاخ ببینە.`;
+    const caption = `${product.title} — ${formatIQD(product.price_iqd)}. ${t("store.shareCaption")}`;
 
     try {
       const result = await shareProductToTikTok({
@@ -793,21 +812,21 @@ export default function StorePage() {
       });
       if (result === "cancelled") return;
       setMessage(result === "shared"
-        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
-        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+        ? t("shop.shareProductReady")
+        : t("shop.shareProductDownloaded"));
       setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
-      setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.sharePreparingError"));
     }
   }
 
   async function shareProductReward(product: Product) {
     if (product.referral_commission_iqd <= 0) {
-      setMessage("ئەم کاڵایە خەڵاتی شێری نییە؛ بڕی خەڵات لە پۆستەکە سفرە.");
+      setMessage(t("store.rewardMissing"));
       return;
     }
     if (product.approval_status !== "approved" || !product.is_available || product.stock_quantity === 0) {
-      setMessage("تەنها پۆستی پەسەندکراو و بەردەست دەتوانرێت بۆ خەڵات شێر بکرێت.");
+      setMessage(t("store.rewardShareAllowed"));
       return;
     }
 
@@ -817,7 +836,7 @@ export default function StorePage() {
       const supabase = createClient();
       const { data: { user }, error: userError } = await supabase.auth.getUser();
       if (userError) throw userError;
-      if (!user) throw new Error("تکایە دووبارە بچۆ ژوورەوە.");
+      if (!user) throw new Error(t("store.loginAgain"));
 
       const { data: existingCampaign, error: campaignError } = await supabase
         .from("reward_campaigns")
@@ -835,8 +854,8 @@ export default function StorePage() {
           .from("reward_campaigns")
           .insert({
             owner_user_id: user.id,
-            title: "لینکی شێرکردنی پۆستەکانم",
-            description: "لینکی تایبەتی خاوەنی پۆست بۆ کاڵا خەڵاتدارەکان",
+            title: t("store.shareRewardCaption"),
+            description: t("store.shareRewardDescription"),
             reward_amount_iqd: 0,
             is_active: true,
           })
@@ -850,12 +869,12 @@ export default function StorePage() {
       url.searchParams.set("ref", campaignId);
       url.searchParams.set("product", product.id);
       const shareUrl = url.toString();
-      const shareText = `ئەم کاڵایە لە شاخ ستۆر ببینە: ${product.title}. ئەگەر بە لینکەکەم داواکاری بکەیت و گەیاندن تەواو بێت، خەڵاتی شێر بۆ من تۆمار دەکرێت.`;
+      const shareText = `${t("store.shareRewardText")}${product.title}. ${t("store.shareRewardText2")}`;
 
       if (typeof navigator.share === "function") {
         try {
-          await navigator.share({ title: "SHAKH STORE | شاخ ستۆر", text: shareText, url: shareUrl });
-          setMessage("لینکی تایبەتی ئەم پۆستە شێر کرا. خەڵات دوای گەیاندنی داواکاریی کڕیار بۆ جزدان زیاد دەبێت.");
+          await navigator.share({ title: t("rewards.shareTitle"), text: shareText, url: shareUrl });
+          setMessage(t("store.shareRewardReady"));
           return;
         } catch (error) {
           if (error instanceof DOMException && error.name === "AbortError") return;
@@ -864,12 +883,12 @@ export default function StorePage() {
 
       try {
         await navigator.clipboard.writeText(shareUrl);
-        setMessage("لینکی تایبەتی ئەم پۆستە کۆپی کرا. بۆ کڕیاری تر بینێرە؛ خەڵات دوای گەیاندن بۆ جزدان زیاد دەبێت.");
+        setMessage(t("store.shareRewardCopied"));
       } catch {
-        setMessage("لینکی تایبەتی ئەم پۆستە: " + shareUrl);
+        setMessage(t("store.shareLinkOnly") + shareUrl);
       }
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "دروستکردنی لینکی شێرکردنی پۆست سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("store.shareCreateError"));
     } finally {
       setSaving(false);
     }
@@ -877,7 +896,7 @@ export default function StorePage() {
 
   async function toggleAvailability(product: Product) {
     if (!product.is_available && product.stock_quantity === 0) {
-      setMessage("کۆگای ئەم بەرهەمە تەواو بووە؛ سەرەتا لە دەستکاریکردندا ژمارەی کۆگا زیاد بکە، پاشان بەردەستی بکە.");
+      setMessage(t("store.outOfStockEdit"));
       return;
     }
     setSaving(true);
@@ -889,19 +908,19 @@ export default function StorePage() {
         .select("id,is_available")
         .maybeSingle();
       if (error) throw error;
-      if (!data) throw new Error("پۆستەکە نەدۆزرایەوە یان مۆڵەتی گۆڕینی دۆخت نییە.");
+      if (!data) throw new Error(t("store.updatePermissionError"));
       setProducts((current) => current.map((item) => item.id === product.id ? { ...item, is_available: data.is_available } : item));
-      setMessage(data.is_available ? "بەرهەمەکە دووبارە لە لیستی بەردەست دانرا." : "بەرهەمەکە خراوەتە لیستی بەردەست نەبوون و لە بازاڕ شاردرایەوە.");
+      setMessage(data.is_available ? t("store.availableAgain") : t("store.hiddenFromMarket"));
       await load();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "گۆڕینی دۆخی بەردەستبوونی بەرهەم سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("store.availabilityError"));
     } finally {
       setSaving(false);
     }
   }
 
   async function removeProduct(product: Product) {
-    if (!window.confirm(`دڵنیایت لە سڕینەوەی یەکجاری «${product.title}»؟ ئەم کردارە ناگەڕێتەوە. تەنها مێژووی داواکارییە کۆنەکان دەمێننەوە.`)) return;
+    if (!window.confirm(`${t("store.deleteConfirm")}${product.title}${t("store.deleteConfirm2")}`)) return;
     setSaving(true);
     setMessage("");
     const supabase = createClient();
@@ -912,15 +931,15 @@ export default function StorePage() {
         .select("id");
       if (error) throw error;
       if (!data || data.length === 0) {
-        throw new Error("هیچ پۆستێک نەسڕایەوە؛ پشکنینی دەسەڵات و هەبوونی پۆستەکە بکە.");
+        throw new Error(t("store.deleteFailed"));
       }
       setProducts((current) => current.filter((item) => item.id !== product.id));
       if (product.image_path) await supabase.storage.from("product-images").remove([product.image_path]);
-      setMessage("پۆستەکە بە یەکجاری سڕایەوە؛ مێژووی داواکارییە کۆنەکان پارێزراون.");
+      setMessage(t("store.deleted"));
       if (editing?.id === product.id) resetProductForm();
       await load();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "سڕینەوەی پۆست سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("store.deleteError"));
     } finally {
       setSaving(false);
     }
