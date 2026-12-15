@@ -5,7 +5,8 @@ import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useShakhLanguage } from "@/lib/i18n";
 
-export default function ResetPasswordPage() {\n  const { t, direction } = useShakhLanguage();
+export default function ResetPasswordPage() {
+  const { t, direction } = useShakhLanguage();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [ready, setReady] = useState<boolean | null>(null);
@@ -33,7 +34,7 @@ export default function ResetPasswordPage() {\n  const { t, direction } = useSha
       if (active) {
         setReady(false);
         setMessageError(true);
-        setMessage("پشکنینی لینکی {t("reset.submit")} سەرکەوتوو نەبوو.");
+        setMessage("پشکنینی لینکی گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو.");
       }
     });
 
@@ -53,7 +54,7 @@ export default function ResetPasswordPage() {\n  const { t, direction } = useSha
           ? "لینکی ئیمەیڵەکە کۆدی پشتڕاستکردنەوەی تێدا نییە."
           : error === "missing_token"
             ? "لینکی ئیمەیڵەکە ناسنامەی پشتڕاستکردنەوەی تێدا نییە."
-            : "کۆدی لینکی {t("reset.submit")} نەیتوانی سێشن دروست بکات. تکایە لینکی نوێ داوا بکە."
+            : "کۆدی لینکی گۆڕینی وشەی نهێنی نەیتوانی سێشن دروست بکات. تکایە لینکی نوێ داوا بکە."
       );
     }
   }, []);
@@ -78,7 +79,7 @@ export default function ResetPasswordPage() {\n  const { t, direction } = useSha
       const { error } = await createClient().auth.updateUser({ password });
       if (error) {
         setMessageError(true);
-        setMessage("{t("reset.submit")} سەرکەوتوو نەبوو. تکایە لینکی نوێ داوا بکە.");
+        setMessage("گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو. تکایە لینکی نوێ داوا بکە.");
       } else {
         setMessage("وشەی نهێنی بە سەرکەوتوویی گۆڕدرا.");
         window.setTimeout(() => window.location.replace("/dashboard"), 1200);
@@ -101,7 +102,7 @@ export default function ResetPasswordPage() {\n  const { t, direction } = useSha
           <p className="mt-4 text-sm text-slate-600">{t("reset.wait")}</p>
         ) : !ready ? (
           <div className="mt-4 space-y-3">
-            <p className="text-sm text-slate-600">لینکی {t("reset.submit")} پشتڕاست نەکراوەتەوە یان بەسەرچووە.</p>
+            <p className="text-sm text-slate-600">لینکی گۆڕینی وشەی نهێنی پشتڕاست نەکراوەتەوە یان بەسەرچووە.</p>
             <Link className="inline-block rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white" href="/forgot-password">{t("reset.request")}</Link>
           </div>
         ) : (
@@ -113,7 +114,7 @@ export default function ResetPasswordPage() {\n  const { t, direction } = useSha
               <input required minLength={8} autoComplete="new-password" type="password" value={confirm} onChange={(event) => setConfirm(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3"/>
             </label>
             <button disabled={busy} className="w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
-              {busy ? "{t("auth.wait")}" : "{t("reset.submit")}"}
+              {busy ? t("auth.wait") : t("reset.submit")}
             </button>
           </form>
         )}
