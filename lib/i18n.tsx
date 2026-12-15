@@ -1650,6 +1650,11 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminOps.githubToken": "Contents: read و Actions: write بۆ Retry ـی Workflow ـی شکستخواردوو.",
     "adminOps.openSecrets": "کردنەوەی شوێنی Secret ـەکانی Edge Functions",
     "adminOps.securityBoundary": "سنووری ئاسایش: ئەجێنت هەڵە و خزمەتگوزارییەکان پشکنین و Retry ـی سنووردار دەکات. بۆ پشکنینی وردی Vercel و Resend، کلیلەکانی API دەبێت لە Supabase Edge Function Secrets دابنرێن. هیچ Secret لەم داشبۆردە پیشان نادرێت. ڕێگەپێدان بە پارەدان بە تەنها مۆڵەتە؛ پارە لە ئەپەوە ناکێشرێت.",
+    "adminOps.actionStatus.succeeded": "سەرکەوتوو",
+    "adminOps.actionStatus.failed": "شکستخواردوو",
+    "adminOps.actionStatus.started": "لە جێبەجێکردندایە",
+    "adminOps.actionStatus.awaiting": "چاوەڕوانی ڕێگەپێدان",
+    "adminOps.actionStatus.notExecuted": "جێبەجێ نەکرا",
 
   },
   ar: {
@@ -3306,6 +3311,11 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminOps.githubToken": "Contents: read وActions: write لإعادة تشغيل سير العمل الفاشل.",
     "adminOps.openSecrets": "فتح أسرار Edge Functions",
     "adminOps.securityBoundary": "حدود الأمان: يفحص الوكيل الأخطاء والخدمات ويعيد المحاولة بشكل محدود. للتحقق الكامل من Vercel وResend يجب إضافة مفاتيح API إلى أسرار Supabase Edge Functions. لا تظهر أي أسرار في لوحة التحكم. الموافقة على الدفع إذن فقط ولا يتم سحب الأموال من التطبيق.",
+    "adminOps.actionStatus.succeeded": "ناجح",
+    "adminOps.actionStatus.failed": "فشل",
+    "adminOps.actionStatus.started": "قيد التنفيذ",
+    "adminOps.actionStatus.awaiting": "بانتظار الموافقة",
+    "adminOps.actionStatus.notExecuted": "لم ينفذ",
 
   },
   en: {
@@ -4962,6 +4972,11 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminOps.githubToken": "Contents: read and Actions: write to retry failed workflows.",
     "adminOps.openSecrets": "Open Edge Function secrets",
     "adminOps.securityBoundary": "Security boundary: the agent checks errors and services and performs limited retries. Full Vercel and Resend checks require API keys in Supabase Edge Function Secrets. No secrets are shown in this dashboard. Payment authorization is permission only; the app does not charge funds.",
+    "adminOps.actionStatus.succeeded": "Succeeded",
+    "adminOps.actionStatus.failed": "Failed",
+    "adminOps.actionStatus.started": "In progress",
+    "adminOps.actionStatus.awaiting": "Awaiting approval",
+    "adminOps.actionStatus.notExecuted": "Not executed",
 
   },
 };
