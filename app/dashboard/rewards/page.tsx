@@ -237,11 +237,11 @@ export default function RewardsPage() {
                     <button onClick={() => void shareLink(campaign.id, campaign.title)}
                       disabled={!campaign.is_active}
                       className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-purple-700 to-[#f47721] px-4 py-2.5 text-sm font-black text-white disabled:opacity-40">
-                      <Share2 size={16}/> شێرکردن بۆ سۆشیال میدیا
+                      <Share2 size={16}/> {t("rewards.share")}
                     </button>
                     <button onClick={() => void copyLink(campaign.id)}
                       className="inline-flex items-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-4 py-2.5 text-sm font-bold text-purple-800">
-                      <Copy size={16}/> کۆپیکردنی لینک
+                      <Copy size={16}/> {t("rewards.copy")}
                     </button>
                   </div>
                 </article>
@@ -269,7 +269,7 @@ export default function RewardsPage() {
             </div>
           </div>
           <Link href="/dashboard/wallet" className="mt-4 inline-flex rounded-xl bg-shakh-blue px-5 py-3 text-sm font-bold text-white">
-            بینینی جزدان و داوای کاشکردن
+            {t("rewards.walletAction")}
           </Link>
         </section>
 
