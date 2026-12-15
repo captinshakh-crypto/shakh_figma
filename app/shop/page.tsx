@@ -809,7 +809,7 @@ export default function ShopPage() {
 
   async function shareProduct(product: Product) {
     const url = getShopShareUrl(product.id);
-    const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") + " د.ع. " + t("shop.shareProductCaption");
+    const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") + " " + t("currency.iqd") + ". " + t("shop.shareProductCaption");
     const imageUrl = product.image_path
       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
       : null;
@@ -1143,7 +1143,7 @@ export default function ShopPage() {
                   </button>
                   <div className="shakh-product-detail-price" dir={direction}>
                     <span>{t("shop.productPrice")}</span>
-                    <b>{imagePreviewProduct.variants.length > 0 ? t("shop.variantPriceFrom") : ""}{(imagePreviewProduct.variants.length > 0 ? Math.min(...imagePreviewProduct.variants.map((variant) => variant.price_iqd)) : Number(imagePreviewProduct.price_iqd)).toLocaleString("en-US")} د.ع</b>
+                    <b>{imagePreviewProduct.variants.length > 0 ? t("shop.variantPriceFrom") : ""}{(imagePreviewProduct.variants.length > 0 ? Math.min(...imagePreviewProduct.variants.map((variant) => variant.price_iqd)) : Number(imagePreviewProduct.price_iqd)).toLocaleString("en-US")} {t("currency.iqd")}</b>
                   </div>
                 </div>
               </div>
@@ -1181,7 +1181,7 @@ export default function ShopPage() {
                       {variantImageUrl ? <img src={variantImageUrl} alt={variant.variant_label} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"/> : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-300"><Package size={22}/></span>}
                       <div className="min-w-0 flex-1">
                         <b className="block text-sm leading-6">{variant.variant_label}</b>
-                        <span className="mt-1 block text-xs font-black text-shakh-orange">{variant.price_iqd.toLocaleString("en-US")} د.ع</span>
+                        <span className="mt-1 block text-xs font-black text-shakh-orange">{variant.price_iqd.toLocaleString("en-US")} {t("currency.iqd")}</span>
                         <span className="mt-1 block text-[11px] text-slate-500">{exhausted ? t("shop.outOfStock") : quantity > 0 ? t("shop.selected") : t("shop.available")}</span>
                       </div>
                       <div className="flex shrink-0 items-center gap-2" dir="ltr">
@@ -1201,7 +1201,7 @@ export default function ShopPage() {
                   </div>
                   <div className="mt-2 flex justify-between text-sm">
                     <span className="text-slate-500">{t("shop.variantsSubtotal")}</span>
-                    <b className="text-lg text-shakh-orange">{variantProduct.variants.reduce((total, variant) => total + variant.price_iqd * (selectedVariantQuantities[variant.id] || 0), 0).toLocaleString("en-US")} د.ع</b>
+                    <b className="text-lg text-shakh-orange">{variantProduct.variants.reduce((total, variant) => total + variant.price_iqd * (selectedVariantQuantities[variant.id] || 0), 0).toLocaleString("en-US")} {t("currency.iqd")}</b>
                   </div>
                 </div>
               )}
@@ -1333,7 +1333,7 @@ export default function ShopPage() {
                       </button>
                       <div className="shakh-premium-product-card__price-box">
                         {product.variants.length > 0 && <span className="shakh-premium-product-card__variant">{t("shop.variantOptions")}</span>}
-                        <span className="shakh-premium-product-card__price">{product.variants.length > 0 ? t("shop.from") : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
+                        <span className="shakh-premium-product-card__price">{product.variants.length > 0 ? t("shop.from") : ""}{listedPrice.toLocaleString("en-US")} {t("currency.iqd")}</span>
                       </div>
                     </div>
                   </div>
