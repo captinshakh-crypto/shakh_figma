@@ -138,7 +138,7 @@ export default function AdminUsersPage() {
         </div>
 
         <section className="mt-5 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-7 text-blue-950">
-          <div className="flex items-center gap-2 font-black"><ShieldCheck size={18}/> پاراستنی زانیاری</div>
+          <div className="flex items-center gap-2 font-black"><ShieldCheck size={18}/> {t("adminUsers.protectionTitle")}</div>
           {t("adminUsers.protectionBody")}
         </section>
 
@@ -165,7 +165,7 @@ export default function AdminUsersPage() {
                       <b className="block break-words text-base">{row.full_name || t("adminUsers.noName")}</b>
                       <p className="mt-1 break-all text-xs text-slate-500">{row.email || t("adminUsers.noEmail")}</p>
                       <p className="mt-1 font-mono text-[10px] text-slate-400">{row.id.slice(0, 8)}</p>
-                      <span className="mt-2 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700">ڕۆڵی ئێستا: {roleLabels[row.role]}</span>
+                      <span className="mt-2 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700">ڕۆڵی ئێستا: {roleText(row.role)}</span>
                     </div>
                     {protectedAdmin && <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-800">{t("adminUsers.protectedAdmin")}</span>}
                   </div>
