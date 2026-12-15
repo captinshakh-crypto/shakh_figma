@@ -387,7 +387,7 @@ export default function AdminHeroAdvertisementsPage() {
               <label className="shakh-required-label block text-sm font-bold text-[#173954]">{t("adminAds.bannerImage")} * <span className="font-normal text-slate-400">({t("adminAds.fileLimits")})</span></label>
               <div className="mt-2 overflow-hidden rounded-2xl border border-dashed border-blue-200 bg-[#f5f9fd]">
                 {filePreview || editing?.image_path ? (
-                  <img src={filePreview || imageUrl(editing!.image_path)} alt=t("adminAds.preview") className="aspect-[16/10] w-full object-cover"/>
+                  <img src={filePreview || imageUrl(editing!.image_path)} alt={t("adminAds.preview")} className="aspect-[16/10] w-full object-cover"/>
                 ) : (
                   <div className="grid aspect-[16/10] place-items-center text-center text-slate-400"><div><ImagePlus size={34} className="mx-auto"/><p className="mt-2 text-xs">{t("adminAds.chooseImage")}</p></div></div>
                 )}
