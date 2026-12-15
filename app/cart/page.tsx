@@ -564,7 +564,7 @@ export default function CartPage() {
                   </div>
                   {deliveryCoordinates && <iframe title={t("cart.mapTitle")} className="mt-3 h-56 w-full rounded-xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${deliveryCoordinates.longitude-0.006},${deliveryCoordinates.latitude-0.004},${deliveryCoordinates.longitude+0.006},${deliveryCoordinates.latitude+0.004}&layer=mapnik&marker=${deliveryCoordinates.latitude},${deliveryCoordinates.longitude}`} />}
                   <button type="button" onClick={captureDeliveryLocation} disabled={locating} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-shakh-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
-                    <LocateFixed size={17}/>{locating ? t("cart.gpsLoading") : deliveryCoordinates ? {t("cart.gpsRefresh")} : {t("cart.gpsEnable")}}
+                    <LocateFixed size={17}/>{locating ? t("cart.gpsLoading") : deliveryCoordinates ? t("cart.gpsRefresh") : t("cart.gpsEnable")}
                   </button>
                 </div>
                 <label className="mt-4 block text-sm font-bold">{t("cart.phone")}
@@ -588,7 +588,7 @@ export default function CartPage() {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <b className="text-shakh-blue">{group.storeName}</b>
                           <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${privateZonesExist ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"}`}>
-                            {privateZonesExist ? {t("cart.privateFee")} : {t("cart.publicFee")}}
+                            {privateZonesExist ? t("cart.privateFee") : t("cart.publicFee")}
                           </span>
                         </div>
                         {!deliveryCoordinates ? (
@@ -600,7 +600,7 @@ export default function CartPage() {
                           </div>
                         ) : (
                           <p className="mt-3 rounded-lg bg-rose-50 p-3 text-xs leading-6 font-bold text-rose-800">
-                            {available.length === 0 ? {t("cart.zoneInactive")} : {t("cart.zoneUnavailable")}}
+                            {available.length === 0 ? t("cart.zoneInactive") : t("cart.zoneUnavailable")}
                           </p>
                         )}
                       </div>
