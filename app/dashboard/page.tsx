@@ -148,13 +148,13 @@ export default function DashboardPage() {
             {(role === "super_admin" || isMerchant) && (
               <Link href="/dashboard/store" className="shakh-overview-card shakh-overview-card-blue">
                 <span className="shakh-overview-card-icon"><Store size={23}/></span>
-                <span className="shakh-overview-card-copy"><b>{role === "super_admin" ? "{t("dash.shakhStorePosts")}" : "{t("dash.posts")}"}</b><small>{t("dash.productsDesc")}</small></span>
+                <span className="shakh-overview-card-copy"><b>{role === "super_admin" ? t("dash.shakhStorePosts") : t("dash.posts")}</b><small>{t("dash.productsDesc")}</small></span>
                 <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
               </Link>
             )}
             <Link href="/dashboard/orders" className="shakh-overview-card">
               <span className="shakh-overview-card-icon"><ClipboardList size={23}/></span>
-              <span className="shakh-overview-card-copy"><b>{role === "customer" ? "{t("dash.myOrders")}" : "{t("dash.manageOrders")}"}</b><small>{t("dash.orderDesc")}</small></span>
+              <span className="shakh-overview-card-copy"><b>{role === "customer" ? t("dash.myOrders") : t("dash.manageOrders")}</b><small>{t("dash.orderDesc")}</small></span>
               <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
             </Link>
             {role === "captain" && (
