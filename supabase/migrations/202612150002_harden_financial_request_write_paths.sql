@@ -148,14 +148,6 @@ begin
     raise exception 'Payout request already reviewed';
   end if;
 
-  if not exists (
-    select 1
-    from public.reward_campaigns
-    where owner_user_id = v_req.requester_user_id
-  ) then
-    raise exception 'Payout requester no longer owns a referral link';
-  end if;
-
   v_owner_net := floor(v_req.amount_iqd::numeric * 75 / 100)::bigint;
   v_platform_share := v_req.amount_iqd - v_owner_net;
 
