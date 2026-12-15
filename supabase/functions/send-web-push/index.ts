@@ -78,7 +78,8 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
 
     // A valid session is not sufficient for admin access after an account is
-    // deactivated. Keep this edge-function guard consistent with server routes.
+    // deactivated. Keep this check aligned with requireTikTokSuperAdmin and
+    // other privileged server routes so deactivation takes effect consistently.
     if (profileError || !profile || profile.role !== "super_admin" || profile.is_active !== true) {
       return json({ error: "Forbidden" }, 403);
     }
