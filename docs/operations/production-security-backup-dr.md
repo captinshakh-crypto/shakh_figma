@@ -216,7 +216,8 @@ Do not mark Production Ready until each gate has evidence:
 - [ ] Run TypeScript, lint, production build, automated, and integration tests on the exact release commit.
 - [ ] Complete a function-by-function SECURITY DEFINER review, including the public product-view RPC.
 - [ ] Enable leaked-password protection and test signup/reset/password-change flows.
-- [ ] Confirm production environment variables without displaying secret values.\n- [ ] Verify the new HTTP security headers in the deployed preview and check OAuth, camera upload, geolocation, Mapbox, and image-loading behavior.
+- [ ] Confirm production environment variables without displaying secret values.
+- [ ] Verify the new HTTP security headers in the deployed preview and check OAuth, camera upload, geolocation, Mapbox, and image-loading behavior.
 - [ ] Run historical secret scanning on the repository and Git history; rotate any confirmed exposed secret through an authorized process.
 - [ ] Configure encrypted off-site database and Storage backups.
 - [ ] Record a last-successful-backup timestamp and checksum manifest.
