@@ -305,7 +305,7 @@ async function deleteZone(zone: Zone) {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-xl bg-blue-50 p-4">
                     <p className="text-xs font-bold text-blue-800">{t("storeZones.innerStart")}</p>
-                    <p className="mt-1 text-xl font-black text-blue-900">{(innerRadiusM / 1000).toFixed(2)} کم</p>
+                    <p className="mt-1 text-xl font-black text-blue-900">{(innerRadiusM / 1000).toFixed(2)} {t("units.km")}</p>
                     <p className="mt-1 text-xs text-blue-700">{t("storeZones.previousEnd")}</p>
                   </div>
                   <label className="block text-sm font-bold">{t("storeZones.outerRadius")}
@@ -392,7 +392,7 @@ async function deleteZone(zone: Zone) {
                   onClick={() => void deleteZone(zone)}
                   className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-4 py-2 text-sm font-bold text-red-700 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <Trash2 size={15}/> سڕینەوە
+                  <Trash2 size={15}/> {t("storeZones.delete")}
                 </button>
               </div>
               <p className="mt-2 text-[11px] leading-5 text-slate-400">{t("storeZones.historyWarning")}</p>
