@@ -116,6 +116,14 @@ The production homepage response exposed HSTS from Vercel, but the inspected res
 
 No restrictive Content Security Policy is being enforced in this change because all script, image, Mapbox, Supabase Realtime, authentication, and media origins must first be inventoried and tested. These headers must be verified on the deployed preview after the CI build passes; they are not yet active on production.
 
+### 2.4a TikTok integration readiness
+
+- The production database migration history currently ends at `20261212173630`. The repository contains `202612150001_shakh_tiktok_official_integration.sql`, but that migration is not present in the production migration history.
+- Live read-only catalog checks found neither the `public.platform_integrations` table nor the `tiktok-media` Storage bucket. Therefore, despite the TikTok routes and UI existing in source, the official TikTok OAuth integration is not provisioned in the production database/storage yet. The TikTok server helper itself returns a `migration_required` response when `platform_integrations` is missing.
+- The admin TikTok page uploads video directly into `tiktok-media`; that upload cannot succeed until the bucket and its Super-Admin-only insert/delete policies exist. The video proxy is public because TikTok needs to fetch it via `PULL_FROM_URL`; the migration intends to allow public read while limiting upload and deletion to active Super Admin accounts and restricting objects to the `official/` folder.
+- The OAuth/token code was reviewed: its routes require an active Super Admin, use a 32-byte random OAuth state cookie with HttpOnly/Secure/SameSite=Lax and a 10-minute lifetime, verify callback state, and encrypt persisted tokens with AES-256-GCM using a server-only 32-byte key. Token exchange/refresh requests use `cache: no-store`.
+- This feature remains unprovisioned in production. Applying the migration would add a table and bucket/policies and is explicitly outside this assessment's no-schema/no-production-change boundary. Do not apply it as a “security fix”; it needs a separate approved feature rollout and storage/privacy review.
+
 ### 2.5 Environment variables and repository hygiene
 
 - No production secret values were decrypted, read, or printed. Vercel's non-decrypting environment inventory returned 19 visible variables and zero hidden production variables.
