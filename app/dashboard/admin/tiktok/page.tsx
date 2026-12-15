@@ -559,7 +559,7 @@ export default function AdminTikTokPage() {
                         </div>
                       </div>
                       <button type="button" onClick={() => void publish()} disabled={busy || polling || !selectedProduct || !privacyLevel || creatorInfo.can_post === false || (!videoFile && !selectedProduct.image_path)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-black px-4 py-4 text-sm font-black text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50">
-                        {busy ? <LoaderCircle className="animate-spin" size={18}/> : <Video size={18}/>} بڵاوکردنەوە لە هەژماری فەرمی TikTok
+                        {busy ? <LoaderCircle className="animate-spin" size={18}/> : <Video size={18}/>} {t("adminTikTok.publish")}
                       </button>
                       {publishStatus && <div className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm leading-6 text-blue-900">{publishStatus}{polling && <LoaderCircle size={15} className="mr-2 inline animate-spin"/>}</div>}
                       {publishResult?.productUrl && <a href={publishResult.productUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 break-all text-xs font-bold text-blue-700"><ExternalLink size={14}/> {t("adminTikTok.productLink")}</a>}
