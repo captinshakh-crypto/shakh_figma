@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bell, Volume2, VolumeX, CheckCheck, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type Notice = { id: string; title: string; body: string; kind: string; created_at: string; read_at: string | null };
 
@@ -23,6 +24,7 @@ function arrayBufferToBase64(value: ArrayBuffer): string {
 }
 
 export default function NotificationsCenter() {
+  const { t, direction, locale } = useShakhLanguage();
   const [userId, setUserId] = useState<string | null>(null);
   const [notices, setNotices] = useState<Notice[]>([]);
   const [open, setOpen] = useState(false);
@@ -296,40 +298,40 @@ export default function NotificationsCenter() {
   return (
     <div className="shakh-notifications-layer">
       {open && (
-        <section id="shakh-notifications-panel" role="dialog" aria-label="ئاگادارییەکان" className="shakh-notifications-panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" dir="rtl">
+        <section id="shakh-notifications-panel" role="dialog" aria-label={t("notice.title")} className="shakh-notifications-panel overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" dir={direction}>
             <header className="flex items-center justify-between border-b p-4">
-              <div><b>ئاگادارییەکان</b><p className="text-xs text-slate-500">{unread.toLocaleString("en-US")} ئاگاداری نەخوێندراوە</p></div>
+              <div><b>{t("notice.title")}</b><p className="text-xs text-slate-500">{unread.toLocaleString(locale === "ar" ? "ar-IQ" : locale === "en" ? "en-US" : "ckb-IQ")} {t("notice.unread")}</p></div>
               <div className="flex items-center gap-2">
-                <button onClick={() => void toggleSound()} title={soundOn ? "کوژاندنەوەی دەنگ" : "چالاککردنی دەنگ"} className="rounded-lg bg-slate-100 p-2 text-shakh-blue">{soundOn ? <Volume2 size={17}/> : <VolumeX size={17}/>}</button>
+                <button onClick={() => void toggleSound()} title={soundOn ? t("notice.disable") : t("notice.enable")} className="rounded-lg bg-slate-100 p-2 text-shakh-blue">{soundOn ? <Volume2 size={17}/> : <VolumeX size={17}/>}</button>
                 <button onClick={() => setOpen(false)} className="rounded-lg bg-slate-100 p-2"><X size={17}/></button>
               </div>
             </header>
             <div className="flex items-center justify-between px-4 py-2">
               <span className="text-xs text-slate-500">
-                {realtimeState === "connected" ? "پەیوەندی ڕاستەوخۆ چالاکە" : realtimeState === "error" ? "پەیوەندی ڕاستەوخۆ پچڕاوە" : "پەیوەندی ڕاستەوخۆ دەبەسترێت"}
-                {" · "}{soundOn ? "دەنگ چالاکە" : "بۆ دەنگ، دوگمەی دەنگ چالاک بکە"}
+                {realtimeState === "connected" ? t("notice.realtimeOn") : realtimeState === "error" ? t("notice.realtimeError") : t("notice.realtimeWait")}
+                {" · "}{soundOn ? t("notice.soundOn") : t("notice.soundEnable")}
               </span>
-              <button onClick={() => void markAllRead()} disabled={!unread} className="flex items-center gap-1 text-xs font-bold text-shakh-blue disabled:opacity-40"><CheckCheck size={14}/> خوێندنەوەی هەموو</button>
+              <button onClick={() => void markAllRead()} disabled={!unread} className="flex items-center gap-1 text-xs font-bold text-shakh-blue disabled:opacity-40"><CheckCheck size={14}/> {t("notice.markAll")}</button>
             </div>
             <div className="border-t bg-slate-50 px-4 py-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <b className="text-xs">ئاگادارکردنەوە لە کاتی داخستنی ئەپ</b>
-                  <p className="mt-1 text-[11px] text-slate-500">{pushState === "on" ? "Push چالاکە" : pushState === "denied" ? "مۆڵەتی وێبگەڕ ڕەتکراوەتەوە" : pushState === "unsupported" ? "ئەم وێبگەڕە پشتگیری ناکات" : "بۆ وەرگرتنی ئاگاداری، چالاکی بکە"}</p>
+                  <b className="text-xs">{t("notice.pushTitle")}</b>
+                  <p className="mt-1 text-[11px] text-slate-500">{pushState === "on" ? t("notice.pushOn") : pushState === "denied" ? t("notice.permissionDenied") : pushState === "unsupported" ? t("notice.unsupported") : t("notice.enableHint")}</p>
                 </div>
                 {pushState === "on" ? (
-                  <button onClick={() => void disablePush()} disabled={pushBusy} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold disabled:opacity-50">{pushBusy ? "..." : "ناچالاککردن"}</button>
+                  <button onClick={() => void disablePush()} disabled={pushBusy} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold disabled:opacity-50">{pushBusy ? "..." : t("notice.disable")}</button>
                 ) : (
-                  <button onClick={() => void enablePush()} disabled={pushBusy || pushState === "unsupported" || pushState === "denied"} className="rounded-lg bg-shakh-blue px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{pushBusy ? "..." : "چالاککردن"}</button>
+                  <button onClick={() => void enablePush()} disabled={pushBusy || pushState === "unsupported" || pushState === "denied"} className="rounded-lg bg-shakh-blue px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{pushBusy ? "..." : t("notice.enable")}</button>
                 )}
               </div>
               {pushMessage && <p role="status" className="mt-2 text-xs text-slate-600">{pushMessage}</p>}
             </div>
             <div className="max-h-[60vh] overflow-y-auto">
               {loadError && <div role="alert" className="border-t bg-red-50 px-4 py-3 text-xs text-red-700">{loadError}
-                <button onClick={() => { setReady(false); setLoadError(""); if (userId) void load(userId); }} className="mr-2 font-bold underline">دووبارە هەوڵبدەوە</button>
+                <button onClick={() => { setReady(false); setLoadError(""); if (userId) void load(userId); }} className="mr-2 font-bold underline">{t("notice.retry")}</button>
               </div>}
-              {notices.length === 0 ? <p className="p-8 text-center text-sm text-slate-500">{loadError ? "ئێستا ئاگادارییەکان بەردەست نین." : "هیچ ئاگادارییەک نییە."}</p> : notices.map((item) => (
+              {notices.length === 0 ? <p className="p-8 text-center text-sm text-slate-500">{loadError ? t("notice.unavailable") : t("notice.empty")}</p> : notices.map((item) => (
                 <button key={item.id} onClick={() => { if (!item.read_at) void markRead(item.id); }} className={"block w-full border-t px-4 py-3 text-right hover:bg-slate-50 " + (item.read_at ? "bg-white" : "bg-orange-50/70")}>
                   <div className="flex items-start justify-between gap-3"><b className="text-sm">{item.title.replaceAll("کپتن", "کاپتن")}</b>{!item.read_at && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-shakh-orange"/>}</div>
                   <p className="mt-1 text-sm text-slate-600">{item.body.replaceAll("کپتن", "کاپتن")}</p>
@@ -361,7 +363,7 @@ export function NotificationsHeaderBell() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("shakh:open-notifications"))}
-      aria-label="ئاگادارییەکان"
+      aria-label="Notifications"
       className="hidden md:inline-flex relative h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-shakh-blue shadow-sm transition hover:border-orange-300 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47721]"
     >
       <Bell size={21}/>

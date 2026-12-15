@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
+import { useShakhLanguage } from "@/lib/i18n";
 import { CheckCircle2, LocateFixed, MapPin } from "lucide-react";
 
 type CartItem = {
@@ -73,22 +74,18 @@ function zoneContainsPoint(zone: Zone, latitude: number, longitude: number) {
   return zone.boundary_geojson?pointInsidePolygon(zone.boundary_geojson,latitude,longitude):false;
 }
 
-const unitLabels: Record<string, string> = {
-  piece: "دانە", kg: "کیلۆگرام", g: "گرام", liter: "لیتر", pack: "پاکەت", box: "کارتۆن",
-  portion: "پرس", plate: "قاپ", cup: "پەرداخ", bottle: "بوتڵ", bunch: "دەستە",
-};
-
-const roleLabels: Record<string, string> = {
-  customer: "کڕیار",
-  supermarket: "سوپەرمارکێت",
-  restaurant: "چێشتخانە",
-  butcher_poultry: "گۆشت و سپیاتی",
-  grocery: "بەقالی",
-  captain: "کاپتن",
-  super_admin: "سوپەر ئەدمین",
-};
-
 export default function CartPage() {
+  const { t, direction } = useShakhLanguage();
+  const unitLabels: Record<string, string> = {
+    piece: t("cart.unit.piece"), kg: t("cart.unit.kg"), g: t("cart.unit.g"), liter: t("cart.unit.liter"),
+    pack: t("cart.unit.pack"), box: t("cart.unit.box"), portion: t("cart.unit.portion"), plate: t("cart.unit.plate"),
+    cup: t("cart.unit.cup"), bottle: t("cart.unit.bottle"), bunch: t("cart.unit.bunch"),
+  };
+  const roleLabels: Record<string, string> = {
+    customer: t("cart.role.customer"), supermarket: t("cart.role.supermarket"), restaurant: t("cart.role.restaurant"),
+    butcher_poultry: t("cart.role.butcher"), grocery: t("cart.role.grocery"), captain: t("cart.role.captain"),
+    super_admin: t("cart.role.admin"),
+  };
   const [items, setItems] = useState<CartItem[]>([]);
   const [zones, setZones] = useState<Zone[]>([]);
   const [merchantNames, setMerchantNames] = useState<Record<string, string>>({});
@@ -130,7 +127,7 @@ export default function CartPage() {
         if (!active) return;
         if (error || variantResult.error) {
           setItems(saved);
-          setMessage("نەتوانرا نرخ و کۆگای نوێ پشتڕاست بکرێتەوە؛ تکایە پەیوەندی ئینتەرنێت بپشکنە.");
+          setMessage(t("cart.errorRefresh"));
           setCartVerified(false);
         } else {
           const productMap: Record<string, ProductSnapshot> = Object.fromEntries(
@@ -201,7 +198,7 @@ export default function CartPage() {
               .select("id,business_name").in("id", merchantIds);
             if (active) setMerchantNames(Object.fromEntries((merchantRows || []).map((merchant) => [merchant.id, merchant.business_name])));
           }
-          if (removed > 0 || adjusted) setMessage("هەندێک کاڵا یان بڕی کۆگا نوێکرایەوە؛ سەبەتەکەت نوێ کراوەتەوە.");
+          if (removed > 0 || adjusted) setMessage(t("cart.updated"));
           setCartVerified(true);
         }
       } else {
@@ -245,13 +242,13 @@ export default function CartPage() {
       ];
       setZones(orderedZones);
       if (zoneResult.error) {
-        setMessage("نەتوانرا زۆن و نرخی گەیاندن باربکرێت. تکایە دووبارە هەوڵ بدەرەوە.");
+        setMessage(t("cart.zoneLoadError"));
       }
       const savedKey = localStorage.getItem("shakh-checkout-key");
       if (savedKey) setIdempotencyKey(savedKey);
     }
     void load().catch(() => {
-      if (active) { setMessage("نەتوانرا زانیاری سەبەتە باربکرێت."); setCartVerified(false); }
+      if (active) { setMessage(t("cart.loadError")); setCartVerified(false); }
     });
     return () => { active = false; };
   }, []);
@@ -267,7 +264,7 @@ export default function CartPage() {
     return {
       storeId,
       merchantId,
-      storeName: storeId === "shakh_store" ? "شاخ ستۆر" : merchantNames[storeId] || "فرۆشگای هاوبەش",
+      storeName: storeId === "shakh_store" ? t("cart.storeShakh") : merchantNames[storeId] || t("cart.storePartner"),
       items: groupItems,
       subtotal: groupItems.reduce((sum, item) => sum + item.price_iqd * item.quantity, 0),
     };
@@ -353,8 +350,8 @@ export default function CartPage() {
     const stockLimit = stockLimitForItem(item);
     if (quantity > 0 && stockLimit !== null && stockLimit !== undefined && otherVariantQuantity + quantity > stockLimit) {
       setMessage(shared
-        ? "کۆگای هاوبەشی ئەم کاڵایە بەشی کۆی جۆرەکان نییە."
-        : "کۆگای ئەم جۆرە بەشی ئەو بڕە نییە.");
+        ? t("cart.sharedStock")
+        : t("cart.variantStock"));
       return;
     }
     const next = items.map((value) => value.product_id === id && (value.variant_id || "") === (variantId || "")
@@ -365,7 +362,7 @@ export default function CartPage() {
 
   function captureDeliveryLocation() {
     if (!navigator.geolocation) {
-      setMessage("ئەم وێبگەڕە GPS پشتگیری ناکات. تکایە لە مۆبایل یان وێبگەڕێکی نوێتر هەوڵ بدەرەوە.");
+      setMessage(t("cart.gpsUnsupported"));
       return;
     }
     setLocating(true);
@@ -386,14 +383,14 @@ export default function CartPage() {
             : `ببورە، گەیاندن بۆ شوێنی دیاریکراوت لە ${invalidMatch.group.storeName} بەردەست نییە.`);
         } else {
           const fee = matches.reduce((sum, match) => sum + (match.zone?.delivery_fee_iqd || 0), 0);
-          setMessage(`کرێی گەیاندن بۆ ئەم شوێنە: ${fee.toLocaleString("en-US")} د.ع`);
+          setMessage(`${t("cart.feeHere")}: ${fee.toLocaleString("en-US")} ${t("currency.iqd")}`);
         }
       },
       (error) => {
         setLocating(false);
         setMessage(error.code === error.PERMISSION_DENIED
-          ? "مۆڵەتی GPS ڕەتکرایەوە. لە ڕێکخستنەکانی وێبگەڕ مۆڵەتی شوێن چالاک بکە."
-          : "نەتوانرا شوێنی GPS وەربگیرێت. دڵنیابە GPS چالاکە و دووبارە هەوڵ بدەرەوە.");
+          ? t("cart.gpsDenied")
+          : t("cart.gpsError"));
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
@@ -402,24 +399,24 @@ export default function CartPage() {
   async function checkout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isAuthenticated === null || !accountRoleLoaded) {
-      setMessage("تکایە چاوەڕێ بکە تا زانیاری هەژمارەکەت پشتڕاست دەکرێتەوە.");
+      setMessage(t("cart.checkAccount"));
       return;
     }
     if (isAuthenticated === true && !checkoutRoleAllowed) {
       setMessage(accountRole
-        ? `ئەم هەژمارە بە ڕۆڵی «${roleLabels[accountRole] || accountRole}» تۆمارکراوە. بۆ ناردنی داواکاری پێویستە بە هەژماری کڕیار بچیتە ژوورەوە.`
-        : "هەژماری چالاکی کڕیار بۆ ئەم بەکارهێنەرە نەدۆزرایەوە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە.");
+        ? `ئەم هەژمارە بە ڕۆڵی «${roleLabels[accountRole] || accountRole}» تۆمارکراوە. ${t("cart.blockedBody")}`
+        : t("cart.customerAccountMissing"));
       return;
     }
     if (!items.length || !cartVerified || (deliveryCoordinates !== null && !allGroupsCovered)) return;
-    if (storeGroups.length > 2) { setMessage("لە یەک Checkout ـدا تەنها دەتوانیت لە دوو فرۆشگا بکڕیت."); return; }
-    if (mixedReferrals) { setMessage("کاڵاکانی سەبەتەکەت بە چەند لینکی شێر و خەڵات زیاد کراون؛ تکایە تەنها یەک لینکی شێر و خەڵات بەکاربهێنە."); return; }
-    if (deliveryAddress.trim().length < 8) { setMessage("ناونیشانی تەواوی گەیاندن بنووسە."); return; }
-    if (deliveryPhone.replace(/\D/g, "").length < 7) { setMessage("ژمارەی تەلەفۆنی دروست بنووسە."); return; }
+    if (storeGroups.length > 2) { setMessage(t("cart.maxStores")); return; }
+    if (mixedReferrals) { setMessage(t("cart.mixedRewards")); return; }
+    if (deliveryAddress.trim().length < 8) { setMessage(t("cart.enterAddress")); return; }
+    if (deliveryPhone.replace(/\D/g, "").length < 7) { setMessage(t("cart.enterPhone")); return; }
     if (!deliveryCoordinates) {
       captureDeliveryLocation();
       if (navigator.geolocation) {
-        setMessage("بۆ ناردنی ئۆردەر پێویستە شوێنی گەیاندنت دیاری بکرێت. لە پەنجەرەی وێبگەڕ «ڕێگە بدە / Allow» هەڵبژێرە؛ دوای وەرگرتنی شوێن، جارێکی تر ناردنی ئۆردەر پشتڕاست بکەرەوە.");
+        setMessage(t("cart.allowGps"));
       }
       return;
     }
@@ -477,7 +474,7 @@ export default function CartPage() {
       localStorage.removeItem("shakh-checkout-key");
       setIdempotencyKey("");
       setItems([]);
-      setMessage("هەموو داواکارییەکان بە سەرکەوتوویی تۆمار کران: " +
+      setMessage(t("cart.orderSuccess") +
         orderIds.map((orderId, index) => storeGroups[index]?.storeName + ": " + orderId).join(" · "));
     } catch (error) {
       const errorMessage = error instanceof Error
@@ -486,25 +483,25 @@ export default function CartPage() {
           ? error.message
           : "";
       setMessage(/Store owners cannot order their own products/i.test(errorMessage)
-        ? "ناتوانیت داوای پۆست و کاڵای خۆت بکەیت؛ تکایە کاڵای دوکانێکی تر هەڵبژێرە."
+        ? t("cart.ownProduct")
         : /Only customers can checkout/i.test(errorMessage)
-          ? "بۆ ناردنی داواکاری، بە هەژماری کڕیار یان سوپەر ئەدمین بچۆ ژوورەوە. ئەم هەژمارە ڕۆڵی فرۆشیاری هەیە."
-          : errorMessage || "نەتوانرا داواکاری تۆمار بکرێت. تکایە دووبارە هەوڵ بدەرەوە.");
+          ? t("cart.onlyCustomer")
+          : errorMessage || t("cart.submitError"));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <main className="shakh-cart-page min-h-screen px-4 py-8">
+    <main dir={direction} className="shakh-cart-page min-h-screen px-4 py-8">
       <div className="mx-auto max-w-3xl">
         <div className="mb-5"><ShakhBrand size="sm" /></div>
-        <Link href="/shop" className="font-bold text-shakh-blue">← گەڕانەوە بۆ بازاڕ</Link>
-        <h1 className="mt-6 text-3xl font-black">سەبەتە و تەواوکردنی داواکاری</h1>
+        <Link href="/shop" className="font-bold text-shakh-blue">← {t("cart.back")}</Link>
+        <h1 className="mt-6 text-3xl font-black">{t("cart.title")}</h1>
         {items.length === 0 ? (
           <div className="mt-6 rounded-2xl bg-white p-10 text-center">
-            <p className="font-bold">سەبەتەکەت بەتاڵە</p>
-            <Link href="/shop" className="mt-4 inline-block rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white">بینینی کاڵاکان</Link>
+            <p className="font-bold">{t("cart.empty")}</p>
+            <Link href="/shop" className="mt-4 inline-block rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white">{t("cart.browse")}</Link>
           </div>
         ) : (
           <>
@@ -513,7 +510,7 @@ export default function CartPage() {
                 <div key={group.storeId} className="rounded-2xl bg-white p-5 shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                     <h2 className="font-black text-shakh-blue">{group.storeName}</h2>
-                    <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-shakh-orange">ئۆردەری سەربەخۆ</span>
+                    <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-shakh-orange">{t("cart.independent")}</span>
                   </div>
                   {group.items.map((item) => (
                     <div key={`${item.product_id}:${item.variant_id || "base"}`} className="flex items-center justify-between gap-3 border-b py-3">
@@ -522,65 +519,65 @@ export default function CartPage() {
                         <div className="min-w-0">
                         <b>{item.title}</b>
                         {item.variant_label && <p className="mt-1 text-xs font-bold text-shakh-blue">{item.variant_label}</p>}
-                        <p className="text-sm text-shakh-orange">{item.price_iqd.toLocaleString("en-US")} د.ع / {unitLabels[item.unit || "piece"] || item.unit}</p>
-                        {item.stock_quantity !== null && item.stock_quantity !== undefined && <p className="mt-1 text-xs text-slate-500">کۆگا: {item.stock_quantity.toLocaleString("en-US")}</p>}
+                        <p className="text-sm text-shakh-orange">{item.price_iqd.toLocaleString("en-US")} {t("currency.iqd")} / {unitLabels[item.unit || "piece"] || item.unit}</p>
+                        {item.stock_quantity !== null && item.stock_quantity !== undefined && <p className="mt-1 text-xs text-slate-500">{t("cart.stock")}: {item.stock_quantity.toLocaleString("en-US")}</p>}
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <button type="button" aria-label="کەمکردنەوەی بڕ" onClick={() => changeQuantity(item, -1)} className="h-9 w-9 rounded-lg bg-slate-100">−</button>
+                        <button type="button" aria-label={t("cart.decrease")} onClick={() => changeQuantity(item, -1)} className="h-9 w-9 rounded-lg bg-slate-100">−</button>
                         <b className="min-w-16 text-center">{item.quantity.toLocaleString("en-US", { maximumFractionDigits: 3 })} {unitLabels[item.unit || "piece"] || item.unit}</b>
-                        <button type="button" aria-label="زیادکردنی بڕ" disabled={!canIncreaseItem(item)} onClick={() => changeQuantity(item, 1)} className="h-9 w-9 rounded-lg bg-slate-100 disabled:opacity-40">+</button>
+                        <button type="button" aria-label={t("cart.increase")} disabled={!canIncreaseItem(item)} onClick={() => changeQuantity(item, 1)} className="h-9 w-9 rounded-lg bg-slate-100 disabled:opacity-40">+</button>
                       </div>
                     </div>
                   ))}
-                  <div className="mt-3 flex justify-between text-sm"><span>کۆی کاڵاکانی {group.storeName}</span><b>{group.subtotal.toLocaleString("en-US")} د.ع</b></div>
-                  <div className="mt-2 flex justify-between text-sm"><span>کرێی گەیاندنی ئەم فرۆشگایە</span><b>{(selectedZoneForGroup(group)?.delivery_fee_iqd || 0).toLocaleString("en-US")} د.ع</b></div>
+                  <div className="mt-3 flex justify-between text-sm"><span>{t("cart.storeSubtotal")} {group.storeName}</span><b>{group.subtotal.toLocaleString("en-US")} {t("currency.iqd")}</b></div>
+                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.storeDelivery")}</span><b>{(selectedZoneForGroup(group)?.delivery_fee_iqd || 0).toLocaleString("en-US")} {t("currency.iqd")}</b></div>
                 </div>
               ))}
               <div className="rounded-2xl bg-white p-5 shadow-soft">
-                <div className="flex justify-between text-lg font-black"><span>کۆی کاڵاکان</span><span>{subtotal.toLocaleString("en-US")} د.ع</span></div>
-                <p className="mt-2 text-xs text-slate-400">نرخ و کۆگا پێش Checkout نوێ و پشتڕاست دەکرێنەوە. بۆ هەر فرۆشگا ئۆردەر و کرێی گەیاندنی جیاواز هەژمار دەکرێت.</p>
+                <div className="flex justify-between text-lg font-black"><span>{t("cart.subtotal")}</span><span>{subtotal.toLocaleString("en-US")} {t("currency.iqd")}</span></div>
+                <p className="mt-2 text-xs text-slate-400">{t("cart.subtotalNote")}</p>
               </div>
             </section>
 
             {isAuthenticated === false && (
               <section className="mt-5 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-                <p className="text-sm font-bold text-blue-900">بینین و زیادکردنی کاڵا بۆ سەبەتە بەبێ هەژمارە.</p>
-                <p className="mt-1 text-sm leading-6 text-blue-800">بۆ ناردن و تۆمارکردنی داواکاری، پێویستە بچیتە ژوورەوە یان هەژماری نوێ دروست بکەیت. کاڵاکانی سەبەتەکەت دەمێننەوە.</p>
-                <Link href="/login?next=%2Fcart&intent=checkout" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-shakh-blue px-4 py-2 text-sm font-bold text-white">چوونەژوورەوە / دروستکردنی هەژمار</Link>
+                <p className="text-sm font-bold text-blue-900">{t("cart.guestTitle")}</p>
+                <p className="mt-1 text-sm leading-6 text-blue-800">{t("cart.guestText")}</p>
+                <Link href="/login?next=%2Fcart&intent=checkout" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl bg-shakh-blue px-4 py-2 text-sm font-bold text-white">{t("cart.login")}</Link>
               </section>
             )}
             <form onSubmit={checkout} className="mt-5 space-y-5">
               <section className="rounded-2xl bg-white p-5 shadow-soft">
-                <h2 className="font-black">زانیاری گەیاندن</h2>
-                <label className="mt-4 block text-sm font-bold">ناونیشانی تەواوی گەیاندن
-                  <textarea required minLength={8} maxLength={500} rows={3} value={deliveryAddress} onChange={(event) => setDeliveryAddress(event.target.value)} placeholder="شار، گەڕەک، شەقام، کوڵان و ژمارەی خانوو..." className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                <h2 className="font-black">{t("cart.deliveryInfo")}</h2>
+                <label className="mt-4 block text-sm font-bold">{t("cart.address")}
+                  <textarea required minLength={8} maxLength={500} rows={3} value={deliveryAddress} onChange={(event) => setDeliveryAddress(event.target.value)} placeholder={t("cart.addressPlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                 </label>
                 <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 rounded-lg bg-orange-100 p-2 text-shakh-orange"><MapPin size={18}/></span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold">شوێنی وردی گەیاندن لەسەر نەخشە</p>
-                      <p className="mt-1 text-xs leading-6 text-slate-500">لە شوێنی گەیاندن بوەستە. کاتێک «ناردنی ئۆردەر» دابگرێیت، داوای مۆڵەتی GPS دەکرێت؛ ئەم خاڵە بۆ کاپتن و دوکانداری پەیوەندیدار پیشان دەدرێت.</p>
-                      {deliveryCoordinates && <p className="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 size={14}/> GPS ±{Math.round(deliveryCoordinates.accuracy)} مەتر · {deliveryCoordinates.latitude.toFixed(5)}, {deliveryCoordinates.longitude.toFixed(5)}</p>}
+                      <p className="text-sm font-bold">{t("cart.gpsTitle")}</p>
+                      <p className="mt-1 text-xs leading-6 text-slate-500">{t("cart.gpsHelp")}</p>
+                      {deliveryCoordinates && <p className="mt-2 flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 size={14}/> GPS ±{Math.round(deliveryCoordinates.accuracy)} {t("units.meters")} · {deliveryCoordinates.latitude.toFixed(5)}, {deliveryCoordinates.longitude.toFixed(5)}</p>}
                     </div>
                   </div>
-                  {deliveryCoordinates && <iframe title="شوێنی کڕیار لەسەر نەخشە" className="mt-3 h-56 w-full rounded-xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${deliveryCoordinates.longitude-0.006},${deliveryCoordinates.latitude-0.004},${deliveryCoordinates.longitude+0.006},${deliveryCoordinates.latitude+0.004}&layer=mapnik&marker=${deliveryCoordinates.latitude},${deliveryCoordinates.longitude}`} />}
+                  {deliveryCoordinates && <iframe title={t("cart.mapTitle")} className="mt-3 h-56 w-full rounded-xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${deliveryCoordinates.longitude-0.006},${deliveryCoordinates.latitude-0.004},${deliveryCoordinates.longitude+0.006},${deliveryCoordinates.latitude+0.004}&layer=mapnik&marker=${deliveryCoordinates.latitude},${deliveryCoordinates.longitude}`} />}
                   <button type="button" onClick={captureDeliveryLocation} disabled={locating} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-shakh-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
-                    <LocateFixed size={17}/>{locating ? "وەرگرتنی شوێن..." : deliveryCoordinates ? "نوێکردنەوەی شوێنی گەیاندن بە GPS" : "گەیاندنی شوێنی کڕیار بە GPS"}
+                    <LocateFixed size={17}/>{locating ? t("cart.gpsLoading") : deliveryCoordinates ? t("cart.gpsRefresh") : t("cart.gpsEnable")}
                   </button>
                 </div>
-                <label className="mt-4 block text-sm font-bold">ژمارەی تەلەفۆن بۆ پەیوەندی
+                <label className="mt-4 block text-sm font-bold">{t("cart.phone")}
                   <input required type="tel" minLength={7} maxLength={24} value={deliveryPhone} onChange={(event) => setDeliveryPhone(event.target.value)} placeholder="07xxxxxxxxx" className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                 </label>
-                <label className="mt-4 block text-sm font-bold">تێبینی بۆ کاپتن (ئارەزوومەندانە)
-                  <textarea maxLength={500} rows={2} value={deliveryNotes} onChange={(event) => setDeliveryNotes(event.target.value)} placeholder="نزیکترین نیشانە، کاتی گونجاو یان زانیاری زیادە..." className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
+                <label className="mt-4 block text-sm font-bold">{t("cart.notes")}
+                  <textarea maxLength={500} rows={2} value={deliveryNotes} onChange={(event) => setDeliveryNotes(event.target.value)} placeholder={t("cart.notesPlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 p-3"/>
                 </label>
               </section>
 
               <section className="rounded-2xl bg-white p-5 shadow-soft">
-                <h2 className="font-black">کرێی گەیاندن بۆ شوێنی تۆ</h2>
-                <p className="mt-1 text-xs leading-6 text-slate-500">تۆ پێویست ناکات زۆن هەڵبژێریت. بە دیاریکردن یان نوێکردنەوەی شوێنی گەیاندن، شاخ بە خۆکارانە زۆنی دروست و نرخی گەیاندن بۆ هەر فرۆشگا هەژمار دەکات.</p>
+                <h2 className="font-black">{t("cart.feesTitle")}</h2>
+                <p className="mt-1 text-xs leading-6 text-slate-500">{t("cart.feesHelp")}</p>
                 <div className="mt-4 space-y-3">
                   {storeGroups.map((group) => {
                     const available = zonesForGroup(group);
@@ -591,19 +588,19 @@ export default function CartPage() {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <b className="text-shakh-blue">{group.storeName}</b>
                           <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${privateZonesExist ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"}`}>
-                            {privateZonesExist ? "کرێی تایبەتی دوکان" : "کرێی گشتی شاخ"}
+                            {privateZonesExist ? t("cart.privateFee") : t("cart.publicFee")}
                           </span>
                         </div>
                         {!deliveryCoordinates ? (
-                          <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-6 text-slate-600">شوێنی گەیاندن دیاری بکە بۆ ئەوەی نرخی گەیاندن بۆ ئەم فرۆشگایە پیشان بدرێت.</p>
+                          <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-6 text-slate-600">{t("cart.selectLocationHint")}</p>
                         ) : selected ? (
                           <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-emerald-50 p-3">
-                            <span className="text-xs font-bold text-emerald-900">کرێی گەیاندن بۆ ئەم شوێنە</span>
-                            <b className="shrink-0 text-sm text-emerald-800">{selected.delivery_fee_iqd.toLocaleString("en-US")} د.ع</b>
+                            <span className="text-xs font-bold text-emerald-900">{t("cart.feeHere")}</span>
+                            <b className="shrink-0 text-sm text-emerald-800">{selected.delivery_fee_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
                           </div>
                         ) : (
                           <p className="mt-3 rounded-lg bg-rose-50 p-3 text-xs leading-6 font-bold text-rose-800">
-                            {available.length === 0 ? "بۆ ئەم فرۆشگایە زۆنی گەیاندنی چالاک نییە." : "ببورە، گەیاندن بۆ شوێنی دیاریکراوت لەم فرۆشگایە بەردەست نییە."}
+                            {available.length === 0 ? t("cart.zoneInactive") : t("cart.zoneUnavailable")}
                           </p>
                         )}
                       </div>
@@ -611,22 +608,22 @@ export default function CartPage() {
                   })}
                 </div>
                 <div className="mt-4 rounded-xl bg-shakh-mist p-4">
-                  <div className="flex justify-between text-sm"><span>کۆی کاڵاکان</span><b>{subtotal.toLocaleString("en-US")} د.ع</b></div>
-                  <div className="mt-2 flex justify-between text-sm"><span>کۆی کرێی گەیاندن</span><b>{deliveryFee === null ? "دوای دیاریکردنی شوێن" : `${deliveryFee.toLocaleString("en-US")} د.ع`}</b></div>
-                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>کۆی گشتی</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} د.ع` : "شوێنی گەیاندن دیاری بکە"}</span></div>
+                  <div className="flex justify-between text-sm"><span>{t("cart.subtotal")}</span><b>{subtotal.toLocaleString("en-US")} {t("currency.iqd")}</b></div>
+                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.deliveryTotal")}</span><b>{deliveryFee === null ? t("cart.afterLocation") : `${deliveryFee.toLocaleString("en-US")} ${t("currency.iqd")}`}</b></div>
+                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>{t("cart.grandTotal")}</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} ${t("currency.iqd")}` : t("cart.chooseLocation")}</span></div>
                 </div>
                 {checkoutRoleBlocked && (
                   <div role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
-                    <b className="block">ئەم هەژمارە ناتوانێت داواکاری بنێرێت.</b>
+                    <b className="block">{t("cart.blockedTitle")}</b>
                     {accountRole
-                      ? <>ڕۆڵی هەژمارەکەت «{roleLabels[accountRole] || accountRole}» ـە. ناردنی داواکاری بۆ هەژماری «کڕیار» یان «سوپەر ئەدمین» بەردەستە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە؛ کاڵاکانی سەبەتەکەت دەمێننەوە.</>
-                      : <>هەژماری چالاکی کڕیار بۆ ئەم بەکارهێنەرە نەدۆزرایەوە. تکایە بە هەژماری کڕیار بچۆ ژوورەوە یان پەیوەندی بە پشتگیرییەوە بکە.</>}
+                      ? <>ڕۆڵی هەژمارەکەت «{roleLabels[accountRole] || accountRole}» ـە. {t("cart.blockedBody")}</>
+                      : <>{t("cart.blockedUnknown")}</>}
                   </div>
                 )}
                 <button type="submit"
                   disabled={busy || locating || isAuthenticated === null || !accountRoleLoaded || checkoutRoleBlocked || (deliveryCoordinates !== null && !allGroupsCovered) || storeGroups.length > 2 || mixedReferrals || !cartVerified}
                   className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
-                  {locating ? "وەرگرتنی شوێنی GPS..." : busy ? "تکایە چاوەڕێ بکە..." : !cartVerified ? "پشکنینی نرخ و کۆگا..." : isAuthenticated === false ? "چوونەژوورەوە بۆ ناردنی داواکاری" : checkoutRoleBlocked ? "تەنها هەژماری کڕیار ڕێگەی هەیە" : isAuthenticated === null ? "پشکنینی هەژمار..." : !deliveryCoordinates ? "دیاریکردنی شوێن بە GPS و ناردنی ئۆردەر" : "پشتڕاستکردنەوە و ناردنی داواکاری"}
+                  {locating ? t("cart.gpsLoading") : busy ? t("cart.wait") : !cartVerified ? t("cart.checkingStock") : isAuthenticated === false ? t("cart.submitLogin") : checkoutRoleBlocked ? t("cart.submitRoleBlocked") : isAuthenticated === null ? t("cart.checkingAccount") : !deliveryCoordinates ? t("cart.submitGps") : t("cart.submitConfirm")}
                 </button>
               </section>
             </form>

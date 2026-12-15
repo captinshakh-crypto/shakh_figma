@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import OrderLiveMap from "@/components/order-live-map";
 import DeliveryDestinationMap from "@/components/delivery-destination-map";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 import { MapPin, Phone, Package, Clock3, Wallet, CheckCircle2, RefreshCw, Navigation, NavigationOff } from "lucide-react";
 
 type Order = {
@@ -50,6 +51,8 @@ const labels: Record<string, string> = {
 };
 
 export default function DeliveriesPage() {
+  const { t, direction, locale } = useShakhLanguage();
+  const statusText = (status: string) => { const key = `orders.status.${status}`; const value = t(key); return value === key ? labels[status] || status : value; };
   const [orders, setOrders] = useState<Order[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
@@ -116,16 +119,16 @@ export default function DeliveriesPage() {
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    void load().catch(() => { if (active) { setMessage("نەتوانرا گەیاندنەکان باربکرێن."); setLoading(false); } });
+    void load().catch(() => { if (active) { setMessage(t("deliveries.loadError")); setLoading(false); } });
     const channel = supabase.channel("shakh-captain-deliveries")
       .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => {
-        if (active) void load().catch(() => setMessage("نوێکردنەوەی گەیاندن سەرکەوتوو نەبوو."));
+        if (active) void load().catch(() => setMessage(t("deliveries.refreshError")));
       })
       .on("postgres_changes", { event: "*", schema: "public", table: "order_status_history" }, () => {
-        if (active) void load().catch(() => setMessage("نوێکردنەوەی مێژوو سەرکەوتوو نەبوو."));
+        if (active) void load().catch(() => setMessage(t("deliveries.historyRefreshError")));
       })
       .on("postgres_changes", { event: "*", schema: "public", table: "order_live_locations" }, () => {
-        if (active) void load().catch(() => setMessage("نوێکردنەوەی شوێنی GPS سەرکەوتوو نەبوو."));
+        if (active) void load().catch(() => setMessage(t("deliveries.gpsRefreshError")));
       }).subscribe();
     return () => {
       active = false;
@@ -153,7 +156,7 @@ export default function DeliveriesPage() {
 
   async function startTracking(orderId: string) {
     if (!navigator.geolocation) {
-      setTrackingMessage("ئەم وێبگەڕە پشتگیری GPS ناکات.");
+      setTrackingMessage(t("deliveries.gpsUnsupported"));
       return;
     }
     const previousOrder = trackingOrderRef.current;
@@ -168,7 +171,7 @@ export default function DeliveriesPage() {
         });
       }
     }
-    setTrackingMessage("چاوەڕێی مۆڵەتی GPS ـە؛ تکایە ڕێگە بە شوێنەکەت بدە.");
+    setTrackingMessage(t("deliveries.gpsPermissionWaiting"));
     trackingOrderRef.current = orderId;
     setTrackingOrderId(orderId);
     watchIdRef.current = navigator.geolocation.watchPosition(
@@ -187,11 +190,11 @@ export default function DeliveriesPage() {
         });
         uploadInProgressRef.current = false;
         if (error) {
-          setTrackingMessage("نەتوانرا شوێنی GPS بنێردرێت: " + error.message);
+          setTrackingMessage(t("deliveries.gpsSendError") + error.message);
           return;
         }
         lastSentAtRef.current = now;
-        setTrackingMessage("شوێنکەوتنی GPS چالاکە؛ شوێنەکەت نزیکەی هەر ٢٠ چرکە نوێ دەکرێتەوە.");
+        setTrackingMessage(t("deliveries.gpsActive"));
         setLiveLocations((current) => ({
           ...current,
           [orderId]: { order_id: orderId, latitude, longitude, accuracy_m: accuracy, updated_at: new Date(now).toISOString() },
@@ -199,10 +202,10 @@ export default function DeliveriesPage() {
       },
       (error) => {
         const errorMessage = error.code === error.PERMISSION_DENIED
-          ? "مۆڵەتی GPS ڕەتکرایەوە؛ لە ڕێکخستنەکانی وێبگەڕ ڕێگەی شوێن بدە."
+          ? t("deliveries.gpsDenied")
           : error.code === error.POSITION_UNAVAILABLE
-            ? "شوێنی GPS ئێستا بەردەست نییە؛ GPS ـی ئامێرەکەت بپشکنە."
-            : "وەرگرتنی شوێنی GPS کاتی زۆری برد؛ دووبارە هەوڵ بدەرەوە.";
+            ? t("deliveries.gpsUnavailable")
+            : t("deliveries.gpsTimeout");
         setTrackingMessage(errorMessage);
         const activeOrder = trackingOrderRef.current;
         stopLocalTracking();
@@ -220,7 +223,7 @@ export default function DeliveriesPage() {
       delete next[orderId];
       return next;
     });
-    setTrackingMessage(error ? "شوێنکەوتن لە ئامێرەکەت وەستا؛ نەتوانرا شوێنی پاشماوە لە سێرڤەر بسڕدرێتەوە." : "نیشاندانی شوێن وەستێنرا.");
+    setTrackingMessage(error ? t("deliveries.trackingStoppedError") : t("deliveries.trackingStopped"));
   }
 
   async function claimDelivery(id: string) {
@@ -230,7 +233,7 @@ export default function DeliveriesPage() {
       p_order_id: id,
     });
     setBusyId("");
-    setMessage(error?.message || "گەیاندنەکە بۆ تۆ دیاریکرا و کۆمسیۆنی ٢٠٪ لە جزدان کەمکرایەوە.");
+    setMessage(error?.message || t("deliveries.claimed"));
     await load();
   }
 
@@ -242,9 +245,9 @@ export default function DeliveriesPage() {
     } else if (status === "delivered") {
       if (trackingOrderRef.current === id) stopLocalTracking();
       const { error: settlementError } = await createClient().rpc("settle_delivered_order", { p_order_id: id });
-      setMessage(settlementError ? "گەیاندن تەواو بوو؛ بەڵام داخستنی حساب پێویستی بە پشکنینە: " + settlementError.message : "گەیاندن تەواو بوو؛ لیستی فرۆشتن بۆ کاپتن و خاوەنی پۆست تۆمار کرا و کۆمسیۆنی پۆستەکان لە جزدانی خاوەنەکە کەمکرایەوە.");
+      setMessage(settlementError ? t("deliveries.settlementCheck") + settlementError.message : t("deliveries.completedMessage"));
     } else {
-      setMessage("دۆخی گەیاندن نوێ کرایەوە.");
+      setMessage(t("deliveries.statusUpdated"));
     }
     setBusyId("");
     await load();
@@ -257,23 +260,23 @@ export default function DeliveriesPage() {
   async function settle(id: string) {
     setBusyId(id);
     const { error } = await createClient().rpc("settle_delivered_order", { p_order_id: id });
-    setMessage(error?.message || "حسابی گەیاندن داخرا و بڕی کاپتن بۆ جزدان زیاد کرا.");
+    setMessage(error?.message || t("deliveries.settlementSuccess"));
     setBusyId("");
     await load();
   }
 
   return (
-    <main className="shakh-route-captain-deliveries min-h-screen px-4 py-8">
+    <main dir={direction} className="shakh-route-captain-deliveries min-h-screen px-4 py-8">
       <div className="mx-auto max-w-4xl">
-        <Link href="/dashboard" className="font-bold text-shakh-blue">← داشبۆرد</Link>
+        <Link href="/dashboard" className="font-bold text-shakh-blue">← {t("deliveries.back")}</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
-          <div><h1 className="text-3xl font-black">گەیاندنەکانم</h1><p className="mt-2 text-sm text-slate-500">ناونیشان، پەیوەندی کڕیار، کاڵاکان و دۆخی گەیاندن.</p></div>
-          <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> نوێکردنەوە</button>
+          <div><h1 className="text-3xl font-black">{t("deliveries.title")}</h1><p className="mt-2 text-sm text-slate-500">{t("deliveries.subtitle")}</p></div>
+          <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> {t("deliveries.refresh")}</button>
         </div>
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
         {trackingMessage && <p role="status" className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-sky-800">{trackingMessage}</p>}
-        {loading ? <p className="mt-6 text-slate-500">بارکردن...</p> : orders.length === 0 ? (
-          <div className="mt-6 rounded-2xl bg-white p-9 text-center text-slate-500">هێشتا هیچ گەیاندنێکت بۆ دیاری نەکراوە.</div>
+        {loading ? <p className="mt-6 text-slate-500">{t("deliveries.loading")}</p> : orders.length === 0 ? (
+          <div className="mt-6 rounded-2xl bg-white p-9 text-center text-slate-500">{t("deliveries.empty")}</div>
         ) : (
           <div className="mt-6 space-y-4">
             {orders.map((order) => {
@@ -282,17 +285,17 @@ export default function DeliveriesPage() {
               return (
                 <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b p-5">
-                    <div><p className="text-xs text-slate-400">داواکاری</p><b className="font-mono">{order.id.slice(0, 8).toUpperCase()}</b></div>
-                    <span className="rounded-full bg-orange-50 px-3 py-1.5 text-sm font-bold text-shakh-orange">{labels[order.status] || order.status}</span>
+                    <div><p className="text-xs text-slate-400">{t("deliveries.order")}</p><b className="font-mono">{order.id.slice(0, 8).toUpperCase()}</b></div>
+                    <span className="rounded-full bg-orange-50 px-3 py-1.5 text-sm font-bold text-shakh-orange">{statusText(order.status)}</span>
                   </div>
                   <div className="grid gap-4 p-5 md:grid-cols-[1fr_220px]">
                     <div>
                       <div className="rounded-xl bg-slate-50 p-4">
-                        <p className="flex items-start gap-2 text-sm"><MapPin size={17} className="mt-0.5 shrink-0 text-shakh-orange"/>{order.delivery_address || "ناونیشان تۆمار نەکراوە"}</p>
-                        {wazeUrl(order.delivery_address) && <a href={wazeUrl(order.delivery_address)!} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-blue-700"><Navigation size={16}/> ڕۆیشتن بۆ ناونیشانی کڕیار لە Waze</a>}
-                        {order.merchant_id && wazeUrl(merchantAddresses[order.merchant_id]) && <a href={wazeUrl(merchantAddresses[order.merchant_id])!} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700"><Navigation size={16}/> ڕۆیشتن بۆ دوکان لە Waze</a>}
+                        <p className="flex items-start gap-2 text-sm"><MapPin size={17} className="mt-0.5 shrink-0 text-shakh-orange"/>{order.delivery_address || t("deliveries.addressMissing")}</p>
+                        {wazeUrl(order.delivery_address) && <a href={wazeUrl(order.delivery_address)!} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-blue-700"><Navigation size={16}/> {t("deliveries.wazeCustomer")}</a>}
+                        {order.merchant_id && wazeUrl(merchantAddresses[order.merchant_id]) && <a href={wazeUrl(merchantAddresses[order.merchant_id])!} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700"><Navigation size={16}/> {t("deliveries.wazeStore")}</a>}
                         {order.delivery_phone && <p className="mt-3 flex items-center gap-2 text-sm"><Phone size={16} className="text-shakh-blue"/><a href={`tel:${order.delivery_phone}`} dir="ltr" className="font-bold">{order.delivery_phone}</a></p>}
-                        {order.delivery_notes && <p className="mt-3 text-sm text-slate-600">تێبینی کڕیار: {order.delivery_notes}</p>}
+                        {order.delivery_notes && <p className="mt-3 text-sm text-slate-600">{t("deliveries.customerNote")} {order.delivery_notes}</p>}
                       </div>
                       {!["assigned", "picked_up"].includes(order.status) && (
                         order.delivery_latitude !== null && order.delivery_longitude !== null ? (
@@ -304,37 +307,37 @@ export default function DeliveriesPage() {
                             />
                           </div>
                         ) : (
-                          <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-xs leading-6 text-slate-500">شوێنی GPS بۆ ئەم ئۆردەرە تۆمار نەکراوە.</p>
+                          <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-xs leading-6 text-slate-500">{t("deliveries.gpsMissing")}</p>
                         )
                       )}
-                      <h2 className="mt-4 flex items-center gap-2 font-black"><Package size={17}/> کاڵاکان</h2>
+                      <h2 className="mt-4 flex items-center gap-2 font-black"><Package size={17}/> {t("deliveries.products")}</h2>
                       <div className="mt-2 divide-y rounded-xl border">
-                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><div className="text-right"><b>{item.line_total_iqd.toLocaleString("en-US")} د.ع</b>{item.merchant_commission_line_snapshot_iqd>0&&<p className="mt-1 text-xs text-orange-700">کۆمسیۆن: {item.merchant_commission_line_snapshot_iqd.toLocaleString("en-US")} د.ع</p>}</div></div>)}
+                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><div className="text-right"><b>{item.line_total_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>{item.merchant_commission_line_snapshot_iqd>0&&<p className="mt-1 text-xs text-orange-700">{t("orders.commission")} {item.merchant_commission_line_snapshot_iqd.toLocaleString("en-US")} {t("currency.iqd")}</p>}</div></div>)}
                       </div>
                       <div className="mt-4">
-                        <h3 className="flex items-center gap-2 text-sm font-black"><Clock3 size={16}/> مێژووی گەیاندن</h3>
+                        <h3 className="flex items-center gap-2 text-sm font-black"><Clock3 size={16}/> {t("deliveries.history")}</h3>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {orderEvents.map((event) => <span key={event.id} className="rounded-lg bg-slate-50 px-2 py-1 text-xs text-slate-600">{labels[event.to_status] || event.to_status} · {new Date(event.created_at).toLocaleTimeString("ckb-IQ")}</span>)}
                         </div>
                       </div>
                     </div>
                     <aside className="h-fit rounded-xl bg-shakh-mist p-4">
-                      <p className="text-xs text-slate-500">کرێی گەیاندن</p><b className="mt-1 block text-xl">{order.delivery_fee_iqd.toLocaleString("en-US")} د.ع</b>
-                      <p className="mt-3 text-xs text-slate-500">بەشی کاپتن</p><b className="mt-1 block text-lg text-shakh-blue">{order.captain_delivery_share_iqd.toLocaleString("en-US")} د.ع</b>
-                      <p className="mt-3 text-xs text-slate-500">بەشی شاخ</p><b className="mt-1 block text-lg text-shakh-orange">{order.platform_delivery_share_iqd.toLocaleString("en-US")} د.ع</b>
+                      <p className="text-xs text-slate-500">{t("deliveries.fee")}</p><b className="mt-1 block text-xl">{order.delivery_fee_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
+                      <p className="mt-3 text-xs text-slate-500">{t("deliveries.captainShare")}</p><b className="mt-1 block text-lg text-shakh-blue">{order.captain_delivery_share_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
+                      <p className="mt-3 text-xs text-slate-500">{t("deliveries.shakhShare")}</p><b className="mt-1 block text-lg text-shakh-orange">{order.platform_delivery_share_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
                       {order.status === "ready_for_pickup" && (
                         <button disabled={busyId === order.id} onClick={() => void claimDelivery(order.id)} className="mt-5 w-full rounded-xl bg-shakh-orange p-3 text-sm font-bold text-white disabled:opacity-50">
-                          {busyId === order.id ? "تکایە چاوەڕێ بکە..." : "وەرگرتنی ئەم گەیاندنە"}
+                          {busyId === order.id ? t("deliveries.wait") : t("deliveries.claim")}
                         </button>
                       )}
-                      {order.status === "assigned" && <button disabled={busyId === order.id} onClick={() => void updateStatus(order.id, "picked_up")} className="mt-5 w-full rounded-xl bg-shakh-blue p-3 text-sm font-bold text-white disabled:opacity-50">{busyId === order.id ? "تکایە چاوەڕێ بکە..." : "وەرگرتنی داواکاری"}</button>}
-                      {order.status === "picked_up" && <button disabled={busyId === order.id} onClick={() => void updateStatus(order.id, "delivered")} className="mt-5 w-full rounded-xl bg-green-600 p-3 text-sm font-bold text-white disabled:opacity-50">{busyId === order.id ? "تکایە چاوەڕێ بکە..." : "گەیاندن تەواو بوو"}</button>}
+                      {order.status === "assigned" && <button disabled={busyId === order.id} onClick={() => void updateStatus(order.id, "picked_up")} className="mt-5 w-full rounded-xl bg-shakh-blue p-3 text-sm font-bold text-white disabled:opacity-50">{busyId === order.id ? t("deliveries.wait") : t("deliveries.pickup")}</button>}
+                      {order.status === "picked_up" && <button disabled={busyId === order.id} onClick={() => void updateStatus(order.id, "delivered")} className="mt-5 w-full rounded-xl bg-green-600 p-3 text-sm font-bold text-white disabled:opacity-50">{busyId === order.id ? t("deliveries.wait") : t("deliveries.complete")}</button>}
                       {["assigned", "picked_up"].includes(order.status) && (
                         <div className="mt-4 space-y-2">
                           {trackingOrderId === order.id ? (
-                            <button onClick={() => void stopTracking(order.id)} className="w-full rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-bold text-red-700"><NavigationOff size={16} className="mr-1 inline"/> وەستاندنی نیشاندانی شوێن</button>
+                            <button onClick={() => void stopTracking(order.id)} className="w-full rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-bold text-red-700"><NavigationOff size={16} className="mr-1 inline"/> {t("deliveries.stopTracking")}</button>
                           ) : (
-                            <button onClick={() => void startTracking(order.id)} className="w-full rounded-xl bg-shakh-blue p-3 text-sm font-bold text-white"><Navigation size={16} className="mr-1 inline"/> دەستپێکردنی نیشاندانی شوێن</button>
+                            <button onClick={() => void startTracking(order.id)} className="w-full rounded-xl bg-shakh-blue p-3 text-sm font-bold text-white"><Navigation size={16} className="mr-1 inline"/> {t("deliveries.startTracking")}</button>
                           )}
                           {(routeLocations[order.id] || liveLocations[order.id]) && (
                             <OrderLiveMap
@@ -342,7 +345,7 @@ export default function DeliveriesPage() {
                               longitude={liveLocations[order.id]?.longitude ?? null}
                               accuracyM={liveLocations[order.id]?.accuracy_m ?? null}
                               updatedAt={liveLocations[order.id]?.updated_at ?? null}
-                              pickupName={routeLocations[order.id]?.shop_name || (order.merchant_id ? "دوکان" : "SHAKH STORE")}
+                              pickupName={routeLocations[order.id]?.shop_name || (order.merchant_id ? t("orders.store") : "SHAKH STORE")}
                               pickupAddress={routeLocations[order.id]?.shop_address || merchantAddresses[order.merchant_id || ""] || null}
                               pickupLatitude={routeLocations[order.id]?.shop_latitude ?? null}
                               pickupLongitude={routeLocations[order.id]?.shop_longitude ?? null}
@@ -353,12 +356,12 @@ export default function DeliveriesPage() {
                             />
                           )}
                           {!routeLocations[order.id] && !liveLocations[order.id] && (
-                            <p className="rounded-xl border border-dashed border-slate-300 p-3 text-xs text-slate-500">شوێنی دوکان یان کڕیار بۆ نەخشە بەردەست نییە؛ GPS ـی کاپتن چالاک بکە بۆ نیشاندانی خاڵی زیندوو.</p>
+                            <p className="rounded-xl border border-dashed border-slate-300 p-3 text-xs text-slate-500">{t("deliveries.noRoute")}</p>
                           )}
                         </div>
                       )}
-                      {order.status === "delivered" && !order.settled_at && <button disabled={busyId === order.id} onClick={() => void settle(order.id)} className="mt-5 w-full rounded-xl bg-shakh-orange p-3 text-sm font-bold text-white disabled:opacity-50"><Wallet size={16} className="mr-1 inline"/>{busyId === order.id ? "تکایە چاوەڕێ بکە..." : "داخستنی حساب"}</button>}
-                      {order.settled_at && <p className="mt-4 flex items-center gap-2 text-xs font-bold text-green-700"><CheckCircle2 size={15}/> حساب داخراوەتەوە</p>}
+                      {order.status === "delivered" && !order.settled_at && <button disabled={busyId === order.id} onClick={() => void settle(order.id)} className="mt-5 w-full rounded-xl bg-shakh-orange p-3 text-sm font-bold text-white disabled:opacity-50"><Wallet size={16} className="mr-1 inline"/>{busyId === order.id ? t("deliveries.wait") : t("deliveries.settle")}</button>}
+                      {order.settled_at && <p className="mt-4 flex items-center gap-2 text-xs font-bold text-green-700"><CheckCircle2 size={15}/> {t("deliveries.settled")}</p>}
                     </aside>
                   </div>
                 </article>

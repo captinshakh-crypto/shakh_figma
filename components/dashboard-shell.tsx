@@ -31,6 +31,8 @@ import {
 } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
 import { createClient } from "@/lib/supabase/client";
+import LanguageSwitcher from "@/components/language-switcher";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type DashboardItem = {
   href: string;
@@ -49,6 +51,7 @@ const roleLabels: Record<string, string> = {
 };
 
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
+  const { direction, t } = useShakhLanguage();
   const pathname = usePathname();
   const router = useRouter();
   const [role, setRole] = useState("customer");
@@ -149,7 +152,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0];
   const activeHref = activeItem?.href;
-  const pageTitle = activeItem?.label || "داشبۆردی شاخ";
+  const pageTitle = t(activeItem?.label || "داشبۆردی شاخ");
 
   async function logout() {
     await createClient().auth.signOut();
@@ -175,7 +178,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                 className={"shakh-dashboard-nav-link" + (active ? " is-active" : "")}
               >
                 <span className="shakh-dashboard-nav-icon"><Icon size={18} strokeWidth={active ? 2.5 : 2} /></span>
-                <span className="min-w-0 flex-1">{label}</span>
+                <span className="min-w-0 flex-1">{t(label)}</span>
                 {active && <span className="shakh-dashboard-nav-indicator" aria-hidden="true" />}
               </Link>
             );
@@ -186,19 +189,19 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   }
 
   return (
-    <div className={"shakh-dashboard-shell shakh-dashboard-role-" + role} data-role={role} dir="rtl">
+    <div className={"shakh-dashboard-shell shakh-dashboard-role-" + role} data-role={role} dir={direction}>
       <button
         type="button"
-        aria-label="داخستنی مینۆ"
+        aria-label={t("dashboardShell.closeMenu")}
         aria-hidden={!mobileOpen}
         tabIndex={mobileOpen ? 0 : -1}
         className={"shakh-dashboard-backdrop" + (mobileOpen ? " is-open" : "")}
         onClick={() => setMobileOpen(false)}
       />
 
-      <aside className={"shakh-dashboard-sidebar" + (mobileOpen ? " is-open" : "")} aria-label="مینۆی داشبۆرد">
+      <aside className={"shakh-dashboard-sidebar" + (mobileOpen ? " is-open" : "")} aria-label={t("dashboardShell.dashboardMenu")}>
         <div className="shakh-dashboard-brand">
-          <Link href="/" aria-label="گەڕانەوە بۆ لاپەڕەی سەرەکی شاخ" onClick={() => setMobileOpen(false)} className="inline-flex min-w-0 items-center rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
+          <Link href="/" aria-label={t("dashboardShell.homeAria")} onClick={() => setMobileOpen(false)} className="inline-flex min-w-0 items-center rounded-xl transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
             <ShakhBrand size="sm" />
           </Link>
           <button
@@ -214,29 +217,29 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         <div className="shakh-dashboard-account">
           <span className="shakh-dashboard-account-mark"><UserRound size={19} /></span>
           <span className="min-w-0 flex-1">
-            <b className="block truncate text-sm">{fullName || "بەخێربێیت"}</b>
-            <span className="mt-1 block text-[11px] text-blue-100">{roleLabels[role] || "بەکارهێنەر"}</span>
+            <b className="block truncate text-sm">{fullName || t("dashboardShell.welcome")}</b>
+            <span className="mt-1 block text-[11px] text-blue-100">{t(roleLabels[role] || "بەکارهێنەر")}</span>
           </span>
         </div>
 
         <div className="shakh-dashboard-nav-scroll">
-          {renderGroup("سەرەکی", primaryItems)}
-          {renderGroup(role === "super_admin" ? "بەڕێوەبردنی سیستەم" : "کار و خزمەتگوزاری", managementItems)}
-          {renderGroup("هەژمار و دارایی", accountItems)}
+          {renderGroup(t("سەرەکی"), primaryItems)}
+          {renderGroup(t(role === "super_admin" ? "بەڕێوەبردنی سیستەم" : "کار و خزمەتگوزاری"), managementItems)}
+          {renderGroup(t("هەژمار و دارایی"), accountItems)}
         </div>
 
         <div className="shakh-dashboard-sidebar-footer">
           <Link href="/" onClick={() => setMobileOpen(false)} className="shakh-dashboard-support-link">
             <Home size={18} />
-            <span>گەڕانەوە بۆ سەرەکی شاخ</span>
+            <span>{t("backHome")}</span>
           </Link>
           <Link href="/support" onClick={() => setMobileOpen(false)} className="shakh-dashboard-support-link">
             <Headset size={18} />
-            <span>پشتگیری و یارمەتی</span>
+            <span>{t("dashboardShell.support")}</span>
           </Link>
           <button type="button" onClick={() => void logout()} className="shakh-dashboard-logout">
             <LogOut size={18} />
-            <span>دەرچوون لە هەژمار</span>
+            <span>{t("logout")}</span>
           </button>
           <span className="shakh-dashboard-version">SHAKH STORE · DASHBOARD</span>
         </div>
@@ -249,30 +252,31 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               <ShakhBrand size="sm" />
             </Link>
             <span className="shakh-dashboard-topbar-divider" aria-hidden="true"/>
-            <div className="shakh-dashboard-topbar-title" dir="rtl">
-              <span>پانێڵی بەڕێوەبردن</span>
+            <div className="shakh-dashboard-topbar-title" dir={direction}>
+              <span>{t("panel")}</span>
               <b>{pageTitle}</b>
             </div>
           </div>
           <div className="shakh-dashboard-topbar-actions">
-            <span className="shakh-dashboard-role-pill">{roleLabels[role] || "بەکارهێنەر"}</span>
+            <LanguageSwitcher compact />
+            <span className="shakh-dashboard-role-pill">{t(roleLabels[role] || "بەکارهێنەر")}</span>
             <Link href="/shop" className="shakh-dashboard-topbar-link">
               <ShoppingBag size={17}/>
-              <span>بازاڕ</span>
+              <span>{t("marketplace")}</span>
             </Link>
             <Link href="/support" className="shakh-dashboard-topbar-link">
               <Headset size={17}/>
-              <span>یارمەتی</span>
+              <span>{t("dashboardShell.help")}</span>
             </Link>
             <button
               type="button"
               className="shakh-dashboard-menu-button"
-              aria-label="کردنەوەی مینۆی داشبۆرد"
+              aria-label={t("dashboardShell.dashboardMenu")}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}
             >
               <Menu size={21} />
-              <span>مینۆ</span>
+              <span>{t("dashboardShell.menu")}</span>
             </button>
           </div>
         </header>

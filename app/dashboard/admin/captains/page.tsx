@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 import type { Enums } from "@/lib/supabase/database.types";
 import { MapPin, Phone, Package, RefreshCw } from "lucide-react";
 
@@ -30,12 +31,9 @@ type Merchant = { id: string; business_name: string; approval_status: string };
 
 type Item = { id: string; order_id: string; product_title_snapshot: string; quantity: number };
 
-const captainTypeLabel = (captain: Captain) =>
-  captain.captain_type === "shakh"
-    ? "کاپتنی شاخ"
-    : `کاپتنی تایبەت · ${captain.merchant_ids.length} دوکان`;
-
 export default function CaptainsPage() {
+  const { t, direction, locale } = useShakhLanguage();
+  const captainTypeLabel = (captain: Captain) => captain.captain_type === "shakh" ? t("adminCaptains.shakhCaptain") : `${t("adminCaptains.privateCaptain")} · ${captain.merchant_ids.length} ${t("adminCaptains.storeCount")}`;
   const [orders, setOrders] = useState<Order[]>([]);
   const [captains, setCaptains] = useState<Captain[]>([]);
   const [items, setItems] = useState<Item[]>([]);
@@ -113,15 +111,15 @@ export default function CaptainsPage() {
       : { data: [], error: null };
     if (itemResult.error) throw itemResult.error;
     setItems(itemResult.data || []);
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    void load().catch(() => { if (active) setMessage("نەتوانرا زانیاری باربکرێت."); });
+    void load().catch(() => { if (active) setMessage(t("adminCaptains.loadError")); });
     const channel = supabase.channel("shakh-admin-dispatch")
       .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => {
-        if (active) void load().catch(() => setMessage("نوێکردنەوەی داواکاری سەرکەوتوو نەبوو."));
+        if (active) void load().catch(() => setMessage(t("adminCaptains.refreshError")));
       })
       .subscribe();
     return () => { active = false; void supabase.removeChannel(channel); };
@@ -135,14 +133,14 @@ export default function CaptainsPage() {
       p_captain_user_id: captainId,
     });
     setBusyId("");
-    setMessage(error?.message || "کاپتن بۆ ئەم داواکارییە دیاریکرا و ئاگادار کرا.");
+    setMessage(error?.message || t("adminCaptains.assigned"));
     if (!error) await load();
   }
 
   async function saveCaptainStores(captainId: string) {
     const merchantIds = [...new Set(captainStoreDrafts[captainId] || [])];
     if (!merchantIds.length) {
-      setMessage("بۆ کاپتنی تایبەت لانیکەم یەک دوکانی پەسەندکراو هەڵبژێرە.");
+      setMessage(t("adminCaptains.chooseMerchant"));
       return;
     }
     setStoreSavingId(captainId);
@@ -153,10 +151,10 @@ export default function CaptainsPage() {
         p_merchant_ids: merchantIds,
       });
       if (error) throw error;
-      setMessage("دوکانەکانی کاپتن بە سەرکەوتوویی نوێکرانەوە.");
+      setMessage(t("adminCaptains.storesSaved"));
       await load();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "نوێکردنەوەی دوکانەکانی کاپتن سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("adminCaptains.storesSaveError"));
     } finally {
       setStoreSavingId("");
     }
@@ -172,12 +170,12 @@ export default function CaptainsPage() {
   }
 
   return (
-    <main className="shakh-route-admin-captains min-h-screen px-4 py-8">
+    <main dir={direction} className="shakh-route-admin-captains min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
-        <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← سوپەر ئەدمین</Link>
+        <Link href="/dashboard/admin" className="font-bold text-shakh-blue">← {t("adminCaptains.back")}</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
-          <div><h1 className="text-3xl font-black">کاپتن و دوکانە پەیوەستەکان</h1><p className="mt-2 text-sm text-slate-500">کاپتنی شاخ بۆ داواکارییە گشتییەکانە؛ کاپتنی تایبەت دەتوانێت بۆ چەند دوکانێکی پەسەندکراو کار بکات.</p></div>
-          <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> نوێکردنەوە</button>
+          <div><h1 className="text-3xl font-black">{t("adminCaptains.title")}</h1><p className="mt-2 text-sm text-slate-500">{t("adminCaptains.subtitle")}</p></div>
+          <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> {t("adminCaptains.refresh")}</button>
         </div>
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
 
@@ -185,13 +183,13 @@ export default function CaptainsPage() {
           <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-black">دیاریکردنی چەند دوکان بۆ کاپتن</h2>
-                <p className="mt-1 text-sm text-slate-500">بۆ هەر کاپتنی تایبەت دەتوانیت یەک یان چەند دوکانی پەسەندکراو هەڵبژێریت.</p>
+                <h2 className="text-lg font-black">{t("adminCaptains.assignStoresTitle")}</h2>
+                <p className="mt-1 text-sm text-slate-500">{t("adminCaptains.assignStoresDescription")}</p>
               </div>
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">{captains.filter((captain) => captain.captain_type === "merchant").length} کاپتنی تایبەت</span>
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">{captains.filter((captain) => captain.captain_type === "merchant").length} {t("adminCaptains.privateCount")}</span>
             </div>
             {merchants.length === 0 ? (
-              <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">هیچ دوکانێکی پەسەندکراو بۆ پەیوەستکردن بەردەست نییە.</p>
+              <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">{t("adminCaptains.noApprovedStores")}</p>
             ) : (
               <div className="mt-4 grid gap-3 lg:grid-cols-2">
                 {captains.filter((captain) => captain.captain_type === "merchant").map((captain) => {
@@ -201,7 +199,7 @@ export default function CaptainsPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="min-w-0">
                           <b className="block truncate text-sm">{captain.full_name || captain.email || captain.user_id}</b>
-                          <span className="mt-1 block text-xs text-slate-500">{selected.length} دوکان هەڵبژێردراوە</span>
+                          <span className="mt-1 block text-xs text-slate-500">{selected.length} {t("adminCaptains.selectedStores")}</span>
                         </div>
                         <button
                           type="button"
@@ -209,7 +207,7 @@ export default function CaptainsPage() {
                           onClick={() => void saveCaptainStores(captain.user_id)}
                           className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                          {storeSavingId === captain.user_id ? "پاشەکەوت دەکرێت..." : "پاشەکەوتی دوکانەکان"}
+                          {storeSavingId === captain.user_id ? t("adminCaptains.saving") : t("adminCaptains.saveStores")}
                         </button>
                       </div>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -243,42 +241,42 @@ export default function CaptainsPage() {
           return (
             <article key={order.id} className="mt-5 overflow-hidden rounded-2xl bg-white shadow-soft">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b p-5">
-                <div><p className="text-xs text-slate-400">داواکاری</p><b className="font-mono">{order.id.slice(0, 8).toUpperCase()}</b></div>
-                <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-bold text-orange-700">ئامادەی وەرگرتنی کاپتنە</span>
+                <div><p className="text-xs text-slate-400">{t("adminCaptains.order")}</p><b className="font-mono">{order.id.slice(0, 8).toUpperCase()}</b></div>
+                <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-bold text-orange-700">{t("adminCaptains.readyForPickup")}</span>
               </div>
               <div className="grid gap-4 p-5 md:grid-cols-[1fr_280px]">
                 <div>
-                  <p className="text-sm font-bold">{order.merchant_id ? merchantNames[order.merchant_id] || "دوکانی هاوبەش" : "شاخ ستۆر"}</p>
-                  <p className="mt-1 text-xs text-slate-400">{new Date(order.placed_at).toLocaleString("ckb-IQ")}</p>
+                  <p className="text-sm font-bold">{order.merchant_id ? merchantNames[order.merchant_id] || t("adminCaptains.partnerStore") : t("adminCaptains.shakhStore")}</p>
+                  <p className="mt-1 text-xs text-slate-400">{new Date(order.placed_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</p>
                   <div className="mt-3 rounded-xl bg-slate-50 p-4">
-                    <p className="flex items-start gap-2 text-sm"><MapPin size={16} className="mt-0.5 shrink-0 text-shakh-orange"/>{order.delivery_address || "ناونیشانی گەیاندن تۆمار نەکراوە"}</p>
+                    <p className="flex items-start gap-2 text-sm"><MapPin size={16} className="mt-0.5 shrink-0 text-shakh-orange"/>{order.delivery_address || t("adminCaptains.deliveryAddress")}</p>
                     {order.delivery_phone && <p className="mt-2 flex items-center gap-2 text-sm"><Phone size={15} className="text-shakh-blue"/><a href={`tel:${order.delivery_phone}`} dir="ltr">{order.delivery_phone}</a></p>}
-                    {order.delivery_notes && <p className="mt-2 text-sm text-slate-600">تێبینی: {order.delivery_notes}</p>}
+                    {order.delivery_notes && <p className="mt-2 text-sm text-slate-600">{t("adminCaptains.customerNote")} {order.delivery_notes}</p>}
                   </div>
-                  <p className="mt-4 flex items-center gap-2 text-sm font-black"><Package size={16}/> کاڵاکان</p>
+                  <p className="mt-4 flex items-center gap-2 text-sm font-black"><Package size={16}/> {t("adminCaptains.products")}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {orderItems.map((item) => <span key={item.id} className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs">{item.product_title_snapshot} × {item.quantity}</span>)}
                   </div>
-                  <p className="mt-4 text-sm text-slate-500">کۆی کاڵا: {order.subtotal_iqd.toLocaleString("en-US")} د.ع · گەیاندن: {order.delivery_fee_iqd.toLocaleString("en-US")} د.ع</p>
+                  <p className="mt-4 text-sm text-slate-500">{t("adminCaptains.productsTotal")} {order.subtotal_iqd.toLocaleString("en-US")} د.ع · {t("adminCaptains.deliveryFee")} {order.delivery_fee_iqd.toLocaleString("en-US")} د.ع</p>
                 </div>
                 <aside className="rounded-xl bg-shakh-mist p-4">
-                  <p className="font-black">کاپتنی شیاو هەڵبژێرە</p>
+                  <p className="font-black">{t("adminCaptains.chooseCaptain")}</p>
                   <select disabled={busyId === order.id || eligible.length === 0} defaultValue="" onChange={(event) => void assign(order.id, event.target.value)} className="mt-3 w-full rounded-xl border bg-white p-3 text-sm">
-                    <option value="">کاپتن هەڵبژێرە</option>
+                    <option value="">{t("adminCaptains.selectCaptain")}</option>
                     {eligible.map((captain) => (
                       <option key={captain.user_id} value={captain.user_id}>
                         {captain.full_name || captain.email || captain.user_id} — {captainTypeLabel(captain)}
                       </option>
                     ))}
                   </select>
-                  {busyId === order.id && <p className="mt-2 text-xs text-slate-500">دیاریکردن...</p>}
-                  {eligible.length === 0 && <p className="mt-2 text-sm text-amber-700">کاپتنێکی چالاک و شیاو بۆ ئەم دوکانە نییە.</p>}
+                  {busyId === order.id && <p className="mt-2 text-xs text-slate-500">{t("adminCaptains.assigning")}</p>}
+                  {eligible.length === 0 && <p className="mt-2 text-sm text-amber-700">{t("adminCaptains.noEligible")}</p>}
                 </aside>
               </div>
             </article>
           );
         })}
-        {orders.length === 0 && <p className="mt-6 rounded-2xl bg-white p-9 text-center text-slate-500">داواکاری ئامادەی گەیاندن نییە.</p>}
+        {orders.length === 0 && <p className="mt-6 rounded-2xl bg-white p-9 text-center text-slate-500">{t("adminCaptains.noOrders")}</p>}
       </div>
     </main>
   );

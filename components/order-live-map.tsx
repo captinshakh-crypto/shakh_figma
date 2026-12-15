@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { MapPin, Navigation, Clock3, Crosshair, ExternalLink, Store, UserRound, Truck } from "lucide-react";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type Props = {
   latitude?: number | null;
@@ -53,6 +54,7 @@ export default function OrderLiveMap({
   deliveryLongitude,
   routeStage = "delivery",
 }: Props) {
+  const { t, direction, locale } = useShakhLanguage();
   const [stale, setStale] = useState(false);
 
   const hasCaptain = validPoint(latitude, longitude);
@@ -63,21 +65,21 @@ export default function OrderLiveMap({
     const rows: Point[] = [];
     if (hasPickup) rows.push({
       key: "pickup",
-      label: pickupName?.trim() || "دوکان / شوێنی وەرگرتنی کاڵا",
+      label: pickupName?.trim() || t("orderMap.storePickup"),
       latitude: pickupLatitude!,
       longitude: pickupLongitude!,
       color: "#1769aa",
     });
     if (hasCaptain) rows.push({
       key: "captain",
-      label: "کاپتن · شوێنی زیندوو",
+      label: t("orderMap.captainLive"),
       latitude: latitude!,
       longitude: longitude!,
       color: "#7c3aed",
     });
     if (hasDelivery) rows.push({
       key: "delivery",
-      label: "کڕیار · شوێنی گەیاندن",
+      label: t("orderMap.customerDelivery"),
       latitude: deliveryLatitude!,
       longitude: deliveryLongitude!,
       color: "#f47721",
@@ -86,7 +88,7 @@ export default function OrderLiveMap({
   }, [
     hasPickup, pickupName, pickupLatitude, pickupLongitude,
     hasCaptain, latitude, longitude,
-    hasDelivery, deliveryLatitude, deliveryLongitude,
+    hasDelivery, deliveryLatitude, deliveryLongitude, t,
   ]);
 
   const routeStart = hasCaptain
@@ -162,7 +164,7 @@ export default function OrderLiveMap({
     }).catch(()=>{
       L.polyline([start,end],{color:'#f47721',weight:5,opacity:.8,dashArray:'8 8'}).addTo(map);
       const notice=document.createElement('div');
-      notice.textContent='Road route is temporarily unavailable; a direct line is shown.';
+      notice.textContent=${JSON.stringify(t("orderMap.routeUnavailable"))};
       notice.style.cssText='position:absolute;z-index:1000;bottom:12px;left:12px;max-width:85%;background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 1px 5px #0003;font:12px system-ui';
       document.body.appendChild(notice);
     });
@@ -185,41 +187,41 @@ export default function OrderLiveMap({
 
   if (points.length === 0) {
     return (
-      <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-sm leading-7 text-slate-500">
-        شوێنی GPS ـی دوکان یان کڕیار تۆمار نەکراوە؛ کاتێک خاڵەکان بەردەست بن، نەخشە و ڕێڕەوی گەیاندن لێرە پیشان دەدرێت.
+      <section dir={direction} className="rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-sm leading-7 text-slate-500">
+        {t("orderMap.missingGps")}
       </section>
     );
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <section dir={direction} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/80 p-4">
         <div className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-shakh-blue">
             <MapPin size={19}/>
           </span>
           <div>
-            <h3 className="text-sm font-black text-slate-900">نەخشەی دوکان، کاپتن و کڕیار</h3>
+            <h3 className="text-sm font-black text-slate-900">{t("orderMap.title")}</h3>
             <p className="mt-0.5 text-[11px] text-slate-500">
               {routeStage === "pickup" && hasCaptain && hasPickup
-                ? "هێڵی ڕێگای کاپتن بۆ دوکان بۆ وەرگرتنی کاڵا"
+                ? t("orderMap.captainToStore")
                 : hasCaptain && hasDelivery
-                  ? "هێڵی ڕێگای کاپتن بۆ ناونیشانی گەیاندنی کڕیار"
+                  ? t("orderMap.captainToCustomer")
                   : hasPickup && hasDelivery
-                    ? "ڕێڕەوی دوکان بۆ شوێنی گەیاندنی کڕیار"
-                    : "خاڵەکانی GPS ـی ئۆردەر"}
+                    ? t("orderMap.storeToCustomer")
+                    : t("orderMap.gpsPoints")}
             </p>
           </div>
         </div>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${!hasCaptain ? "bg-slate-100 text-slate-600" : stale ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
           <span className={`h-2 w-2 rounded-full ${!hasCaptain ? "bg-slate-400" : stale ? "bg-amber-500" : "bg-emerald-500"}`}/>
-          {!hasCaptain ? "کاپتن GPS چالاک نەکردووە" : stale ? "شوێنی کاپتن کۆنە" : "شوێنی کاپتن نوێیە"}
+          {!hasCaptain ? t("orderMap.captainOff") : stale ? t("orderMap.captainStale") : t("orderMap.captainFresh")}
         </span>
       </div>
 
       <div className="relative bg-slate-100">
         <iframe
-          title="نەخشەی ڕێڕەوی دوکان و کاپتن و کڕیار"
+          title={t("orderMap.title")}
           srcDoc={routeMapDocument || undefined}
           sandbox="allow-scripts allow-same-origin"
           loading="lazy"
@@ -227,9 +229,9 @@ export default function OrderLiveMap({
           className="h-72 w-full border-0 sm:h-80"
         />
         <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-2">
-          {hasPickup && <span className="rounded-lg border border-slate-200 bg-white/95 px-2.5 py-2 text-[10px] font-bold text-[#1769aa]"><Store size={12} className="mr-1 inline"/> دوکان</span>}
-          {hasCaptain && <span className="rounded-lg border border-slate-200 bg-white/95 px-2.5 py-2 text-[10px] font-bold text-violet-700"><Truck size={12} className="mr-1 inline"/> کاپتن</span>}
-          {hasDelivery && <span className="rounded-lg border border-slate-200 bg-white/95 px-2.5 py-2 text-[10px] font-bold text-[#e96916]"><UserRound size={12} className="mr-1 inline"/> کڕیار</span>}
+          {hasPickup && <span className="rounded-lg border border-slate-200 bg-white/95 px-2.5 py-2 text-[10px] font-bold text-[#1769aa]"><Store size={12} className="mr-1 inline"/> {t("orderMap.store")}</span>}
+          {hasCaptain && <span className="rounded-lg border border-slate-200 bg-white/95 px-2.5 py-2 text-[10px] font-bold text-violet-700"><Truck size={12} className="mr-1 inline"/> {t("orderMap.captain")}</span>}
+          {hasDelivery && <span className="rounded-lg border border-slate-200 bg-white/95 px-2.5 py-2 text-[10px] font-bold text-[#e96916]"><UserRound size={12} className="mr-1 inline"/> {t("orderMap.customer")}</span>}
         </div>
       </div>
 
@@ -237,12 +239,12 @@ export default function OrderLiveMap({
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-slate-50 p-3">
             <p className="flex items-center gap-1 text-[11px] text-slate-500"><Clock3 size={12}/> دوا نوێکردنەوەی کاپتن</p>
-            <p className="mt-1 text-xs font-bold text-slate-800">{updatedAt ? new Date(updatedAt).toLocaleString("ckb-IQ") : "هێشتا شوێن نەنێردراوە"}</p>
+            <p className="mt-1 text-xs font-bold text-slate-800">{updatedAt ? new Date(updatedAt).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US") : t("orderMap.noLocation")}</p>
           </div>
           <div className="rounded-xl bg-slate-50 p-3">
             <p className="flex items-center gap-1 text-[11px] text-slate-500"><Crosshair size={12}/> وردی GPS ـی کاپتن</p>
             <p className="mt-1 text-xs font-bold text-slate-800">
-              {accuracyM !== null && accuracyM !== undefined ? `نزیکەی ${Math.round(accuracyM)} مەتر` : "بەردەست نییە"}
+              {accuracyM !== null && accuracyM !== undefined ? `${t("orderMap.about")}${Math.round(accuracyM)} ${t("orderMap.meters")}` : t("orderMap.unavailable")}
             </p>
           </div>
         </div>
@@ -255,7 +257,7 @@ export default function OrderLiveMap({
           </a>}
         </div>
       </div>
-      <p className="border-t border-slate-100 px-4 py-2 text-[10px] text-slate-400">نەخشە: © OpenStreetMap contributors</p>
+      <p className="border-t border-slate-100 px-4 py-2 text-[10px] text-slate-400">{t("orderMap.attribution")}</p>
     </section>
   );
 }

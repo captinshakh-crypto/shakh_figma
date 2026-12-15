@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
 import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type ProductVariant = {
   id: string;
@@ -62,7 +63,7 @@ const storeTypes = [
 ];
 
 const typeLabels: Record<string, string> = Object.fromEntries(storeTypes.map((item) => [item.value, item.label]));
-const unitLabels: Record<string, string> = { piece: "دانە", kg: "کیلۆگرام", g: "گرام", liter: "لیتر", pack: "پاکەت", box: "کارتۆن", portion: "پرس", plate: "قاپ", cup: "پەرداخ", bottle: "بوتڵ", bunch: "دەستە" };
+const unitLabels: Record<string, string> = { piece: "piece", kg: "kg", g: "g", liter: "liter", pack: "pack", box: "box", portion: "portion", plate: "plate", cup: "cup", bottle: "bottle", bunch: "bunch" };
 const categoryLabels: Record<string, string> = {
   restaurant: "چێشتخانە", grocery: "بەقالی", butcher_poultry: "گۆشت و سپیاتی", supermarket: "سوپەرمارکێت",
   groceries: "خواردەمەنی", dairy: "شیرەمەنی", beverages: "خواردنەوە", cleaning: "پاککەرەوە",
@@ -103,6 +104,18 @@ const categoryEmojis: Record<string, string> = {
 };
 
 export default function ShopPage() {
+  const { t, direction } = useShakhLanguage();
+  const localizedStoreTypes = storeTypes.map((type) => ({ ...type, label: t(`shop.storeType.${type.value}`) }));
+  const localizedTypeLabels = Object.fromEntries(localizedStoreTypes.map((type) => [type.value, type.label])) as Record<string, string>;
+  const localizedUnitLabels: Record<string, string> = Object.fromEntries(
+    Object.keys(unitLabels).map((key) => [key, t(`shop.unit.${key}`)]),
+  );
+  const localizedCategoryLabels: Record<string, string> = Object.fromEntries(
+    Object.entries(categoryLabels).map(([key, value]) => {
+      const translated = t(`shop.cat.${key}`);
+      return [key, translated === `shop.cat.${key}` ? value : translated];
+    }),
+  );
   const [products, setProducts] = useState<Product[]>([]);
   const [shareCounts, setShareCounts] = useState<Record<string, number>>({});
   const [merchants, setMerchants] = useState<Merchant[]>([]);
@@ -204,7 +217,7 @@ export default function ShopPage() {
 
         if (!active) return;
         if (!catalogResponse.ok) {
-          setMessage("نەتوانرا پۆستە بەردەستەکانی بازاڕ باربکرێن. تکایە دووبارە هەوڵ بدە.");
+          setMessage(t("shop.catalogError"));
           setLoading(false);
           return;
         }
@@ -268,13 +281,13 @@ export default function ShopPage() {
         if (!subcategoryResult.error) setCatalogSubcategories((subcategoryResult.data || []) as ProductSubcategory[]);
 
         if (categoryResult.error || subcategoryResult.error) {
-          setMessage("کاڵاکان پیشان دراون؛ بەڵام هەندێک زانیاریی کاتەگۆری بارنەکرا.");
+          setMessage(t("shop.categoryLoadWarning"));
         } else {
           setMessage("");
         }
       } catch {
         if (active) {
-          setMessage("پۆستەکان پیشان دراون، بەڵام نوێکردنەوەی وردەکارییەکان سەرکەوتوو نەبوو.");
+          setMessage(t("shop.detailsRefreshWarning"));
           setLoading(false);
         }
       } finally {
@@ -391,6 +404,7 @@ export default function ShopPage() {
           categoryKey: item.subcategory_key,
           name: item.name,
           parentName: selectedDepartment.name,
+          parentKey: selectedDepartment.category_key,
           isParent: false,
         }));
     }
@@ -407,6 +421,7 @@ export default function ShopPage() {
         categoryKey: categoryItem.category_key,
         name: categoryItem.name,
         parentName: categoryItem.name,
+        parentKey: categoryItem.category_key,
         isParent: true,
       };
       return selectedStoreId === "shakh_store" ? [parentTile] : [
@@ -418,6 +433,7 @@ export default function ShopPage() {
           categoryKey: item.subcategory_key,
           name: item.name,
           parentName: categoryItem.name,
+          parentKey: categoryItem.category_key,
           isParent: false,
         })),
       ];
@@ -449,13 +465,13 @@ export default function ShopPage() {
       : "/";
 
   const selectedStoreName = selectedStoreId === "shakh_store"
-    ? "شاخ ستۆر"
-    : selectedMerchant?.business_name || (selectedStoreType === "all" ? "دوکان" : typeLabels[selectedStoreType] || "دوکان");
+    ? t("shop.ownProductLabel")
+    : selectedMerchant?.business_name || (selectedStoreType === "all" ? t("shop.store") : localizedTypeLabels[selectedStoreType] || t("shop.store"));
   const selectedStoreAddress = selectedMerchant?.address?.trim() || "";
 
   const filtered = useMemo(() => products.filter((product) => {
     const merchant = product.merchant_id ? merchantMap[product.merchant_id] : null;
-    const storeName = product.is_shakh_store ? "SHAKH Store شاخ ستۆر" : merchant?.business_name || "";
+    const storeName = product.is_shakh_store ? "SHAKH STORE" : merchant?.business_name || "";
     const matchesSearch = (product.title + " " + (product.description || "") + " " + storeName + " " + (merchant?.address || ""))
       .toLowerCase().includes(search.toLowerCase());
     const matchesType = storeType === "all" || typeForProduct(product) === storeType;
@@ -507,34 +523,34 @@ export default function ShopPage() {
 
   function addToCart(product: Product, quantity = 1, variant?: ProductVariant) {
     if (!identityLoaded || !merchantOwnersLoaded) {
-      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      setMessage(t("shop.ownerCheck"));
       return;
     }
     if (isOwnProduct(product)) {
-      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      setMessage(t("shop.ownProductBlocked"));
       return;
     }
     const sharedStock = variant ? product.stock_quantity : null;
     const availableStock = product.stock_quantity ?? variant?.stock_quantity ?? null;
     if (availableStock === 0 || (availableStock !== null && quantity > availableStock)) {
-      setMessage("ئەو بڕەی هەڵبژێردراو لە کۆگادا بەردەست نییە.");
+      setMessage(t("shop.stockInsufficient"));
       return;
     }
     try {
       const cart = readCartItems();
       const activeReferral = referralCampaignId || cart.find((item) => item.referral_campaign_id)?.referral_campaign_id || null;
       const otherReferral = cart.find((item) => item.referral_campaign_id && item.referral_campaign_id !== activeReferral);
-      if (otherReferral) { setMessage("سەبەتەکەت بە لینکی شێر و خەڵاتێکی ترە؛ تکایە یەک لینک بەکاربهێنە."); return; }
+      if (otherReferral) { setMessage(t("shop.otherReferral")); return; }
 
       const sameProductItems = cart.filter((item) => item.product_id === product.id);
       const existing = sameProductItems.find((item) => (item.variant_id || "") === (variant?.id || ""));
       const totalProductQuantity = sameProductItems.reduce((total, item) => total + item.quantity, 0);
       if (sharedStock !== null && sharedStock !== undefined && totalProductQuantity + quantity > sharedStock) {
-        setMessage("کۆگای هاوبەشی ئەم کاڵایە بەشی ئەو بڕە نییە؛ هەموو جۆرەکان لە یەک کۆگادا هەژمار دەکرێن.");
+        setMessage(t("shop.sharedStockError"));
         return;
       }
       if ((sharedStock === null || sharedStock === undefined) && availableStock !== null && (existing?.quantity || 0) + quantity > availableStock) {
-        setMessage("کۆگای ئەم جۆرە بەشی ئەو بڕە نییە.");
+        setMessage(t("shop.variantStockInsufficient"));
         return;
       }
 
@@ -564,23 +580,23 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-      setMessage(variant ? `جۆری «${variant.variant_label}» زیاد کرا بۆ سەبەتە.` : "کاڵا زیاد کرا بۆ سەبەتە.");
+      setMessage(variant ? `${variant.variant_label}: ${t("shop.variantAdded")}` : t("shop.cartAdded"));
     } catch {
-      setMessage("نەتوانرا کاڵا زیاد بکرێت بۆ سەبەتە.");
+      setMessage(t("shop.cartAddError"));
     }
   }
 
   function addSelectedVariantsToCart(product: Product, selections: { variant: ProductVariant; quantity: number }[]) {
     if (!identityLoaded || !merchantOwnersLoaded) {
-      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      setMessage(t("shop.ownerCheck"));
       return false;
     }
     if (isOwnProduct(product)) {
-      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      setMessage(t("shop.ownProductBlocked"));
       return false;
     }
     if (selections.length === 0) {
-      setMessage("تکایە لانیکەم یەک جۆر هەڵبژێرە.");
+      setMessage(t("shop.chooseVariant"));
       return false;
     }
     try {
@@ -588,7 +604,7 @@ export default function ShopPage() {
       const activeReferral = referralCampaignId || cart.find((item) => item.referral_campaign_id)?.referral_campaign_id || null;
       const otherReferral = cart.find((item) => item.referral_campaign_id && item.referral_campaign_id !== activeReferral);
       if (otherReferral) {
-        setMessage("سەبەتەکەت بە لینکی شێر و خەڵاتێکی ترە؛ تکایە یەک لینک بەکاربهێنە.");
+        setMessage(t("shop.otherReferral"));
         return false;
       }
 
@@ -598,7 +614,7 @@ export default function ShopPage() {
       const sharedStock = product.stock_quantity;
 
       if (sharedStock !== null && sharedStock !== undefined && totalAlreadyInCart + selectedTotal > sharedStock) {
-        setMessage("کۆگای هاوبەشی ئەم کاڵایە بەشی کۆی جۆرە هەڵبژێردراوەکان نییە.");
+        setMessage(t("shop.sharedStockInsufficient"));
         return false;
       }
 
@@ -609,7 +625,7 @@ export default function ShopPage() {
             .reduce((total, item) => total + item.quantity, 0);
           const stock = selection.variant.stock_quantity;
           if (stock !== null && stock !== undefined && alreadySelected + selection.quantity > stock) {
-            setMessage(`کۆگای جۆری «${selection.variant.variant_label}» بەشی ئەو بڕە نییە.`);
+            setMessage(`${selection.variant.variant_label}: ${t("shop.variantStockError")}`);
             return false;
           }
         }
@@ -649,10 +665,10 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-      setMessage(`${selections.length} جۆری جیاواز زیاد کران بۆ سەبەتە.`);
+      setMessage(`${selections.length} ${t("shop.variantsAdded")}`);
       return true;
     } catch {
-      setMessage("نەتوانرا جۆرە هەڵبژێردراوەکان زیاد بکرێن بۆ سەبەتە.");
+      setMessage(t("shop.variantsAddError"));
       return false;
     }
   }
@@ -668,14 +684,14 @@ export default function ShopPage() {
       const sharedStock = variantProduct.stock_quantity;
       if (sharedStock !== null && sharedStock !== undefined) {
         if (variantCartProductQuantity + selectedTotal + step > sharedStock) {
-          setMessage("کۆگای هاوبەشی ئەم کاڵایە تەواو دەبێت؛ بڕی جۆرەکان بەیەکەوە هەژمار دەکرێن.");
+          setMessage(t("shop.sharedStockCombined"));
           return;
         }
       } else {
         const alreadyInCart = variantCartQuantities[variant.id] || 0;
         if (variant.stock_quantity !== null && variant.stock_quantity !== undefined &&
             alreadyInCart + nextQuantity > variant.stock_quantity) {
-          setMessage(`کۆگای جۆری «${variant.variant_label}» بەشی ئەو بڕە نییە.`);
+          setMessage(`${variant.variant_label}: ${t("shop.variantStockError")}`);
           return;
         }
       }
@@ -692,11 +708,11 @@ export default function ShopPage() {
 
   async function add(product: Product) {
     if (!identityLoaded || !merchantOwnersLoaded) {
-      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      setMessage(t("shop.ownerCheck"));
       return;
     }
     if (isOwnProduct(product)) {
-      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      setMessage(t("shop.ownProductBlocked"));
       return;
     }
     if (loadingVariantProductId) return;
@@ -733,7 +749,7 @@ export default function ShopPage() {
         addToCart(readyProduct);
       }
     } catch {
-      setMessage("نەتوانرا جۆرەکانی ئەم کاڵایە باربکرێن؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.variantLoadError"));
     } finally {
       setLoadingVariantProductId(null);
     }
@@ -784,17 +800,16 @@ export default function ShopPage() {
         }
       }
       await copyShareUrl(url);
-      setMessage("بەستەری شێرکردن کۆپی کرا؛ دەتوانیت لە هەر سۆشیال میدیایەک دایبنێیت.");
+      setMessage(t("shop.shareCopied"));
       onShared?.();
     } catch {
-      setMessage("شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.shareFailed"));
     }
   }
 
   async function shareProduct(product: Product) {
     const url = getShopShareUrl(product.id);
-    const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") +
-      " د.ع. ئەم کاڵایە لە شاخ ستۆر ببینە و داوای بکە.";
+    const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") + " " + t("currency.iqd") + ". " + t("shop.shareProductCaption");
     const imageUrl = product.image_path
       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
       : null;
@@ -808,94 +823,93 @@ export default function ShopPage() {
       });
       if (result === "cancelled") return;
       setMessage(result === "shared"
-        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
-        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+        ? t("shop.shareProductReady")
+        : t("shop.shareProductDownloaded"));
       setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
-      setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.sharePreparingError"));
     }
   }
 
   async function shareAllProducts() {
     const url = getShopShareUrl();
-    const caption = "هەموو " + products.length.toLocaleString("en-US") +
-      " کاڵای بەردەست لە شاخ ستۆر ببینە؛ چێشتخانە، سوپەرمارکێت، گۆشت و سپیاتی و بەقالی لە یەک بازاڕدا.";
+    const caption = products.length.toLocaleString("en-US") + " " + t("shop.shareAllCaption");
     const imageUrl = new URL("/opengraph-image", window.location.origin).toString();
     try {
       const result = await shareProductToTikTok({
-        title: "بازاڕی شاخ ستۆر | SHAKH STORE",
+        title: t("shop.shareAllTitle"),
         caption,
         url,
         imageUrl,
       });
       if (result === "cancelled") return;
       setMessage(result === "shared"
-        ? "وێنەی شاخ و بەستەری بازاڕ ئامادەی شێرکردنە؛ TikTok هەڵبژێرە."
-        : "وێنەی شاخ داگیرا و بەستەرەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+        ? t("shop.shareAllReady")
+        : t("shop.shareAllDownloaded"));
     } catch {
-      setMessage("ئامادەکردنی وێنەی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.shareImageError"));
     }
   }
 
   return (
-    <main className="shakh-marketplace min-h-screen">
+    <main dir={direction} className="shakh-marketplace min-h-screen">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <ShakhBrand size="sm" />
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#1769aa] transition hover:bg-blue-100"><Headset size={16}/> پشتگیری</Link>
+            <Link href="/support" className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-bold text-[#1769aa] transition hover:bg-blue-100"><Headset size={16}/> {t("shop.support")}</Link>
             <button type="button" onClick={shareAllProducts}
               className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-sm font-bold text-orange-800 transition hover:bg-orange-100">
-              <Share2 size={17}/> شێرکردنی هەموو کاڵاکان
+              <Share2 size={17}/> {t("shop.shareAll")}
             </button>
             <Link href="/cart" className="flex items-center gap-2 rounded-xl bg-shakh-orange px-4 py-2 font-bold text-white">
-              <ShoppingCart size={18}/> سەبەتە ({cartCount})
+              <ShoppingCart size={18}/> {t("shop.cart")} ({cartCount})
             </Link>
           </div>
         </header>
-        <p className="mt-3 text-sm leading-6 text-slate-500">هەموو کەس دەتوانێت کاڵاکان ببینێت و بیانخاتە سەبەتە؛ بۆ ناردنی داواکاری، هەژمارێکی بەکارهێنەر پێویستە.</p>
+        <p className="mt-3 text-sm leading-6 text-slate-500">{t("shop.visitorInfo")}</p>
 
-        {referralCampaignId && <p className="mt-5 rounded-xl bg-purple-50 p-3 text-sm font-bold text-purple-800">لینکی شێر و خەڵات چالاکە؛ ئەگەر لەم لینکەوە بکڕیت، خەڵاتی دیاریکراوی کاڵا بۆ خاوەن لینک تۆمار دەکرێت.</p>}
+        {referralCampaignId && <p className="mt-5 rounded-xl bg-purple-50 p-3 text-sm font-bold text-purple-800">{t("shop.rewardNotice")}</p>}
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
-          <div dir="rtl" className="text-right">
-            <p className="font-bold text-shakh-orange">{selectedStoreId ? "پەڕەی تایبەتی دوکان" : "بازاڕی شاخ"}</p>
-            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : storeType !== "all" ? typeLabels[storeType] : "کاڵاکان و فرۆشگاکان"}</h1>
-            {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "دوکانی فەرمی و تایبەت بە سوپەر ئەدمین" : selectedStoreAddress || "شوێنی دوکان دیاری نەکراوە"}</p>}
+          <div dir={direction} className="text-right">
+            <p className="font-bold text-shakh-orange">{selectedStoreId ? t("shop.storePage") : t("shop.marketTitle")}</p>
+            <h1 className="mt-2 text-3xl font-black">{selectedStoreId ? selectedStoreName : storeType !== "all" ? localizedTypeLabels[storeType] : t("shop.productsStores")}</h1>
+            {selectedStoreId && <p className="mt-2 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? t("shop.officialStore") : selectedStoreAddress || t("shop.storeAddressMissing")}</p>}
           </div>
           <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border bg-white px-3">
             <Search size={18} className="text-slate-400"/>
-            <input aria-label="گەڕان بە ناوی کاڵا یان دوکان" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="گەڕان بە ناوی کاڵا یان دوکان..." className="w-full bg-transparent p-3 outline-none"/>
+            <input aria-label={t("shop.searchAria")} value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("shop.searchPlaceholder")} className="w-full bg-transparent p-3 outline-none"/>
           </label>
         </div>
 
         {selectedStoreId && (
-          <section dir="rtl" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-gradient-to-l from-[#fff5e9] via-white to-[#edf5fb] p-4 shadow-[0_10px_28px_rgba(8,43,88,.06)]">
+          <section dir={direction} className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-gradient-to-l from-[#fff5e9] via-white to-[#edf5fb] p-4 shadow-[0_10px_28px_rgba(8,43,88,.06)]">
             <div>
-              <p className="text-xs font-black text-[#d95e12]">{selectedStoreId === "shakh_store" ? "SHAKH STORE" : "دوکانی هاوبەش"}</p>
+              <p className="text-xs font-black text-[#d95e12]">{selectedStoreId === "shakh_store" ? "SHAKH STORE"  : t("shop.partnerStore")}</p>
               <h2 className="mt-1 text-lg font-black text-[#0a2d50]">{selectedStoreName}</h2>
-              <p className="mt-1 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? "هەموو پۆست و کاڵاکانی دوکانی فەرمی شاخ" : selectedStoreAddress || "هەموو پۆست و کاڵاکانی ئەم دوکانە"}</p>
+              <p className="mt-1 text-xs font-semibold text-slate-500">{selectedStoreId === "shakh_store" ? t("shop.officialProducts") : selectedStoreAddress || t("shop.allStoreProducts")}</p>
             </div>
             <Link href={selectedStoreBackHref} className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2.5 text-xs font-black text-[#d95e12] transition hover:bg-orange-50">
-              {selectedStoreId === "shakh_store" ? "گەڕانەوە بۆ دوکانەکان" : "گەڕانەوە بۆ دوکانەکانی ئەم بەشە"} <ArrowLeft size={14}/>
+              {selectedStoreId === "shakh_store" ? t("shop.backStores") : t("shop.backStoreTypes")} <ArrowLeft size={14}/>
             </Link>
           </section>
         )}
 
-        {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">ئەمە لینکی تایبەتی پۆستی شێرکراوە؛ تەنها ئەم کاڵایە پیشان دەدرێت. خەڵاتی خاوەن لینک دوای گەیاندنی داواکاری زیاد دەبێت.</p>}
+        {sharedProductId && <p className="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-3 text-sm font-bold text-purple-900">{t("shop.sharedNotice")}</p>}
         {showMerchantDirectory ? (
-          <section dir="rtl" className="mt-6 rounded-3xl border border-orange-100 bg-white p-4 shadow-[0_12px_30px_rgba(10,45,80,.06)] sm:p-5">
+          <section dir={direction} className="mt-6 rounded-3xl border border-orange-100 bg-white p-4 shadow-[0_12px_30px_rgba(10,45,80,.06)] sm:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-black text-shakh-orange">دوکانە هاوبەشەکان</p>
-                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">دوکانەکانی {typeLabels[storeType]}</h2>
-                <p className="mt-1 text-xs text-slate-500">دوکانێک هەڵبژێرە بۆ بینینی تەنها کاتەگۆری و پۆستە چالاکەکانی خۆی.</p>
+                <p className="text-xs font-black text-shakh-orange">{t("shop.merchantDirectory")}</p>
+                <h2 className="mt-1 text-lg font-black text-[#0a2d50]">{t("shop.storesForType")} {localizedTypeLabels[storeType]}</h2>
+                <p className="mt-1 text-xs text-slate-500">{t("shop.chooseStore")}</p>
               </div>
-              <span className="text-xs font-semibold text-slate-400">{merchantDirectory.length.toLocaleString("en-US")} دوکان</span>
+              <span className="text-xs font-semibold text-slate-400">{merchantDirectory.length.toLocaleString("en-US")} {t("shop.storeCount")}</span>
             </div>
             {merchantDirectory.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center">
                 <Store size={34} className="mx-auto text-slate-300"/>
-                <p className="mt-3 text-sm font-bold text-slate-600">لە ئێستادا دوکانێکی پەسەندکراو لەم بەشەدا نەدۆزرایەوە.</p>
+                <p className="mt-3 text-sm font-bold text-slate-600">{t("shop.noStores")}</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -914,45 +928,45 @@ export default function ShopPage() {
                     </span>
                     <b className="mt-3 block line-clamp-2 text-sm font-black text-slate-800">{merchant.business_name}</b>
                     {merchant.address && <span className="mt-1 block line-clamp-1 text-[10px] text-slate-500">{merchant.address}</span>}
-                    <span className="mt-2 inline-flex rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-black text-orange-800">{productCount.toLocaleString("en-US")} پۆستی چالاک</span>
-                    <span className="mt-3 flex items-center justify-center gap-1 text-xs font-black text-shakh-blue">بینینی دوکان <ArrowLeft size={12}/></span>
+                    <span className="mt-2 inline-flex rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-black text-orange-800">{productCount.toLocaleString("en-US")} {t("shop.activePosts")}</span>
+                    <span className="mt-3 flex items-center justify-center gap-1 text-xs font-black text-shakh-blue">{t("shop.viewStore")} <ArrowLeft size={12}/></span>
                   </Link>
                 ))}
               </div>
             )}
             <div className="mt-4 flex justify-end">
               <Link href="/" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50">
-                گەڕانەوە بۆ دوکانەکان <ArrowLeft size={13}/>
+                {t("shop.backToStoreList")} <ArrowLeft size={13}/>
               </Link>
             </div>
           </section>
         ) : selectedStoreId ? (
-          <section dir="rtl" className="mt-6 rounded-3xl border border-orange-100 bg-white p-4 shadow-[0_12px_30px_rgba(10,45,80,.06)]">
+          <section dir={direction} className="mt-6 rounded-3xl border border-orange-100 bg-white p-4 shadow-[0_12px_30px_rgba(10,45,80,.06)]">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-black text-shakh-orange">
-                  {selectedStoreId === "shakh_store" ? "بەشەکانی ناو شاخ ستۆر" : "پۆلێنی تایبەت بە دوکان"}
+                  {selectedStoreId === "shakh_store" ? t("shop.storeSections") : t("shop.storeCategory")}
                 </p>
                 <h2 className="mt-1 text-lg font-black text-[#0a2d50]">
-                  {selectedStoreId === "shakh_store" ? "دوکان و بەشە بەردەستەکانی شاخ ستۆر" : "کاتەگۆرییەکانی " + selectedStoreName}
+                  {selectedStoreId === "shakh_store" ? t("shop.availableSections") : t("shop.categoriesOf") + " " + selectedStoreName}
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
                   {selectedStoreId === "shakh_store" && category !== "all"
-                    ? "ئێستا تەنها کاتەگۆرییەکانی ئەم بەشە پیشان دەدرێن کە پۆستی چالاکیان هەیە."
-                    : "تەنها ئەو بەشانە دەردەکەون کە لانیکەم یەک پۆستی پەسەندکراو و چالاکیان هەیە."}
+                    ? t("shop.activeCategoryHint")
+                    : t("shop.activeApprovedHint")}
                 </p>
               </div>
-              <span className="text-xs font-semibold text-slate-400">{categories.length.toLocaleString("en-US")} بەش</span>
+              <span className="text-xs font-semibold text-slate-400">{categories.length.toLocaleString("en-US")} {t("shop.categoryCount")}</span>
             </div>
             {storeCategoryTiles.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center">
                 <Package size={32} className="mx-auto text-slate-300"/>
                 <p className="mt-3 text-sm font-bold text-slate-600">
-                  {selectedStoreId === "shakh_store" ? "هێشتا هیچ پۆستی چالاک لە بەشەکانی شاخ ستۆر نییە." : "هێشتا هیچ کاتەگۆرییەک لەم دوکانە پۆستی چالاکی تێدا نییە."}
+                  {selectedStoreId === "shakh_store" ? t("shop.noShakhPosts") : t("shop.noStoreCategories")}
                 </p>
               </div>
             ) : (
-              <div className="shakh-market-category-rail" aria-label="کاتەگۆرییە تایبەتەکان">
+              <div className="shakh-market-category-rail" aria-label={t("shop.specialCategories")}>
                 <button
                   type="button"
                   onClick={() => { setCategory("all"); setSubcategory("all"); }}
@@ -960,7 +974,7 @@ export default function ShopPage() {
                   className={`shakh-market-category-card ${category === "all" ? "is-active" : ""}`}
                 >
                   <span className="shakh-market-category-circle"><span className="text-2xl">🛍️</span></span>
-                  <span className="shakh-market-category-label">هەموو کاڵاکان</span>
+                  <span className="shakh-market-category-label">{t("shop.allProducts")}</span>
                 </button>
                 {storeCategoryTiles.map((item) => {
                   const active = category === item.categoryId &&
@@ -972,7 +986,7 @@ export default function ShopPage() {
                       onClick={() => { setCategory(item.categoryId); setSubcategory(item.subcategoryId || "all"); }}
                       aria-pressed={active}
                       className={`shakh-market-category-card ${active ? "is-active" : ""}`}
-                      title={item.isParent ? `هەموو: ${item.name}` : item.parentName}
+                      title={item.isParent ? `${t("shop.categoryTitleAll")} ${localizedCategoryLabels[item.categoryKey] || item.name}` : localizedCategoryLabels[item.parentKey] || item.parentName}
                     >
                       <span className="shakh-market-category-circle">
                         {categoryCoverImages[item.categoryKey] ? (
@@ -981,8 +995,8 @@ export default function ShopPage() {
                           <span className="text-2xl" aria-hidden="true">{categoryEmojis[item.categoryKey] || "🧺"}</span>
                         )}
                       </span>
-                      <span className="shakh-market-category-label">{item.name}</span>
-                      <span className="text-[9px] font-semibold text-slate-400">{item.isParent ? "هەموو بەشەکە" : item.parentName}</span>
+                      <span className="shakh-market-category-label">{localizedCategoryLabels[item.categoryKey] || item.name}</span>
+                      <span className="text-[9px] font-semibold text-slate-400">{item.isParent ? t("shop.allSections") : localizedCategoryLabels[item.parentKey] || item.parentName}</span>
                     </button>
                   );
                 })}
@@ -995,22 +1009,22 @@ export default function ShopPage() {
                   onClick={() => { setCategory("all"); setSubcategory("all"); }}
                   className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-black text-orange-800 transition hover:bg-orange-100"
                 >
-                  گەڕانەوە بۆ بەشەکانی شاخ ستۆر <ArrowLeft size={13}/>
+                  {t("shop.backToShakhSections")} <ArrowLeft size={13}/>
                 </button>
               )}
               <Link
                 href={selectedStoreBackHref}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50"
               >
-                {selectedStoreId === "shakh_store" ? "گەڕانەوە بۆ دوکانەکان" : "گەڕانەوە بۆ دوکانەکانی ئەم بەشە"} <ArrowLeft size={13}/>
+                {selectedStoreId === "shakh_store" ? t("shop.backStores") : t("shop.backStoreTypes")} <ArrowLeft size={13}/>
               </Link>
             </div>
           </section>
         ) : (
           <section className="mt-6 rounded-2xl bg-white p-4 shadow-soft">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><SlidersHorizontal size={16}/> جۆری دوکان</div>
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-500"><SlidersHorizontal size={16}/> {t("shop.storeType")}</div>
             <div className="mt-3 flex flex-wrap gap-2">
-              {storeTypes.map((type) => (
+              {localizedStoreTypes.map((type) => (
                 <button key={type.value} onClick={() => { setSelectedStoreId(type.value === "shakh_store" ? "shakh_store" : ""); setStoreType(type.value === "shakh_store" ? "all" : type.value); setCategory("all"); setSubcategory("all"); }}
                   className={`rounded-full px-4 py-2 text-sm font-bold transition ${storeType === type.value ? "bg-shakh-blue text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
                   {type.label}
@@ -1018,13 +1032,13 @@ export default function ShopPage() {
               ))}
             </div>
             <div className="mt-3 flex flex-wrap gap-3">
-              <select aria-label="کاتەگۆری سەرەکی" value={category} onChange={(event) => { setCategory(event.target.value); setSubcategory("all"); }} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm">
-                <option value="all">هەموو بەشەکانی کاڵا</option>
-                {categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              <select aria-label={t("shop.primaryCategory")} value={category} onChange={(event) => { setCategory(event.target.value); setSubcategory("all"); }} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm">
+                <option value="all">{t("shop.allCategories")}</option>
+                {categories.map((item) => <option key={item.id} value={item.id}>{localizedCategoryLabels[item.category_key] || item.name}</option>)}
               </select>
-              <select aria-label="ژێرکاتەگۆری کاڵا" value={subcategory} onChange={(event) => setSubcategory(event.target.value)} disabled={category === "all" || subcategories.length === 0} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm disabled:bg-slate-50 disabled:text-slate-400">
-                <option value="all">{category === "all" ? "سەرەتا کاتەگۆری هەڵبژێرە" : "هەموو ژێرکاتەگۆرییەکان"}</option>
-                {subcategories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              <select aria-label={t("shop.subcategory")} value={subcategory} onChange={(event) => setSubcategory(event.target.value)} disabled={category === "all" || subcategories.length === 0} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm disabled:bg-slate-50 disabled:text-slate-400">
+                <option value="all">{category === "all" ? t("shop.chooseCategory") : t("shop.allSubcategories")}</option>
+                {subcategories.map((item) => <option key={item.id} value={item.id}>{localizedCategoryLabels[item.subcategory_key] || item.name}</option>)}
               </select>
             </div>
           </section>
@@ -1056,20 +1070,20 @@ export default function ShopPage() {
                 <button
                   type="button"
                   onClick={() => setImagePreviewProduct(null)}
-                  aria-label="داخستن"
+                  aria-label={t("shop.close")}
                   className="shakh-product-detail-close"
                 >
                   <span aria-hidden="true">×</span>
                 </button>
               </div>
-              <div className="shakh-product-detail-content" dir="rtl">
-                <span className="shakh-product-detail-kicker">زانیاری تەواوی پۆست</span>
+              <div className="shakh-product-detail-content" dir={direction}>
+                <span className="shakh-product-detail-kicker">{t("shop.postDetails")}</span>
                 <h2 id="product-image-preview-title" className="shakh-product-detail-title">{imagePreviewProduct.title}</h2>
                 {!imagePreviewProduct.is_shakh_store && (
                   <p className="shakh-product-detail-merchant">
                     <Store size={15}/>
-                    {merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.business_name || "دوکان"}
-                    <span>· {typeLabels[merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.merchant_type || ""] || "فرۆشگا"}</span>
+                    {merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.business_name || t("shop.store")}
+                    <span>· {localizedTypeLabels[merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.merchant_type || ""] || t("shop.storeTypeLabel")}</span>
                   </p>
                 )}
                 {!imagePreviewProduct.is_shakh_store && merchants.find((merchant) => merchant.id === imagePreviewProduct.merchant_id)?.address && (
@@ -1083,26 +1097,26 @@ export default function ShopPage() {
                 )}
                 <div className="shakh-product-detail-meta">
                   <span>
-                    {catalogCategories.find((item) => item.id === imagePreviewProduct.category_id)?.name || categoryLabels[imagePreviewProduct.category_key] || imagePreviewProduct.category_key}
-                    {catalogSubcategories.find((item) => item.id === imagePreviewProduct.subcategory_id)?.name
-                      ? " · " + catalogSubcategories.find((item) => item.id === imagePreviewProduct.subcategory_id)?.name
+                    {localizedCategoryLabels[imagePreviewProduct.category_key] || catalogCategories.find((item) => item.id === imagePreviewProduct.category_id)?.name || imagePreviewProduct.category_key}
+                    {catalogSubcategories.find((item) => item.id === imagePreviewProduct.subcategory_id)?.subcategory_key
+                      ? " · " + (localizedCategoryLabels[catalogSubcategories.find((item) => item.id === imagePreviewProduct.subcategory_id)!.subcategory_key] || catalogSubcategories.find((item) => item.id === imagePreviewProduct.subcategory_id)?.name)
                       : ""}
                   </span>
-                  <span>یەکە: {unitLabels[imagePreviewProduct.unit] || imagePreviewProduct.unit}</span>
+                  <span>{t("shop.unitLabel")}: {localizedUnitLabels[imagePreviewProduct.unit] || imagePreviewProduct.unit}</span>
                   <span className={imagePreviewProduct.stock_quantity === 0 ? "is-unavailable" : "is-available"}>
-                    {imagePreviewProduct.stock_quantity === 0 ? "لە کۆگا نەماوە" : imagePreviewProduct.stock_quantity === null ? "بەردەستە" : `ماوە: ${imagePreviewProduct.stock_quantity.toLocaleString("en-US")}`}
+                    {imagePreviewProduct.stock_quantity === 0 ? t("shop.outOfStock") : imagePreviewProduct.stock_quantity === null ? t("shop.available") : `${t("shop.remaining")}: ${imagePreviewProduct.stock_quantity.toLocaleString("en-US")}`}
                   </span>
-                  {imagePreviewProduct.variants.length > 0 && <span>{imagePreviewProduct.variants.length} جۆری بەردەست</span>}
-                  <span className="shakh-product-detail-views"><Eye size={14}/>{Number(products.find((item) => item.id === imagePreviewProduct.id)?.views_count ?? imagePreviewProduct.views_count).toLocaleString("en-US")} بینین</span>
+                  {imagePreviewProduct.variants.length > 0 && <span>{imagePreviewProduct.variants.length} {t("shop.variantsAvailable")}</span>}
+                  <span className="shakh-product-detail-views"><Eye size={14}/>{Number(products.find((item) => item.id === imagePreviewProduct.id)?.views_count ?? imagePreviewProduct.views_count).toLocaleString("en-US")} {t("shop.views")}</span>
                 </div>
                 {isOwnProduct(imagePreviewProduct) && (
                   <p role="alert" className="shakh-product-detail-alert">
-                    ئەم پۆستە هی تۆیە؛ دەتوانیت دەستکاری و بەڕێوەبردنی بکەیت، بەڵام ناتوانیت وەک کڕیار داوای بکەیت.
+                    {t("shop.ownPostWarning")}
                   </p>
                 )}
                 {imagePreviewProduct.variants.length > 0 && (
                   <p className="shakh-product-detail-variant-note">
-                    ئەم کاڵایە چەند جۆرێکی هەیە؛ لە کاتی زیادکردن بۆ سەبەتە دەتوانیت جۆر و بڕی خۆت هەڵبژێریت.
+                    {t("shop.variantNote")}
                   </p>
                 )}
                 <div className="shakh-product-detail-buy-row" dir="ltr">
@@ -1119,17 +1133,17 @@ export default function ShopPage() {
                     <ShoppingCart size={20}/>
                     <span>
                       {isOwnProduct(imagePreviewProduct)
-                        ? "پۆستی خۆتە"
+                        ? t("shop.ownPost")
                         : !identityLoaded || !merchantOwnersLoaded
-                          ? "پشکنینی خاوەن دوکان..."
+                          ? t("shop.checkMerchant")
                           : loadingVariantProductId === imagePreviewProduct.id
-                            ? "چاوەڕوان بە..."
-                            : "زیادکردن بۆ سەبەتە"}
+                            ? t("shop.wait")
+                             : t("shop.addCart")}
                     </span>
                   </button>
-                  <div className="shakh-product-detail-price" dir="rtl">
-                    <span>نرخی بەرهەم</span>
-                    <b>{imagePreviewProduct.variants.length > 0 ? "لە " : ""}{(imagePreviewProduct.variants.length > 0 ? Math.min(...imagePreviewProduct.variants.map((variant) => variant.price_iqd)) : Number(imagePreviewProduct.price_iqd)).toLocaleString("en-US")} د.ع</b>
+                  <div className="shakh-product-detail-price" dir={direction}>
+                    <span>{t("shop.productPrice")}</span>
+                    <b>{imagePreviewProduct.variants.length > 0 ? t("shop.variantPriceFrom") : ""}{(imagePreviewProduct.variants.length > 0 ? Math.min(...imagePreviewProduct.variants.map((variant) => variant.price_iqd)) : Number(imagePreviewProduct.price_iqd)).toLocaleString("en-US")} {t("currency.iqd")}</b>
                   </div>
                 </div>
               </div>
@@ -1142,11 +1156,11 @@ export default function ShopPage() {
             <section role="dialog" aria-modal="true" aria-labelledby="variant-dialog-title" className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold text-shakh-orange">هەڵبژاردنی جۆرەکانی کاڵا</p>
+                  <p className="text-xs font-bold text-shakh-orange">{t("shop.selectVariants")}</p>
                   <h2 id="variant-dialog-title" className="mt-1 text-xl font-black">{variantProduct.title}</h2>
-                  <p className="mt-1 text-xs leading-6 text-slate-500">دەتوانیت زیاتر لە یەک جۆر هەڵبژێریت؛ بۆ هەر جۆرێک بڕی خۆی دیاری بکە.</p>
+                  <p className="mt-1 text-xs leading-6 text-slate-500">{t("shop.variantHelp")}</p>
                 </div>
-                <button type="button" onClick={() => setVariantProduct(null)} className="rounded-full border p-2" aria-label="داخستن">×</button>
+                <button type="button" onClick={() => setVariantProduct(null)} className="rounded-full border p-2" aria-label={t("shop.close")}>×</button>
               </div>
               <div className="mt-4 space-y-2">
                 {variantProduct.variants.map((variant) => {
@@ -1167,13 +1181,13 @@ export default function ShopPage() {
                       {variantImageUrl ? <img src={variantImageUrl} alt={variant.variant_label} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1"/> : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-300"><Package size={22}/></span>}
                       <div className="min-w-0 flex-1">
                         <b className="block text-sm leading-6">{variant.variant_label}</b>
-                        <span className="mt-1 block text-xs font-black text-shakh-orange">{variant.price_iqd.toLocaleString("en-US")} د.ع</span>
-                        <span className="mt-1 block text-[11px] text-slate-500">{exhausted ? "لە کۆگا نەماوە" : quantity > 0 ? "هەڵبژێردراوە" : "بەردەستە"}</span>
+                        <span className="mt-1 block text-xs font-black text-shakh-orange">{variant.price_iqd.toLocaleString("en-US")} {t("currency.iqd")}</span>
+                        <span className="mt-1 block text-[11px] text-slate-500">{exhausted ? t("shop.outOfStock") : quantity > 0 ? t("shop.selected") : t("shop.available")}</span>
                       </div>
                       <div className="flex shrink-0 items-center gap-2" dir="ltr">
-                        <button type="button" aria-label={`کەمکردنەوەی ${variant.variant_label}`} disabled={quantity <= 0} onClick={() => changeSelectedVariantQuantity(variant, -1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">−</button>
+                        <button type="button" aria-label={`${t("shop.decreaseVariant")} ${variant.variant_label}`} disabled={quantity <= 0} onClick={() => changeSelectedVariantQuantity(variant, -1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">−</button>
                         <b className="min-w-6 text-center tabular-nums">{quantity}</b>
-                        <button type="button" aria-label={`زیادکردنی ${variant.variant_label}`} disabled={!canAddMore} onClick={() => changeSelectedVariantQuantity(variant, 1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">+</button>
+                        <button type="button" aria-label={`${t("shop.increaseVariant")} ${variant.variant_label}`} disabled={!canAddMore} onClick={() => changeSelectedVariantQuantity(variant, 1)} className="h-9 w-9 rounded-lg border bg-white disabled:opacity-35">+</button>
                       </div>
                     </div>
                   );
@@ -1182,12 +1196,12 @@ export default function ShopPage() {
               {Object.values(selectedVariantQuantities).some((quantity) => quantity > 0) && (
                 <div className="mt-4 rounded-2xl bg-slate-50 p-4">
                   <div className="flex items-center justify-between gap-3 text-sm">
-                    <b>{Object.values(selectedVariantQuantities).filter((quantity) => quantity > 0).length} جۆر هەڵبژێردراوە</b>
-                    <span className="text-xs text-slate-500">کۆی بڕ: {Object.values(selectedVariantQuantities).reduce((total, value) => total + value, 0).toLocaleString("en-US")} {unitLabels[variantProduct.unit] || variantProduct.unit}</span>
+                    <b>{Object.values(selectedVariantQuantities).filter((quantity) => quantity > 0).length} {t("shop.selectedVariants")}</b>
+                    <span className="text-xs text-slate-500">{t("shop.quantityTotal")}: {Object.values(selectedVariantQuantities).reduce((total, value) => total + value, 0).toLocaleString("en-US")} {localizedUnitLabels[variantProduct.unit] || variantProduct.unit}</span>
                   </div>
                   <div className="mt-2 flex justify-between text-sm">
-                    <span className="text-slate-500">کۆی نرخی جۆرەکان</span>
-                    <b className="text-lg text-shakh-orange">{variantProduct.variants.reduce((total, variant) => total + variant.price_iqd * (selectedVariantQuantities[variant.id] || 0), 0).toLocaleString("en-US")} د.ع</b>
+                    <span className="text-slate-500">{t("shop.variantsSubtotal")}</span>
+                    <b className="text-lg text-shakh-orange">{variantProduct.variants.reduce((total, variant) => total + variant.price_iqd * (selectedVariantQuantities[variant.id] || 0), 0).toLocaleString("en-US")} {t("currency.iqd")}</b>
                   </div>
                 </div>
               )}
@@ -1203,13 +1217,13 @@ export default function ShopPage() {
                   }
                 }}
                 className="mt-4 min-h-12 w-full rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-40">
-                {isOwnProduct(variantProduct) ? "ناتوانیت داوای کاڵای خۆت بکەیت" : "زیادکردنی جۆرە هەڵبژێردراوەکان بۆ سەبەتە"}
+                {isOwnProduct(variantProduct) ? t("shop.ownPost") : t("shop.addSelectedVariants")}
               </button>
             </section>
           </div>
         )}
         {!showMerchantDirectory && (loading ? (
-          <div className="shakh-premium-product-grid mt-6" aria-label="بارکردنی کاڵاکان">
+          <div className="shakh-premium-product-grid mt-6" aria-label={t("shop.searchLoading")}>
             {Array.from({ length: 7 }).map((_, index) => (
               <div key={index} className="shakh-premium-product-card-skeleton animate-pulse">
                 <span className="shakh-premium-product-card-skeleton__image"/>
@@ -1222,10 +1236,10 @@ export default function ShopPage() {
         ) : filtered.length === 0 ? (
           <div className="mt-8 rounded-2xl bg-white p-10 text-center text-slate-500">
             <Package size={32} className="mx-auto mb-3 text-slate-300"/>
-            هیچ کاڵایەکی گونجاو لەگەڵ ئەم هەڵبژاردنە نەدۆزرایەوە.
+            {t("shop.emptyProducts")}
           </div>
         ) : (
-          <div className="shakh-premium-product-grid mt-6" dir="rtl">
+          <div className="shakh-premium-product-grid mt-6" dir={direction}>
             {filtered.map((product) => {
               const imageUrl = product.image_path
                 ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
@@ -1234,11 +1248,12 @@ export default function ShopPage() {
               const listedPrice = product.variants.length > 0
                 ? Math.min(...product.variants.map((variant) => variant.price_iqd))
                 : product.price_iqd;
-              const categoryName = catalogCategories.find((item) => item.id === product.category_id)?.name || categoryLabels[product.category_key] || product.category_key;
-              const subcategoryName = catalogSubcategories.find((item) => item.id === product.subcategory_id)?.name || "";
+              const categoryName = localizedCategoryLabels[product.category_key] || catalogCategories.find((item) => item.id === product.category_id)?.name || product.category_key;
+              const subcategoryRow = catalogSubcategories.find((item) => item.id === product.subcategory_id);
+              const subcategoryName = subcategoryRow ? localizedCategoryLabels[subcategoryRow.subcategory_key] || subcategoryRow.name : "";
               const merchantName = product.is_shakh_store
-                ? "شاخ ستۆر"
-                : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || "فرۆشیاری شاخ";
+                ? t("shop.ownProductLabel")
+                : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || t("shop.seller");
 
               return (
                 <article key={product.id} className="shakh-premium-product-card">
@@ -1249,7 +1264,7 @@ export default function ShopPage() {
                         registerProductView(product.id);
                         setImagePreviewProduct(product);
                       }}
-                      aria-label={`بینینی وێنە و زانیاری ${product.title}`}
+                      aria-label={`${t("shop.viewProductAlt")} ${product.title}`}
                       className="shakh-premium-product-card__image-preview"
                     >
                       {imageUrl ? (
@@ -1263,8 +1278,8 @@ export default function ShopPage() {
                         type="button"
                         onClick={() => { void add(product); }}
                         disabled={!identityLoaded || !merchantOwnersLoaded || isOwnProduct(product) || outOfStock || Boolean(loadingVariantProductId)}
-                        aria-label={`زیادکردنی ${product.title} بۆ سەبەتە`}
-                        title={isOwnProduct(product) ? "پۆستی خۆتە" : outOfStock ? "لە کۆگا نەماوە" : "زیادکردن بۆ سەبەتە"}
+                        aria-label={`${t("shop.addProductAlt")} ${product.title}`}
+                        title={isOwnProduct(product) ? t("shop.ownPost") : outOfStock ? t("shop.outOfStock")  : t("shop.addCart")}
                         className="shakh-premium-product-card__toolbar-cart"
                       >
                         <ShoppingCart size={19}/>
@@ -1272,22 +1287,22 @@ export default function ShopPage() {
                       <button
                         type="button"
                         onClick={() => shareProduct(product)}
-                        aria-label={`شێرکردنی ${product.title}`}
-                        title="ناردنی وێنە و زانیاری بۆ TikTok"
+                        aria-label={`${t("shop.shareProductAlt")} ${product.title}`}
+                        title={t("shop.shareTikTok")}
                         className="shakh-premium-product-card__toolbar-share"
                       >
                         <Share2 size={16}/>
                         <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
                       </button>
-                      <span className="shakh-premium-product-card__toolbar-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
+                      <span className="shakh-premium-product-card__toolbar-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} ${t("shop.views")}`}>
                         <Eye size={16}/>
                         <span>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
                       </span>
                     </div>
-                    <span className="shakh-premium-product-card__source">{product.is_shakh_store ? "SHAKH STORE" : "فرۆشگای شاخ"}</span>
+                    <span className="shakh-premium-product-card__source">{product.is_shakh_store ? "SHAKH STORE" : t("shop.partnerSource")}</span>
                     {(outOfStock || isOwnProduct(product)) && (
                       <span className={`shakh-premium-product-card__status ${outOfStock ? "is-out" : "is-own"}`}>
-                        {outOfStock ? "لە کۆگا نەماوە" : "پۆستی خۆتە"}
+                        {outOfStock ? t("shop.outOfStock") : t("shop.ownPost")}
                       </span>
                     )}
                   </div>
@@ -1313,12 +1328,12 @@ export default function ShopPage() {
                         }}
                         className="shakh-premium-product-card__details"
                       >
-                        <span>زانیاری زیاتر ببینە</span>
+                        <span>{t("shop.moreInfo")}</span>
                         <ArrowLeft size={16}/>
                       </button>
                       <div className="shakh-premium-product-card__price-box">
-                        {product.variants.length > 0 && <span className="shakh-premium-product-card__variant">چەند هەڵبژاردەیەک</span>}
-                        <span className="shakh-premium-product-card__price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
+                        {product.variants.length > 0 && <span className="shakh-premium-product-card__variant">{t("shop.variantOptions")}</span>}
+                        <span className="shakh-premium-product-card__price">{product.variants.length > 0 ? t("shop.from") : ""}{listedPrice.toLocaleString("en-US")} {t("currency.iqd")}</span>
                       </div>
                     </div>
                   </div>

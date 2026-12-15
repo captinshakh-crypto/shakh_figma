@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import OrderLiveMap from "@/components/order-live-map";
 import DeliveryDestinationMap from "@/components/delivery-destination-map";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 import { MapPin, Phone, Package, Clock3, CheckCircle2, XCircle, Truck, RefreshCw, ChevronDown, ChevronUp, MessageCircle } from "lucide-react";
 
 type Order = {
@@ -89,9 +90,12 @@ const actionLabels: Record<string, string> = {
 };
 
 const allStatuses = ["placed", "accepted", "preparing", "ready_for_pickup", "assigned", "picked_up", "delivered"];
-const formatIQD = (value: number) => value.toLocaleString("en-US") + " د.ع";
+const formatIQD = (value: number, locale: string) => value.toLocaleString("en-US") + (locale === "en" ? " IQD" : " د.ع");
 
 export default function OrdersPage() {
+  const { t, direction, locale } = useShakhLanguage();
+  const statusText = (status: string) => { const key = `orders.status.${status}`; const value = t(key); return value === key ? statusLabels[status] || status : value; };
+  const actionText = (action: string) => { const key = `orders.action.${action}`; const value = t(key); return value === key ? actionLabels[action] || action : value; };
   const [orders, setOrders] = useState<Order[]>([]);
   const [items, setItems] = useState<OrderItem[]>([]);
   const [history, setHistory] = useState<History[]>([]);
@@ -212,13 +216,13 @@ export default function OrdersPage() {
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    void load().catch(() => { if (active) { setMessage("نەتوانرا داواکارییەکان باربکرێن."); setLoading(false); } });
+    void load().catch(() => { if (active) { setMessage(t("orders.loadError")); setLoading(false); } });
     const channel = supabase.channel("shakh-order-tracking")
       .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => {
-        if (active) void load().catch(() => setMessage("نوێکردنەوەی داواکاری سەرکەوتوو نەبوو."));
+        if (active) void load().catch(() => setMessage(t("orders.refreshError")));
       })
       .on("postgres_changes", { event: "*", schema: "public", table: "order_status_history" }, () => {
-        if (active) void load().catch(() => setMessage("نوێکردنەوەی مێژووی داواکاری سەرکەوتوو نەبوو."));
+        if (active) void load().catch(() => setMessage(t("orders.historyRefreshError")));
       })
       .on("postgres_changes", { event: "*", schema: "public", table: "order_live_locations" }, (payload) => {
         if (!active) return;
@@ -258,7 +262,7 @@ export default function OrdersPage() {
     });
     setBusyId("");
     if (error) setMessage(error.message);
-    else setMessage("دۆخی داواکاری نوێ کرایەوە.");
+    else setMessage(t("orders.statusUpdated"));
     await load();
   }
 
@@ -279,30 +283,30 @@ export default function OrdersPage() {
     const recipient = normalizeWhatsAppRecipient(merchant.phone);
     const total = Number(order.total_iqd ?? order.subtotal_iqd + order.delivery_fee_iqd);
     const itemLines = orderItems.map((item) =>
-      `• ${item.product_title_snapshot} × ${Number(item.quantity).toLocaleString("en-US", { maximumFractionDigits: 3 })} | یەکە: ${formatIQD(item.unit_price_iqd)} | کۆ: ${formatIQD(item.line_total_iqd)}`
+      `• ${item.product_title_snapshot} × ${Number(item.quantity).toLocaleString("en-US", { maximumFractionDigits: 3 })} | ${t("orders.unit")} ${formatIQD(item.unit_price_iqd, locale)} | ${t("orders.itemTotal")} ${formatIQD(item.line_total_iqd, locale)}`
     );
     const receipt = [
-      "SHAKH | وەسڵی ئۆردەری نوێ",
-      `ژمارەی ئۆردەر: #${order.id.toUpperCase()}`,
-      `ناوی کڕیار: ${customerNames[order.customer_id] || "ناوی کڕیار تۆمار نەکراوە"}`,
-      `دوکان: ${merchant.business_name}`,
-      merchant.phone ? `ژمارەی دوکان: ${merchant.phone}` : "",
-      merchant.address ? `شوێنی دوکان: ${merchant.address}` : "",
-      `کاتی تۆمارکردن: ${new Date(order.placed_at).toLocaleString("ckb-IQ")}`,
+      t("orders.receiptTitle"),
+      `${t("orders.orderId")} #${order.id.toUpperCase()}`,
+      `${t("orders.customerName")} ${customerNames[order.customer_id] || t("orders.customerUnknown")}`,
+      `${t("orders.store")} ${merchant.business_name}`,
+      merchant.phone ? `${t("orders.storePhone")} ${merchant.phone}` : "",
+      merchant.address ? `${t("orders.storeAddress")} ${merchant.address}` : "",
+      `${t("orders.placedAt")} ${new Date(order.placed_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}`,
       "",
-      "لیستی کاڵاکان:",
-      ...(itemLines.length ? itemLines : ["هیچ کاڵایەک نییە."]),
+      t("orders.itemList"),
+      ...(itemLines.length ? itemLines : [t("orders.noItems")]),
       "",
-      `کۆی کاڵاکان: ${formatIQD(order.subtotal_iqd)}`,
-      `کرێی گەیاندن: ${formatIQD(order.delivery_fee_iqd)}`,
-      `کۆی پارەی ئۆردەر: ${formatIQD(total)}`,
+      `${t("orders.itemsTotal")} ${formatIQD(order.subtotal_iqd, locale)}`,
+      `${t("orders.deliveryFee")} ${formatIQD(order.delivery_fee_iqd, locale)}`,
+      `${t("orders.orderTotal")} ${formatIQD(total, locale)}`,
       "",
-      `ژمارەی کڕیار: ${order.delivery_phone}`,
-      `شوێنی گەیاندن: ${order.delivery_address}`,
-      order.delivery_notes ? `تێبینی کڕیار: ${order.delivery_notes}` : "",
+      `${t("orders.customerPhone")} ${order.delivery_phone}`,
+      `${t("orders.deliveryAddress")} ${order.delivery_address}`,
+      order.delivery_notes ? `${t("orders.customerNote")} ${order.delivery_notes}` : "",
       "",
-      "تکایە ئۆردەرەکە پشکنین بکە و ئامادەکارییەکانی دەست پێ بکە.",
-      "سوپاس – Shakh",
+      t("orders.receiptInstruction"),
+      t("orders.thanks"),
     ].filter(Boolean).join("\n");
     return { recipient, message: receipt, url: recipient ? `https://wa.me/${recipient}?text=${encodeURIComponent(receipt)}` : null };
   }
@@ -312,7 +316,7 @@ export default function OrdersPage() {
     const { error } = await createClient().rpc("admin_record_order_receipt_share", { p_order_id: orderId, p_status: status });
     setReceiptBusyId("");
     if (error) {
-      setMessage(error.message || "تۆمارکردنی دۆخی وەسڵ سەرکەوتوو نەبوو.");
+      setMessage(error.message || t("orders.receiptActivityError"));
       return;
     }
     const timestamp = new Date().toISOString();
@@ -320,7 +324,7 @@ export default function OrdersPage() {
       ...order,
       ...(status === "opened" ? { merchant_receipt_whatsapp_opened_at: timestamp } : { merchant_receipt_whatsapp_sent_at: timestamp }),
     }));
-    setMessage(status === "opened" ? "کردنەوەی WhatsApp تۆمار کرا؛ ئەمە نیشانەی ناردنی پەیام نییە." : "پشتڕاستکردنەوەی ناردنی وەسڵ تۆمار کرا.");
+    setMessage(status === "opened" ? t("orders.whatsappOpenedMessage") : t("orders.receiptConfirmedMessage"));
   }
 
   function allowedActions(order: Order) {
@@ -340,30 +344,30 @@ export default function OrdersPage() {
     return [];
   }
 
-  const pageTitle = role === "customer" ? "داواکارییەکانم"
-    : role === "captain" ? "داواکارییەکانی گەیاندن"
-    : role === "super_admin" ? "هەموو داواکارییەکان"
-    : "داواکارییەکانی دوکان";
+  const pageTitle = role === "customer" ? t("orders.title.customer")
+    : role === "captain" ? t("orders.title.captain")
+    : role === "super_admin" ? t("orders.title.admin")
+    : t("orders.title.merchant");
 
   return (
-    <main className="shakh-route-orders min-h-screen px-4 py-8">
+    <main dir={direction} className="shakh-route-orders min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
-        <Link href={role === "super_admin" ? "/dashboard/admin" : "/dashboard"} className="font-bold text-shakh-blue">← داشبۆرد</Link>
+        <Link href={role === "super_admin" ? "/dashboard/admin" : "/dashboard"} className="font-bold text-shakh-blue">← {t("orders.back")}</Link>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
-          <div><h1 className="text-3xl font-black">{pageTitle}</h1><p className="mt-2 text-sm text-slate-500">دۆخ و مێژووی داواکارییەکان بە شێوەی نوێکراوە.</p></div>
-          <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> نوێکردنەوە</button>
+          <div><h1 className="text-3xl font-black">{pageTitle}</h1><p className="mt-2 text-sm text-slate-500">{t("orders.subtitle")}</p></div>
+          <button onClick={() => void load()} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold"><RefreshCw size={15}/> {t("orders.refresh")}</button>
         </div>
 
         {message && <p role="status" className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{message}</p>}
 
-        {!loading && ["captain","supermarket","restaurant","butcher_poultry","grocery"].includes(role) && <section className="mt-5 rounded-2xl bg-white p-5 shadow-soft"><h2 className="font-black">پوختەی حسابی ڕۆژانەی کۆمسیۆنی پۆست</h2><p className="mt-1 text-xs text-slate-500">تەنها ئۆردەرە تەواوبوو و داخراوەکان هەژمار دەکرێن.</p><div className="mt-3 space-y-2">{Object.entries(orders.filter(o=>!!o.settled_at).reduce((acc,o)=>{const day=new Date(o.settled_at!).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});const amount=items.filter(i=>i.order_id===o.id).reduce((n,i)=>n+Number(i.merchant_commission_line_snapshot_iqd||0),0);acc[day]=(acc[day]||0)+amount;return acc;},{} as Record<string,number>)).sort((a,b)=>b[0].localeCompare(a[0])).map(([day,total])=><div key={day} className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm"><span>{new Date(day+"T12:00:00").toLocaleDateString("ckb-IQ")}</span><b className="text-orange-700">{total.toLocaleString("en-US")} د.ع</b></div>)}</div></section>}
-        {loading ? <p className="mt-6 text-slate-500">بارکردنی داواکارییەکان...</p> : orders.length === 0 ? (
-          <div className="mt-6 rounded-2xl bg-white p-10 text-center text-slate-500">هێشتا هیچ داواکارییەک نییە.</div>
+        {!loading && ["captain","supermarket","restaurant","butcher_poultry","grocery"].includes(role) && <section className="mt-5 rounded-2xl bg-white p-5 shadow-soft"><h2 className="font-black">{t("orders.dailyTitle")}</h2><p className="mt-1 text-xs text-slate-500">{t("orders.dailyNote")}</p><div className="mt-3 space-y-2">{Object.entries(orders.filter(o=>!!o.settled_at).reduce((acc,o)=>{const day=new Date(o.settled_at!).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});const amount=items.filter(i=>i.order_id===o.id).reduce((n,i)=>n+Number(i.merchant_commission_line_snapshot_iqd||0),0);acc[day]=(acc[day]||0)+amount;return acc;},{} as Record<string,number>)).sort((a,b)=>b[0].localeCompare(a[0])).map(([day,total])=><div key={day} className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm"><span>{new Date(day+"T12:00:00") .toLocaleDateString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</span><b className="text-orange-700">{total.toLocaleString("en-US")} {t("currency.iqd")}</b></div>)}</div></section>}
+        {loading ? <p className="mt-6 text-slate-500">{t("orders.loading")}</p> : orders.length === 0 ? (
+          <div className="mt-6 rounded-2xl bg-white p-10 text-center text-slate-500">{t("orders.empty")}</div>
         ) : (
           <div className="mt-6">
             <button type="button" onClick={() => setShowOrders((shown) => !shown)} aria-expanded={showOrders}
               className="flex w-full items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-right shadow-soft transition hover:border-shakh-blue">
-              <span><span className="block font-black">{showOrders ? "شاردنەوەی داواکارییەکان" : "پیشاندانی هەموو داواکارییەکان"}</span><span className="mt-1 block text-xs text-slate-500">{orders.length.toLocaleString("ckb-IQ")} داواکاری تۆمارکراوە</span></span>
+              <span><span className="block font-black">{showOrders ? t("orders.hide") : t("orders.show")}</span><span className="mt-1 block text-xs text-slate-500">{orders.length.toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")} {t("orders.count")}</span></span>
               {showOrders ? <ChevronUp size={20} className="shrink-0 text-shakh-blue"/> : <ChevronDown size={20} className="shrink-0 text-shakh-blue"/>}
             </button>
             {showOrders && <div className="mt-4 space-y-5">
@@ -374,32 +378,32 @@ export default function OrdersPage() {
               return (
                 <article key={order.id} className="overflow-hidden rounded-2xl bg-white shadow-soft">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
-                    <div><p className="text-xs text-slate-400">ژمارەی داواکاری</p><b className="font-mono text-sm">{order.id.slice(0, 8).toUpperCase()}</b></div>
-                    <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${["delivered","accepted"].includes(order.status) ? "bg-green-50 text-green-700" : ["rejected","cancelled"].includes(order.status) ? "bg-red-50 text-red-700" : "bg-orange-50 text-orange-700"}`}>{statusLabels[order.status] || order.status}</span>
+                    <div><p className="text-xs text-slate-400">{t("orders.number")}</p><b className="font-mono text-sm">{order.id.slice(0, 8).toUpperCase()}</b></div>
+                    <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${["delivered","accepted"].includes(order.status) ? "bg-green-50 text-green-700" : ["rejected","cancelled"].includes(order.status) ? "bg-red-50 text-red-700" : "bg-orange-50 text-orange-700"}`}>{statusText(order.status)}</span>
                   </div>
 
                   <div className="grid gap-4 p-5 md:grid-cols-[1fr_260px]">
                     <div className="min-w-0">
                       <div className="flex flex-wrap gap-3 text-xs text-slate-500">
-                        <span>{new Date(order.placed_at).toLocaleString("ckb-IQ")}</span>
-                        <span>{order.merchant_id ? merchantInfo[order.merchant_id]?.business_name || "دوکانی هاوبەش" : "شاخ ستۆر"}</span>
-                        {order.merchant_id && merchantInfo[order.merchant_id]?.address && <span className="flex items-center gap-1"><MapPin size={12}/> شوێنی دوکان: {merchantInfo[order.merchant_id].address}</span>}
-                        {order.service_zone_id && <span>زۆن: {zoneNames[order.service_zone_id] || "—"}</span>}
+                        <span>{new Date(order.placed_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</span>
+                        <span>{order.merchant_id ? merchantInfo[order.merchant_id]?.business_name || t("orders.partnerStore") : t("orders.shakhStore")}</span>
+                        {order.merchant_id && merchantInfo[order.merchant_id]?.address && <span className="flex items-center gap-1"><MapPin size={12}/> {t("orders.storeLocation")} {merchantInfo[order.merchant_id].address}</span>}
+                        {order.service_zone_id && <span>{t("orders.zone")} {zoneNames[order.service_zone_id] || "—"}</span>}
                       </div>
-                      <h2 className="mt-4 font-black">کاڵاکان</h2>
+                      <h2 className="mt-4 font-black">{t("orders.products")}</h2>
                       <div className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-100">
                         {orderItems.map((item) => (
                           <div key={item.id} className="flex justify-between gap-3 p-3 text-sm">
                             <span>{item.product_title_snapshot} × {item.quantity}</span>
-                            <div className="text-right"><b>{formatIQD(item.line_total_iqd)}</b>{role !== "customer" && item.merchant_commission_line_snapshot_iqd > 0 && <p className="mt-1 text-xs text-orange-700">کۆمسیۆن: {formatIQD(item.merchant_commission_line_snapshot_iqd)}</p>}</div>
+                            <div className="text-right"><b>{formatIQD(item.line_total_iqd, locale)}</b>{role !== "customer" && item.merchant_commission_line_snapshot_iqd > 0 && <p className="mt-1 text-xs text-orange-700">{t("orders.commission")} {formatIQD(item.merchant_commission_line_snapshot_iqd, locale)}</p>}</div>
                           </div>
                         ))}
                       </div>
 
                       <div className="mt-4 grid gap-2 rounded-xl bg-slate-50 p-4 text-sm">
-                        <div className="flex items-start gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-shakh-orange"/><span>{order.delivery_address || "ناونیشانی گەیاندن تۆمار نەکراوە"}</span></div>
+                        <div className="flex items-start gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-shakh-orange"/><span>{order.delivery_address || t("orders.addressMissing")}</span></div>
                         {order.delivery_phone && <div className="flex items-center gap-2"><Phone size={16} className="text-shakh-blue"/><a href={`tel:${order.delivery_phone}`} dir="ltr">{order.delivery_phone}</a></div>}
-                        {order.delivery_notes && <p className="text-slate-600">تێبینی: {order.delivery_notes}</p>}
+                        {order.delivery_notes && <p className="text-slate-600">{t("orders.deliveryNotes")} {order.delivery_notes}</p>}
                       </div>
                       {["assigned", "picked_up"].includes(order.status) ? (
                         <div className="mt-4">
@@ -419,7 +423,7 @@ export default function OrdersPage() {
                               routeStage={order.status === "assigned" ? "pickup" : "delivery"}
                             />
                           ) : (
-                            <p className="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500">زانیاری GPS ـی دوکان یان کڕیار بۆ نەخشە بەردەست نییە.</p>
+                            <p className="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500">{t("orders.noGps")}</p>
                           )}
                         </div>
                       ) : role !== "customer" && order.delivery_latitude !== null && order.delivery_longitude !== null ? (
@@ -432,64 +436,64 @@ export default function OrdersPage() {
                         </div>
                       ) : null}
 
-                      <h3 className="mt-5 flex items-center gap-2 font-black"><Clock3 size={17}/> مێژووی داواکاری</h3>
+                      <h3 className="mt-5 flex items-center gap-2 font-black"><Clock3 size={17}/> {t("orders.history")}</h3>
                       <div className="mt-3 overflow-hidden rounded-xl border border-slate-100 divide-y divide-slate-100">
                         {[...events].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).map((event, index) => (
                           <div key={event.id} className="flex items-start gap-3 p-3">
                             <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${index === 0 ? "bg-shakh-orange" : "bg-slate-300"}`}/>
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-bold">{statusLabels[event.to_status] || event.to_status}</p>
-                              <p className="mt-1 text-xs text-slate-400">{new Date(event.created_at).toLocaleString("ckb-IQ")}</p>
+                              <p className="text-sm font-bold">{statusText(event.to_status)}</p>
+                              <p className="mt-1 text-xs text-slate-400">{new Date(event.created_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</p>
                             </div>
-                            {index === 0 && <span className="rounded-full bg-orange-50 px-2 py-1 text-[10px] font-bold text-orange-700">نوێترین</span>}
+                            {index === 0 && <span className="rounded-full bg-orange-50 px-2 py-1 text-[10px] font-bold text-orange-700">{t("orders.latest")}</span>}
                           </div>
                         ))}
                       </div>
                     </div>
 
                     <aside className="rounded-xl bg-shakh-mist p-4">
-                      <h3 className="font-black">کورتەی پارە</h3>
+                      <h3 className="font-black">{t("orders.summary")}</h3>
                       <div className="mt-3 space-y-2 text-sm">
-                        <div className="flex justify-between"><span>کۆی کاڵاکان</span><b>{formatIQD(order.subtotal_iqd)}</b></div>
-                        <div className="flex justify-between"><span>گەیاندن</span><b>{formatIQD(order.delivery_fee_iqd)}</b></div>
-                        <div className="flex justify-between border-t border-slate-200 pt-3 font-black"><span>کۆی گشتی</span><span>{formatIQD(order.total_iqd || order.subtotal_iqd + order.delivery_fee_iqd)}</span></div>
+                        <div className="flex justify-between"><span>{t("orders.subtotal")}</span><b>{formatIQD(order.subtotal_iqd, locale)}</b></div>
+                        <div className="flex justify-between"><span>{t("orders.delivery")}</span><b>{formatIQD(order.delivery_fee_iqd, locale)}</b></div>
+                        <div className="flex justify-between border-t border-slate-200 pt-3 font-black"><span>{t("orders.grandTotal")}</span><span>{formatIQD(order.total_iqd || order.subtotal_iqd + order.delivery_fee_iqd, locale)}</span></div>
                       </div>
                       {role === "super_admin" && order.merchant_id && (() => {
                         const receipt = merchantReceipt(order, orderItems);
                         return (
                           <div className="mt-4 space-y-3 rounded-xl border border-green-100 bg-white p-3">
                             <details className="rounded-lg bg-slate-50 p-3">
-                              <summary className="cursor-pointer text-sm font-bold text-slate-800">پێشبینینی وەسڵی تەواوی کڕین</summary>
-                              <pre dir="rtl" className="mt-3 whitespace-pre-wrap break-words text-xs leading-6 text-slate-700">{receipt?.message || "زانیاری وەسڵ بەردەست نییە."}</pre>
+                              <summary className="cursor-pointer text-sm font-bold text-slate-800">{t("orders.receiptPreview")}</summary>
+                              <pre dir={direction} className="mt-3 whitespace-pre-wrap break-words text-xs leading-6 text-slate-700">{receipt?.message || t("orders.receiptUnavailable")}</pre>
                             </details>
                             {receipt?.url ? (
-                              <a href={receipt.url} target="_blank" rel="noreferrer" onClick={() => void recordReceiptActivity(order.id, "opened")} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-3 text-center text-sm font-bold text-white"><MessageCircle size={18}/> کردنەوەی WhatsApp و ئامادەکردنی وەسڵ</a>
+                              <a href={receipt.url} target="_blank" rel="noreferrer" onClick={() => void recordReceiptActivity(order.id, "opened")} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-3 text-center text-sm font-bold text-white"><MessageCircle size={18}/> {t("orders.whatsappOpen")}</a>
                             ) : (
-                              <p role="alert" className="rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-800">ژمارەی مۆبایلی دروستی دوکان لە پڕۆفایل نییە. ژمارەکە لە پڕۆفایلی خاوەن دوکان زیاد یان چاک بکەرەوە؛ هیچ لینکێکی بێ ژمارە دروست ناکرێت.</p>
+                              <p role="alert" className="rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-800">{t("orders.missingPhone")}</p>
                             )}
-                            {order.merchant_receipt_whatsapp_opened_at && <p className="text-xs text-slate-500">WhatsApp کراوەتەوە: {new Date(order.merchant_receipt_whatsapp_opened_at).toLocaleString("ckb-IQ")}</p>}
+                            {order.merchant_receipt_whatsapp_opened_at && <p className="text-xs text-slate-500">{t("orders.whatsappOpened")} {new Date(order.merchant_receipt_whatsapp_opened_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</p>}
                             {order.merchant_receipt_whatsapp_sent_at ? (
-                              <p className="text-xs font-bold text-green-700">ناردن لەلایەن سوپەر ئەدمینەوە پشتڕاست کرا: {new Date(order.merchant_receipt_whatsapp_sent_at).toLocaleString("ckb-IQ")}</p>
+                              <p className="text-xs font-bold text-green-700">{t("orders.receiptSent")} {new Date(order.merchant_receipt_whatsapp_sent_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</p>
                             ) : order.merchant_receipt_whatsapp_opened_at ? (
-                              <button type="button" disabled={receiptBusyId === order.id} onClick={() => { if (window.confirm("دڵنیایت کە پەیامەکە لە WhatsApp بەڕاستی نێردراوە؟")) void recordReceiptActivity(order.id, "sent_confirmed"); }} className="min-h-11 w-full rounded-xl border border-green-200 px-3 py-2 text-sm font-bold text-green-800 disabled:opacity-50">پشتڕاستکردنەوەی ناردنی پەیام</button>
+                              <button type="button" disabled={receiptBusyId === order.id} onClick={() => { if (window.confirm(t("orders.confirmDialog"))) void recordReceiptActivity(order.id, "sent_confirmed"); }} className="min-h-11 w-full rounded-xl border border-green-200 px-3 py-2 text-sm font-bold text-green-800 disabled:opacity-50">{t("orders.confirmSent")}</button>
                             ) : null}
-                            <p className="text-[11px] leading-5 text-slate-500">کردنەوەی WhatsApp بە تەنها ناردن پشتڕاست ناکاتەوە؛ تەنها دوای ناردنی دەستی پەیام، پشتڕاستکردنەوە بکە.</p>
+                            <p className="text-[11px] leading-5 text-slate-500">{t("orders.whatsappWarning")}</p>
                           </div>
                         );
                       })()}
-                      {order.settled_at && <p className="mt-3 flex items-center gap-2 text-xs font-bold text-green-700"><CheckCircle2 size={15}/> حساب داخراوەتەوە</p>}
+                      {order.settled_at && <p className="mt-3 flex items-center gap-2 text-xs font-bold text-green-700"><CheckCircle2 size={15}/> {t("orders.settled")}</p>}
                       {actions.length > 0 && (
                         <div className="mt-5 space-y-2">
                           {actions.map((action) => (
                             <button key={action} disabled={busyId === order.id} onClick={() => void changeStatus(order.id, action)}
                               className={`w-full rounded-xl px-3 py-2.5 text-sm font-bold disabled:opacity-50 ${["rejected","cancelled"].includes(action) ? "bg-red-50 text-red-700" : action === "delivered" ? "bg-green-600 text-white" : "bg-shakh-blue text-white"}`}>
-                              {busyId === order.id ? "تکایە چاوەڕێ بکە..." : actionLabels[action]}
+                              {busyId === order.id ? t("orders.wait") : actionText(action)}
                             </button>
                           ))}
                         </div>
                       )}
-                      {role === "captain" && order.status === "delivered" && !order.settled_at && <p className="mt-3 text-xs text-amber-700">بۆ داخستنی حساب، بەشی گەیاندن بکەرەوە.</p>}
-                      {role === "super_admin" && order.status === "ready_for_pickup" && <Link href="/dashboard/admin/captains" className="mt-4 block rounded-xl bg-shakh-orange px-3 py-2.5 text-center text-sm font-bold text-white"><Truck size={15} className="mr-1 inline"/> دیاریکردنی کاپتن</Link>}
+                      {role === "captain" && order.status === "delivered" && !order.settled_at && <p className="mt-3 text-xs text-amber-700">{t("orders.captainSettleHint")}</p>}
+                      {role === "super_admin" && order.status === "ready_for_pickup" && <Link href="/dashboard/admin/captains" className="mt-4 block rounded-xl bg-shakh-orange px-3 py-2.5 text-center text-sm font-bold text-white"><Truck size={15} className="mr-1 inline"/> {t("orders.assignCaptain")}</Link>}
                     </aside>
                   </div>
                 </article>
