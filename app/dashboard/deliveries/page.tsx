@@ -312,7 +312,7 @@ export default function DeliveriesPage() {
                       )}
                       <h2 className="mt-4 flex items-center gap-2 font-black"><Package size={17}/> {t("deliveries.products")}</h2>
                       <div className="mt-2 divide-y rounded-xl border">
-                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><div className="text-right"><b>{item.line_total_iqd.toLocaleString("en-US")} د.ع</b>{item.merchant_commission_line_snapshot_iqd>0&&<p className="mt-1 text-xs text-orange-700">کۆمسیۆن: {item.merchant_commission_line_snapshot_iqd.toLocaleString("en-US")} د.ع</p>}</div></div>)}
+                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><div className="text-right"><b>{item.line_total_iqd.toLocaleString("en-US")} د.ع</b>{item.merchant_commission_line_snapshot_iqd>0&&<p className="mt-1 text-xs text-orange-700">{t("orders.commission")} {item.merchant_commission_line_snapshot_iqd.toLocaleString("en-US")} د.ع</p>}</div></div>)}
                       </div>
                       <div className="mt-4">
                         <h3 className="flex items-center gap-2 text-sm font-black"><Clock3 size={16}/> {t("deliveries.history")}</h3>
