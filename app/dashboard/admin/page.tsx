@@ -11,7 +11,6 @@ type Payout={id:string;requester_user_id:string;amount_iqd:number;payout_method:
 type Merchant={id:string;business_name:string;merchant_type:Enums<"app_role">;user_id:string;created_at:string};
 type Trend={day:string;merchant_type:string;order_count:number;delivered_order_count:number;sales_iqd:number;merchant_commission_iqd:number;platform_delivery_commission_iqd:number};
 type SalesBucket={bucket_start:string;orders_count:number;delivered_count:number;sales_iqd:number;product_commission_iqd:number;delivery_platform_iqd:number};
-const names:Record<string,string>={supermarket:"سوپەرمارکێت",restaurant:"چێشتخانە",butcher_poultry:"گۆشت و سپیاتی",grocery:"بەقالی"};
 export default function AdminPage(){
  const { t, direction, locale } = useShakhLanguage();
  const localizedNames:Record<string,string>={supermarket:t("shop.storeType.supermarket"),restaurant:t("shop.storeType.restaurant"),butcher_poultry:t("shop.storeType.butcher_poultry"),grocery:t("shop.storeType.grocery")};
