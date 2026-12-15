@@ -138,7 +138,12 @@ export default function AdminTikTokPage() {
     }
     setProducts(allProducts);
     setStoreNames(names);
-    setProductId((current) => current && allProducts.some((product) => product.id === current) ? current : allProducts[0]?.id || "");
+    const requestedProductId = new URLSearchParams(window.location.search).get("product");
+    setProductId((current) => current && allProducts.some((product) => product.id === current)
+      ? current
+      : requestedProductId && allProducts.some((product) => product.id === requestedProductId)
+        ? requestedProductId
+        : allProducts[0]?.id || "");
   }
 
   async function loadConnection() {
@@ -269,7 +274,7 @@ export default function AdminTikTokPage() {
     return path;
   }
 
-  async function pollStatus(publishId: string) {
+  async function pollStatus(publishId: string, uploadedVideoPath: string | null) {
     setPolling(true);
     for (let attempt = 0; attempt < 18; attempt += 1) {
       const response = await fetch("/api/tiktok/publish-status", {
@@ -286,12 +291,18 @@ export default function AdminTikTokPage() {
       const status = String(result.status?.status || "");
       setPublishStatus(status ? statusLabel(status) : "چاوەڕوانی وەڵامی TikTok...");
       if (status === "PUBLISH_COMPLETE") {
+        if (uploadedVideoPath) {
+          await createClient().storage.from("tiktok-media").remove([uploadedVideoPath]);
+        }
         setPolling(false);
         setMessage("پۆستەکە لە هەژماری فەرمی TikTok بە سەرکەوتوویی بڵاوکرایەوە.");
         setMessageError(false);
         return;
       }
       if (status === "FAILED") {
+        if (uploadedVideoPath) {
+          await createClient().storage.from("tiktok-media").remove([uploadedVideoPath]);
+        }
         setPolling(false);
         setMessage("TikTok پۆستەکەی ڕەتکردەوە: " + String(result.status?.fail_reason || "هۆکاری ورد لە وەڵامی TikTok نەبوو."));
         setMessageError(true);
@@ -332,8 +343,10 @@ export default function AdminTikTokPage() {
     setMessageError(false);
     setPublishResult(null);
     setPublishStatus("");
+    let uploadedVideoPath: string | null = null;
     try {
       const videoPath = videoFile ? await uploadVideo() : null;
+      uploadedVideoPath = videoPath;
       const mediaType = videoPath ? "VIDEO" : "PHOTO";
       const response = await fetch("/api/tiktok/publish", {
         method: "POST",
@@ -362,8 +375,11 @@ export default function AdminTikTokPage() {
       };
       setPublishResult(data);
       setPublishStatus("پۆستەکە نێردرا بۆ TikTok؛ چاوەڕوانی پرۆسێسکردن...");
-      void pollStatus(data.publishId);
+      void pollStatus(data.publishId, uploadedVideoPath);
     } catch (error) {
+      if (uploadedVideoPath) {
+        await createClient().storage.from("tiktok-media").remove([uploadedVideoPath]).catch(() => undefined);
+      }
       setMessage(error instanceof Error ? error.message : "پۆستکردن سەرکەوتوو نەبوو.");
       setMessageError(true);
     } finally {
