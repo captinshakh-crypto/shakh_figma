@@ -335,9 +335,9 @@ export default function AdminHeroAdvertisementsPage() {
             <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">{t("adminAds.subtitle")}</p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm font-bold text-[#0a2d50] shadow-sm">
-            <span className="text-[#1769aa]">{ads.filter((ad) => ad.is_active).length}</span> ڕیکلامی چالاک
+            <span className="text-[#1769aa]">{ads.filter((ad) => ad.is_active).length}</span> {t("adminAds.activeCount")}
             <span className="mx-2 text-slate-300">|</span>
-            <span className="text-slate-500">{ads.length}</span> کۆی ڕیکلامەکان
+            <span className="text-slate-500">{ads.length}</span> {t("adminAds.totalCount")}
           </div>
         </header>
 
