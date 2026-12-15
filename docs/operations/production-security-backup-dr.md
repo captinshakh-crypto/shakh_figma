@@ -1,0 +1,227 @@
+# SHAKH Production Security, Backup & Disaster-Recovery Assessment
+
+**Assessment date:** 2026-12-15  
+**Repository:** https://github.com/captinshakh-crypto/shakh_figma  
+**Production canonical host:** https://www.daim-post.online  
+**Supabase project:** Shakh Delivery (`zafspwzqxxddbfmtjziq`)  
+**Vercel project:** shakh-figma
+
+> This is an evidence-based assessment and operating plan, not a certification. A control is marked verified only when it was directly inspected or an automated test actually ran. No production database mutation, restore, deployment, key rotation, or RLS change was performed during this assessment.
+
+## 1. Current infrastructure facts
+
+| Control | Verified state | Notes |
+|---|---|---|
+| Supabase project | ACTIVE_HEALTHY | PostgreSQL 17.12 |
+| Supabase organization plan | Free | Read from the organization details |
+| Public-schema tables | 39 | Read-only catalog query |
+| Public-schema tables with RLS enabled | 39 / 39 | This verifies the RLS flag, not correctness of each policy |
+| SECURITY DEFINER functions | 69 | 56 executable by authenticated, 1 by anon, 13 not executable by either role |
+| Storage buckets | 3 | Details below |
+| Vercel plan | Hobby | Confirmed from linked deployment context |
+| Latest production deployment | READY | commit `8e5e3f14a4116e273fc62a8495fdb59eadfaf84f` |
+| Vercel runtime log retention | 1 hour on current plan | A 24-hour runtime-log query was rejected by the plan retention limit |
+| Current automated backup evidence | Not verified | Supabase Free does not include automatic daily database backups |
+
+### Production deployment and domain
+
+The latest production deployment is READY and has the aliases `daim-post.online` and `www.daim-post.online`. The apex host responds with a 308 redirect to the canonical `www` host; the canonical home page returned HTTP 200 during the live check.
+
+The currently active deployment is:
+- Deployment ID: `dpl_BEur2bDrX2cFs7ySCaX7WtxGJmgS`
+- Commit: `8e5e3f14a4116e273fc62a8495fdb59eadfaf84f`
+- Branch: `main`
+- State: `READY`
+
+A previous production deployment exists and was marked by Vercel as a rollback candidate:
+- Deployment ID: `dpl_3CSgsVhFtiZEEkGBxonRXHxNrCzx`
+- Commit: `14dfda0ed2aa31e9b35d4cb095f2f5e65f9c8729`
+
+This confirms a prior deployment record exists; it does not prove that a rollback has been rehearsed or that the previous application behaves correctly with current database state.
+
+## 2. Security findings
+
+### 2.1 Database and RLS
+
+**Positive evidence**
+- All 39 tables in the public schema had Row Level Security enabled.
+- Wallet ledger read policy inspected: a user can read their own ledger rows; Super Admin access is explicitly checked.
+- The `shakh_store_locations` table has RLS enabled and no direct policies. The current design appears to expose this information through privileged RPC functions. Do not add a broad table policy without confirming intended access.
+
+**Items requiring remediation review**
+1. Supabase Security Advisor flags 56 SECURITY DEFINER functions as executable by the authenticated role. The presence of SECURITY DEFINER is not, by itself, proof of a vulnerability. Several inspected admin functions explicitly verify `is_super_admin()`; user-scoped functions verify `auth.uid()`, the current role, or ownership. All 56 must be reviewed individually against their full function body and intended caller before grants are changed.
+2. `public.increment_product_views(uuid[])` is executable by anon and authenticated. Its current body only increments approved, available products, which is consistent with a public view counter. It does not visibly cap the number of supplied IDs or limit repeat calls. Proposal: retain public product-view functionality but introduce a strict batch-size limit and abuse controls (for example, request throttling) after verifying the frontend batch size. Do not revoke anon access blindly.
+3. Supabase Auth leaked-password protection is disabled. Proposal: enable it in Auth password/security settings, then test signup, password change, and reset flows.
+4. `pg_net` is installed in the public schema. This is an Advisor warning, not proof of an exploitable flaw. Review its extension dependencies and scheduled jobs before planning a supported move.
+5. The Auth initialization-plan Advisor finding on `account_deletion_requests` is a performance warning. It is not a permission bypass.
+
+**No database schema, policy, function, grant, or data was changed.** Any proposed SQL changes require a separate reviewed migration, a fresh recovery point, and explicit approval.
+
+### 2.2 Storage
+
+Current buckets returned by the Supabase catalog:
+
+| Bucket | Public | Max file size | Allowed MIME types |
+|---|---:|---:|---|
+| `product-images` | Yes | 10 MiB | JPEG, PNG, WebP |
+| `hero-ad-images` | Yes | 8 MiB | JPEG, PNG, WebP |
+| `wallet-receipts` | No | 5 MiB | JPEG, PNG, WebP, PDF |
+
+Storage policies inspected:
+- Product images: public read; insert/update/delete constrained to the user's folder or Super Admin.
+- Hero-ad images: public read; writes restricted to Super Admin.
+- Wallet receipts: private bucket; read restricted to the object's owner or Super Admin; upload restricted to the owner's folder.
+
+These controls are consistent with product photos being public and wallet receipts being private. Public buckets mean anyone who knows a product/advertisement object URL can read it; do not put private receipts or personal documents in those buckets.
+
+The bucket MIME allow-list and size limit are configured, but a complete content-level file-signature validation test was not run. Add server-side or trusted upload validation for file signatures and reject mismatched MIME/extensions before treating uploads as safe images.
+
+### 2.3 Edge Functions and API
+
+Four deployed functions were listed:
+- `send-web-push`: JWT verification is disabled at the gateway, but the code performs its own authorization using a Vault-backed webhook secret, the database-originated service-role bearer token, or a verified Super Admin session. It handles expired push subscriptions. It currently uses wildcard CORS; authorization is separate from CORS, but origin restriction and request throttling should be reviewed.
+- `send-auth-email`: gateway JWT verification is disabled; request authenticity is checked with the Standard Webhooks signature and a server-side hook secret. Keep this signature validation mandatory.
+- `shakh-ops-monitor`: gateway JWT verification is disabled; the function uses a custom secret and origin allow-list. Keep its secret comparison server-side and do not expose monitoring credentials to the browser.
+- `send-wallet-email`: gateway JWT verification is enabled.
+
+No service-role secret values were printed. Repository-wide historical secret scanning was not available through the connected GitHub controls in this pass; treat Git history scanning as outstanding and run GitHub secret scanning or an approved secret scanner before release.
+
+### 2.4 Environment variables and repository hygiene
+
+- No production secret values were read or printed.
+- The inspected public API route uses the service-role key server-side to query a restricted public catalog; do not move that key into a client bundle.
+- The repository tree did not contain a tracked `package-lock.json`, `pnpm-lock.yaml`, or `yarn.lock`. CI currently uses `npm install`, so transitive dependency resolution is not fully locked. Add and commit a reviewed lockfile before changing CI to `npm ci`.
+- The CI workflow previously swallowed dependency audit failures with `continue-on-error` and `|| true`. This assessment branch changes that step to a blocking `npm audit --audit-level=low`.
+- Secret values must be stored only in Vercel Environment Variables, Supabase Vault/Function Secrets, or GitHub Actions Secrets as appropriate. Never add them to this document, source code, logs, screenshots, or artifacts.
+
+## 3. Backup assessment and implementation requirements
+
+### 3.1 Verified subscription limitations
+
+The connected Supabase organization is on the **Free** plan. Supabase documentation states that automatic daily database backups are included on Pro, Team, and Enterprise plans, not Free. Daily backup retention on paid plans is documented as 7 days for Pro, 14 for Team, and up to 30 for Enterprise. PITR is a paid add-on, and its documented worst-case RPO is two minutes when correctly enabled. Enabling PITR replaces the daily-backup process; it should not be assumed to run alongside it.
+
+Sources:
+- https://supabase.com/docs/guides/platform/backups
+- https://supabase.com/kb/faqs/platform/free-plan-backups
+- https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery
+
+**Current backup state: NOT VERIFIED / NO AUTOMATIC DAILY BACKUPS ON FREE.** The available project-management tools did not expose a backup listing or a successful backup timestamp. There is no evidence in this assessment of a recent successful database export, external storage copy, checksum verification, or restore rehearsal.
+
+### 3.2 Storage is a separate backup set
+
+Supabase database backups contain Storage metadata but not the actual object bytes. Storage files must therefore be exported independently. This is especially important for:
+- `product-images`
+- `hero-ad-images`
+- `wallet-receipts` (private; preserve its confidentiality)
+
+Do not count a database backup as a complete Shakh backup.
+
+### 3.3 Required backup design
+
+Before calling backups operational, configure and verify all of the following:
+1. Daily database logical export to an encrypted destination outside the Supabase project.
+2. Separate daily object export for all three buckets, preserving bucket ID, object path, content type, size, and relevant metadata.
+3. Encryption before upload; key material stored in a dedicated secrets manager with tightly limited access.
+4. A retention policy such as 30 daily points plus 12 monthly points, subject to storage cost and data-protection requirements.
+5. A backup manifest containing timestamp, project ref, schema/data scope, object counts, byte totals, checksums, CLI/tool versions, and job result. Never include credentials.
+6. Automated verification: decrypt in a restricted job, verify checksums, restore the database to an isolated project or local PostgreSQL 17 environment, verify table/row invariants, and sample-restore files from each bucket.
+7. Alert on any failed, late, incomplete, or unverifiable backup.
+
+The production database connection string, a narrowly scoped backup credential, an encryption key, and an approved off-site destination are not currently available through the connected tools. Do not put these values in the repository or ask the operator to paste them into chat. Until those are configured in an approved secret store, automation cannot be honestly marked active.
+
+## 4. RPO and RTO
+
+| Measure | Current actual state | Proposed target after implementation |
+|---|---|---|
+| Database RPO | Unknown / not guaranteed by verified backup evidence | 24 hours with verified daily off-site backup; up to 2 minutes only if paid PITR is enabled and recovery points are current |
+| Storage RPO | Unknown / not guaranteed by verified object backup | 24 hours with verified daily object export |
+| Database RTO | Unknown; restore has not been rehearsed | 4 hours, subject to a timed restore rehearsal |
+| Storage RTO | Unknown; bucket restore has not been rehearsed | 4 hours for priority product/advertisement assets; receipts handled as a separate restricted restore |
+
+The proposed targets are objectives, not achieved service levels. Supabase's documented PITR RPO is up to two minutes in the worst case when PITR is enabled. It is not the current Shakh RPO.
+
+## 5. Disaster recovery procedures
+
+### Database failure or corruption
+1. Declare an incident and record the incident time, affected services, and last known good point.
+2. Stop new checkout/order writes through an approved operational procedure. Do not improvise SQL changes or disable RLS.
+3. Preserve current logs and database state where possible.
+4. Identify the latest verified backup and its checksum. If no verified backup exists, state the possible data-loss window as unknown.
+5. Restore to a separate project or isolated environment first, where the available plan supports it. Never restore over production without written authorization.
+6. Validate schema/migration history, RLS flags and policies, Auth users, active merchant/captain roles, order counts, wallet ledger invariants, order settlement references, and commission consistency.
+7. Reconcile orders and wallet entries using idempotency keys and ledger references. Never manually recompute or overwrite commission values during recovery.
+8. Only after approval, redirect application environment variables to the recovered project and run smoke tests.
+
+### Storage failure or accidental object deletion
+1. Keep database object metadata intact.
+2. Restore files from the separate encrypted object backup using their original bucket and object paths.
+3. Re-check private/public bucket configuration and object policies before restoring access.
+4. Verify representative product images, advertisement images, and private wallet receipts.
+5. Confirm that public product URLs work and private receipt URLs remain inaccessible to unrelated users.
+
+### Failed deployment
+1. Compare the current deployment, commit, environment, and error logs.
+2. Select a known READY deployment that is marked as a rollback candidate.
+3. Review any database migration or Edge Function changes introduced after that deployment. Application rollback does not automatically reverse database changes.
+4. Roll back only with deployment-owner approval, then verify login, browsing, checkout, order status, wallet read access, and notifications.
+
+### Authentication failure
+1. Check Supabase project status and Auth health.
+2. Check OAuth provider configuration, redirect allow-list, site URL, email-hook delivery, and hook signature errors.
+3. Verify token refresh and cookie/session behavior on a test account.
+4. Do not rotate production secrets until dependent services, webhook configuration, and rollback values have been inventoried.
+
+### Vercel/server outage
+1. Inspect Vercel deployment status and provider status.
+2. Confirm the canonical `www.daim-post.online` alias and apex-to-www redirect.
+3. Check the production deployment and function logs. The current Hobby plan's runtime log retention is limited to one hour; longer incident investigations need an external log drain or a plan with longer retention.
+4. Do not change DNS records without recording existing values and preparing a rollback.
+
+### Service Worker/PWA update failure
+1. Check `/sw.js`, `/sw-version.js`, and `/manifest.webmanifest`.
+2. Confirm the service worker build version matches the deployed commit.
+3. Test a fresh install, waiting-worker update prompt, user-approved activation, cache cleanup, and offline fallback.
+4. Verify that private dashboard/cart HTML and session data are not cached.
+
+## 6. Production monitoring
+
+A Supabase Edge Function named `shakh-ops-monitor` is deployed. It checks site/database/Auth health and connected GitHub/Vercel/Resend dependencies where credentials are configured. Its presence does not prove alert delivery, schedule freshness, or complete coverage.
+
+Verified Vercel runtime errors include 13 occurrences of an OpenGraph generation failure affecting 4 users on `/opengraph-image`. A live endpoint check returned HTTP 200 with `content-length: 0`, so the image response is empty despite the status code. Treat this as an unresolved production bug.
+
+The following live endpoints returned HTTP 200:
+- `/manifest.webmanifest`
+- `/robots.txt`
+- `/sitemap.xml`
+- `/sw-version.js`
+- `/sw.js`
+
+The live homepage returned HTTP 200 at the canonical www host. The apex host redirected to www with HTTP 308.
+
+## 7. Release gates
+
+Do not mark Production Ready until each gate has evidence:
+- [ ] Add a tracked dependency lockfile and switch CI to deterministic install (`npm ci`).
+- [ ] Confirm the strict dependency audit workflow passes.
+- [ ] Run TypeScript, lint, production build, automated, and integration tests on the exact release commit.
+- [ ] Complete a function-by-function SECURITY DEFINER review, including the public product-view RPC.
+- [ ] Enable leaked-password protection and test signup/reset/password-change flows.
+- [ ] Confirm production environment variables without displaying secret values.
+- [ ] Run historical secret scanning on the repository and Git history; rotate any confirmed exposed secret through an authorized process.
+- [ ] Configure encrypted off-site database and Storage backups.
+- [ ] Record a last-successful-backup timestamp and checksum manifest.
+- [ ] Complete a restore rehearsal in an isolated environment.
+- [ ] Resolve the empty OpenGraph image response and verify a non-empty PNG response.
+- [ ] Run role-based end-to-end tests for Super Admin, merchant, captain, and customer.
+- [ ] Test Android, iPhone, tablet, desktop, Kurdish/Arabic/English, and RTL/LTR.
+- [ ] Confirm Vercel rollback readiness and validate the previous deployment with the current database.
+
+## 8. Change safety record
+
+During this assessment:
+- No production deployment was initiated.
+- No database schema, table, row, policy, function, trigger, or grant was changed.
+- No production restore, reset, pause, or key rotation was performed.
+- No wallet, order, commission, or merchant business rule was changed.
+- The CI dependency-audit step was changed on this assessment branch to fail on reported vulnerabilities.
+- Remaining issues are documented rather than silently waived.
