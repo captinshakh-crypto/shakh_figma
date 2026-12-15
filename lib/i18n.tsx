@@ -1821,6 +1821,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "privacy.s7.p2": "داواکاری سڕینەوە دەچێتە لیستی پێداچوونەوەی سوپەر ئەدمین. پێش تەواوکردن، داواکارییە چالاکەکان، باڵانسی جزدان، پارەی ماوە، بەڵگەی دارایی و مێژووی ئۆردەر پشکنین دەکرێن. زانیاریی کەسی کە پێویستی بە هەڵگرتنی نییە دەسڕدرێتەوە یان دەکرێتە ناشناس؛ تۆماری مامەڵەی دارایی/یاسایی کە پێویستی بە پاراستنی هەیە لەوانەیە بە شێوەیەکی سنووردار بمێنێتەوە.",
     "privacy.s8.title": "٨. گۆڕانکاری لەم سیاسەتە",
     "privacy.s8.p1": "لە کاتی پێویستدا ئەم سیاسەتە نوێ دەکەینەوە و بەرواری نوێکردنەوەی دوایین لە سەرەوە پیشان دەدرێت. بەردەوامبوون لە بەکارهێنانی خزمەتگوزاری دوای گۆڕانکارییەکان بە مانای خوێندنەوەی وەشانی نوێیە.",
+    "app.loading": "بارکردنی لاپەڕە",
 
   },
   ar: {
@@ -3648,6 +3649,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "privacy.s7.p2": "يُحال طلب الحذف إلى قائمة مراجعة المشرف العام. وقبل إكماله، تتم مراجعة الطلبات النشطة ورصيد المحفظة والمبالغ المستحقة والإثباتات المالية وسجل الطلبات. تُحذف البيانات الشخصية التي لم تعد هناك حاجة إليها أو تزال هويتها؛ وقد تبقى سجلات المعاملات المالية أو القانونية الضرورية بشكل محدود.",
     "privacy.s8.title": "8. التغييرات على هذه السياسة",
     "privacy.s8.p1": "قد نحدّث هذه السياسة عند الحاجة، ويظهر تاريخ آخر تحديث أعلاه. ويعني استمرار استخدام الخدمة بعد التغييرات أنك اطلعت على النسخة المحدّثة.",
+    "app.loading": "جارٍ تحميل الصفحة",
 
   },
   en: {
@@ -5475,6 +5477,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "privacy.s7.p2": "Deletion requests enter the super admin review queue. Before completion, active orders, wallet balance, outstanding amounts, financial evidence, and order history are reviewed. Personal information no longer needed is deleted or anonymized; necessary financial/legal records may remain in a limited form.",
     "privacy.s8.title": "8. Changes to this policy",
     "privacy.s8.p1": "We may update this policy when needed; the latest revision date appears above. Continuing to use the service after changes means you have reviewed the updated version.",
+    "app.loading": "Loading page",
 
   },
 };
