@@ -7,6 +7,7 @@ import {
   MapPin, ShieldCheck, ShoppingBag, Store, Truck, UserRound, Wallet,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 
 const labels: Record<string, string> = {
   super_admin: "سوپەر ئەدمین",
@@ -20,6 +21,7 @@ const labels: Record<string, string> = {
 };
 
 export default function DashboardPage() {
+  const { t, direction } = useShakhLanguage();
   const [profile, setProfile] = useState<{ full_name: string | null; role: string } | null>(null);
   const [balance, setBalance] = useState(0);
   const [captainLabel, setCaptainLabel] = useState("");
@@ -50,24 +52,24 @@ export default function DashboardPage() {
           const { data: captain } = await supabase.from("captain_profiles")
             .select("captain_type,merchant_id").eq("user_id", user.id).maybeSingle();
           if (!active) return;
-          if (captain?.captain_type === "shakh") setCaptainLabel("کاپتنی شاخ");
+          if (captain?.captain_type === "shakh") setCaptainLabel("shakh");
           else if (captain?.captain_type === "merchant" && captain.merchant_id) {
             const { data: merchant } = await supabase.from("merchant_profiles")
               .select("business_name").eq("id", captain.merchant_id).maybeSingle();
-            if (active) setCaptainLabel("کاپتنی تایبەت بە " + (merchant?.business_name || "دوکان"));
+            if (active) setCaptainLabel("store:" + (merchant?.business_name || ""));
           }
         }
       } catch {
-        if (active) setError("نەتوانرا زانیاری هەژمار باربکرێت.");
+        if (active) setError(t("dash.loadError"));
       }
     }
     void load();
     return () => { active = false; };
-  }, []);
+  }, [t]);
 
-  const roleLabel = profile?.role === "captain" && captainLabel
-    ? captainLabel
-    : profile ? labels[profile.role] || profile.role : "بارکردن...";
+  const roleLabel = profile?.role === "captain" && captainLabel === "shakh" ? t("dash.captainShakh")
+    : profile?.role === "captain" && captainLabel.startsWith("store:") ? `${t("dash.captainStore")} ${captainLabel.slice(6)}`
+    : profile ? ({ super_admin: t("dash.admin"), admin: t("dash.adminRole"), captain: t("dash.captain"), customer: t("dash.customer"), supermarket: t("dash.supermarket"), restaurant: t("dash.restaurant"), butcher_poultry: t("dash.butcher"), grocery: t("dash.grocery") }[profile.role] || profile.role) : t("dash.loading");
   const role = profile?.role || "customer";
   const isMerchant = ["supermarket", "restaurant", "butcher_poultry", "grocery"].includes(role);
   const mainHref = role === "super_admin" || role === "admin"
@@ -76,36 +78,36 @@ export default function DashboardPage() {
     : isMerchant ? "/dashboard/store"
     : "/dashboard/orders";
   const mainAction = role === "super_admin" || role === "admin"
-    ? "چوونە بەشی بەڕێوەبردن"
-    : role === "captain" ? "بینینی گەیاندنەکان"
-    : isMerchant ? "بەڕێوەبردنی پۆستەکان"
-    : "شوێنکەوتنی داواکارییەکان";
+    ? t("dash.goAdmin")
+    : role === "captain" ? t("dash.deliveries")
+    : isMerchant ? t("dash.managePosts")
+    : t("dash.trackOrders");
 
   return (
-    <main className="shakh-route-dashboard-home shakh-dashboard-overview min-h-screen" dir="rtl">
+    <main className="shakh-route-dashboard-home shakh-dashboard-overview min-h-screen" dir={direction}>
       <div className="shakh-overview-shell">
         <header className="shakh-overview-heading">
           <div className="shakh-overview-heading-copy">
-            <span className="shakh-overview-eyebrow"><Activity size={14}/> پانێڵی بەڕێوەبردنی شاخ</span>
-            <h1>بەخێربێیت، <strong>{profile?.full_name || "بەکارهێنەر"}</strong></h1>
-            <p>هەموو کار و خزمەتگوزارییەکانت لە شوێنێکی یەکگرتوودا بەڕێوەببە.</p>
+            <span className="shakh-overview-eyebrow"><Activity size={14}/> {t("dash.panel")}</span>
+            <h1>{t("dash.welcome")}, <strong>{profile?.full_name || t("dash.user")}</strong></h1>
+            <p>{t("dash.intro")}</p>
           </div>
           <div className="shakh-overview-heading-actions">
             <span className="shakh-overview-role"><span />{roleLabel}</span>
-            <Link href="/support" className="shakh-overview-help"><Headset size={16}/> پشتگیری</Link>
+            <Link href="/support" className="shakh-overview-help"><Headset size={16}/> {t("dash.support")}</Link>
           </div>
         </header>
 
         <section className="shakh-overview-hero">
           <div className="shakh-overview-hero-copy">
             <span className="shakh-overview-hero-kicker"><BadgeCheck size={14}/> SHAKH WORKSPACE</span>
-            <h2>{role === "super_admin" ? "کۆنترۆڵی بازاڕ، لە یەک پانێڵدا" : "کارەکانت بە خێرایی بەڕێوەببە"}</h2>
+            <h2>{role === "super_admin" ? t("dash.adminHero") : t("dash.userHero")}</h2>
             <p>{role === "super_admin"
-              ? "پوختەی سیستەم، پۆستەکان، داواکارییەکان و بەڕێوەبردنی بەکارهێنەران لە شوێنێکی یەکگرتوودا."
-              : "بە یەک هەنگاو بگەڕێوە بۆ ئەو بەشەی کە هەموو ڕۆژێک پێویستت پێیەتی."}</p>
+              ? t("dash.adminDesc")
+              : t("dash.userDesc")}</p>
             <div className="shakh-overview-hero-actions">
               <Link href={mainHref} className="shakh-overview-primary-action">{mainAction}<ArrowLeft size={17}/></Link>
-              <Link href="/shop" className="shakh-overview-secondary-action"><ShoppingBag size={16}/> بینینی بازاڕ</Link>
+              <Link href="/shop" className="shakh-overview-secondary-action"><ShoppingBag size={16}/> {t("dash.market")}</Link>
             </div>
           </div>
           <div className="shakh-overview-hero-art" aria-hidden="true">
@@ -122,71 +124,71 @@ export default function DashboardPage() {
           <div className="shakh-overview-alert shakh-overview-alert-warning">
             <Wallet size={19}/>
             <div>
-              <b>جزدانەکەت پێویستی بە پڕکردنەوە هەیە</b>
-              <p>بۆ چالاکییەکانی دوکان، جزدانەکەت نابێت بەتاڵ بێت؛ باڵانسی ئێستا: {balance.toLocaleString("en-US")} د.ع.</p>
+              <b>{t("dash.walletWarning")}</b>
+              <p>{t("dash.walletDesc")} {balance.toLocaleString("en-US")} د.ع.</p>
             </div>
-            <Link href="/dashboard/wallet">پڕکردنەوە <ArrowLeft size={15}/></Link>
+            <Link href="/dashboard/wallet">{t("dash.topup")} <ArrowLeft size={15}/></Link>
           </div>
         )}
 
         <section className="shakh-overview-section">
           <div className="shakh-overview-section-heading">
-            <div><span>SHORTCUTS</span><h2>دەستپێکردنی خێرا</h2></div>
-            <p>بەشە گرنگەکان بە یەک کرتە بکەرەوە</p>
+            <div><span>SHORTCUTS</span><h2>{t("dash.shortcuts")}</h2></div>
+            <p>{t("dash.shortcutDesc")}</p>
           </div>
 
           <div className="shakh-overview-grid">
             {(role === "super_admin" || role === "admin") && (
               <Link href="/dashboard/admin" className="shakh-overview-card shakh-overview-card-orange">
                 <span className="shakh-overview-card-icon"><ShieldCheck size={23}/></span>
-                <span className="shakh-overview-card-copy"><b>بەڕێوەبردنی سیستەم</b><small>پوختە، ڕاپۆرت و کۆنترۆڵی بازاڕ</small></span>
+                <span className="shakh-overview-card-copy"><b>{t("dash.system")}</b><small>{t("dash.systemDesc")}</small></span>
                 <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
               </Link>
             )}
             {(role === "super_admin" || isMerchant) && (
               <Link href="/dashboard/store" className="shakh-overview-card shakh-overview-card-blue">
                 <span className="shakh-overview-card-icon"><Store size={23}/></span>
-                <span className="shakh-overview-card-copy"><b>{role === "super_admin" ? "شاخ ستۆر و پۆستەکان" : "پۆست و کاڵاکان"}</b><small>زیادکردن، دەستکاریکردن و بەڕێوەبردنی بەرهەم</small></span>
+                <span className="shakh-overview-card-copy"><b>{role === "super_admin" ? "{t("dash.shakhStorePosts")}" : "{t("dash.posts")}"}</b><small>{t("dash.productsDesc")}</small></span>
                 <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
               </Link>
             )}
             <Link href="/dashboard/orders" className="shakh-overview-card">
               <span className="shakh-overview-card-icon"><ClipboardList size={23}/></span>
-              <span className="shakh-overview-card-copy"><b>{role === "customer" ? "داواکارییەکانم" : "بەڕێوەبردنی داواکارییەکان"}</b><small>بینینی دۆخ و مێژووی داواکاری</small></span>
+              <span className="shakh-overview-card-copy"><b>{role === "customer" ? "{t("dash.myOrders")}" : "{t("dash.manageOrders")}"}</b><small>{t("dash.orderDesc")}</small></span>
               <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
             </Link>
             {role === "captain" && (
               <Link href="/dashboard/deliveries" className="shakh-overview-card shakh-overview-card-orange">
                 <span className="shakh-overview-card-icon"><Truck size={23}/></span>
-                <span className="shakh-overview-card-copy"><b>گەیاندنەکان</b><small>{roleLabel} · ئۆردەرە چالاکەکان</small></span>
+                <span className="shakh-overview-card-copy"><b>{t("dash.delivery")}</b><small>{roleLabel} · ئۆردەرە چالاکەکان</small></span>
                 <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
               </Link>
             )}
             {isMerchant && (
               <Link href="/dashboard/store/zones" className="shakh-overview-card">
                 <span className="shakh-overview-card-icon"><MapPin size={23}/></span>
-                <span className="shakh-overview-card-copy"><b>زۆنەکانی گەیاندن</b><small>ناوچە و کرێی گەیاندنی دوکانەکەت</small></span>
+                <span className="shakh-overview-card-copy"><b>{t("dash.zones")}</b><small>{t("dash.zonesDesc")}</small></span>
                 <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
               </Link>
             )}
             <Link href="/dashboard/wallet" className="shakh-overview-card shakh-overview-card-wallet">
               <span className="shakh-overview-card-icon"><Wallet size={23}/></span>
-              <span className="shakh-overview-card-copy"><b>جزدان و مامەڵەکان</b><small>{balance.toLocaleString("en-US")} د.ع · باڵانسی ئێستا</small></span>
+              <span className="shakh-overview-card-copy"><b>{t("dash.wallet")}</b><small>{balance.toLocaleString("en-US")} د.ع · {t("dash.currentBalance")}</small></span>
               <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
             </Link>
             <Link href="/dashboard/profile" className="shakh-overview-card">
               <span className="shakh-overview-card-icon"><UserRound size={23}/></span>
-              <span className="shakh-overview-card-copy"><b>پڕۆفایل و هەژمار</b><small>زانیاری کەسی و ڕێکخستنەکان</small></span>
+              <span className="shakh-overview-card-copy"><b>{t("dash.profile")}</b><small>{t("dash.profileDesc")}</small></span>
               <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
             </Link>
             <Link href="/dashboard/rewards" className="shakh-overview-card">
               <span className="shakh-overview-card-icon"><Gift size={23}/></span>
-              <span className="shakh-overview-card-copy"><b>شێر و خەڵات</b><small>لینکی شێرکردن و خەڵاتی بەدەستهاتوو</small></span>
+              <span className="shakh-overview-card-copy"><b>{t("dash.rewards")}</b><small>{t("dash.rewardsDesc")}</small></span>
               <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
             </Link>
             <Link href="/shop" className="shakh-overview-card">
               <span className="shakh-overview-card-icon"><ShoppingBag size={23}/></span>
-              <span className="shakh-overview-card-copy"><b>بازاڕی شاخ</b><small>کاڵا و فرۆشگاکان ببینە</small></span>
+              <span className="shakh-overview-card-copy"><b>{t("dash.marketplace")}</b><small>{t("dash.marketDesc")}</small></span>
               <ArrowLeft className="shakh-overview-card-arrow" size={18}/>
             </Link>
           </div>
