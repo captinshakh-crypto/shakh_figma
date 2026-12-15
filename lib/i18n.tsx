@@ -420,7 +420,13 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.close": "داخستن",
     "shop.decreaseVariant": "کەمکردنەوەی بڕی جۆری",
     "shop.increaseVariant": "زیادکردنی بڕی جۆری",
-    "shop.variantCountSelected": "جۆر هەڵبژێردراوە",
+    "shop.variantCountSelected": "جۆر هەڵبژێردراوە",    "shop.cat.restaurant": "چێشتخانە",
+    "shop.cat.grocery": "بەقالی",
+    "shop.cat.butcher_poultry": "گۆشت و سپیاتی",
+    "shop.cat.supermarket": "سوپەرمارکێت",
+    "shop.cat.tomatoes": "تەماتە",
+    "shop.cat.cucumbers": "خیار",
+
   },
   ar: {
     mobileNavigation: "التنقل على الهاتف", "سەرەتا": "الرئيسية", "بازاڕ": "السوق", "سەبەتە": "السلة", "ئاگاداری": "الإشعارات", "داشبۆرد": "لوحة التحكم", "چوونەژوورەوە": "تسجيل الدخول", "ئەدمین": "المشرف", language: "اللغة", home: "الرئيسية", marketplace: "السوق", stores: "المتاجر", benefits: "المميزات",
@@ -847,7 +853,13 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.close": "إغلاق",
     "shop.decreaseVariant": "تقليل كمية النوع",
     "shop.increaseVariant": "زيادة كمية النوع",
-    "shop.variantCountSelected": "أنواع محددة",
+    "shop.variantCountSelected": "أنواع محددة",    "shop.cat.restaurant": "مطعم",
+    "shop.cat.grocery": "بقالة",
+    "shop.cat.butcher_poultry": "اللحوم والدواجن",
+    "shop.cat.supermarket": "سوبرماركت",
+    "shop.cat.tomatoes": "طماطم",
+    "shop.cat.cucumbers": "خيار",
+
   },
   en: {
     mobileNavigation: "Mobile navigation", "سەرەتا": "Home", "بازاڕ": "Marketplace", "سەبەتە": "Cart", "ئاگاداری": "Notifications", "داشبۆرد": "Dashboard", "چوونەژوورەوە": "Sign in", "ئەدمین": "Admin", language: "Language", home: "Home", marketplace: "Marketplace", stores: "Stores", benefits: "Features",
@@ -1273,7 +1285,13 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.close": "Close",
     "shop.decreaseVariant": "Decrease variant quantity",
     "shop.increaseVariant": "Increase variant quantity",
-    "shop.variantCountSelected": "variants selected",
+    "shop.variantCountSelected": "variants selected",    "shop.cat.restaurant": "Restaurant",
+    "shop.cat.grocery": "Grocery",
+    "shop.cat.butcher_poultry": "Meat & poultry",
+    "shop.cat.supermarket": "Supermarket",
+    "shop.cat.tomatoes": "Tomatoes",
+    "shop.cat.cucumbers": "Cucumbers",
+
   },
 };
 
