@@ -155,7 +155,6 @@ const messages: Record<ShakhLocale, Messages> = {
     "dash.managePosts": "بەڕێوەبردنی پۆستەکان",
     "dash.trackOrders": "شوێنکەوتنی داواکارییەکان",
     "dash.loadError": "نەتوانرا زانیاری هەژمار باربکرێت.",
-  },
     "cart.title": "سەبەتە و تەواوکردنی داواکاری",
     "cart.back": "گەڕانەوە بۆ بازاڕ",
     "cart.empty": "سەبەتەکەت بەتاڵە",
@@ -244,6 +243,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "cart.role.grocery": "بەقالی",
     "cart.role.captain": "کاپتن",
     "cart.role.admin": "سوپەر ئەدمین",
+  },
   ar: {
     mobileNavigation: "التنقل على الهاتف", "سەرەتا": "الرئيسية", "بازاڕ": "السوق", "سەبەتە": "السلة", "ئاگاداری": "الإشعارات", "داشبۆرد": "لوحة التحكم", "چوونەژوورەوە": "تسجيل الدخول", "ئەدمین": "المشرف", language: "اللغة", home: "الرئيسية", marketplace: "السوق", stores: "المتاجر", benefits: "المميزات",
     support: "الدعم", search: "بحث", cart: "السلة", account: "الحساب", dashboard: "لوحة التحكم",
@@ -492,6 +492,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "cart.role.grocery": "بقالة",
     "cart.role.captain": "مندوب التوصيل",
     "cart.role.admin": "المشرف العام",
+  },
   en: {
     mobileNavigation: "Mobile navigation", "سەرەتا": "Home", "بازاڕ": "Marketplace", "سەبەتە": "Cart", "ئاگاداری": "Notifications", "داشبۆرد": "Dashboard", "چوونەژوورەوە": "Sign in", "ئەدمین": "Admin", language: "Language", home: "Home", marketplace: "Marketplace", stores: "Stores", benefits: "Features",
     support: "Support", search: "Search", cart: "Cart", account: "Account", dashboard: "Dashboard",
@@ -740,6 +741,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "cart.role.grocery": "Grocery",
     "cart.role.captain": "Captain",
     "cart.role.admin": "Super admin",
+  },
 };
 
 type LanguageContextValue = {
