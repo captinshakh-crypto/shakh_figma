@@ -89,7 +89,9 @@ export async function POST(request: NextRequest) {
     const priceLine = `نرخ: ${Number(product.price_iqd).toLocaleString("en-US")} IQD`;
     const storeLine = `دوکان: ${storeName}`;
     const linkLine = `بەرهەمەکە لە شاخ: ${productUrl.toString()}`;
-    const fullDescription = [description, priceLine, storeLine, linkLine].filter(Boolean).join("\n");
+    const fixedProductDetails = [priceLine, storeLine, linkLine].join("\\n");
+    const maximumDescriptionLength = mediaType === "VIDEO" ? Math.max(0, 2200 - title.length - fixedProductDetails.length - 2) : 4000 - fixedProductDetails.length - 1;
+    const fullDescription = [description.slice(0, maximumDescriptionLength), fixedProductDetails].filter(Boolean).join("\\n");
 
     let endpoint: string;
     let payload: Record<string, unknown>;
@@ -103,7 +105,7 @@ export async function POST(request: NextRequest) {
       payload = {
         post_info: {
           title,
-          description: fullDescription.slice(0, 4000),
+          description: fullDescription,
           privacy_level: privacyLevel,
           disable_comment: creatorInfo.comment_disabled === true || disableCommentRequested,
           brand_content_toggle: brandContentToggle,
