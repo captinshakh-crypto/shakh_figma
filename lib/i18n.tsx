@@ -2086,6 +2086,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "orderMap.waze": "ڕێگای گەیاندن لە Waze",
     "orderMap.openMap": "کردنەوەی ڕێگا لە نەخشە",
     "orderMap.attribution": "نەخشە: © OpenStreetMap contributors",
+    "orderMap.routeUnavailable": "هێڵی ڕێگا بە شێوەی ڕاستەوخۆ بەردەست نییە؛ هێڵێکی ڕاستەوخۆ پیشان دەدرێت.",
 
   },
   ar: {
@@ -4178,6 +4179,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "orderMap.waze": "مسار التوصيل في Waze",
     "orderMap.openMap": "فتح المسار على الخريطة",
     "orderMap.attribution": "الخريطة: © OpenStreetMap contributors",
+    "orderMap.routeUnavailable": "مسار الطريق غير متاح مؤقتاً؛ يتم عرض خط مباشر.",
 
   },
   en: {
@@ -6270,6 +6272,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "orderMap.waze": "Delivery route in Waze",
     "orderMap.openMap": "Open route in map",
     "orderMap.attribution": "Map: © OpenStreetMap contributors",
+    "orderMap.routeUnavailable": "Road routing is temporarily unavailable; a direct line is shown.",
 
   },
 };
