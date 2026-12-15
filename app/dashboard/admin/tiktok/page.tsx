@@ -212,12 +212,7 @@ export default function AdminTikTokPage() {
     const link = new URL("/shop", window.location.origin);
     link.searchParams.set("product", selectedProduct.id);
     const price = Number(selectedProduct.price_iqd).toLocaleString("en-US");
-    const defaultCaption = [
-      selectedProduct.description || "",
-      "نرخ: " + price + " IQD",
-      "دوکان: " + (selectedProduct.merchant_id ? storeNames[selectedProduct.merchant_id] || "دوکانی هاوبەش" : "SHAKH STORE"),
-      "بەرهەمەکە لە شاخ ببینە: " + link.toString(),
-    ].filter(Boolean).join("\n");
+    const defaultCaption = selectedProduct.description || "";
     setTitle(selectedProduct.title.slice(0, 90));
     setCaption(defaultCaption);
     setPrivacyLevel("");
@@ -481,8 +476,8 @@ export default function AdminTikTokPage() {
 
                       <label className="block">
                         <span className="mb-1.5 block text-sm font-bold text-slate-700">وەسف و زانیارییەکانی پۆست</span>
-                        <textarea value={caption} onChange={(event) => setCaption(event.target.value)} rows={7} maxLength={4000} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm leading-6 outline-none focus:border-orange-400" placeholder="وەسفی بەرهەم و زانیارییەکان..."/>
-                        <span className="mt-1 block text-right text-xs text-slate-400">{caption.length}/4000</span>
+                        <textarea value={caption} onChange={(event) => setCaption(event.target.value)} rows={7} maxLength={videoFile ? 1800 : 4000} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm leading-6 outline-none focus:border-orange-400" placeholder="وەسفی بەرهەم و زانیارییەکان..."/>
+                        <span className="mt-1 block text-right text-xs text-slate-400">{caption.length}/{videoFile ? 1800 : 4000}</span>
                       </label>
 
                       <div>
@@ -544,7 +539,7 @@ export default function AdminTikTokPage() {
                         {busy ? <LoaderCircle className="animate-spin" size={18}/> : <Video size={18}/>} بڵاوکردنەوە لە هەژماری فەرمی TikTok
                       </button>
                       {publishStatus && <div className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm leading-6 text-blue-900">{publishStatus}{polling && <LoaderCircle size={15} className="mr-2 inline animate-spin"/>}</div>}
-                      {publishResult?.productUrl && <Link href={publishResult.productUrl} target="_blank" className="flex items-center gap-2 break-all text-xs font-bold text-blue-700"><ExternalLink size={14}/> بەستەری بەرهەم لە Shakh</Link>}
+                      {publishResult?.productUrl && <a href={publishResult.productUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 break-all text-xs font-bold text-blue-700"><ExternalLink size={14}/> بەستەری بەرهەم لە Shakh</a>}
                       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900">
                         <b>تێبینی پەسەندکردنی TikTok:</b> تا ئەو کاتەی ئەپی Shakh پشکنینی Content Posting API تێنەپەڕێنێت، TikTok پۆستە ڕاستەوخۆکان بە تایبەتی دەکات. پێویستە دۆمەینی daim-post.online لە TikTok Developers پشتڕاست بکرێتەوە.
                       </div>
