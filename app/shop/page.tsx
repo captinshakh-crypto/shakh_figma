@@ -63,7 +63,7 @@ const storeTypes = [
 ];
 
 const typeLabels: Record<string, string> = Object.fromEntries(storeTypes.map((item) => [item.value, item.label]));
-const unitLabels: Record<string, string> = { piece: "دانە", kg: "کیلۆگرام", g: "گرام", liter: "لیتر", pack: "پاکەت", box: "کارتۆن", portion: "پرس", plate: "قاپ", cup: "پەرداخ", bottle: "بوتڵ", bunch: "دەستە" };
+const unitLabels: Record<string, string> = { piece: "piece", kg: "kg", g: "g", liter: "liter", pack: "pack", box: "box", portion: "portion", plate: "plate", cup: "cup", bottle: "bottle", bunch: "bunch" };
 const categoryLabels: Record<string, string> = {
   restaurant: "چێشتخانە", grocery: "بەقالی", butcher_poultry: "گۆشت و سپیاتی", supermarket: "سوپەرمارکێت",
   groceries: "خواردەمەنی", dairy: "شیرەمەنی", beverages: "خواردنەوە", cleaning: "پاککەرەوە",
