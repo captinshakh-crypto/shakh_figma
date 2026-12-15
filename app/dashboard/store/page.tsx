@@ -1001,8 +1001,8 @@ export default function StorePage() {
           <div className="shakh-store-banner-meta mt-5 border-t border-white/15 pt-4 text-xs font-bold text-blue-100" dir={direction}>
             <span className="inline-flex items-center gap-2"><TrendingUp size={15} className="text-[#ffad68]"/> {t("store.stat.products")}</span>
             <span className="text-white/30">•</span>
-            <span>{isAdmin ? "کۆنترۆڵی پۆست و بازاڕ" : "باڵانسی جزدان: " + walletBalance.toLocaleString("en-US") + " د.ع"}</span>
-            {(isAdmin || merchant?.approval_status === "approved") && <span className="mr-auto inline-flex items-center gap-2 rounded-full bg-green-400/15 px-3 py-1.5 text-[10px] font-black text-green-100"><span className="h-1.5 w-1.5 rounded-full bg-green-300"/> دوکان چالاکە</span>}
+            <span>{isAdmin ? t("store.marketControl") : `${t("wallet.total")}: ${walletBalance.toLocaleString("en-US")} د.ع`}</span>
+            {(isAdmin || merchant?.approval_status === "approved") && <span className="mr-auto inline-flex items-center gap-2 rounded-full bg-green-400/15 px-3 py-1.5 text-[10px] font-black text-green-100"><span className="h-1.5 w-1.5 rounded-full bg-green-300"/> {t("store.storeActive")}</span>}
           </div>
                   <div aria-hidden="true" className="shakh-store-banner-product pointer-events-none absolute left-7 top-1/2 hidden h-[160px] w-[220px] -translate-y-1/2 overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl 2xl:block">
             {(() => {
@@ -1030,7 +1030,7 @@ export default function StorePage() {
                 {localizedMerchantTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
               </select>
               <input value={address} onChange={(event) => setAddress(event.target.value)} placeholder={t("store.storeAddressPlaceholder")} className="w-full rounded-xl border border-slate-200 p-3"/>
-              <button disabled={saving || !business.trim()} className="rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">{saving ? t("store.sending") : t("store.submitStore")}</button>
+              <button disabled={saving || !business.trim()} className="rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">{saving ? t("wallet.sending") : t("store.submitStore")}</button>
             </form>
           </section>
         )}
@@ -1085,7 +1085,7 @@ export default function StorePage() {
                         return <div key={order.id} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-2">
                           <span className="text-[9px] font-bold text-slate-500">{amount.toLocaleString("en-US")}</span>
                           <div className="w-full max-w-[38px] rounded-t-xl bg-gradient-to-t from-[#1769aa] to-[#61b9e8] shadow-sm" style={{height: height + "%"}}/>
-                          <span className="text-[8px] font-bold text-slate-400">{new Date(order.placed_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
+                          <span className="text-[8px] font-bold text-slate-400">{new Date(order.placed_at).toLocaleDateString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US",{month:"short",day:"numeric"})}</span>
                         </div>;
                       })}
                     </div>
@@ -1107,7 +1107,7 @@ export default function StorePage() {
                   <div className="mt-4 space-y-2">
                     {recentOrders.slice(0,5).map((order) => (
                       <div key={order.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5" dir={direction}>
-                        <div className="min-w-0"><b className="block font-mono text-[10px] text-[#0a2d50]">#{order.id.slice(0,8).toUpperCase()}</b><span className="mt-1 block text-[10px] font-semibold text-slate-500">{new Date(order.placed_at).toLocaleDateString("en-US")}</span></div>
+                        <div className="min-w-0"><b className="block font-mono text-[10px] text-[#0a2d50]">#{order.id.slice(0,8).toUpperCase()}</b><span className="mt-1 block text-[10px] font-semibold text-slate-500">{new Date(order.placed_at).toLocaleDateString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</span></div>
                         <div className="text-left"><b className="block text-xs font-black text-[#0a2d50]">{Number(order.total_iqd || 0).toLocaleString("en-US")} د.ع</b><span className="mt-1 inline-flex rounded-full bg-white px-2 py-1 text-[9px] font-bold text-slate-600">{orderStatusName(order.status)}</span></div>
                       </div>
                     ))}
