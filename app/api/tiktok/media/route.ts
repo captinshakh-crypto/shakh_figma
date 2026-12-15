@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
     return Response.json({ error: "Unsupported media type." }, { status: 400 });
   }
 
-  const upstream = await fetch(publicUrl, { cache: "no-store", redirect: "error" }).catch(() => null);
+  const upstream = await fetch(publicUrl, { cache: "no-store" }).catch(() => null);
   if (!upstream?.ok || !upstream.body) {
     return Response.json({ error: "The media file could not be loaded." }, { status: 404 });
   }
