@@ -86,7 +86,17 @@ Four deployed functions were listed:
 
 No service-role secret values were printed. Repository-wide historical secret scanning was not available through the connected GitHub controls in this pass; treat Git history scanning as outstanding and run GitHub secret scanning or an approved secret scanner before release.
 
-### 2.4 Environment variables and repository hygiene
+### 2.4 Baseline HTTP response headers
+
+The production homepage response exposed HSTS from Vercel, but the inspected response did not include a general `X-Content-Type-Options`, `X-Frame-Options`, or `Referrer-Policy` header. The assessment branch adds:
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy: camera=(self), geolocation=(self), microphone=()`
+
+No restrictive Content Security Policy is being enforced in this change because all script, image, Mapbox, Supabase Realtime, authentication, and media origins must first be inventoried and tested. These headers must be verified on the deployed preview after the CI build passes; they are not yet active on production.
+
+### 2.5 Environment variables and repository hygiene
 
 - No production secret values were read or printed.
 - The inspected public API route uses the service-role key server-side to query a restricted public catalog; do not move that key into a client bundle.
@@ -206,7 +216,7 @@ Do not mark Production Ready until each gate has evidence:
 - [ ] Run TypeScript, lint, production build, automated, and integration tests on the exact release commit.
 - [ ] Complete a function-by-function SECURITY DEFINER review, including the public product-view RPC.
 - [ ] Enable leaked-password protection and test signup/reset/password-change flows.
-- [ ] Confirm production environment variables without displaying secret values.
+- [ ] Confirm production environment variables without displaying secret values.\n- [ ] Verify the new HTTP security headers in the deployed preview and check OAuth, camera upload, geolocation, Mapbox, and image-loading behavior.
 - [ ] Run historical secret scanning on the repository and Git history; rotate any confirmed exposed secret through an authorized process.
 - [ ] Configure encrypted off-site database and Storage backups.
 - [ ] Record a last-successful-backup timestamp and checksum manifest.
