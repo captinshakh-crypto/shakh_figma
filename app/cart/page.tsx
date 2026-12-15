@@ -383,7 +383,7 @@ export default function CartPage() {
             : `ببورە، گەیاندن بۆ شوێنی دیاریکراوت لە ${invalidMatch.group.storeName} بەردەست نییە.`);
         } else {
           const fee = matches.reduce((sum, match) => sum + (match.zone?.delivery_fee_iqd || 0), 0);
-          setMessage(`{t("cart.feeHere")}: ${fee.toLocaleString("en-US")} د.ع`);
+          setMessage(`${t("cart.feeHere")}: ${fee.toLocaleString("en-US")} د.ع`);
         }
       },
       (error) => {
@@ -564,7 +564,7 @@ export default function CartPage() {
                   </div>
                   {deliveryCoordinates && <iframe title={t("cart.mapTitle")} className="mt-3 h-56 w-full rounded-xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${deliveryCoordinates.longitude-0.006},${deliveryCoordinates.latitude-0.004},${deliveryCoordinates.longitude+0.006},${deliveryCoordinates.latitude+0.004}&layer=mapnik&marker=${deliveryCoordinates.latitude},${deliveryCoordinates.longitude}`} />}
                   <button type="button" onClick={captureDeliveryLocation} disabled={locating} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-shakh-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
-                    <LocateFixed size={17}/>{locating ? "{t("cart.gpsLoading")}" : deliveryCoordinates ? "{t("cart.gpsRefresh")}" : "{t("cart.gpsEnable")}"}
+                    <LocateFixed size={17}/>{locating ? {t("cart.gpsLoading")} : deliveryCoordinates ? {t("cart.gpsRefresh")} : {t("cart.gpsEnable")}}
                   </button>
                 </div>
                 <label className="mt-4 block text-sm font-bold">{t("cart.phone")}
@@ -588,7 +588,7 @@ export default function CartPage() {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <b className="text-shakh-blue">{group.storeName}</b>
                           <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${privateZonesExist ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"}`}>
-                            {privateZonesExist ? "{t("cart.privateFee")}" : "{t("cart.publicFee")}"}
+                            {privateZonesExist ? {t("cart.privateFee")} : {t("cart.publicFee")}}
                           </span>
                         </div>
                         {!deliveryCoordinates ? (
@@ -600,7 +600,7 @@ export default function CartPage() {
                           </div>
                         ) : (
                           <p className="mt-3 rounded-lg bg-rose-50 p-3 text-xs leading-6 font-bold text-rose-800">
-                            {available.length === 0 ? "{t("cart.zoneInactive")}" : "{t("cart.zoneUnavailable")}"}
+                            {available.length === 0 ? {t("cart.zoneInactive")} : {t("cart.zoneUnavailable")}}
                           </p>
                         )}
                       </div>
@@ -609,8 +609,8 @@ export default function CartPage() {
                 </div>
                 <div className="mt-4 rounded-xl bg-shakh-mist p-4">
                   <div className="flex justify-between text-sm"><span>{t("cart.subtotal")}</span><b>{subtotal.toLocaleString("en-US")} د.ع</b></div>
-                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.deliveryTotal")}</span><b>{deliveryFee === null ? "{t("cart.afterLocation")}" : `${deliveryFee.toLocaleString("en-US")} د.ع`}</b></div>
-                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>{t("cart.grandTotal")}</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} د.ع` : "{t("cart.chooseLocation")}"}</span></div>
+                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.deliveryTotal")}</span><b>{deliveryFee === null ? {t("cart.afterLocation")} : `${deliveryFee.toLocaleString("en-US")} د.ع`}</b></div>
+                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>{t("cart.grandTotal")}</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} د.ع` : {t("cart.chooseLocation")}}</span></div>
                 </div>
                 {checkoutRoleBlocked && (
                   <div role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
@@ -623,7 +623,7 @@ export default function CartPage() {
                 <button type="submit"
                   disabled={busy || locating || isAuthenticated === null || !accountRoleLoaded || checkoutRoleBlocked || (deliveryCoordinates !== null && !allGroupsCovered) || storeGroups.length > 2 || mixedReferrals || !cartVerified}
                   className="mt-4 w-full rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white disabled:opacity-50">
-                  {locating ? "{t("cart.gpsLoading")}" : busy ? "{t("cart.wait")}" : !cartVerified ? "{t("cart.checkingStock")}" : isAuthenticated === false ? "{t("cart.submitLogin")}" : checkoutRoleBlocked ? "{t("cart.submitRoleBlocked")}" : isAuthenticated === null ? "{t("cart.checkingAccount")}" : !deliveryCoordinates ? "{t("cart.submitGps")}" : "{t("cart.submitConfirm")}"}
+                  {locating ? {t("cart.gpsLoading")} : busy ? {t("cart.wait")} : !cartVerified ? {t("cart.checkingStock")} : isAuthenticated === false ? {t("cart.submitLogin")} : checkoutRoleBlocked ? {t("cart.submitRoleBlocked")} : isAuthenticated === null ? {t("cart.checkingAccount")} : !deliveryCoordinates ? {t("cart.submitGps")} : {t("cart.submitConfirm")}}
                 </button>
               </section>
             </form>
