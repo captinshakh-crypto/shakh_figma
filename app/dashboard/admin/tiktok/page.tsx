@@ -341,7 +341,7 @@ export default function AdminTikTokPage() {
       setMessageError(true);
       return;
     }
-    if (!window.confirm("دڵنیایت پۆستی \"" + selectedProduct.title + "\" لە هەژماری " + (creatorInfo.creator_nickname || connection.displayName || "TikTok ـی شاخ") + " بڵاو بکەیتەوە؟")) return;
+    if (!window.confirm(t("adminTikTok.confirmPublish") + "\"" + selectedProduct.title + "\"" + t("adminTikTok.confirmFrom") + (creatorInfo.creator_nickname || connection.displayName || t("adminTikTok.accountName")) + t("adminTikTok.confirmSuffix"))) return;
 
     setBusy(true);
     setMessage("");
