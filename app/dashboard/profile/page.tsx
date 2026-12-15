@@ -145,7 +145,7 @@ export default function ProfilePage() {
                 <p className="mt-1 font-bold">{profile.email || "—"}</p>
               </div>
               <span className="rounded-full bg-orange-50 px-4 py-2 text-sm font-black text-shakh-orange">
-                {({ super_admin: t("dash.admin"), customer: t("dash.customer"), captain: t("dash.captain"), supermarket: t("dash.supermarket"), restaurant: t("dash.restaurant"), butcher_poultry: t("dash.butcher"), grocery: t("dash.grocery") }[profile.role] || profile.role)}
+                {({ admin: t("dash.adminRole"), super_admin: t("dash.admin"), customer: t("dash.customer"), captain: t("dash.captain"), supermarket: t("dash.supermarket"), restaurant: t("dash.restaurant"), butcher_poultry: t("dash.butcher"), grocery: t("dash.grocery") }[profile.role] || profile.role)}
               </span>
             </div>
             {profile.role === "captain" && captain && (
