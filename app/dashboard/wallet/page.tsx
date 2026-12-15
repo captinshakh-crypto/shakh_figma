@@ -24,8 +24,8 @@ type Payout = {
   created_at: string;
 };
 
-function formatIQD(value: number) {
-  return value.toLocaleString("en-US") + " د.ع";
+function formatIQD(value: number, locale: string) {
+  return value.toLocaleString("en-US") + (locale === "en" ? " IQD" : " د.ع");
 }
 
 export default function WalletPage() {
@@ -174,7 +174,7 @@ export default function WalletPage() {
 
         <section className="mt-6 rounded-3xl bg-gradient-to-l from-shakh-blue to-[#0e477b] p-7 text-white">
           <p className="text-blue-100">{t("wallet.total")}</p>
-          <p className="mt-2 text-4xl font-black">{formatIQD(balance)}</p>
+          <p className="mt-2 text-4xl font-black">{formatIQD(balance, locale)}</p>
           <p className="mt-3 text-sm text-blue-100">{t("wallet.note")}</p>
         </section>
 
@@ -211,7 +211,7 @@ export default function WalletPage() {
           <section className="mt-6 overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-soft">
             <div className="bg-gradient-to-l from-[#6d28d9] via-[#9333ea] to-[#f47721] p-5 text-white">
               <p className="text-sm font-bold text-purple-100">{t("wallet.rewardTitle")}</p>
-              <h2 className="mt-1 text-3xl font-black">{formatIQD(referralBalance)}</h2>
+              <h2 className="mt-1 text-3xl font-black">{formatIQD(referralBalance, locale)}</h2>
               <p className="mt-1 text-sm text-white/85">{t("wallet.rewardBalanceText")}</p>
             </div>
             <div className="space-y-4 p-5">
@@ -221,21 +221,21 @@ export default function WalletPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-purple-50 p-3">
                   <p className="text-xs text-purple-700">{t("wallet.available")}</p>
-                  <b className="mt-1 block text-lg text-purple-900">{formatIQD(availableReferral)}</b>
+                  <b className="mt-1 block text-lg text-purple-900">{formatIQD(availableReferral, locale)}</b>
                 </div>
                 <div className="rounded-xl bg-amber-50 p-3">
                   <p className="text-xs text-amber-700">{t("wallet.pending")}</p>
-                  <b className="mt-1 block text-lg text-amber-900">{formatIQD(pendingReferral)}</b>
+                  <b className="mt-1 block text-lg text-amber-900">{formatIQD(pendingReferral, locale)}</b>
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 p-4">
                 <h3 className="font-black">{t("wallet.distribution")}</h3>
                 <div className="mt-3 flex items-center justify-between text-sm">
-                  <span>{t("wallet.you")}</span><b className="text-green-700">{formatIQD(ownerCashAmount)}</b>
+                  <span>{t("wallet.you")}</span><b className="text-green-700">{formatIQD(ownerCashAmount, locale)}</b>
                 </div>
                 <div className="mt-2 flex items-center justify-between text-sm">
-                  <span>{t("wallet.shakh")}</span><b>{formatIQD(shakhShareAmount)}</b>
+                  <span>{t("wallet.shakh")}</span><b>{formatIQD(shakhShareAmount, locale)}</b>
                 </div>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-orange-100">
                   <div className="h-full rounded-full bg-gradient-to-l from-green-500 to-emerald-600" style={{ width: "75%" }}/>
@@ -265,13 +265,13 @@ export default function WalletPage() {
                   {payouts.map((item) => (
                     <div key={item.id} className="rounded-xl border border-slate-100 p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <b>{formatIQD(Number(item.amount_iqd))}</b>
+                        <b>{formatIQD(Number(item.amount_iqd), locale)}</b>
                         <span className={item.status === "approved" ? "rounded-full bg-green-50 px-2 py-1 text-xs font-bold text-green-700" : item.status === "pending" ? "rounded-full bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700" : "rounded-full bg-red-50 px-2 py-1 text-xs font-bold text-red-700"}>
                           {t(`wallet.payoutStatus.${item.status}`) === `wallet.payoutStatus.${item.status}` ? item.status : t(`wallet.payoutStatus.${item.status}`)}
                         </span>
                       </div>
                       {item.status === "approved" && (
-                        <p className="mt-2 text-xs text-slate-600">{t("wallet.ownerPaid")} {formatIQD(Number(item.owner_paid_iqd || 0))} · {t("wallet.shakhShare")} {formatIQD(Number(item.platform_share_iqd || 0))}</p>
+                        <p className="mt-2 text-xs text-slate-600">{t("wallet.ownerPaid")} {formatIQD(Number(item.owner_paid_iqd || 0), locale)} · {t("wallet.shakhShare")} {formatIQD(Number(item.platform_share_iqd || 0), locale)}</p>
                       )}
                       <p className="mt-1 text-xs text-slate-400">{new Date(item.created_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")} · {item.payout_method.toUpperCase()}</p>
                     </div>
@@ -293,7 +293,7 @@ export default function WalletPage() {
                   <p className="text-xs text-slate-400">{new Date(item.created_at).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US")}</p>
                 </div>
                 <b className={item.direction === "credit" ? "shrink-0 text-green-600" : "shrink-0 text-red-600"}>
-                  {item.direction === "credit" ? "+" : "−"}{formatIQD(Number(item.amount_iqd))}
+                  {item.direction === "credit" ? "+" : "−"}{formatIQD(Number(item.amount_iqd), locale)}
                 </b>
               </div>
             ))}
