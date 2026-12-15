@@ -326,7 +326,7 @@ async function deleteZone(zone: Zone) {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-xl bg-blue-50 p-4">
                     <p className="text-xs font-bold text-blue-800">{t("adminZones.innerStart")}</p>
-                    <p className="mt-1 text-xl font-black text-blue-900">{(innerRadiusM / 1000).toFixed(2)} کم</p>
+                    <p className="mt-1 text-xl font-black text-blue-900">{(innerRadiusM / 1000).toFixed(2)} {t("units.km")}</p>
                     <p className="mt-1 text-xs text-blue-700">{t("adminZones.previousEnd")}</p>
                   </div>
                   <label className="block text-sm font-bold">{t("adminZones.outerRadius")}
@@ -378,7 +378,7 @@ async function deleteZone(zone: Zone) {
                       {(() => {
                         const previous = circleZones.filter((item) => (item.circle_ring_order || 0) < (zone.circle_ring_order || 0));
                         const inner = previous.reduce((max, item) => Math.max(max, item.circle_outer_radius_m || 0), 0);
-                        return ``${t("adminZones.circleRange")} ${(inner / 1000).toFixed(2)} ${locale === "en" ? "to" : locale === "ar" ? "إلى" : "تا"} ${((zone.circle_outer_radius_m || 0) / 1000).toFixed(2)} کم · ${t("adminZones.sharedCenter")}``;
+                        return ``${t("adminZones.circleRange")} ${(inner / 1000).toFixed(2)} ${locale === "en" ? "to" : locale === "ar" ? "إلى" : "تا"} ${((zone.circle_outer_radius_m || 0) / 1000).toFixed(2)} ${t("units.km")} · ${t("adminZones.sharedCenter")}``;
                       })()}
                     </p>
                   ) : (
@@ -391,8 +391,8 @@ async function deleteZone(zone: Zone) {
                 </div>
               </div>
               <div className="mt-4 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2">
-                <div><p className="text-xs text-slate-500">بەشی شاخ</p><b className="text-lg text-shakh-orange">{zone.shakh_delivery_share_iqd.toLocaleString("en-US")} د.ع</b></div>
-                <div><p className="text-xs text-slate-500">بەشی کاپتن</p><b className="text-lg text-shakh-blue">{zone.captain_delivery_share_iqd.toLocaleString("en-US")} د.ع</b></div>
+                <div><p className="text-xs text-slate-500">{t("adminZones.shakhShare")}</p><b className="text-lg text-shakh-orange">{zone.shakh_delivery_share_iqd.toLocaleString("en-US")} د.ع</b></div>
+                <div><p className="text-xs text-slate-500">{t("adminZones.captainShare")}</p><b className="text-lg text-shakh-blue">{zone.captain_delivery_share_iqd.toLocaleString("en-US")} د.ع</b></div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 <button disabled={saving} onClick={() => editZone(zone)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-50">{t("adminZones.edit")}</button>
