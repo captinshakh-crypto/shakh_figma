@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ShoppingBag } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
 import { SupportContactSection } from "@/components/support-contact";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import LanguageSwitcher from "@/components/language-switcher";
 import { useShakhLanguage } from "@/lib/i18n";
 
 export default function SupportPageContent() {
