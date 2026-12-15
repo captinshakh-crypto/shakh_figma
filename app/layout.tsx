@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
+import type { ShakhLocale } from "@/lib/i18n";
 import "./globals.css";
 import "./premium-theme.css";
 import { PwaRegister } from "@/components/pwa-register";
@@ -101,13 +103,17 @@ const structuredData = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const cookieStore = await cookies();
+  const savedLocale = cookieStore.get("shakh-language")?.value;
+  const initialLocale: ShakhLocale = savedLocale === "ar" || savedLocale === "en" ? savedLocale : "ckb";
+  const initialDirection = initialLocale === "en" ? "ltr" : "rtl";
   return (
-    <html lang="ckb" dir="rtl">
+    <html lang={initialLocale} dir={initialDirection}>
       <body className="shakh-premium">
-        <LanguageProvider>
+        <LanguageProvider initialLocale={initialLocale}>
         <script
           dangerouslySetInnerHTML={{
             __html: 'window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__shakhInstallPrompt=event;window.dispatchEvent(new Event("shakh:installprompt"));});',
