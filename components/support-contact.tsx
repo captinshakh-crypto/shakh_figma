@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpLeft, Headset, MessageCircle, PhoneCall } from "lucide-react";
 import { useShakhLanguage } from "@/lib/i18n";
