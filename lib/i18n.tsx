@@ -401,6 +401,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.moreInfo": "زانیاری زیاتر ببینە",
     "shop.variantOptions": "چەند هەڵبژاردەیەک",
     "shop.from": "لە ",
+    "shop.shareProductCaption": "ئەم کاڵایە لە شاخ ستۆر ببینە و داوای بکە.",
   },
   ar: {
     mobileNavigation: "التنقل على الهاتف", "سەرەتا": "الرئيسية", "بازاڕ": "السوق", "سەبەتە": "السلة", "ئاگاداری": "الإشعارات", "داشبۆرد": "لوحة التحكم", "چوونەژوورەوە": "تسجيل الدخول", "ئەدمین": "المشرف", language: "اللغة", home: "الرئيسية", marketplace: "السوق", stores: "المتاجر", benefits: "المميزات",
@@ -808,6 +809,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.moreInfo": "عرض مزيد من التفاصيل",
     "shop.variantOptions": "خيارات متعددة",
     "shop.from": "ابتداءً من ",
+    "shop.shareProductCaption": "View and order this product on Shakh Store.",
   },
   en: {
     mobileNavigation: "Mobile navigation", "سەرەتا": "Home", "بازاڕ": "Marketplace", "سەبەتە": "Cart", "ئاگاداری": "Notifications", "داشبۆرد": "Dashboard", "چوونەژوورەوە": "Sign in", "ئەدمین": "Admin", language: "Language", home: "Home", marketplace: "Marketplace", stores: "Stores", benefits: "Features",
@@ -1215,6 +1217,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.moreInfo": "View more details",
     "shop.variantOptions": "options available",
     "shop.from": "From ",
+    "shop.shareProductCaption": "شاهد هذا المنتج واطلبه من متجر شاخ.",
   },
 };
 
