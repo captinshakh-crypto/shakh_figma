@@ -383,7 +383,7 @@ export default function CartPage() {
             : `ببورە، گەیاندن بۆ شوێنی دیاریکراوت لە ${invalidMatch.group.storeName} بەردەست نییە.`);
         } else {
           const fee = matches.reduce((sum, match) => sum + (match.zone?.delivery_fee_iqd || 0), 0);
-          setMessage(`${t("cart.feeHere")}: ${fee.toLocaleString("en-US")} {t("currency.iqd")}`);
+          setMessage(`${t("cart.feeHere")}: ${fee.toLocaleString("en-US")} ${t("currency.iqd")}`);
         }
       },
       (error) => {
@@ -609,8 +609,8 @@ export default function CartPage() {
                 </div>
                 <div className="mt-4 rounded-xl bg-shakh-mist p-4">
                   <div className="flex justify-between text-sm"><span>{t("cart.subtotal")}</span><b>{subtotal.toLocaleString("en-US")} {t("currency.iqd")}</b></div>
-                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.deliveryTotal")}</span><b>{deliveryFee === null ? t("cart.afterLocation") : `${deliveryFee.toLocaleString("en-US")} {t("currency.iqd")}`}</b></div>
-                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>{t("cart.grandTotal")}</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} {t("currency.iqd")}` : t("cart.chooseLocation")}</span></div>
+                  <div className="mt-2 flex justify-between text-sm"><span>{t("cart.deliveryTotal")}</span><b>{deliveryFee === null ? t("cart.afterLocation") : `${deliveryFee.toLocaleString("en-US")} ${t("currency.iqd")}`}</b></div>
+                  <div className="mt-3 flex justify-between border-t pt-3 font-black"><span>{t("cart.grandTotal")}</span><span>{allGroupsCovered ? `${total.toLocaleString("en-US")} ${t("currency.iqd")}` : t("cart.chooseLocation")}</span></div>
                 </div>
                 {checkoutRoleBlocked && (
                   <div role="alert" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
