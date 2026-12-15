@@ -629,7 +629,7 @@ export default function AdminFinancePage() {
                     <path key={series.id} d={chartPath(series)} fill="none" stroke={chartColors[index % chartColors.length]} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
                   ))}
                 </svg>
-                <div className="mt-1 flex justify-between text-[11px] text-slate-400"><span>١</span><span>١٥</span><span>{daysInMonth}</span></div>
+                <div className="mt-1 flex justify-between text-[11px] text-slate-400"><span>{locale === "en" ? "1" : "١"}</span><span>{locale === "en" ? "15" : "١٥"}</span><span>{daysInMonth}</span></div>
                 <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
                   {chartSeries.map((series,index) => (
                     <span key={series.id} className="inline-flex items-center gap-1.5 text-xs text-slate-600">
