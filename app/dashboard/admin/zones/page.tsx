@@ -378,7 +378,7 @@ async function deleteZone(zone: Zone) {
                       {(() => {
                         const previous = circleZones.filter((item) => (item.circle_ring_order || 0) < (zone.circle_ring_order || 0));
                         const inner = previous.reduce((max, item) => Math.max(max, item.circle_outer_radius_m || 0), 0);
-                        return ``${t("adminZones.circleRange")} ${(inner / 1000).toFixed(2)} ${locale === "en" ? "to" : locale === "ar" ? "إلى" : "تا"} ${((zone.circle_outer_radius_m || 0) / 1000).toFixed(2)} ${t("units.km")} · ${t("adminZones.sharedCenter")}``;
+                        return `${t("adminZones.circleRange")} ${(inner / 1000).toFixed(2)} ${locale === "en" ? "to" : locale === "ar" ? "إلى" : "تا"} ${((zone.circle_outer_radius_m || 0) / 1000).toFixed(2)} ${t("units.km")} · ${t("adminZones.sharedCenter")}`;
                       })()}
                     </p>
                   ) : (
