@@ -75,7 +75,7 @@ export default function AdvertisementStudioControls() {
   const imageUrl = ad ? createClient().storage.from("hero-ad-images").getPublicUrl(ad.image_path).data.publicUrl : "";
   const preview = (
     <div
-      dir="rtl"
+      dir={direction}
       className={
         "relative mx-auto grid w-full overflow-hidden rounded-[24px] border border-white/15 bg-[#082b58] shadow-[0_20px_55px_rgba(8,43,88,.22)] " +
         (device === "mobile"
@@ -108,7 +108,7 @@ export default function AdvertisementStudioControls() {
   );
 
   return (
-    <section dir="rtl" className="mt-6 overflow-hidden rounded-[28px] border border-blue-100 bg-white shadow-[0_18px_48px_rgba(10,45,80,.08)]">
+    <section dir={direction} className="mt-6 overflow-hidden rounded-[28px] border border-blue-100 bg-white shadow-[0_18px_48px_rgba(10,45,80,.08)]">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 bg-gradient-to-l from-[#fff7ef] via-white to-[#f1f7ff] px-5 py-5 sm:px-7">
         <div className="flex items-center gap-3">
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#f47721] text-white shadow-lg shadow-orange-200"><Megaphone size={23}/></span>
