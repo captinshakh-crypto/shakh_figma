@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/supabase/database.types";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type OpsService = Tables<"ops_services">;
 type OpsIncident = Tables<"ops_incidents">;
@@ -69,9 +70,9 @@ const statusStyles: Record<string, string> = {
   unknown: "border-slate-200 bg-white text-slate-500",
 };
 
-function formatDate(value: string | null) {
-  if (!value) return "هێشتا پشکنین نەکراوە";
-  return new Date(value).toLocaleString("ckb-IQ", { dateStyle: "medium", timeStyle: "short" });
+function formatDate(value: string | null, locale: string, t: (key: string) => string) {
+  if (!value) return t("adminOps.notChecked");
+  return new Date(value).toLocaleString(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US", { dateStyle: "medium", timeStyle: "short" });
 }
 
 function details(value: unknown) {
@@ -83,6 +84,9 @@ function details(value: unknown) {
 }
 
 export default function SystemOperationsPage() {
+  const { t, direction, locale } = useShakhLanguage();
+  const serviceText = (key: string, fallback: string) => { const translated = t(`adminOps.service.${key}`); return translated === `adminOps.service.${key}` ? fallback : translated; };
+  const statusText = (key: string, fallback: string) => { const translated = t(`adminOps.status.${key}`); return translated === `adminOps.status.${key}` ? fallback : translated; };
   const [authorized, setAuthorized] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -133,12 +137,12 @@ export default function SystemOperationsPage() {
       setAuthorized(true);
       setError("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "نەتوانرا ناوەندی کۆنترۆڵ باربکرێت.");
+      setError(e instanceof Error ? e.message : t("adminOps.loadError"));
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void load();
@@ -163,10 +167,10 @@ export default function SystemOperationsPage() {
         body: { source: "manual" },
       });
       if (invokeError) throw invokeError;
-      setMessage(data?.summary ? "پشکنینی دەستی تەواو بوو: " + data.summary : "پشکنینی دەستی تەواو بوو.");
+      setMessage(data?.summary ? t("adminOps.scanComplete") + data.summary : t("adminOps.scanDone"));
       await load(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "پشکنینی دەستی سەرکەوتوو نەبوو.");
+      setError(e instanceof Error ? e.message : t("adminOps.scanError"));
     } finally {
       setScanning(false);
     }
@@ -182,10 +186,10 @@ export default function SystemOperationsPage() {
         p_auto_repair_enabled: autoRepairEnabled,
       });
       if (rpcError) throw rpcError;
-      setMessage("ڕێکخستنی ئەجێنت نوێ کرایەوە.");
+      setMessage(t("adminOps.settingsSaved"));
       await load(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "گۆڕینی ڕێکخستن سەرکەوتوو نەبوو.");
+      setError(e instanceof Error ? e.message : t("adminOps.settingsError"));
     } finally {
       setWorkingId(null);
     }
@@ -199,10 +203,10 @@ export default function SystemOperationsPage() {
       const rpc = action === "ack" ? "ops_admin_ack_incident" : "ops_admin_resolve_incident";
       const { error: rpcError } = await createClient().rpc(rpc, { p_incident_id: id });
       if (rpcError) throw rpcError;
-      setMessage(action === "ack" ? "ئاگادارییەکە وەرگیرا." : "کێشەکە وەک چارەسەرکراو تۆمار کرا.");
+      setMessage(action === "ack" ? t("adminOps.incidentAck") : t("adminOps.incidentResolved"));
       await load(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "کردارەکە سەرکەوتوو نەبوو.");
+      setError(e instanceof Error ? e.message : t("adminOps.actionError"));
     } finally {
       setWorkingId(null);
     }
@@ -229,10 +233,10 @@ export default function SystemOperationsPage() {
       if (rpcError) throw rpcError;
       setForm(emptyPayment);
       setShowPaymentForm(false);
-      setMessage("داواکاری پارەدان تۆمار کرا؛ هێشتا پێویستی بە ڕێگەپێدانی تۆ هەیە.");
+      setMessage(t("adminOps.paymentSubmitted"));
       await load(true);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "تۆمارکردنی داواکاری پارەدان سەرکەوتوو نەبوو.");
+      setError(e instanceof Error ? e.message : t("adminOps.paymentCreateError"));
     } finally {
       setSavingPayment(false);
     }
@@ -241,12 +245,12 @@ export default function SystemOperationsPage() {
   async function paymentAction(id: string, action: "authorize" | "reject") {
     const payment = payments.find((item) => item.id === id);
     if (!payment) return;
-    const verb = action === "authorize" ? "ڕێگەدان بە پارەدان" : "ڕەتکردنەوەی پارەدان";
+    const verb = action === "authorize" ? t("adminOps.authorize") : t("adminOps.rejectPayment");
     const detailsText = [
-      "کۆمپانیا: " + payment.provider,
-      "بڕ: " + Number(payment.amount).toLocaleString("en-US") + " " + payment.currency,
-      "کرێی زیادە: " + Number(payment.fee_amount).toLocaleString("en-US") + " " + payment.currency,
-      "هۆکار: " + payment.reason,
+      t("adminOps.company") + payment.provider,
+      t("adminOps.amount") + Number(payment.amount).toLocaleString("en-US") + " " + payment.currency,
+      t("adminOps.extraFee") + Number(payment.fee_amount).toLocaleString("en-US") + " " + payment.currency,
+      t("adminOps.reason") + payment.reason,
     ].join("\n");
     if (!window.confirm(verb + "؟\n\n" + detailsText + "\n\nئەم کردارە تەنها ڕێگەپێدان تۆمار دەکات؛ پارە بە خۆکاری ناکێشرێت.")) return;
 
@@ -258,39 +262,39 @@ export default function SystemOperationsPage() {
       const { data, error: rpcError } = await createClient().rpc(rpc, { p_payment_id: id });
       if (rpcError) throw rpcError;
       setMessage(action === "authorize"
-        ? "ڕێگەپێدان تۆمار کرا. بۆ تەواوکردنی پارەدان، لینکی فەرمیی فاکتور بکەرەوە."
-        : "داواکاری پارەدان ڕەتکرایەوە.");
+        ? t("adminOps.authorized")
+        : t("adminOps.rejected"));
       await load(true);
       if (action === "authorize" && data?.invoice_url) {
         // The approved invoice link stays visible in the payment card; do not auto-charge.
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "گۆڕینی دۆخی پارەدان سەرکەوتوو نەبوو.");
+      setError(e instanceof Error ? e.message : t("adminOps.paymentStatusError"));
     } finally {
       setWorkingId(null);
     }
   }
 
-  if (loading) return <main className="shakh-route-admin-system-ops min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-slate-500">بارکردنی ناوەندی کۆنترۆڵ...</div></main>;
-  if (!authorized) return <main className="min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-red-700">{error || "دەسەڵات پشتڕاست دەکرێتەوە..."}</div></main>;
+  if (loading) return <main dir={direction} className="shakh-route-admin-system-ops min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-slate-500">{t("adminOps.loading")}</div></main>;
+  if (!authorized) return <main dir={direction} className="min-h-screen px-4 py-10"><div className="mx-auto max-w-7xl rounded-2xl bg-white p-8 text-center text-red-700">{error || t("adminOps.checkingAuth")}</div></main>;
 
   return (
-    <main className="min-h-screen px-4 py-6 sm:px-6 sm:py-8">
+    <main dir={direction} className="min-h-screen px-4 py-6 sm:px-6 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div dir="rtl" className="text-right">
-            <Link href="/dashboard/admin" className="text-sm font-bold text-blue-700">← گەڕانەوە بۆ داشبۆردی سوپەر ئەدمین</Link>
+          <div dir={direction} className="text-right">
+            <Link href="/dashboard/admin" className="text-sm font-bold text-blue-700">← {t("adminOps.back")}</Link>
             <div className="mt-4 flex items-center gap-3">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0a2d50] text-white"><Activity size={25}/></span>
               <div>
-                <h1 className="text-2xl font-black text-[#0a2d50] sm:text-3xl">ناوەندی کۆنترۆڵ و چارەسەری خۆکاری شاخ</h1>
+                <h1 className="text-2xl font-black text-[#0a2d50] sm:text-3xl">{t("adminOps.title")}</h1>
                 <p className="mt-1 text-sm text-slate-500">Shakh Autonomous Operations & Recovery</p>
               </div>
             </div>
           </div>
           <button type="button" onClick={() => void runScan()} disabled={scanning} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#f47721] px-4 py-3 text-sm font-black text-white shadow-sm disabled:opacity-60">
             {scanning ? <LoaderCircle size={18} className="animate-spin"/> : <RefreshCw size={18}/>}
-            {scanning ? "پشکنین دەکرێت..." : "پشکنینی دەستی ئێستا"}
+            {scanning ? t("adminOps.manualScanning") : t("adminOps.manualScan")}
           </button>
         </div>
 
@@ -298,57 +302,57 @@ export default function SystemOperationsPage() {
         {message && <div role="status" className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm font-semibold text-green-800">{message}</div>}
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" dir="rtl">
-          <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm"><p className="text-xs font-bold text-slate-500">خزمەتگوزارییەکان</p><b className="mt-2 block text-3xl text-[#0a2d50]">{services.length}</b></div>
-          <div className="rounded-2xl border border-green-200 bg-green-50 p-4"><p className="text-xs font-bold text-green-700">ئاسایی</p><b className="mt-2 block text-3xl text-green-800">{counts.healthy}</b></div>
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="text-xs font-bold text-amber-700">پێویستی بە پشکنین</p><b className="mt-2 block text-3xl text-amber-800">{counts.attention}</b></div>
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-4"><p className="text-xs font-bold text-red-700">شکستی فۆری</p><b className="mt-2 block text-3xl text-red-800">{counts.failed}</b></div>
-          <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4"><p className="text-xs font-bold text-orange-700">پارەدانی چاوەڕوان</p><b className="mt-2 block text-3xl text-orange-800">{counts.pendingPayments}</b></div>
+          <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm"><p className="text-xs font-bold text-slate-500">{t("adminOps.services")}</p><b className="mt-2 block text-3xl text-[#0a2d50]">{services.length}</b></div>
+          <div className="rounded-2xl border border-green-200 bg-green-50 p-4"><p className="text-xs font-bold text-green-700">{t("adminOps.healthy")}</p><b className="mt-2 block text-3xl text-green-800">{counts.healthy}</b></div>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="text-xs font-bold text-amber-700">{t("adminOps.attention")}</p><b className="mt-2 block text-3xl text-amber-800">{counts.attention}</b></div>
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-4"><p className="text-xs font-bold text-red-700">{t("adminOps.failedCritical")}</p><b className="mt-2 block text-3xl text-red-800">{counts.failed}</b></div>
+          <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4"><p className="text-xs font-bold text-orange-700">{t("adminOps.pendingPayments")}</p><b className="mt-2 block text-3xl text-orange-800">{counts.pendingPayments}</b></div>
         </section>
 
         <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm" dir="rtl">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><ShieldCheck size={20}/> کۆنترۆڵی ئەجێنت</h2>
-              <p className="mt-1 text-sm text-slate-500">ئەجێنت بە Cron ـی Supabase هەر ٥ خولەک جارێک کار دەکات؛ تەنانەت ئەگەر پەڕەی شاخ داخرا بێت.</p>
+              <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><ShieldCheck size={20}/> {t("adminOps.agentControl")}</h2>
+              <p className="mt-1 text-sm text-slate-500">{t("adminOps.agentCron")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <span className={"rounded-full border px-3 py-1.5 text-xs font-black " + (settings?.enabled ? statusStyles.healthy : statusStyles.failed)}>{settings?.enabled ? "چاودێری چالاکە" : "چاودێری ناچالاکە"}</span>
-              <span className={"rounded-full border px-3 py-1.5 text-xs font-black " + (settings?.auto_repair_enabled ? statusStyles.healthy : statusStyles.warning)}>{settings?.auto_repair_enabled ? "چارەسەری خۆکار چالاکە" : "چارەسەری خۆکار ناچالاکە"}</span>
+              <span className={"rounded-full border px-3 py-1.5 text-xs font-black " + (settings?.enabled ? statusStyles.healthy : statusStyles.failed)}>{settings?.enabled ? t("adminOps.monitorEnabled") : t("adminOps.monitorDisabled")}</span>
+              <span className={"rounded-full border px-3 py-1.5 text-xs font-black " + (settings?.auto_repair_enabled ? statusStyles.healthy : statusStyles.warning)}>{settings?.auto_repair_enabled ? t("adminOps.autoRepairEnabled") : t("adminOps.autoRepairDisabled")}</span>
             </div>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-slate-50 p-4">
-              <p className="text-sm font-black text-slate-800">چاودێری و ئاگادارکردنەوە</p>
-              <p className="mt-1 text-xs leading-6 text-slate-500">ئەگەر ناچالاک بکرێت، تەنها پشکنینی خۆکاری و ئاگادارییەکان دەوەستن؛ پشکنینی دەستی هەر کار دەکات.</p>
-              <button type="button" disabled={workingId === "settings" || !settings} onClick={() => void updateSettings(!settings!.enabled, settings!.auto_repair_enabled)} className={"mt-3 rounded-lg px-3 py-2 text-xs font-black text-white disabled:opacity-50 " + (settings?.enabled ? "bg-red-600" : "bg-green-600")}>{settings?.enabled ? "وەستاندنی ئەجێنت" : "چالاککردنی ئەجێنت"}</button>
+              <p className="text-sm font-black text-slate-800">{t("adminOps.monitoringAlerts")}</p>
+              <p className="mt-1 text-xs leading-6 text-slate-500">{t("adminOps.monitoringHelp")}</p>
+              <button type="button" disabled={workingId === "settings" || !settings} onClick={() => void updateSettings(!settings!.enabled, settings!.auto_repair_enabled)} className={"mt-3 rounded-lg px-3 py-2 text-xs font-black text-white disabled:opacity-50 " + (settings?.enabled ? "bg-red-600" : "bg-green-600")}>{settings?.enabled ? t("adminOps.stopAgent") : t("adminOps.enableAgent")}</button>
             </div>
             <div className="rounded-xl bg-slate-50 p-4">
-              <p className="text-sm font-black text-slate-800">چارەسەری خۆکار</p>
-              <p className="mt-1 text-xs leading-6 text-slate-500">Retry ـی سنووردار، دووبارەکردنەوەی GitHub Job ـی شکستخواردوو ئەگەر Token هەبێت، و پشکنینی دوای کردار.</p>
-              <button type="button" disabled={workingId === "settings" || !settings} onClick={() => void updateSettings(settings!.enabled, !settings!.auto_repair_enabled)} className={"mt-3 rounded-lg px-3 py-2 text-xs font-black text-white disabled:opacity-50 " + (settings?.auto_repair_enabled ? "bg-amber-600" : "bg-green-600")}>{settings?.auto_repair_enabled ? "ناچالاککردنی چارەسەری خۆکار" : "چالاککردنی چارەسەری خۆکار"}</button>
+              <p className="text-sm font-black text-slate-800">{t("adminOps.autoRepair")}</p>
+              <p className="mt-1 text-xs leading-6 text-slate-500">{t("adminOps.autoRepairHelp")}</p>
+              <button type="button" disabled={workingId === "settings" || !settings} onClick={() => void updateSettings(settings!.enabled, !settings!.auto_repair_enabled)} className={"mt-3 rounded-lg px-3 py-2 text-xs font-black text-white disabled:opacity-50 " + (settings?.auto_repair_enabled ? "bg-amber-600" : "bg-green-600")}>{settings?.auto_repair_enabled ? t("adminOps.disableAutoRepair") : t("adminOps.enableAutoRepair")}</button>
             </div>
           </div>
           <div className="mt-4 grid gap-2 text-xs text-slate-500 sm:grid-cols-3">
-            <p>دوا پشکنین: <b className="text-slate-800">{formatDate(settings?.last_run_at ?? null)}</b></p>
-            <p>دوا Heartbeat: <b className="text-slate-800">{formatDate(settings?.last_heartbeat_at ?? null)}</b></p>
-            <p>دۆخی دوا دەور: <b className="text-slate-800">{settings?.last_run_status || "نەزانراو"} · {settings?.last_run_summary || ""}</b></p>
+            <p>{t("adminOps.lastScan")} <b className="text-slate-800">{formatDate(settings?.last_run_at ?? null, locale, t)}</b></p>
+            <p>{t("adminOps.lastHeartbeat")} <b className="text-slate-800">{formatDate(settings?.last_heartbeat_at ?? null, locale, t)}</b></p>
+            <p>{t("adminOps.lastRun")} <b className="text-slate-800">{settings?.last_run_status || t("adminOps.status.unknown")} · {settings?.last_run_summary || ""}</b></p>
           </div>
         </section>
 
         <section className="space-y-3" dir="rtl">
-          <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black text-[#0a2d50]">دۆخی خزمەتگوزارییەکان</h2><button type="button" onClick={() => void load()} disabled={refreshing} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700">{refreshing ? <LoaderCircle size={14} className="animate-spin"/> : <RefreshCw size={14}/>} نوێکردنەوە</button></div>
+          <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black text-[#0a2d50]">{t("adminOps.servicesStatus")}</h2><button type="button" onClick={() => void load()} disabled={refreshing} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700">{refreshing ? <LoaderCircle size={14} className="animate-spin"/> : <RefreshCw size={14}/>} نوێکردنەوە</button></div>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => {
               const meta = details(service.safe_details);
               return <article key={service.service_key} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="font-black text-[#0a2d50]">{serviceLabels[service.service_key] || service.display_name}</h3>
-                  <span className={"rounded-full border px-2.5 py-1 text-[11px] font-black " + (statusStyles[service.status] || statusStyles.unknown)}>{statusLabels[service.status] || statusLabels.unknown}</span>
+                  <h3 className="font-black text-[#0a2d50]">{serviceText(service.service_key, service.display_name)}</h3>
+                  <span className={"rounded-full border px-2.5 py-1 text-[11px] font-black " + (statusStyles[service.status] || statusStyles.unknown)}>{statusText(service.status, statusLabels.unknown)}</span>
                 </div>
                 {service.last_error && <p className="mt-3 text-xs leading-6 text-red-700">{service.last_error}</p>}
                 {meta.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{meta.map(([key, value]) => <span key={key} className="rounded-md bg-slate-50 px-2 py-1 text-[10px] text-slate-600">{key}: {value}</span>)}</div>}
                 <div className="mt-3 flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-                  <span>دوا پشکنین: {formatDate(service.last_checked_at)}</span>
+                  <span>{t("adminOps.lastCheck")} {formatDate(service.last_checked_at, locale, t)}</span>
                   {service.last_http_status && <span>HTTP {service.last_http_status}</span>}
                 </div>
               </article>;
@@ -357,20 +361,20 @@ export default function SystemOperationsPage() {
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir="rtl">
-          <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-600"/><h2 className="text-lg font-black text-[#0a2d50]">کێشە و ئاگادارییەکان ({incidents.length})</h2></div>
-          {incidents.length === 0 ? <p className="mt-4 rounded-xl bg-green-50 p-4 text-sm text-green-800">هیچ کێشەیەکی کراوە نییە.</p> : <div className="mt-4 space-y-3">
+          <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-600"/><h2 className="text-lg font-black text-[#0a2d50]">{t("adminOps.incidents")} ({incidents.length})</h2></div>
+          {incidents.length === 0 ? <p className="mt-4 rounded-xl bg-green-50 p-4 text-sm text-green-800">{t("adminOps.noOpenIncidents")}</p> : <div className="mt-4 space-y-3">
             {incidents.map((incident) => <article key={incident.id} className="rounded-xl border border-slate-200 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2"><b className="text-sm text-slate-900">{incident.title}</b><span className={"rounded-full border px-2 py-1 text-[10px] font-black " + (incident.severity === "critical" ? statusStyles.failed : statusStyles.warning)}>{incident.severity === "critical" ? "فۆری" : "ئاگاداری"}</span><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600">{incident.state === "acknowledged" ? "وەرگیراوە" : "کراوە"}</span></div>
-                <span className="text-[11px] text-slate-400">{formatDate(incident.last_seen_at)}</span>
+                <div className="flex flex-wrap items-center gap-2"><b className="text-sm text-slate-900">{incident.title}</b><span className={"rounded-full border px-2 py-1 text-[10px] font-black " + (incident.severity === "critical" ? statusStyles.failed : statusStyles.warning)}>{incident.severity === "critical" ? t("adminOps.critical") : t("adminOps.warning")}</span><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600">{incident.state === "acknowledged" ? t("adminOps.acknowledged") : t("adminOps.open")}</span></div>
+                <span className="text-[11px] text-slate-400">{formatDate(incident.last_seen_at, locale, t)}</span>
               </div>
               <p className="mt-2 text-sm leading-7 text-slate-700">{incident.summary}</p>
-              {incident.recommended_action && <p className="mt-2 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900"><b>هەنگاوی پێشنیارکراو:</b> {incident.recommended_action}</p>}
+              {incident.recommended_action && <p className="mt-2 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900"><b>{t("adminOps.recommendedAction")}</b> {incident.recommended_action}</p>}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[10px] text-slate-400">دووبارەبوونەوە: {incident.occurrences} جار</span>
+                <span className="text-[10px] text-slate-400">{t("adminOps.occurrences")} {incident.occurrences}</span>
                 <div className="flex gap-2">
-                  {incident.state === "open" && <button type="button" disabled={workingId === incident.id} onClick={() => void incidentAction(incident.id,"ack")} className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-black text-blue-800 disabled:opacity-50">وەرگرتنی ئاگاداری</button>}
-                  <button type="button" disabled={workingId === incident.id} onClick={() => void incidentAction(incident.id,"resolve")} className="rounded-lg bg-green-50 px-3 py-2 text-xs font-black text-green-800 disabled:opacity-50">داخستنی کێشە</button>
+                  {incident.state === "open" && <button type="button" disabled={workingId === incident.id} onClick={() => void incidentAction(incident.id,"ack")} className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-black text-blue-800 disabled:opacity-50">{t("adminOps.ackButton")}</button>}
+                  <button type="button" disabled={workingId === incident.id} onClick={() => void incidentAction(incident.id,"resolve")} className="rounded-lg bg-green-50 px-3 py-2 text-xs font-black text-green-800 disabled:opacity-50">{t("adminOps.resolve")}</button>
                 </div>
               </div>
             </article>)}
@@ -379,64 +383,64 @@ export default function SystemOperationsPage() {
 
         <section className="rounded-2xl border border-orange-200 bg-white p-5 shadow-sm" dir="rtl">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><CircleDollarSign size={20} className="text-orange-600"/> پارەدان و ڕێگەپێدان ({payments.length})</h2><p className="mt-1 text-xs leading-6 text-slate-500">هەر داواکارییەک لەگەڵ بڕ، دراو، هۆکار، فاکتور و کاریگەریی نەدانی پارە پیشان دەدرێت. کلیکی ڕێگەدان تەنها مۆڵەت تۆمار دەکات؛ پارە بە خۆکاری ناکێشرێت.</p></div>
-            <button type="button" onClick={() => setShowPaymentForm((value) => !value)} className="rounded-lg bg-orange-600 px-3 py-2 text-xs font-black text-white">{showPaymentForm ? "داخستنی فۆڕم" : "تۆمارکردنی داواکاری پارەدان"}</button>
+            <div><h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><CircleDollarSign size={20} className="text-orange-600"/> {t("adminOps.payments")} ({payments.length})</h2><p className="mt-1 text-xs leading-6 text-slate-500">{t("adminOps.paymentsDescription")}</p></div>
+            <button type="button" onClick={() => setShowPaymentForm((value) => !value)} className="rounded-lg bg-orange-600 px-3 py-2 text-xs font-black text-white">{showPaymentForm ? t("adminOps.closeForm") : t("adminOps.createPayment")}</button>
           </div>
 
           {showPaymentForm && <form onSubmit={createPayment} className="mt-4 grid gap-3 rounded-xl border border-orange-100 bg-orange-50/40 p-4 sm:grid-cols-2">
-            <label className="shakh-required-label text-sm font-bold">ناوی خزمەتگوزاری / کۆمپانیا *
-              <input required maxLength={80} value={form.provider} onChange={(e) => setForm({...form,provider:e.target.value})} placeholder="Vercel، Supabase، Domain..." className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
+            <label className="shakh-required-label text-sm font-bold">{t("adminOps.provider")} *
+              <input required maxLength={80} value={form.provider} onChange={(e) => setForm({...form,provider:e.target.value})} placeholder={t("adminOps.providerPlaceholder")} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
-            <label className="shakh-required-label text-sm font-bold">ناونیشانی پارەدان *
-              <input required maxLength={240} value={form.description} onChange={(e) => setForm({...form,description:e.target.value})} placeholder="نوێکردنەوەی پلانی مانگانە..." className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
+            <label className="shakh-required-label text-sm font-bold">{t("adminOps.paymentTitle")} *
+              <input required maxLength={240} value={form.description} onChange={(e) => setForm({...form,description:e.target.value})} placeholder={t("adminOps.paymentTitlePlaceholder")} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
-            <label className="shakh-required-label text-sm font-bold sm:col-span-2">هۆکاری پارەدان *
-              <textarea required maxLength={1000} rows={2} value={form.reason} onChange={(e) => setForm({...form,reason:e.target.value})} placeholder="بۆچی ئەم پارەدانە پێویستە؟" className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
+            <label className="shakh-required-label text-sm font-bold sm:col-span-2">{t("adminOps.paymentReason")} *
+              <textarea required maxLength={1000} rows={2} value={form.reason} onChange={(e) => setForm({...form,reason:e.target.value})} placeholder={t("adminOps.paymentReasonPlaceholder")} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
-            <label className="shakh-required-label text-sm font-bold">بڕی پارە *
+            <label className="shakh-required-label text-sm font-bold">{t("adminOps.amountRequired")} *
               <input required type="number" min="0.01" step="0.01" value={form.amount} onChange={(e) => setForm({...form,amount:e.target.value})} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
-            <label className="shakh-required-label text-sm font-bold">دراو *
-              <select value={form.currency} onChange={(e) => setForm({...form,currency:e.target.value})} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"><option value="USD">USD — دۆلار</option><option value="IQD">IQD — دیناری عێراقی</option><option value="EUR">EUR — یۆرۆ</option><option value="GBP">GBP — پاوەند</option></select>
+            <label className="shakh-required-label text-sm font-bold">{t("adminOps.currency")} *
+              <select value={form.currency} onChange={(e) => setForm({...form,currency:e.target.value})} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"><option value="USD">USD — {t("adminOps.currencyUSD")}</option><option value="IQD">IQD — {t("adminOps.currencyIQD")}</option><option value="EUR">EUR — {t("adminOps.currencyEUR")}</option><option value="GBP">GBP — {t("adminOps.currencyGBP")}</option></select>
             </label>
-            <label className="text-sm font-bold text-slate-700">کرێ و باجی زیادە
+            <label className="text-sm font-bold text-slate-700">{t("adminOps.extraFees")}
               <input type="number" min="0" step="0.01" value={form.feeAmount} onChange={(e) => setForm({...form,feeAmount:e.target.value})} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
-            <label className="text-sm font-bold text-slate-700">ژمارەی فاکتور
+            <label className="text-sm font-bold text-slate-700">{t("adminOps.invoiceNumber")}
               <input value={form.reference} onChange={(e) => setForm({...form,reference:e.target.value})} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
-            <label className="text-sm font-bold text-slate-700 sm:col-span-2">لینکی فەرمی فاکتور (HTTPS)
+            <label className="text-sm font-bold text-slate-700 sm:col-span-2">{t("adminOps.invoiceLink")}
               <input type="url" value={form.invoiceUrl} onChange={(e) => setForm({...form,invoiceUrl:e.target.value})} placeholder="https://..." dir="ltr" className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-left text-sm text-slate-900"/>
             </label>
-            <label className="text-sm font-bold text-slate-700">کۆتایی پارەدان
+            <label className="text-sm font-bold text-slate-700">{t("adminOps.dueDate")}
               <input type="datetime-local" value={form.dueAt} onChange={(e) => setForm({...form,dueAt:e.target.value})} dir="ltr" className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
-            <label className="text-sm font-bold text-slate-700">کاریگەریی نەدانی پارە
-              <input value={form.impact} onChange={(e) => setForm({...form,impact:e.target.value})} placeholder="بۆ نموونە: وەستانی ناردنی ئیمەیڵ" className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
+            <label className="text-sm font-bold text-slate-700">{t("adminOps.nonPaymentImpact")}
+              <input value={form.impact} onChange={(e) => setForm({...form,impact:e.target.value})} placeholder={t("adminOps.impactPlaceholder")} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
             </label>
             <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[11px] leading-6 text-slate-500">تۆمارکردن پارە خەرج ناکات؛ دوای پشکنینی زانیارییەکان، داواکارییەکە بە جیاوازی ڕێگەپێدان وەردەگرێت.</p>
-              <button type="submit" disabled={savingPayment} className="rounded-xl bg-[#f47721] px-5 py-3 text-sm font-black text-white disabled:opacity-50">{savingPayment ? "پاشەکەوت دەکرێت..." : "تۆمارکردنی داواکاری"}</button>
+              <p className="text-[11px] leading-6 text-slate-500">{t("adminOps.recordingNoCharge")}</p>
+              <button type="submit" disabled={savingPayment} className="rounded-xl bg-[#f47721] px-5 py-3 text-sm font-black text-white disabled:opacity-50">{savingPayment ? t("adminOps.saving") : t("adminOps.submitPayment")}</button>
             </div>
           </form>}
 
           <div className="mt-4 space-y-3">
-            {payments.length === 0 ? <p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">هیچ داواکاری پارەدانێک تۆمار نەکراوە.</p> : payments.map((payment) => (
+            {payments.length === 0 ? <p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">{t("adminOps.noPaymentRequests")}</p> : payments.map((payment) => (
               <article key={payment.id} className="rounded-xl border border-slate-200 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div><div className="flex flex-wrap items-center gap-2"><b className="text-sm text-slate-900">{payment.provider} · {payment.description}</b><span className={"rounded-full border px-2 py-1 text-[10px] font-black " + (payment.status === "pending" ? statusStyles.warning : payment.status === "authorized" ? statusStyles.healthy : payment.status === "rejected" ? statusStyles.failed : statusStyles.unknown)}>{payment.status === "pending" ? "چاوەڕوانی ڕێگەپێدان" : payment.status === "authorized" ? "ڕێگەپێدراو · چاوەڕوانی پارەدان" : payment.status === "rejected" ? "ڕەتکراوەتەوە" : payment.status === "paid" ? "پارە دراوە" : "بەسەرچووە"}</span></div>
-                    <p className="mt-2 text-sm font-black text-[#0a2d50]">{Number(payment.amount).toLocaleString("en-US")} {payment.currency}{Number(payment.fee_amount) > 0 ? " + " + Number(payment.fee_amount).toLocaleString("en-US") + " " + payment.currency + " کرێ" : ""}</p>
+                  <div><div className="flex flex-wrap items-center gap-2"><b className="text-sm text-slate-900">{payment.provider} · {payment.description}</b><span className={"rounded-full border px-2 py-1 text-[10px] font-black " + (payment.status === "pending" ? statusStyles.warning : payment.status === "authorized" ? statusStyles.healthy : payment.status === "rejected" ? statusStyles.failed : statusStyles.unknown)}>{payment.status === "pending" ? t("adminOps.pendingAuthorization") : payment.status === "authorized" ? t("adminOps.authorizedPendingPayment") : payment.status === "rejected" ? t("adminOps.paymentRejected") : payment.status === "paid" ? t("adminOps.paid") : t("adminOps.expired")}</span></div>
+                    <p className="mt-2 text-sm font-black text-[#0a2d50]">{Number(payment.amount).toLocaleString("en-US")} {payment.currency}{Number(payment.fee_amount) > 0 ? " + " + Number(payment.fee_amount).toLocaleString("en-US") + " " + payment.currency + t("adminOps.extraFeeSuffix") : ""}</p>
                     <p className="mt-1 text-xs leading-6 text-slate-600">{payment.reason}</p>
-                    {payment.impact_if_unpaid && <p className="mt-1 text-xs text-amber-800">کاریگەریی نەدانی پارە: {payment.impact_if_unpaid}</p>}
-                    <p className="mt-1 text-[11px] text-slate-400">فاکتور: {payment.request_reference || "ژمارەی فاکتور نییە"} · کاتی داوا: {formatDate(payment.created_at)} · کۆتایی: {formatDate(payment.due_at)}</p>
+                    {payment.impact_if_unpaid && <p className="mt-1 text-xs text-amber-800">{t("adminOps.nonPaymentImpact")}: {payment.impact_if_unpaid}</p>}
+                    <p className="mt-1 text-[11px] text-slate-400">{t("adminOps.invoiceRef")} {payment.request_reference || t("adminOps.invoiceNumberMissing")} · {t("adminOps.requestedAt")} {formatDate(payment.created_at, locale, t)} · {t("adminOps.due")} {formatDate(payment.due_at, locale, t)}</p>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {payment.status === "pending" && <>
-                    <button type="button" disabled={workingId === payment.id} onClick={() => void paymentAction(payment.id,"authorize")} className="inline-flex items-center gap-1 rounded-lg bg-green-600 px-3 py-2 text-xs font-black text-white disabled:opacity-50"><CheckCircle2 size={14}/> ڕێگەدان بە پارەدان</button>
-                    <button type="button" disabled={workingId === payment.id} onClick={() => void paymentAction(payment.id,"reject")} className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-3 py-2 text-xs font-black text-red-800 disabled:opacity-50"><Ban size={14}/> ڕەتکردنەوە</button>
+                    <button type="button" disabled={workingId === payment.id} onClick={() => void paymentAction(payment.id,"authorize")} className="inline-flex items-center gap-1 rounded-lg bg-green-600 px-3 py-2 text-xs font-black text-white disabled:opacity-50"><CheckCircle2 size={14}/> {t("adminOps.authorizeButton")}</button>
+                    <button type="button" disabled={workingId === payment.id} onClick={() => void paymentAction(payment.id,"reject")} className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-3 py-2 text-xs font-black text-red-800 disabled:opacity-50"><Ban size={14}/> {t("adminOps.rejectButton")}</button>
                   </>}
-                  {payment.status === "authorized" && payment.invoice_url && <a href={payment.invoice_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-3 py-2 text-xs font-black text-blue-800">کردنەوەی فاکتور و تەواوکردنی پارەدان <ExternalLink size={14}/></a>}
+                  {payment.status === "authorized" && payment.invoice_url && <a href={payment.invoice_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-3 py-2 text-xs font-black text-blue-800">{t("adminOps.openInvoice")} <ExternalLink size={14}/></a>}
                 </div>
               </article>
             ))}
@@ -444,28 +448,28 @@ export default function SystemOperationsPage() {
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir="rtl">
-          <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><Wrench size={20}/> مێژووی کردارە خۆکارەکان</h2>
-          {actions.length === 0 ? <p className="mt-4 text-sm text-slate-500">هێشتا کردارێک تۆمار نەکراوە.</p> : <div className="mt-3 divide-y divide-slate-100">
+          <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><Wrench size={20}/> {t("adminOps.actionHistory")}</h2>
+          {actions.length === 0 ? <p className="mt-4 text-sm text-slate-500">{t("adminOps.noActions")}</p> : <div className="mt-3 divide-y divide-slate-100">
             {actions.map((action) => <div key={action.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-              <div className="min-w-0"><b className="block text-sm text-slate-800">{action.summary}</b><span className="mt-1 block text-[10px] text-slate-400">{action.action_type} · {formatDate(action.started_at)}</span></div>
-              <span className={"rounded-full border px-2.5 py-1 text-[10px] font-black " + (action.status === "succeeded" ? statusStyles.healthy : action.status === "failed" ? statusStyles.failed : statusStyles.warning)}>{action.status === "succeeded" ? "سەرکەوتوو" : action.status === "failed" ? "شکستخواردوو" : action.status === "started" ? "لە جێبەجێکردندایە" : action.status === "awaiting_approval" ? "چاوەڕوانی ڕێگەپێدان" : "جێبەجێ نەکرا"}</span>
+              <div className="min-w-0"><b className="block text-sm text-slate-800">{action.summary}</b><span className="mt-1 block text-[10px] text-slate-400">{action.action_type} · {formatDate(action.started_at, locale, t)}</span></div>
+              <span className={"rounded-full border px-2.5 py-1 text-[10px] font-black " + (action.status === "succeeded" ? statusStyles.healthy : action.status === "failed" ? statusStyles.failed : statusStyles.warning)}>{action.status === "succeeded" ? t("adminOps.actionStatus.succeeded") : action.status === "failed" ? t("adminOps.actionStatus.failed") : action.status === "started" ? t("adminOps.actionStatus.started") : action.status === "awaiting_approval" ? t("adminOps.actionStatus.awaiting") : t("adminOps.actionStatus.notExecuted")}</span>
             </div>)}
           </div>}
         </section>
 
         <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm" dir="rtl">
           <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-700"/><h2 className="text-lg font-black text-amber-950">پەیوەندییە تەکنیکییە ماوەکان</h2></div>
-          <p className="mt-2 text-xs leading-6 text-amber-900">چاودێریی گشتی ئێستا کار دەکات؛ بۆ ئەوەی ئەجێنت بتوانێت کردارەکانی بەڕێوەبردنی Vercel، Resend و GitHub بە خۆکاری زیاتر ئەنجام بدات، ئەم کلیلانە لە شوێنی نهێنییەکانی Supabase دابنێ. کلیلەکان لەم پەڕەیەدا پیشان نادرێن.</p>
+          <p className="mt-2 text-xs leading-6 text-amber-900">{t("adminOps.technicalNote")}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">VERCEL_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Deployments: read بۆ دۆخی Production.</p></div>
-            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">RESEND_API_KEY</b><p className="mt-1 text-[11px] leading-5 text-slate-500">مۆڵەتی Domains: read بۆ پشتڕاستکردنەوەی دۆمەین و ئیمەیڵ.</p></div>
-            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">GITHUB_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">Contents: read و Actions: write بۆ Retry ـی Workflow ـی شکستخواردوو.</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">VERCEL_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">{t("adminOps.vercelToken")}</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">RESEND_API_KEY</b><p className="mt-1 text-[11px] leading-5 text-slate-500">{t("adminOps.resendKey")}</p></div>
+            <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">GITHUB_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">{t("adminOps.githubToken")}</p></div>
           </div>
-          <a href="https://supabase.com/dashboard/project/zafspwzqxxddbfmtjziq/functions/secrets" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0a2d50] px-4 py-3 text-xs font-black text-white">کردنەوەی شوێنی Secret ـەکانی Edge Functions <ExternalLink size={15}/></a>
+          <a href="https://supabase.com/dashboard/project/zafspwzqxxddbfmtjziq/functions/secrets" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0a2d50] px-4 py-3 text-xs font-black text-white">{t("adminOps.openSecrets")} <ExternalLink size={15}/></a>
         </section>
 
         <p className="rounded-xl bg-slate-50 p-4 text-xs leading-7 text-slate-500" dir="rtl">
-          سنووری ئاسایش: ئەجێنت هەڵە و خزمەتگوزارییەکان پشکنین و Retry ـی سنووردار دەکات. بۆ پشکنینی وردی Vercel و Resend، کلیلەکانی API دەبێت لە Supabase Edge Function Secrets دابنرێن. هیچ Secret لەم داشبۆردە پیشان نادرێت. ڕێگەپێدان بە پارەدان بە تەنها مۆڵەتە؛ پارە لە ئەپەوە ناکێشرێت.
+          {t("adminOps.securityBoundary")}
         </p>
       </div>
     </main>
