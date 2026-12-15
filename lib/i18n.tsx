@@ -880,6 +880,8 @@ const messages: Record<ShakhLocale, Messages> = {
     "store.cameraHttps": "دڵنیابە لەوەی سایت بە HTTPS کراوەتەوە و مۆڵەتی کامێرا بۆ وێبگەڕ چالاکە.",
     "store.close": "داخستن",
     "store.capture": "وێنە بگرە",
+    "store.marketControl": "کۆنترۆڵی پۆست و بازاڕ",
+    "store.storeActive": "دوکان چالاکە",
 
   },
   ar: {
@@ -1766,6 +1768,8 @@ const messages: Record<ShakhLocale, Messages> = {
     "store.cameraHttps": "تأكد من فتح الموقع عبر HTTPS وتفعيل إذن الكاميرا في المتصفح.",
     "store.close": "إغلاق",
     "store.capture": "التقط الصورة",
+    "store.marketControl": "إدارة المنشورات والسوق",
+    "store.storeActive": "المتجر نشط",
 
   },
   en: {
@@ -2652,6 +2656,8 @@ const messages: Record<ShakhLocale, Messages> = {
     "store.cameraHttps": "Make sure the site is opened over HTTPS and camera permission is enabled in your browser.",
     "store.close": "Close",
     "store.capture": "Capture photo",
+    "store.marketControl": "Post and marketplace controls",
+    "store.storeActive": "Store is active",
 
   },
 };
