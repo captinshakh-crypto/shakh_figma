@@ -436,7 +436,7 @@ export default function OrdersPage() {
                         </div>
                       ) : null}
 
-                      <h3 className="mt-5 flex items-center gap-2 font-black"><Clock3 size={17}/> مێژووی داواکاری</h3>
+                      <h3 className="mt-5 flex items-center gap-2 font-black"><Clock3 size={17}/> {t("orders.history")}</h3>
                       <div className="mt-3 overflow-hidden rounded-xl border border-slate-100 divide-y divide-slate-100">
                         {[...events].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).map((event, index) => (
                           <div key={event.id} className="flex items-start gap-3 p-3">
