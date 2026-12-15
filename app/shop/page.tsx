@@ -105,7 +105,7 @@ const categoryEmojis: Record<string, string> = {
 
 export default function ShopPage() {
   const { t, direction } = useShakhLanguage();
-  const localizedStoreTypes = localizedStoreTypes.map((type) => ({ ...type, label: t(`shop.storeType.${type.value}`) }));
+  const localizedStoreTypes = storeTypes.map((type) => ({ ...type, label: t(`shop.storeType.${type.value}`) }));
   const localizedTypeLabels = Object.fromEntries(localizedStoreTypes.map((type) => [type.value, type.label])) as Record<string, string>;
   const localizedUnitLabels: Record<string, string> = Object.fromEntries(
     Object.keys(unitLabels).map((key) => [key, t(`shop.unit.${key}`)]),
