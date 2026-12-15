@@ -312,7 +312,7 @@ export default function DeliveriesPage() {
                       )}
                       <h2 className="mt-4 flex items-center gap-2 font-black"><Package size={17}/> {t("deliveries.products")}</h2>
                       <div className="mt-2 divide-y rounded-xl border">
-                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><div className="text-right"><b>{item.line_total_iqd.toLocaleString("en-US")} د.ع</b>{item.merchant_commission_line_snapshot_iqd>0&&<p className="mt-1 text-xs text-orange-700">{t("orders.commission")} {item.merchant_commission_line_snapshot_iqd.toLocaleString("en-US")} د.ع</p>}</div></div>)}
+                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><div className="text-right"><b>{item.line_total_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>{item.merchant_commission_line_snapshot_iqd>0&&<p className="mt-1 text-xs text-orange-700">{t("orders.commission")} {item.merchant_commission_line_snapshot_iqd.toLocaleString("en-US")} {t("currency.iqd")}</p>}</div></div>)}
                       </div>
                       <div className="mt-4">
                         <h3 className="flex items-center gap-2 text-sm font-black"><Clock3 size={16}/> {t("deliveries.history")}</h3>
@@ -322,9 +322,9 @@ export default function DeliveriesPage() {
                       </div>
                     </div>
                     <aside className="h-fit rounded-xl bg-shakh-mist p-4">
-                      <p className="text-xs text-slate-500">{t("deliveries.fee")}</p><b className="mt-1 block text-xl">{order.delivery_fee_iqd.toLocaleString("en-US")} د.ع</b>
-                      <p className="mt-3 text-xs text-slate-500">{t("deliveries.captainShare")}</p><b className="mt-1 block text-lg text-shakh-blue">{order.captain_delivery_share_iqd.toLocaleString("en-US")} د.ع</b>
-                      <p className="mt-3 text-xs text-slate-500">{t("deliveries.shakhShare")}</p><b className="mt-1 block text-lg text-shakh-orange">{order.platform_delivery_share_iqd.toLocaleString("en-US")} د.ع</b>
+                      <p className="text-xs text-slate-500">{t("deliveries.fee")}</p><b className="mt-1 block text-xl">{order.delivery_fee_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
+                      <p className="mt-3 text-xs text-slate-500">{t("deliveries.captainShare")}</p><b className="mt-1 block text-lg text-shakh-blue">{order.captain_delivery_share_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
+                      <p className="mt-3 text-xs text-slate-500">{t("deliveries.shakhShare")}</p><b className="mt-1 block text-lg text-shakh-orange">{order.platform_delivery_share_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
                       {order.status === "ready_for_pickup" && (
                         <button disabled={busyId === order.id} onClick={() => void claimDelivery(order.id)} className="mt-5 w-full rounded-xl bg-shakh-orange p-3 text-sm font-bold text-white disabled:opacity-50">
                           {busyId === order.id ? t("deliveries.wait") : t("deliveries.claim")}
