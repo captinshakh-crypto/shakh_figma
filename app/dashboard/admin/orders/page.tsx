@@ -144,7 +144,7 @@ export default function AdminOrdersPage() {
                       )}
                       <h2 className="mt-4 flex items-center gap-2 font-black"><Package size={17}/> {t("orders.products")}</h2>
                       <div className="mt-2 divide-y rounded-xl border">
-                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><b>{item.line_total_iqd.toLocaleString("en-US")} د.ع</b></div>)}
+                        {orderItems.map((item) => <div key={item.id} className="flex justify-between gap-3 p-3 text-sm"><span>{item.product_title_snapshot} × {item.quantity}</span><b>{item.line_total_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b></div>)}
                       </div>
                       <div className="mt-4">
                         <h3 className="flex items-center gap-2 text-sm font-black"><Clock3 size={16}/> {t("orders.history")}</h3>
