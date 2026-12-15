@@ -15,6 +15,8 @@ import HeroAdvertisementBanner from "@/components/hero-advertisement";
 import ShakhBrand from "@/components/shakh-brand";
 import { NotificationsHeaderBell } from "@/components/notifications-center";
 import { SupportContactSection } from "@/components/support-contact";
+import LanguageSwitcher from "@/components/language-switcher";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type ProfileSummary = {
   full_name: string;
@@ -190,6 +192,7 @@ const benefits = [
 ];
 
 export default function HomePage() {
+  const { t, direction } = useShakhLanguage();
   const [profile, setProfile] = useState<ProfileSummary | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
@@ -229,7 +232,7 @@ export default function HomePage() {
   const accountLabel = authLoading ? "..." : profile ? profile.full_name : "چوونەژوورەوە";
 
   return (
-    <main className="shakh-landing-v3 min-h-screen overflow-hidden bg-[#f5f8fc] text-[#102f49]">
+    <main className="shakh-landing-v3 min-h-screen overflow-hidden bg-[#f5f8fc] text-[#102f49]" dir={direction}>
       <div className="bg-[#f47721] px-4 py-2 text-center text-[11px] font-black text-white sm:text-xs">
         شاخ ستۆر · بازاڕی ئۆنلاین و خزمەتی گەیاندن لە یەک شوێن
       </div>
@@ -252,6 +255,7 @@ export default function HomePage() {
             <button type="submit">گەڕان</button>
           </form>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LanguageSwitcher compact />
             <Link href="/cart" aria-label="دیاریکردنی شوێنی گەیاندن" title="شوێنی گەیاندن لە کاتی داواکاری" className="shakh-home-location">
               <MapPin size={17}/><span>شوێنی گەیاندن</span>
             </Link>
