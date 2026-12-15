@@ -473,7 +473,7 @@ export default function AdminRewardTicketsPage() {
                         <span>{t("adminTickets.phone")} {entry.phone}</span>
                         <b>{t("adminTickets.order")} {entry.shortOrderId}</b>
                       </div>
-                      <div className="shakh-raffle-ticket-products">{entry.products.slice(0, 2).join("، ")}</div>
+                      <div className="shakh-raffle-ticket-products">{entry.products.slice(0, 2).join(t("adminTickets.listSeparator"))}</div>
                     </article>
                   );
                 })}
