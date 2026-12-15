@@ -102,7 +102,7 @@ export default function ResetPasswordPage() {
           <p className="mt-4 text-sm text-slate-600">{t("reset.wait")}</p>
         ) : !ready ? (
           <div className="mt-4 space-y-3">
-            <p className="text-sm text-slate-600">لینکی گۆڕینی وشەی نهێنی پشتڕاست نەکراوەتەوە یان بەسەرچووە.</p>
+            <p className="text-sm text-slate-600">{t("reset.invalidLink")}</p>
             <Link className="inline-block rounded-xl bg-shakh-orange px-4 py-3 font-bold text-white" href="/forgot-password">{t("reset.request")}</Link>
           </div>
         ) : (
