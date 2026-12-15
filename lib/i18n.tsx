@@ -587,7 +587,6 @@ const messages: Record<ShakhLocale, Messages> = {
     "dash.managePosts": "إدارة المنشورات",
     "dash.trackOrders": "متابعة الطلبات",
     "dash.loadError": "تعذر تحميل معلومات الحساب.",
-  },
     "cart.title": "السلة وإتمام الطلب",
     "cart.back": "العودة إلى السوق",
     "cart.empty": "سلتك فارغة",
