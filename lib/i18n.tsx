@@ -418,6 +418,9 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.backToShakhSections": "گەڕانەوە بۆ بەشەکانی شاخ ستۆر",
     "shop.variantPriceFrom": "لە ",
     "shop.close": "داخستن",
+    "shop.decreaseVariant": "کەمکردنەوەی بڕی جۆری",
+    "shop.increaseVariant": "زیادکردنی بڕی جۆری",
+    "shop.variantCountSelected": "جۆر هەڵبژێردراوە",
   },
   ar: {
     mobileNavigation: "التنقل على الهاتف", "سەرەتا": "الرئيسية", "بازاڕ": "السوق", "سەبەتە": "السلة", "ئاگاداری": "الإشعارات", "داشبۆرد": "لوحة التحكم", "چوونەژوورەوە": "تسجيل الدخول", "ئەدمین": "المشرف", language: "اللغة", home: "الرئيسية", marketplace: "السوق", stores: "المتاجر", benefits: "المميزات",
@@ -842,6 +845,9 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.backToShakhSections": "العودة إلى أقسام متجر شاخ",
     "shop.variantPriceFrom": "ابتداءً من ",
     "shop.close": "إغلاق",
+    "shop.decreaseVariant": "تقليل كمية النوع",
+    "shop.increaseVariant": "زيادة كمية النوع",
+    "shop.variantCountSelected": "أنواع محددة",
   },
   en: {
     mobileNavigation: "Mobile navigation", "سەرەتا": "Home", "بازاڕ": "Marketplace", "سەبەتە": "Cart", "ئاگاداری": "Notifications", "داشبۆرد": "Dashboard", "چوونەژوورەوە": "Sign in", "ئەدمین": "Admin", language: "Language", home: "Home", marketplace: "Marketplace", stores: "Stores", benefits: "Features",
@@ -1265,6 +1271,9 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.backToShakhSections": "Back to Shakh Store sections",
     "shop.variantPriceFrom": "From ",
     "shop.close": "Close",
+    "shop.decreaseVariant": "Decrease variant quantity",
+    "shop.increaseVariant": "Increase variant quantity",
+    "shop.variantCountSelected": "variants selected",
   },
 };
 
