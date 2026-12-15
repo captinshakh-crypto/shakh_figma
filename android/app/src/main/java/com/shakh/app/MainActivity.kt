@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
     private val filePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data
         val uris = if (result.resultCode == RESULT_OK && data != null) {
-            data.clipData?.let { clip -> Array(clip.itemCount) { index -> clip.itemAt(index).uri } }
+            data.clipData?.let { clip -> Array(clip.itemCount) { index -> clip.getItemAt(index).uri } }
                 ?: data.data?.let { arrayOf(it) }
         } else null
         fileChooserCallback?.onReceiveValue(uris)
