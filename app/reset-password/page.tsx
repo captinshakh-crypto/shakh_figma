@@ -57,7 +57,7 @@ export default function ResetPasswordPage() {
             : t("reset.invalidCode")
       );
     }
-  }, []);
+  }, [t]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
