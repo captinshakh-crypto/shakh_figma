@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { Enums } from "@/lib/supabase/database.types";
 import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, ShoppingCart, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
+import { shareProductToTikTok } from "@/lib/share-to-tiktok";
 import MerchantShopLocationControl from "@/components/merchant-shop-location-control";
 import ShakhStoreLocationControl from "@/components/shakh-store-location-control";
 
@@ -778,39 +779,25 @@ export default function StorePage() {
 
     const url = new URL("https://www.daim-post.online/shop");
     url.searchParams.set("product", product.id);
-    const shareUrl = url.toString();
-    const shareText = `${product.title} — ${formatIQD(product.price_iqd)}. ئەم کاڵایە لە شاخ ببینە.`;
+    const imageUrl = product.image_path
+      ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
+      : null;
+    const caption = `${product.title} — ${formatIQD(product.price_iqd)}. ئەم کاڵایە لە شاخ ببینە.`;
 
     try {
-      if (typeof navigator.share === "function") {
-        try {
-          await navigator.share({ title: product.title + " | SHAKH STORE", text: shareText, url: shareUrl });
-          setMessage("لینکی ئەم پۆستە شێر کرا.");
-          setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
-          return;
-        } catch (error) {
-          if (error instanceof DOMException && error.name === "AbortError") return;
-        }
-      }
-
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
-      } else {
-        const field = document.createElement("textarea");
-        field.value = shareUrl;
-        field.setAttribute("readonly", "");
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.appendChild(field);
-        field.select();
-        const copied = document.execCommand("copy");
-        field.remove();
-        if (!copied) throw new Error("Copy was not available");
-      }
-      setMessage("لینکی ئەم پۆستە کۆپی کرا؛ دەتوانیت بۆ کڕیارەکانت بینێریت.");
+      const result = await shareProductToTikTok({
+        title: product.title + " | SHAKH STORE",
+        caption,
+        url: url.toString(),
+        imageUrl,
+      });
+      if (result === "cancelled") return;
+      setMessage(result === "shared"
+        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
+        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
       setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
-      setMessage("شێرکردنی پۆست سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
     }
   }
 
@@ -1390,7 +1377,7 @@ export default function StorePage() {
                               <Link href={`/shop?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control is-preview" aria-label={`پیشاندانی ${product.title} لە بازاڕ`} title="بینینی پۆست لە بازاڕ">
                                 <ShoppingCart size={17}/>
                               </Link>
-                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`} title="ژمارەی شێرکردن لەم دانیشتنەدا">
+                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`} title="ناردنی وێنە و زانیاری بۆ TikTok">
                                 <Share2 size={15}/><span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
                               </button>
                               <span className="shakh-store-manage-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>

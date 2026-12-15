@@ -10,6 +10,7 @@ import {
   Share2, ShoppingCart,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { shareProductToTikTok } from "@/lib/share-to-tiktok";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
 import ShakhBrand from "@/components/shakh-brand";
 import { NotificationsHeaderBell } from "@/components/notifications-center";
@@ -49,30 +50,23 @@ function FeaturedProductsRail() {
   async function shareFeaturedProduct(product: FeaturedProduct) {
     const url = new URL("/shop", window.location.origin);
     url.searchParams.set("product", product.id);
-    const shareUrl = url.toString();
-    const markShared = () => setShareCounts((current) => ({
-      ...current,
-      [product.id]: (current[product.id] || 0) + 1,
-    }));
+    const imageUrl = product.image_path
+      ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
+      : null;
     try {
-      if (typeof navigator.share === "function") {
-        try {
-          await navigator.share({
-            title: product.title + " | SHAKH",
-            text: product.title + " لە بازاڕی شاخ ببینە.",
-            url: shareUrl,
-          });
-          markShared();
-          return;
-        } catch (error) {
-          if (error instanceof DOMException && error.name === "AbortError") return;
-        }
-      }
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard is unavailable");
-      await navigator.clipboard.writeText(shareUrl);
-      markShared();
+      const result = await shareProductToTikTok({
+        title: product.title + " | SHAKH",
+        caption: product.title + " لە بازاڕی شاخ ببینە.",
+        url: url.toString(),
+        imageUrl,
+      });
+      if (result === "cancelled") return;
+      setShareCounts((current) => ({
+        ...current,
+        [product.id]: (current[product.id] || 0) + 1,
+      }));
     } catch {
-      // No share count is recorded unless the native share or clipboard succeeds.
+      // Keep the page usable if the browser blocks sharing or downloading.
     }
   }
 
@@ -151,7 +145,7 @@ function FeaturedProductsRail() {
                       onClick={() => void shareFeaturedProduct(product)}
                       className="shakh-home-featured-toolbar-control"
                       aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`}
-                      title="ژمارەی شێرکردن لەم دانیشتنەدا"
+                      title="ناردنی وێنە و زانیاری بۆ TikTok"
                     >
                       <Share2 size={15}/>
                       <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
