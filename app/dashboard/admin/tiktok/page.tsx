@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, ExternalLink, LoaderCircle, ShieldCheck, Video, Image as ImageIcon, Unplug, UploadCloud, RefreshCw, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import type { TikTokCreatorInfo } from "@/lib/tiktok/server";
 
 type Product = {
   id: string;
@@ -28,9 +27,15 @@ type TikTokConnection = {
   scopes: string[];
 };
 
-type CreatorInfo = TikTokCreatorInfo & {
+type CreatorInfo = {
+  creator_avatar_url?: string;
+  creator_username?: string;
   creator_nickname?: string;
   privacy_level_options?: string[];
+  comment_disabled?: boolean;
+  duet_disabled?: boolean;
+  stitch_disabled?: boolean;
+  max_video_post_duration_sec?: number;
   can_post?: boolean;
 };
 
@@ -209,9 +214,6 @@ export default function AdminTikTokPage() {
 
   useEffect(() => {
     if (!selectedProduct) return;
-    const link = new URL("/shop", window.location.origin);
-    link.searchParams.set("product", selectedProduct.id);
-    const price = Number(selectedProduct.price_iqd).toLocaleString("en-US");
     const defaultCaption = selectedProduct.description || "";
     setTitle(selectedProduct.title.slice(0, 90));
     setCaption(defaultCaption);
