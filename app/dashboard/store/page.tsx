@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Enums } from "@/lib/supabase/database.types";
-import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, ShoppingCart, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
+import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, Video, ShoppingCart, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
 import { shareProductToTikTok } from "@/lib/share-to-tiktok";
 import MerchantShopLocationControl from "@/components/merchant-shop-location-control";
@@ -1380,6 +1380,9 @@ export default function StorePage() {
                               <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`} title="ناردنی وێنە و زانیاری بۆ TikTok">
                                 <Share2 size={15}/><span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
                               </button>
+                              {isAdmin && <Link href={`/dashboard/admin/tiktok?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control" aria-label={`ئامادەکردنی پۆستی ${product.title} بۆ TikTok`} title="بڵاوکردنەوەی پۆستی تەواو لە TikTok">
+                                <Video size={15}/>
+                              </Link>}
                               <span className="shakh-store-manage-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
                                 <Eye size={15}/><span>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
                               </span>
