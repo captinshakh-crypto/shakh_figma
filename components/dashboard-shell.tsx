@@ -31,6 +31,8 @@ import {
 } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
 import { createClient } from "@/lib/supabase/client";
+import LanguageSwitcher from "@/components/language-switcher";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type DashboardItem = {
   href: string;
@@ -49,6 +51,7 @@ const roleLabels: Record<string, string> = {
 };
 
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
+  const { direction, t } = useShakhLanguage();
   const pathname = usePathname();
   const router = useRouter();
   const [role, setRole] = useState("customer");
@@ -186,7 +189,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   }
 
   return (
-    <div className={"shakh-dashboard-shell shakh-dashboard-role-" + role} data-role={role} dir="rtl">
+    <div className={"shakh-dashboard-shell shakh-dashboard-role-" + role} data-role={role} dir={direction}>
       <button
         type="button"
         aria-label="داخستنی مینۆ"
@@ -228,7 +231,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         <div className="shakh-dashboard-sidebar-footer">
           <Link href="/" onClick={() => setMobileOpen(false)} className="shakh-dashboard-support-link">
             <Home size={18} />
-            <span>گەڕانەوە بۆ سەرەکی شاخ</span>
+            <span>{t("backHome")}</span>
           </Link>
           <Link href="/support" onClick={() => setMobileOpen(false)} className="shakh-dashboard-support-link">
             <Headset size={18} />
@@ -236,7 +239,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           </Link>
           <button type="button" onClick={() => void logout()} className="shakh-dashboard-logout">
             <LogOut size={18} />
-            <span>دەرچوون لە هەژمار</span>
+            <span>{t("logout")}</span>
           </button>
           <span className="shakh-dashboard-version">SHAKH STORE · DASHBOARD</span>
         </div>
@@ -250,15 +253,16 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             </Link>
             <span className="shakh-dashboard-topbar-divider" aria-hidden="true"/>
             <div className="shakh-dashboard-topbar-title" dir="rtl">
-              <span>پانێڵی بەڕێوەبردن</span>
+              <span>{t("panel")}</span>
               <b>{pageTitle}</b>
             </div>
           </div>
           <div className="shakh-dashboard-topbar-actions">
+            <LanguageSwitcher compact />
             <span className="shakh-dashboard-role-pill">{roleLabels[role] || "بەکارهێنەر"}</span>
             <Link href="/shop" className="shakh-dashboard-topbar-link">
               <ShoppingBag size={17}/>
-              <span>بازاڕ</span>
+              <span>{t("marketplace")}</span>
             </Link>
             <Link href="/support" className="shakh-dashboard-topbar-link">
               <Headset size={17}/>
