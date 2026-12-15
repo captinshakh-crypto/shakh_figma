@@ -28,7 +28,6 @@ export async function GET(request: NextRequest) {
   const storedState = request.cookies.get("shakh_tiktok_oauth_state")?.value;
   const code = params.get("code");
   const oauthError = params.get("error");
-  const oauthErrorDescription = params.get("error_description");
 
   if (!storedState || !returnedState || storedState.length < 32 || returnedState !== storedState) {
     return finishRedirect(request, "?error=state_mismatch");
