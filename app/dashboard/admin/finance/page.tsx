@@ -7,6 +7,7 @@ import {
   Wallet, X, History, ShieldCheck
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type SubscriptionPlan = {
   id: string;
@@ -120,23 +121,17 @@ function formatIQD(value: number) {
   return `${Math.round(Number(value) || 0).toLocaleString("en-US")} د.ع`;
 }
 
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("ckb-IQ", {
+function formatDate(value: string, locale: string = "ckb") {
+  return new Intl.DateTimeFormat(locale === "ckb" ? "ckb-IQ" : locale === "ar" ? "ar-IQ" : "en-US", {
     dateStyle: "medium",
     timeZone: "Asia/Baghdad",
   }).format(new Date(value));
 }
 
-function statusLabel(status: string) {
-  const labels: Record<string, string> = {
-    paid: "پارەدراو",
-    partial: "بەشێک پارەدراوە",
-    unpaid: "پارە نەدراوە",
-    overdue: "دواکەوتوو",
-    waived: "بەخشراو",
-    cancelled: "هەڵوەشاوەتەوە",
-  };
-  return labels[status] || status;
+function statusLabel(status: string, t: (key: string) => string) {
+  const key = `adminFinance.status.${status}`;
+  const value = t(key);
+  return value === key ? status : value;
 }
 
 function statusClass(status: string) {
@@ -148,6 +143,11 @@ function statusClass(status: string) {
 }
 
 export default function AdminFinancePage() {
+  const { t, direction, locale } = useShakhLanguage();
+  const localizedMetricLabels = Object.fromEntries(Object.keys(metricLabels).map((key) => [key, t(`adminFinance.metric.${key}`)])) as Record<string, string>;
+  const paymentText = (value: string) => { const key = `adminFinance.payment.${value}`; const translated = t(key); return translated === key ? paymentLabels[value] || value : translated; };
+  const merchantText = (value: string) => { const key = `adminFinance.role.${value}`; const translated = t(key); return translated === key ? merchantLabels[value] || value : translated; };
+  const captainText = (value: string) => { const key = `adminFinance.role.${value}`; const translated = t(key); return translated === key ? captainLabels[value] || value : translated; };
   // Cast only this page's newly introduced database API until the generated
   // Supabase types are refreshed by the next schema type-generation step.
   const db = createClient();
@@ -227,7 +227,7 @@ export default function AdminFinancePage() {
     ].filter(Boolean);
 
     if (errors.length) {
-      setMessage("هەندێک لە داتاکانی ڕاپۆرت بارنەبوون: " + errors.map((error: any) => error.message).join(" · "));
+      setMessage(t("adminFinance.reportLoadWarning") + errors.map((error: any) => error.message).join(" · "));
     } else {
       setPlans((planResult.data || []) as SubscriptionPlan[]);
       setInvoices((invoiceResult.data || []) as SubscriptionInvoice[]);
@@ -242,7 +242,7 @@ export default function AdminFinancePage() {
 
   useEffect(() => {
     void load().catch((error) => {
-      setMessage(error instanceof Error ? error.message : "نەتوانرا ڕاپۆرت باربکرێت.");
+      setMessage(error instanceof Error ? error.message : t("adminFinance.loadError"));
       setLoading(false);
     });
     // The report intentionally reloads when month, metric, or entity filter changes.
@@ -335,7 +335,7 @@ export default function AdminFinancePage() {
       p_role_key: plan.role_key,
       p_monthly_fee_iqd: Number(plan.monthly_fee_iqd),
     });
-    setMessage(error ? error.message : "نرخی ئابونە پاشەکەوت کرا و مێژووی گۆڕانکاری تۆمار کرا.");
+    setMessage(error ? error.message : t("adminFinance.planSaved"));
     setBusy(false);
     if (!error) await load();
   }
@@ -346,9 +346,9 @@ export default function AdminFinancePage() {
       p_period_start: monthStart(month),
     });
     if (error) {
-      setMessage("دروستکردنی ئابونە سەرکەوتوو نەبوو: " + error.message);
+      setMessage(t("adminFinance.invoiceGenerateError") + error.message);
     } else {
-      setMessage(`${Number(data || 0).toLocaleString("en-US")} فاکتۆری نوێ بۆ ئەم مانگە دروست کرا. فاکتۆرە پێشووترەکان دووبارە دروست نەکران.`);
+      setMessage(`${Number(data || 0).toLocaleString("en-US")}${t("adminFinance.invoicesGenerated")}`);
       await load();
     }
     setBusy(false);
@@ -376,7 +376,7 @@ export default function AdminFinancePage() {
       p_note: transactionNote.trim() || undefined,
     });
     if (error) {
-      setMessage("تۆمارکردنی مامەڵە سەرکەوتوو نەبوو: " + error.message);
+      setMessage(t("adminFinance.transactionError") + error.message);
     } else {
       setMessage(transactionType === "payment"
         ? "پارەدانی ئابونە بە سەرکەوتوویی تۆمار کرا."
@@ -389,27 +389,27 @@ export default function AdminFinancePage() {
 
   function exportCsv() {
     const rows: (string | number)[][] = [
-      ["ڕاپۆرتی ئابونەی Shakh", month],
+      [t("adminFinance.csvTitle"), month],
       [],
-      ["ناوی ئەندام", "جۆر", "بڕی فاکتۆر", "پارەدراو", "گەڕاوە", "ماوە", "دوا بەروار", "دۆخ"],
+      [t("adminFinance.memberName"), t("adminFinance.type"), t("adminFinance.invoiceAmount"), t("adminFinance.paid"), t("adminFinance.refunded"), t("adminFinance.balance"), t("adminFinance.dueDate"), t("adminFinance.status")],
       ...invoices.map((invoice) => [
         invoice.display_name,
-        invoice.member_kind === "merchant" ? "دوکاندار" : "کاپتن",
+        invoice.member_kind === "merchant" ? t("adminFinance.planMerchant") : t("adminFinance.planCaptain"),
         invoice.amount_iqd,
         invoice.paid_iqd,
         invoice.refunded_iqd,
         invoice.balance_iqd,
         invoice.due_on,
-        statusLabel(invoice.status),
+        statusLabel(invoice.status, t),
       ]),
       [],
-      ["مێژووی پارەدان و گەڕاندنەوە"],
-      ["ناو", "جۆری مامەڵە", "بڕ", "ڕێگای پارەدان", "بەروار", "تێبینی"],
+      [t("adminFinance.invoiceHistory")],
+      [t("adminFinance.name"), t("adminFinance.transactionType"), t("adminFinance.amount"), t("adminFinance.paymentMethod"), t("adminFinance.date"), t("adminFinance.note")],
       ...transactions.map((item) => [
         item.display_name,
-        item.transaction_type === "payment" ? "پارەدان" : "گەڕاندنەوە",
+        item.transaction_type === "payment" ? t("adminFinance.transactionPayment") : t("adminFinance.transactionRefund"),
         item.amount_iqd,
-        paymentLabels[item.payment_method] || item.payment_method,
+        paymentText(item.payment_method),
         item.created_at,
         item.note || "",
       ]),
@@ -425,22 +425,22 @@ export default function AdminFinancePage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-3 py-6 sm:px-5 sm:py-8">
+    <main dir={direction} className="min-h-screen bg-slate-50 px-3 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Link href="/dashboard/admin" className="text-sm font-bold text-shakh-blue">← داشبۆردی سوپەر ئەدمین</Link>
-            <h1 className="mt-3 text-2xl font-black text-slate-900 sm:text-3xl">ناوەندی دارایی و ئابونەی Shakh</h1>
-            <p className="mt-1 text-sm text-slate-500">ئابونەی مانگانە، کۆمسیۆن، گەڕاندنەوە، جولەی بازاڕ و پشکنینی ژمێریاری</p>
+            <Link href="/dashboard/admin" className="text-sm font-bold text-shakh-blue">← {t("adminFinance.back")}</Link>
+            <h1 className="mt-3 text-2xl font-black text-slate-900 sm:text-3xl">{t("adminFinance.title")}</h1>
+            <p className="mt-1 text-sm text-slate-500">{t("adminFinance.subtitle")}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
               <CalendarDays size={17} className="text-slate-500"/>
-              <span className="text-xs font-bold text-slate-600">مانگ</span>
-              <input aria-label="مانگی ڕاپۆرت" type="month" value={month} onChange={(event) => setMonth(event.target.value)} className="min-w-0 bg-transparent text-sm font-bold outline-none"/>
+              <span className="text-xs font-bold text-slate-600">{t("adminFinance.month")}</span>
+              <input aria-label={t("adminFinance.monthAria")} type="month" value={month} onChange={(event) => setMonth(event.target.value)} className="min-w-0 bg-transparent text-sm font-bold outline-none"/>
             </label>
             <button type="button" onClick={() => void load()} disabled={loading || busy} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-700 disabled:opacity-50">
-              <RefreshCw size={16}/> نوێکردنەوە
+              <RefreshCw size={16}/> {t("adminFinance.refresh")}
             </button>
           </div>
         </div>
@@ -448,30 +448,30 @@ export default function AdminFinancePage() {
         {message && (
           <div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900">
             <span>{message}</span>
-            <button type="button" onClick={() => setMessage("")} aria-label="داخستن"><X size={17}/></button>
+            <button type="button" onClick={() => setMessage("")} aria-label={t("adminFinance.close")}><X size={17}/></button>
           </div>
         )}
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">ئابونەی دوکانداران</span><Store className="text-orange-500" size={20}/></div>
+            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">{t("adminFinance.merchantSubscriptions")}</span><Store className="text-orange-500" size={20}/></div>
             <p className="mt-3 text-2xl font-black text-orange-600">{formatIQD(subscriptionTotals.merchants.paid - subscriptionTotals.merchants.refunded)}</p>
-            <p className="mt-1 text-xs text-slate-500">وەرگیراو: {formatIQD(subscriptionTotals.merchants.paid)} · ماوە: {formatIQD(subscriptionTotals.merchants.balance)}</p>
+            <p className="mt-1 text-xs text-slate-500">{t("adminFinance.collected")} {formatIQD(subscriptionTotals.merchants.paid)} · {t("adminFinance.remaining")} {formatIQD(subscriptionTotals.merchants.balance)}</p>
           </div>
           <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">ئابونەی کاپتن</span><Bike className="text-blue-600" size={20}/></div>
+            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">{t("adminFinance.captainSubscriptions")}</span><Bike className="text-blue-600" size={20}/></div>
             <p className="mt-3 text-2xl font-black text-blue-700">{formatIQD(subscriptionTotals.captains.paid - subscriptionTotals.captains.refunded)}</p>
-            <p className="mt-1 text-xs text-slate-500">وەرگیراو: {formatIQD(subscriptionTotals.captains.paid)} · ماوە: {formatIQD(subscriptionTotals.captains.balance)}</p>
+            <p className="mt-1 text-xs text-slate-500">{t("adminFinance.collected")} {formatIQD(subscriptionTotals.captains.paid)} · {t("adminFinance.remaining")} {formatIQD(subscriptionTotals.captains.balance)}</p>
           </div>
           <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">کۆی کۆمسیۆنی شاخ</span><Activity className="text-violet-600" size={20}/></div>
+            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">{t("adminFinance.shakhCommission")}</span><Activity className="text-violet-600" size={20}/></div>
             <p className="mt-3 text-2xl font-black text-violet-700">{formatIQD(commissionRevenue)}</p>
-            <p className="mt-1 text-xs text-slate-500">بەپێی تۆماری داهاتی پلاتفۆرم</p>
+            <p className="mt-1 text-xs text-slate-500">{t("adminFinance.platformRevenueBasis")}</p>
           </div>
           <div className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">کۆی داهاتی net شاخ</span><Wallet className="text-emerald-600" size={20}/></div>
+            <div className="flex items-center justify-between"><span className="text-sm font-bold text-slate-500">{t("adminFinance.netRevenue")}</span><Wallet className="text-emerald-600" size={20}/></div>
             <p className="mt-3 text-2xl font-black text-emerald-700">{formatIQD(netRevenue)}</p>
-            <p className="mt-1 text-xs text-slate-500">کۆمسیۆن + ئابونەی خالصی وەرگیراو</p>
+            <p className="mt-1 text-xs text-slate-500">{t("adminFinance.netFormula")}</p>
           </div>
         </section>
 
@@ -482,12 +482,12 @@ export default function AdminFinancePage() {
               <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">{subscriptionTotals.merchants.count} فاکتۆر</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">فاکتۆرکراو</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.merchants.invoiced)}</b></div>
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">گەڕێندراو</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.merchants.refunded)}</b></div>
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">وەرگیراو</p><b className="mt-1 block text-lg text-green-700">{formatIQD(subscriptionTotals.merchants.paid)}</b></div>
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">ماوە بۆ وەرگرتن</p><b className="mt-1 block text-lg text-red-700">{formatIQD(subscriptionTotals.merchants.balance)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.invoiced")}</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.merchants.invoiced)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.refundAmount")}</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.merchants.refunded)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.received")}</p><b className="mt-1 block text-lg text-green-700">{formatIQD(subscriptionTotals.merchants.paid)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.toCollect")}</p><b className="mt-1 block text-lg text-red-700">{formatIQD(subscriptionTotals.merchants.balance)}</b></div>
             </div>
-            <p className="mt-3 text-xs text-slate-500">فاکتۆرەکان بۆ هەر دوکانێک و بەپێی نرخی پلانی جۆری دوکان دروست دەکرێن.</p>
+            <p className="mt-3 text-xs text-slate-500">{t("adminFinance.merchantInvoiceNote")}</p>
           </div>
           <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between gap-2">
@@ -495,23 +495,23 @@ export default function AdminFinancePage() {
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">{subscriptionTotals.captains.count} فاکتۆر</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">فاکتۆرکراو</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.captains.invoiced)}</b></div>
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">گەڕێندراو</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.captains.refunded)}</b></div>
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">وەرگیراو</p><b className="mt-1 block text-lg text-green-700">{formatIQD(subscriptionTotals.captains.paid)}</b></div>
-              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">ماوە بۆ وەرگرتن</p><b className="mt-1 block text-lg text-red-700">{formatIQD(subscriptionTotals.captains.balance)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.invoiced")}</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.captains.invoiced)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.refundAmount")}</p><b className="mt-1 block text-lg">{formatIQD(subscriptionTotals.captains.refunded)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.received")}</p><b className="mt-1 block text-lg text-green-700">{formatIQD(subscriptionTotals.captains.paid)}</b></div>
+              <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{t("adminFinance.toCollect")}</p><b className="mt-1 block text-lg text-red-700">{formatIQD(subscriptionTotals.captains.balance)}</b></div>
             </div>
-            <p className="mt-3 text-xs text-slate-500">کاپتنی شاخ و کاپتنی تایبەت بە دوکان بە دوو پلانی جیاواز هەژمار دەکرێن.</p>
+            <p className="mt-3 text-xs text-slate-500">{t("adminFinance.captainPlanNote")}</p>
           </div>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-lg font-black">ڕێکخستنی نرخی ئابونەی مانگانە</h2>
-              <p className="mt-1 text-sm text-slate-500">نرخی هەر جۆری دوکان و کاپتن لێرە بە دینار دیاری دەکرێت؛ نرخەکان بە سەرەتادا سفرن و هیچ نرخی ساختە دانەنراوە.</p>
+              <h2 className="text-lg font-black">{t("adminFinance.planSettings")}</h2>
+              <p className="mt-1 text-sm text-slate-500">{t("adminFinance.planSettingsNote")}</p>
             </div>
             <button type="button" disabled={busy || loading} onClick={() => void generateInvoices()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-shakh-orange px-4 py-2 text-sm font-black text-white disabled:opacity-50">
-              <CalendarDays size={17}/> دروستکردنی فاکتۆری ئەم مانگە
+              <CalendarDays size={17}/> {t("adminFinance.generateInvoices")}
             </button>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -519,11 +519,11 @@ export default function AdminFinancePage() {
               <div key={plan.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3">
                 <div className="min-w-0">
                   <p className="font-bold text-slate-800">{plan.label}</p>
-                  <p className="text-xs text-slate-500">{plan.member_kind === "merchant" ? "دوکاندار" : "کاپتن"}</p>
+                  <p className="text-xs text-slate-500">{plan.member_kind === "merchant" ? t("adminFinance.planMerchant") : t("adminFinance.planCaptain")}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <input
-                    aria-label={`نرخی ئابونەی ${plan.label}`}
+                    aria-label={`${t("adminFinance.planFeeAria")}${plan.label}`}
                     type="number"
                     min="0"
                     step="1"
@@ -534,51 +534,51 @@ export default function AdminFinancePage() {
                     className="w-32 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left font-bold"
                   />
                   <span className="text-xs text-slate-500">د.ع</span>
-                  <button type="button" disabled={busy} onClick={() => void savePlan(plan)} className="rounded-lg bg-shakh-blue px-3 py-2 text-xs font-black text-white disabled:opacity-50">پاشەکەوت</button>
+                  <button type="button" disabled={busy} onClick={() => void savePlan(plan)} className="rounded-lg bg-shakh-blue px-3 py-2 text-xs font-black text-white disabled:opacity-50">{t("adminFinance.save")}</button>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-6 text-slate-500">دروستکردنی فاکتۆر مانگانەیە و دووبارەکردنەوەی هەمان مانگ فاکتۆری دووبارە دروست ناکات. نرخی پلانی نوێ کاریگەری لە فاکتۆرە کۆنەکان ناکات؛ بڕی فاکتۆری دروستکراو وەک snapshot دەمێنێتەوە.</p>
+          <p className="mt-3 text-xs leading-6 text-slate-500">{t("adminFinance.invoiceSnapshotNote")}</p>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-black">فاکتۆر و دۆخی ئابونە</h2>
-              <p className="mt-1 text-sm text-slate-500">دواکەوتوو: {overdueCount} · چاوەڕوان یان بەشێک پارەدراو: {unpaidCount}</p><p className="mt-2 text-xs leading-6 text-slate-500">یادەوەری ئۆتۆماتیکی: دوو ڕۆژ پێش دوا بەروار، لە ڕۆژی دوا بەروار، و پاشان هەموو ٧ ڕۆژ جارێک تا پارەدان تەواو دەبێت. کاتژمێر: ٩ی بەیانی بە کاتی عێراق.</p>
+              <h2 className="text-lg font-black">{t("adminFinance.invoicesTitle")}</h2>
+              <p className="mt-1 text-sm text-slate-500">{t("adminFinance.overdue")} {overdueCount} · {t("adminFinance.unpaid")} {unpaidCount}</p><p className="mt-2 text-xs leading-6 text-slate-500">{t("adminFinance.reminderSchedule")}</p>
             </div>
             <div className="flex gap-2 print:hidden">
-              <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700"><FileSpreadsheet size={16}/> CSV / Excel</button>
-              <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700"><FileText size={16}/> PDF / چاپ</button>
+              <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700"><FileSpreadsheet size={16}/> {t("adminFinance.csv")}</button>
+              <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700"><FileText size={16}/> {t("adminFinance.pdf")}</button>
             </div>
           </div>
-          {loading ? <p className="mt-5 text-sm text-slate-500">بارکردنی ڕاپۆرت...</p> : invoices.length === 0 ? (
+          {loading ? <p className="mt-5 text-sm text-slate-500">{t("adminFinance.loadingReport")}</p> : invoices.length === 0 ? (
             <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-7 text-center">
-              <p className="font-bold text-slate-700">فاکتۆری ئەم مانگە نییە.</p>
-              <p className="mt-1 text-sm text-slate-500">سەرەتا نرخەکانی ئابونە ڕێکبخە، پاشان فاکتۆری ئەم مانگە دروست بکە.</p>
+              <p className="font-bold text-slate-700">{t("adminFinance.noInvoices")}</p>
+              <p className="mt-1 text-sm text-slate-500">{t("adminFinance.noInvoicesHint")}</p>
             </div>
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[860px] text-sm">
                 <thead><tr className="border-b text-right text-xs text-slate-500">
-                  <th className="px-3 py-3">دوکان / کاپتن</th><th className="px-3 py-3">جۆر</th><th className="px-3 py-3">فاکتۆر</th><th className="px-3 py-3">وەرگیراو</th><th className="px-3 py-3">گەڕاوە</th><th className="px-3 py-3">ماوە</th><th className="px-3 py-3">دوا بەروار</th><th className="px-3 py-3">دۆخ</th><th className="px-3 py-3 print:hidden">کردار</th>
+                  <th className="px-3 py-3">{t("adminFinance.merchantCaptain")}</th><th className="px-3 py-3">{t("adminFinance.type")}</th><th className="px-3 py-3">{t("adminFinance.invoiceAmount")}</th><th className="px-3 py-3">{t("adminFinance.paid")}</th><th className="px-3 py-3">{t("adminFinance.refunded")}</th><th className="px-3 py-3">{t("adminFinance.balance")}</th><th className="px-3 py-3">{t("adminFinance.dueDate")}</th><th className="px-3 py-3">{t("adminFinance.status")}</th><th className="px-3 py-3 print:hidden">{t("adminFinance.action")}</th>
                 </tr></thead>
                 <tbody>
                   {invoices.map((invoice) => (
                     <tr key={invoice.invoice_id} className="border-b border-slate-100">
                       <td className="px-3 py-3 font-bold text-slate-800">{invoice.display_name}</td>
-                      <td className="px-3 py-3 text-slate-600">{invoice.member_kind === "merchant" ? merchantLabels[invoice.role_key] : captainLabels[invoice.role_key]}</td>
+                      <td className="px-3 py-3 text-slate-600">{invoice.member_kind === "merchant" ? merchantText(invoice.role_key) : captainText(invoice.role_key)}</td>
                       <td className="px-3 py-3 tabular-nums">{formatIQD(invoice.amount_iqd)}</td>
                       <td className="px-3 py-3 font-bold text-green-700 tabular-nums">{formatIQD(invoice.paid_iqd)}</td>
                       <td className="px-3 py-3 font-bold text-blue-700 tabular-nums">{formatIQD(invoice.refunded_iqd)}</td>
                       <td className="px-3 py-3 font-bold text-red-700 tabular-nums">{formatIQD(invoice.balance_iqd)}</td>
-                      <td className="px-3 py-3 text-slate-600">{formatDate(invoice.due_on)}</td>
-                      <td className="px-3 py-3"><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusClass(invoice.status)}`}>{statusLabel(invoice.status)}</span></td>
+                      <td className="px-3 py-3 text-slate-600">{formatDate(invoice.due_on, locale)}</td>
+                      <td className="px-3 py-3"><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusClass(invoice.status)}`}>{statusLabel(invoice.status, t)}</span></td>
                       <td className="px-3 py-3 print:hidden">
                         <div className="flex gap-1.5">
-                          <button type="button" disabled={invoice.balance_iqd <= 0 || invoice.status === "waived" || invoice.status === "cancelled"} onClick={() => openTransaction(invoice,"payment")} className="rounded-lg bg-green-50 px-2.5 py-2 text-xs font-bold text-green-800 disabled:opacity-40">پارەدان</button>
-                          <button type="button" disabled={invoice.paid_iqd <= invoice.refunded_iqd} onClick={() => openTransaction(invoice,"refund")} className="rounded-lg bg-blue-50 px-2.5 py-2 text-xs font-bold text-blue-800 disabled:opacity-40">گەڕاندنەوە</button>
+                          <button type="button" disabled={invoice.balance_iqd <= 0 || invoice.status === "waived" || invoice.status === "cancelled"} onClick={() => openTransaction(invoice,"payment")} className="rounded-lg bg-green-50 px-2.5 py-2 text-xs font-bold text-green-800 disabled:opacity-40">{t("adminFinance.pay")}</button>
+                          <button type="button" disabled={invoice.paid_iqd <= invoice.refunded_iqd} onClick={() => openTransaction(invoice,"refund")} className="rounded-lg bg-blue-50 px-2.5 py-2 text-xs font-bold text-blue-800 disabled:opacity-40">{t("adminFinance.refund")}</button>
                         </div>
                       </td>
                     </tr>
@@ -592,38 +592,38 @@ export default function AdminFinancePage() {
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-black">هێڵکاری جولەی بازاڕ</h2>
-              <p className="mt-1 text-sm text-slate-500">هەموو ڕۆژەکانی مانگ لە سفرەوە دەست پێدەکەن؛ داتای مانگەکانی پێشوو لە ئەرشیفدا دەمێنێتەوە.</p>
+              <h2 className="text-lg font-black">{t("adminFinance.marketChart")}</h2>
+              <p className="mt-1 text-sm text-slate-500">{t("adminFinance.marketChartNote")}</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <select aria-label="پێوەری هێڵکاری" value={metric} onChange={(event) => setMetric(event.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold">
-                {Object.entries(metricLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
+              <select aria-label={t("adminFinance.metricAria")} value={metric} onChange={(event) => setMetric(event.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold">
+                {Object.entries(localizedMetricLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
               </select>
-              <select aria-label="فلتەری دوکان یان کاپتن" value={entityFilter} onChange={(event) => setEntityFilter(event.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold">
-                <option value="all">هەموو</option><option value="merchant">تەنها دوکان</option><option value="captain">تەنها کاپتن</option>
+              <select aria-label={t("adminFinance.filterAria")} value={entityFilter} onChange={(event) => setEntityFilter(event.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold">
+                <option value="all">{t("adminFinance.all")}</option><option value="merchant">{t("adminFinance.onlyMerchant")}</option><option value="captain">{t("adminFinance.onlyCaptain")}</option>
               </select>
             </div>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-              <p className="text-xs text-slate-500">کۆی ئەم مانگە</p>
+              <p className="text-xs text-slate-500">{t("adminFinance.thisMonth")}</p>
               <b className="mt-1 block text-lg text-slate-900">{formatMetricValue(currentMarketTotal)}</b>
             </div>
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-              <p className="text-xs text-slate-500">کۆی مانگی پێشوو</p>
+              <p className="text-xs text-slate-500">{t("adminFinance.previousMonth")}</p>
               <b className="mt-1 block text-lg text-slate-700">{formatMetricValue(previousMarketTotal)}</b>
             </div>
             <div className={`rounded-xl border p-3 ${marketChangePercent === null ? "border-slate-100 bg-slate-50" : marketChangePercent >= 0 ? "border-green-100 bg-green-50" : "border-red-100 bg-red-50"}`}>
-              <p className="text-xs text-slate-500">گۆڕان بە بەراوردی مانگانە</p>
-              <b className="mt-1 block text-lg">{marketChangePercent === null ? "بەراورد نییە" : `${marketChangePercent > 0 ? "+" : ""}${marketChangePercent.toFixed(1)}٪`}</b>
-              {marketChangePercent !== null && <p className="mt-1 text-xs text-slate-500">{formatMetricValue(currentMarketTotal - previousMarketTotal)} جیاوازی</p>}
+              <p className="text-xs text-slate-500">{t("adminFinance.monthlyChange")}</p>
+              <b className="mt-1 block text-lg">{marketChangePercent === null ? t("adminFinance.noComparison") : `${marketChangePercent > 0 ? "+" : ""}${marketChangePercent.toFixed(1)}٪`}</b>
+              {marketChangePercent !== null && <p className="mt-1 text-xs text-slate-500">{formatMetricValue(currentMarketTotal - previousMarketTotal)} {t("adminFinance.difference")}</p>}
             </div>
           </div>
           <div className="mt-5 rounded-xl bg-slate-50 p-3 sm:p-4">
-            {chartSeries.length === 0 ? <p className="py-12 text-center text-sm text-slate-500">لەگەڵ ئەم پێوەر و مانگەدا داتا نییە.</p> : (
+            {chartSeries.length === 0 ? <p className="py-12 text-center text-sm text-slate-500">{t("adminFinance.noChartData")}</p> : (
               <>
-                <div className="flex items-center justify-between text-xs text-slate-500"><span>{metricLabels[metric]}</span><span>{month}</span></div>
-                <svg viewBox="0 0 320 110" role="img" aria-label={`هێڵکاری ${metricLabels[metric]}`} className="mt-2 h-48 w-full overflow-visible">
+                <div className="flex items-center justify-between text-xs text-slate-500"><span>{localizedMetricLabels[metric]}</span><span>{month}</span></div>
+                <svg viewBox="0 0 320 110" role="img" aria-label={`هێڵکاری ${localizedMetricLabels[metric]}`} className="mt-2 h-48 w-full overflow-visible">
                   {[15,35,55,75,95].map((y) => <line key={y} x1="8" y1={y} x2="312" y2={y} stroke="currentColor" opacity=".12" strokeDasharray="3 4"/>)}
                   {chartSeries.map((series,index) => (
                     <path key={series.id} d={chartPath(series)} fill="none" stroke={chartColors[index % chartColors.length]} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
@@ -641,25 +641,25 @@ export default function AdminFinancePage() {
               </>
             )}
           </div>
-          <p className="mt-3 text-xs leading-6 text-slate-500">پێوەرەکان: فرۆشتنی دوکان، کرێی گەیاندن، ژمارەی ئۆردەر، کۆمسیۆن، ئابونەی وەرگیراو و گەڕێندراو، گەڕاندنەوەی کۆمسیۆن. لە یەکەم ڕۆژی مانگدا تەنها داتای مانگی نوێ دەست پێدەکات؛ هیچ تۆمارێکی کۆن ناسڕدرێتەوە.</p>
+          <p className="mt-3 text-xs leading-6 text-slate-500">{t("adminFinance.metricsList")}</p>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center gap-2"><ShieldCheck className="text-shakh-blue" size={20}/><h2 className="text-lg font-black">پشکنینی هاوتایی ژمێریاری</h2></div>
-          <p className="mt-1 text-sm text-slate-500">کەمکردنەوە لە جزدانی دوکان و کاپتن بەرامبەر تۆماری داهاتی پلاتفۆرم؛ ئابونە بە جیاوازی لە فاکتۆر و پارەی وەرگیراو پشکنین دەکرێت.</p>
+          <div className="flex items-center gap-2"><ShieldCheck className="text-shakh-blue" size={20}/><h2 className="text-lg font-black">{t("adminFinance.reconciliation")}</h2></div>
+          <p className="mt-1 text-sm text-slate-500">{t("adminFinance.reconciliationNote")}</p>
           <div className="mt-4 grid gap-3 lg:grid-cols-3">
             {reconciliation.map((row) => (
               <div key={row.category} className="rounded-xl border border-slate-100 bg-slate-50 p-4">
-                <p className="text-sm font-black text-slate-800">{row.category === "merchant_commission" ? "کۆمسیۆنی دوکان" : row.category === "captain_commission" ? "کۆمسیۆنی کاپتن" : "ئابونە"}</p>
+                <p className="text-sm font-black text-slate-800">{row.category === "merchant_commission" ? t("adminFinance.storeCommission") : row.category === "captain_commission" ? t("adminFinance.captainCommission") : t("adminFinance.subscription")}</p>
                 <p className="mt-2 text-xs text-slate-500">{row.label}</p>
                 <div className="mt-3 space-y-2 text-sm">
-                  <div className="flex justify-between gap-2"><span className="text-slate-500">{row.category === "subscription" ? "فاکتۆرکراو" : "کەمکراوە لە جزدان"}</span><b>{formatIQD(row.wallet_debits_iqd)}</b></div>
-                  <div className="flex justify-between gap-2"><span className="text-slate-500">{row.category === "subscription" ? "پارەی وەرگیراو" : "تۆماری داهاتی شاخ"}</span><b>{formatIQD(row.platform_ledger_iqd)}</b></div>
-                  <div className="flex justify-between gap-2"><span className="text-slate-500">گەڕێندراوە</span><b>{formatIQD(row.refunds_iqd)}</b></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">{row.category === "subscription" ? t("adminFinance.invoiced") : t("adminFinance.walletDeduction")}</span><b>{formatIQD(row.wallet_debits_iqd)}</b></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">{row.category === "subscription" ? t("adminFinance.received") : t("adminFinance.platformLedger")}</span><b>{formatIQD(row.platform_ledger_iqd)}</b></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">{t("adminFinance.refunds")}</span><b>{formatIQD(row.refunds_iqd)}</b></div>
                 </div>
                 <div className={`mt-3 rounded-lg px-3 py-2 ${row.difference_iqd === 0 ? "bg-green-50 text-green-800" : "bg-amber-50 text-amber-900"}`}>
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold"><span>{row.category === "subscription" ? "ماوەی ئابونە" : "جیاوازی پشکنین"}</span><span>{formatIQD(row.difference_iqd)}</span></div>
-                  <p className="mt-1 text-[11px]">{row.difference_iqd === 0 ? "تۆمارەکان یەکسانن" : "پێویستی بە پشکنینی مامەڵەکان هەیە"}</p>
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold"><span>{row.category === "subscription" ? t("adminFinance.subscriptionBalance") : t("adminFinance.reconciliationDifference")}</span><span>{formatIQD(row.difference_iqd)}</span></div>
+                  <p className="mt-1 text-[11px]">{row.difference_iqd === 0 ? t("adminFinance.recordsMatch") : t("adminFinance.reviewTransactions")}</p>
                 </div>
               </div>
             ))}
@@ -668,19 +668,19 @@ export default function AdminFinancePage() {
 
         <section className="grid gap-4 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="flex items-center gap-2 font-black"><History size={18}/> مێژووی پارەدان و گەڕاندنەوە</h2>
-            {transactions.length === 0 ? <p className="mt-4 text-sm text-slate-500">هێشتا هیچ پارەدان یان گەڕاندنەوەی ئابونە تۆمار نەکراوە.</p> : (
+            <h2 className="flex items-center gap-2 font-black"><History size={18}/> {t("adminFinance.transactionHistory")}</h2>
+            {transactions.length === 0 ? <p className="mt-4 text-sm text-slate-500">{t("adminFinance.noTransactions")}</p> : (
               <div className="mt-3 max-h-96 space-y-2 overflow-y-auto">
                 {transactions.map((item) => (
                   <div key={item.transaction_id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-slate-800">{item.display_name}</p>
-                      <p className="mt-1 text-xs text-slate-500">{formatDate(item.created_at)} · {paymentLabels[item.payment_method] || item.payment_method}</p>
+                      <p className="mt-1 text-xs text-slate-500">{formatDate(item.created_at, locale)} · {paymentText(item.payment_method)}</p>
                       {item.note && <p className="mt-1 text-xs text-slate-500">{item.note}</p>}
                     </div>
                     <div className="text-left">
                       <p className={`font-black ${item.transaction_type === "refund" ? "text-blue-700" : "text-green-700"}`}>{formatIQD(item.amount_iqd)}</p>
-                      <p className="text-[11px] text-slate-500">{item.transaction_type === "refund" ? "گەڕاندنەوە" : "پارەدان"}</p>
+                      <p className="text-[11px] text-slate-500">{item.transaction_type === "refund" ? t("adminFinance.transactionRefund") : t("adminFinance.transactionPayment")}</p>
                     </div>
                   </div>
                 ))}
@@ -688,16 +688,16 @@ export default function AdminFinancePage() {
             )}
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-black">مێژووی گۆڕینی نرخی ئابونە</h2>
-            {planChanges.length === 0 ? <p className="mt-4 text-sm text-slate-500">هێشتا نرخی پلانی ئابونە نەگۆڕدراوە.</p> : (
+            <h2 className="font-black">{t("adminFinance.planHistory")}</h2>
+            {planChanges.length === 0 ? <p className="mt-4 text-sm text-slate-500">{t("adminFinance.noPlanChanges")}</p> : (
               <div className="mt-3 max-h-96 space-y-2 overflow-y-auto">
                 {planChanges.map((change) => {
                   const plan = plans.find((item) => item.id === change.plan_id);
                   return (
                     <div key={change.id} className="rounded-xl bg-slate-50 p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold">{plan?.label || "پلانی ئابونە"}</span>
-                        <span className="text-[11px] text-slate-500">{formatDate(change.changed_at)}</span>
+                        <span className="text-sm font-bold">{plan?.label || t("adminFinance.planName")}</span>
+                        <span className="text-[11px] text-slate-500">{formatDate(change.changed_at, locale)}</span>
                       </div>
                       <p className="mt-1 text-xs text-slate-600">{formatIQD(change.previous_fee_iqd)} ← {formatIQD(change.new_fee_iqd)}</p>
                     </div>
@@ -709,7 +709,7 @@ export default function AdminFinancePage() {
         </section>
 
         <footer className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-xs leading-6 text-blue-900">
-          <b>یاسای پاراستنی تۆمار:</b> مانگی نوێ لە سفرەوە لە هێڵکاری دەست پێدەکات، بەڵام فاکتۆر، پارەدان، گەڕاندنەوە و تۆماری جزدانە کۆنەکان بە هیچ شێوەیەک ناسڕدرێنەوە. هەموو بەروارەکان بە کاتی Asia/Baghdad هەژمار دەکرێن.
+          <b>{t("adminFinance.recordPolicyTitle")}</b> {t("adminFinance.recordPolicy")}
         </footer>
       </div>
 
@@ -718,30 +718,30 @@ export default function AdminFinancePage() {
           <section role="dialog" aria-modal="true" aria-labelledby="subscription-transaction-title" className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 id="subscription-transaction-title" className="text-lg font-black">{transactionType === "payment" ? "تۆمارکردنی پارەدانی ئابونە" : "تۆمارکردنی گەڕاندنەوەی پارە"}</h2>
+                <h2 id="subscription-transaction-title" className="text-lg font-black">{transactionType === "payment" ? t("adminFinance.recordPaymentTitle") : t("adminFinance.recordRefundTitle")}</h2>
                 <p className="mt-1 text-sm text-slate-500">{selectedInvoice.display_name}</p>
               </div>
-              <button type="button" onClick={() => setSelectedInvoice(null)} className="rounded-full bg-slate-100 p-2 text-slate-600" aria-label="داخستن"><X size={18}/></button>
+              <button type="button" onClick={() => setSelectedInvoice(null)} className="rounded-full bg-slate-100 p-2 text-slate-600" aria-label={t("adminFinance.close")}><X size={18}/></button>
             </div>
             <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm">
-              <div className="flex justify-between"><span className="text-slate-500">بڕی فاکتۆر</span><b>{formatIQD(selectedInvoice.amount_iqd)}</b></div>
-              <div className="mt-2 flex justify-between"><span className="text-slate-500">ماوە</span><b>{formatIQD(selectedInvoice.balance_iqd)}</b></div>
+              <div className="flex justify-between"><span className="text-slate-500">{t("adminFinance.invoiceAmountLabel")}</span><b>{formatIQD(selectedInvoice.amount_iqd)}</b></div>
+              <div className="mt-2 flex justify-between"><span className="text-slate-500">{t("adminFinance.remainingLabel")}</span><b>{formatIQD(selectedInvoice.balance_iqd)}</b></div>
             </div>
             <div className="mt-4 space-y-3">
-              <label className="block text-sm font-bold">بڕی پارە (د.ع)
+              <label className="block text-sm font-bold">{t("adminFinance.amountLabel")}
                 <input type="number" min="1" step="1" value={transactionAmount} onChange={(event) => setTransactionAmount(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 p-3"/>
               </label>
-              <label className="block text-sm font-bold">ڕێگای پارەدان
+              <label className="block text-sm font-bold">{t("adminFinance.paymentMethodLabel")}
                 <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-white p-3">
-                  <option value="cash">کاش</option><option value="fib">FIB</option><option value="fastpay">FastPay</option><option value="bank_transfer">گواستنەوەی بانکی</option><option value="other">جۆری تر</option>
+                  <option value="cash">{paymentText("cash")}</option><option value="fib">FIB</option><option value="fastpay">FastPay</option><option value="bank_transfer">{paymentText("bank_transfer")}</option><option value="other">{paymentText("other")}</option>
                 </select>
               </label>
-              <label className="block text-sm font-bold">تێبینی (ئارەزوومەندانە)
+              <label className="block text-sm font-bold">{t("adminFinance.noteOptional")}
                 <textarea value={transactionNote} onChange={(event) => setTransactionNote(event.target.value)} rows={2} className="mt-1 w-full rounded-xl border border-slate-200 p-3"/>
               </label>
               <div className="flex gap-2">
-                <button type="button" disabled={busy || !Number.isFinite(Number(transactionAmount)) || Number(transactionAmount) <= 0} onClick={() => void saveTransaction()} className="min-h-11 flex-1 rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-50">{busy ? "تۆمار دەکرێت..." : "پاشەکەوتکردنی مامەڵە"}</button>
-                <button type="button" onClick={() => setSelectedInvoice(null)} className="min-h-11 rounded-xl border border-slate-200 px-4 font-bold text-slate-700">پاشگەزبوونەوە</button>
+                <button type="button" disabled={busy || !Number.isFinite(Number(transactionAmount)) || Number(transactionAmount) <= 0} onClick={() => void saveTransaction()} className="min-h-11 flex-1 rounded-xl bg-shakh-orange px-4 font-black text-white disabled:opacity-50">{busy ? t("adminFinance.recording") : t("adminFinance.saveTransaction")}</button>
+                <button type="button" onClick={() => setSelectedInvoice(null)} className="min-h-11 rounded-xl border border-slate-200 px-4 font-bold text-slate-700">{t("adminFinance.cancel")}</button>
               </div>
             </div>
           </section>
