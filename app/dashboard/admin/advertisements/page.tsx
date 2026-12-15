@@ -347,11 +347,11 @@ export default function AdminHeroAdvertisementsPage() {
         {notice && <p role="status" className="mt-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm font-semibold text-green-800">{notice}</p>}
 
         <section className="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-soft">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-[#f7fafe] px-5 py-4" dir="rtl">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-[#f7fafe] px-5 py-4" dir={direction}>
             <div><h2 className="font-black text-[#0a2d50]">{editing ? t("adminAds.edit") : t("adminAds.add")}</h2><p className="mt-1 text-xs text-slate-500">{t("adminAds.formHint")}</p></div>
             {editing ? <button type="button" onClick={resetForm} className="inline-flex items-center gap-1 rounded-lg border bg-white px-3 py-2 text-xs font-bold text-slate-600"><X size={14}/> {t("adminAds.cancel")}</button> : <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-[#f47721]"><Plus size={20}/></span>}
           </div>
-          <form onSubmit={saveAdvertisement} className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_320px]" dir="rtl">
+          <form onSubmit={saveAdvertisement} className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_320px]" dir={direction}>
             <div className="grid min-w-0 gap-4 sm:grid-cols-2">
               <label className="shakh-required-label text-sm font-bold text-[#173954] sm:col-span-2">{t("adminAds.adTitle")} *
                 <input required maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={t("adminAds.adTitlePlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900"/>
@@ -401,7 +401,7 @@ export default function AdminHeroAdvertisementsPage() {
           </form>
         </section>
 
-        <section className="mt-7" dir="rtl">
+        <section className="mt-7" dir={direction}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-black text-[#0a2d50]">{t("adminAds.list")}</h2><p className="mt-1 text-xs text-slate-500">{t("adminAds.orderHint")}</p></div><span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-black text-blue-800">{ads.length} {t("adminAds.adCount")}</span></div>
           {ads.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500"><Megaphone size={30} className="mx-auto text-slate-300"/><p className="mt-3 font-bold">{t("adminAds.empty")}</p><p className="mt-1 text-xs">{t("adminAds.emptyHint")}</p></div>
