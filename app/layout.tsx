@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./premium-theme.css";
 import { PwaRegister } from "@/components/pwa-register";
+import { LanguageProvider } from "@/lib/i18n";
 import NotificationsCenter from "@/components/notifications-center";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
 import ShareAppButton from "@/components/share-app-button";
@@ -106,6 +107,7 @@ export default function RootLayout({
   return (
     <html lang="ckb" dir="rtl">
       <body className="shakh-premium">
+        <LanguageProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: 'window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__shakhInstallPrompt=event;window.dispatchEvent(new Event("shakh:installprompt"));});',
@@ -121,6 +123,7 @@ export default function RootLayout({
         <PwaInstallCta compact />
         <ShareAppButton />
         <MobileBottomNav />
+        </LanguageProvider>
       </body>
     </html>
   );
