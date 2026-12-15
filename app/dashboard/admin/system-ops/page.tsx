@@ -301,7 +301,7 @@ export default function SystemOperationsPage() {
         {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">{error}</div>}
         {message && <div role="status" className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm font-semibold text-green-800">{message}</div>}
 
-        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" dir="rtl">
+        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" dir={direction}>
           <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm"><p className="text-xs font-bold text-slate-500">{t("adminOps.services")}</p><b className="mt-2 block text-3xl text-[#0a2d50]">{services.length}</b></div>
           <div className="rounded-2xl border border-green-200 bg-green-50 p-4"><p className="text-xs font-bold text-green-700">{t("adminOps.healthy")}</p><b className="mt-2 block text-3xl text-green-800">{counts.healthy}</b></div>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p className="text-xs font-bold text-amber-700">{t("adminOps.attention")}</p><b className="mt-2 block text-3xl text-amber-800">{counts.attention}</b></div>
@@ -309,7 +309,7 @@ export default function SystemOperationsPage() {
           <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4"><p className="text-xs font-bold text-orange-700">{t("adminOps.pendingPayments")}</p><b className="mt-2 block text-3xl text-orange-800">{counts.pendingPayments}</b></div>
         </section>
 
-        <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm" dir="rtl">
+        <section className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm" dir={direction}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><ShieldCheck size={20}/> {t("adminOps.agentControl")}</h2>
@@ -339,7 +339,7 @@ export default function SystemOperationsPage() {
           </div>
         </section>
 
-        <section className="space-y-3" dir="rtl">
+        <section className="space-y-3" dir={direction}>
           <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black text-[#0a2d50]">{t("adminOps.servicesStatus")}</h2><button type="button" onClick={() => void load()} disabled={refreshing} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700">{refreshing ? <LoaderCircle size={14} className="animate-spin"/> : <RefreshCw size={14}/>} نوێکردنەوە</button></div>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => {
@@ -360,7 +360,7 @@ export default function SystemOperationsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir="rtl">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir={direction}>
           <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-600"/><h2 className="text-lg font-black text-[#0a2d50]">{t("adminOps.incidents")} ({incidents.length})</h2></div>
           {incidents.length === 0 ? <p className="mt-4 rounded-xl bg-green-50 p-4 text-sm text-green-800">{t("adminOps.noOpenIncidents")}</p> : <div className="mt-4 space-y-3">
             {incidents.map((incident) => <article key={incident.id} className="rounded-xl border border-slate-200 p-4">
@@ -381,7 +381,7 @@ export default function SystemOperationsPage() {
           </div>}
         </section>
 
-        <section className="rounded-2xl border border-orange-200 bg-white p-5 shadow-sm" dir="rtl">
+        <section className="rounded-2xl border border-orange-200 bg-white p-5 shadow-sm" dir={direction}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div><h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><CircleDollarSign size={20} className="text-orange-600"/> {t("adminOps.payments")} ({payments.length})</h2><p className="mt-1 text-xs leading-6 text-slate-500">{t("adminOps.paymentsDescription")}</p></div>
             <button type="button" onClick={() => setShowPaymentForm((value) => !value)} className="rounded-lg bg-orange-600 px-3 py-2 text-xs font-black text-white">{showPaymentForm ? t("adminOps.closeForm") : t("adminOps.createPayment")}</button>
@@ -447,7 +447,7 @@ export default function SystemOperationsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir="rtl">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" dir={direction}>
           <h2 className="flex items-center gap-2 text-lg font-black text-[#0a2d50]"><Wrench size={20}/> {t("adminOps.actionHistory")}</h2>
           {actions.length === 0 ? <p className="mt-4 text-sm text-slate-500">{t("adminOps.noActions")}</p> : <div className="mt-3 divide-y divide-slate-100">
             {actions.map((action) => <div key={action.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
@@ -457,8 +457,8 @@ export default function SystemOperationsPage() {
           </div>}
         </section>
 
-        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm" dir="rtl">
-          <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-700"/><h2 className="text-lg font-black text-amber-950">پەیوەندییە تەکنیکییە ماوەکان</h2></div>
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm" dir={direction}>
+          <div className="flex items-center gap-2"><AlertTriangle size={20} className="text-amber-700"/><h2 className="text-lg font-black text-amber-950">{t("adminOps.technicalConnections")}</h2></div>
           <p className="mt-2 text-xs leading-6 text-amber-900">{t("adminOps.technicalNote")}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             <div className="rounded-xl border border-white bg-white p-3"><b className="text-sm text-[#0a2d50]">VERCEL_TOKEN</b><p className="mt-1 text-[11px] leading-5 text-slate-500">{t("adminOps.vercelToken")}</p></div>
@@ -468,7 +468,7 @@ export default function SystemOperationsPage() {
           <a href="https://supabase.com/dashboard/project/zafspwzqxxddbfmtjziq/functions/secrets" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0a2d50] px-4 py-3 text-xs font-black text-white">{t("adminOps.openSecrets")} <ExternalLink size={15}/></a>
         </section>
 
-        <p className="rounded-xl bg-slate-50 p-4 text-xs leading-7 text-slate-500" dir="rtl">
+        <p className="rounded-xl bg-slate-50 p-4 text-xs leading-7 text-slate-500" dir={direction}>
           {t("adminOps.securityBoundary")}
         </p>
       </div>
