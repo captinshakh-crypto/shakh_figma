@@ -217,7 +217,7 @@ export default function ShopPage() {
 
         if (!active) return;
         if (!catalogResponse.ok) {
-          setMessage("نەتوانرا پۆستە بەردەستەکانی بازاڕ باربکرێن. تکایە دووبارە هەوڵ بدە.");
+          setMessage(t("shop.catalogError"));
           setLoading(false);
           return;
         }
@@ -281,13 +281,13 @@ export default function ShopPage() {
         if (!subcategoryResult.error) setCatalogSubcategories((subcategoryResult.data || []) as ProductSubcategory[]);
 
         if (categoryResult.error || subcategoryResult.error) {
-          setMessage("کاڵاکان پیشان دراون؛ بەڵام هەندێک زانیاریی کاتەگۆری بارنەکرا.");
+          setMessage(t("shop.categoryLoadWarning"));
         } else {
           setMessage("");
         }
       } catch {
         if (active) {
-          setMessage("پۆستەکان پیشان دراون، بەڵام نوێکردنەوەی وردەکارییەکان سەرکەوتوو نەبوو.");
+          setMessage(t("shop.detailsRefreshWarning"));
           setLoading(false);
         }
       } finally {
@@ -404,6 +404,7 @@ export default function ShopPage() {
           categoryKey: item.subcategory_key,
           name: item.name,
           parentName: selectedDepartment.name,
+          parentKey: selectedDepartment.category_key,
           isParent: false,
         }));
     }
@@ -420,6 +421,7 @@ export default function ShopPage() {
         categoryKey: categoryItem.category_key,
         name: categoryItem.name,
         parentName: categoryItem.name,
+        parentKey: categoryItem.category_key,
         isParent: true,
       };
       return selectedStoreId === "shakh_store" ? [parentTile] : [
@@ -431,6 +433,7 @@ export default function ShopPage() {
           categoryKey: item.subcategory_key,
           name: item.name,
           parentName: categoryItem.name,
+          parentKey: categoryItem.category_key,
           isParent: false,
         })),
       ];
@@ -463,7 +466,7 @@ export default function ShopPage() {
 
   const selectedStoreName = selectedStoreId === "shakh_store"
     ? "شاخ ستۆر"
-    : selectedMerchant?.business_name || (selectedStoreType === "all" ? "دوکان" : localizedTypeLabels[selectedStoreType] || t("shop.store"));
+    : selectedMerchant?.business_name || (selectedStoreType === "all" ? t("shop.store") : localizedTypeLabels[selectedStoreType] || t("shop.store"));
   const selectedStoreAddress = selectedMerchant?.address?.trim() || "";
 
   const filtered = useMemo(() => products.filter((product) => {
@@ -520,24 +523,24 @@ export default function ShopPage() {
 
   function addToCart(product: Product, quantity = 1, variant?: ProductVariant) {
     if (!identityLoaded || !merchantOwnersLoaded) {
-      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      setMessage(t("shop.ownerCheck"));
       return;
     }
     if (isOwnProduct(product)) {
-      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      setMessage(t("shop.ownProductBlocked"));
       return;
     }
     const sharedStock = variant ? product.stock_quantity : null;
     const availableStock = product.stock_quantity ?? variant?.stock_quantity ?? null;
     if (availableStock === 0 || (availableStock !== null && quantity > availableStock)) {
-      setMessage("ئەو بڕەی هەڵبژێردراو لە کۆگادا بەردەست نییە.");
+      setMessage(t("shop.stockInsufficient"));
       return;
     }
     try {
       const cart = readCartItems();
       const activeReferral = referralCampaignId || cart.find((item) => item.referral_campaign_id)?.referral_campaign_id || null;
       const otherReferral = cart.find((item) => item.referral_campaign_id && item.referral_campaign_id !== activeReferral);
-      if (otherReferral) { setMessage("سەبەتەکەت بە لینکی شێر و خەڵاتێکی ترە؛ تکایە یەک لینک بەکاربهێنە."); return; }
+      if (otherReferral) { setMessage(t("shop.otherReferral")); return; }
 
       const sameProductItems = cart.filter((item) => item.product_id === product.id);
       const existing = sameProductItems.find((item) => (item.variant_id || "") === (variant?.id || ""));
@@ -547,7 +550,7 @@ export default function ShopPage() {
         return;
       }
       if ((sharedStock === null || sharedStock === undefined) && availableStock !== null && (existing?.quantity || 0) + quantity > availableStock) {
-        setMessage("کۆگای ئەم جۆرە بەشی ئەو بڕە نییە.");
+        setMessage(t("shop.variantStockInsufficient"));
         return;
       }
 
@@ -577,23 +580,23 @@ export default function ShopPage() {
       localStorage.setItem("shakh-cart", JSON.stringify(cart));
       window.dispatchEvent(new Event("shakh:cart-updated"));
       setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
-      setMessage(variant ? `جۆری «${variant.variant_label}» زیاد کرا بۆ سەبەتە.` : "کاڵا زیاد کرا بۆ سەبەتە.");
+      setMessage(variant ? `جۆری «${variant.variant_label}» زیاد کرا بۆ سەبەتە.` : t("shop.cartAdded"));
     } catch {
-      setMessage("نەتوانرا کاڵا زیاد بکرێت بۆ سەبەتە.");
+      setMessage(t("shop.cartAddError"));
     }
   }
 
   function addSelectedVariantsToCart(product: Product, selections: { variant: ProductVariant; quantity: number }[]) {
     if (!identityLoaded || !merchantOwnersLoaded) {
-      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      setMessage(t("shop.ownerCheck"));
       return false;
     }
     if (isOwnProduct(product)) {
-      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      setMessage(t("shop.ownProductBlocked"));
       return false;
     }
     if (selections.length === 0) {
-      setMessage("تکایە لانیکەم یەک جۆر هەڵبژێرە.");
+      setMessage(t("shop.chooseVariant"));
       return false;
     }
     try {
@@ -601,7 +604,7 @@ export default function ShopPage() {
       const activeReferral = referralCampaignId || cart.find((item) => item.referral_campaign_id)?.referral_campaign_id || null;
       const otherReferral = cart.find((item) => item.referral_campaign_id && item.referral_campaign_id !== activeReferral);
       if (otherReferral) {
-        setMessage("سەبەتەکەت بە لینکی شێر و خەڵاتێکی ترە؛ تکایە یەک لینک بەکاربهێنە.");
+        setMessage(t("shop.otherReferral"));
         return false;
       }
 
@@ -611,7 +614,7 @@ export default function ShopPage() {
       const sharedStock = product.stock_quantity;
 
       if (sharedStock !== null && sharedStock !== undefined && totalAlreadyInCart + selectedTotal > sharedStock) {
-        setMessage("کۆگای هاوبەشی ئەم کاڵایە بەشی کۆی جۆرە هەڵبژێردراوەکان نییە.");
+        setMessage(t("shop.sharedStockInsufficient"));
         return false;
       }
 
@@ -681,7 +684,7 @@ export default function ShopPage() {
       const sharedStock = variantProduct.stock_quantity;
       if (sharedStock !== null && sharedStock !== undefined) {
         if (variantCartProductQuantity + selectedTotal + step > sharedStock) {
-          setMessage("کۆگای هاوبەشی ئەم کاڵایە تەواو دەبێت؛ بڕی جۆرەکان بەیەکەوە هەژمار دەکرێن.");
+          setMessage(t("shop.sharedStockCombined"));
           return;
         }
       } else {
@@ -705,11 +708,11 @@ export default function ShopPage() {
 
   async function add(product: Product) {
     if (!identityLoaded || !merchantOwnersLoaded) {
-      setMessage("تکایە چاوەڕێ بکە تا ناسنامەی خاوەن دوکان پشتڕاست دەکرێتەوە.");
+      setMessage(t("shop.ownerCheck"));
       return;
     }
     if (isOwnProduct(product)) {
-      setMessage("ناتوانیت داوای پۆست یان کاڵای خۆت بکەیت.");
+      setMessage(t("shop.ownProductBlocked"));
       return;
     }
     if (loadingVariantProductId) return;
@@ -746,7 +749,7 @@ export default function ShopPage() {
         addToCart(readyProduct);
       }
     } catch {
-      setMessage("نەتوانرا جۆرەکانی ئەم کاڵایە باربکرێن؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.variantLoadError"));
     } finally {
       setLoadingVariantProductId(null);
     }
@@ -797,17 +800,16 @@ export default function ShopPage() {
         }
       }
       await copyShareUrl(url);
-      setMessage("بەستەری شێرکردن کۆپی کرا؛ دەتوانیت لە هەر سۆشیال میدیایەک دایبنێیت.");
+      setMessage(t("shop.shareCopied"));
       onShared?.();
     } catch {
-      setMessage("شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.shareFailed"));
     }
   }
 
   async function shareProduct(product: Product) {
     const url = getShopShareUrl(product.id);
-    const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") +
-      " د.ع. ئەم کاڵایە لە شاخ ستۆر ببینە و داوای بکە.";
+    const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") + " د.ع. " + t("shop.shareProductCaption");
     const imageUrl = product.image_path
       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
       : null;
@@ -821,32 +823,31 @@ export default function ShopPage() {
       });
       if (result === "cancelled") return;
       setMessage(result === "shared"
-        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
-        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+        ? t("shop.shareProductReady")
+        : t("shop.shareProductDownloaded"));
       setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
-      setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.sharePreparingError"));
     }
   }
 
   async function shareAllProducts() {
     const url = getShopShareUrl();
-    const caption = "هەموو " + products.length.toLocaleString("en-US") +
-      " کاڵای بەردەست لە شاخ ستۆر ببینە؛ چێشتخانە، سوپەرمارکێت، گۆشت و سپیاتی و بەقالی لە یەک بازاڕدا.";
+    const caption = products.length.toLocaleString("en-US") + " " + t("shop.shareAllCaption");
     const imageUrl = new URL("/opengraph-image", window.location.origin).toString();
     try {
       const result = await shareProductToTikTok({
-        title: "بازاڕی شاخ ستۆر | SHAKH STORE",
+        title: t("shop.shareAllTitle"),
         caption,
         url,
         imageUrl,
       });
       if (result === "cancelled") return;
       setMessage(result === "shared"
-        ? "وێنەی شاخ و بەستەری بازاڕ ئامادەی شێرکردنە؛ TikTok هەڵبژێرە."
-        : "وێنەی شاخ داگیرا و بەستەرەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+        ? t("shop.shareAllReady")
+        : t("shop.shareAllDownloaded"));
     } catch {
-      setMessage("ئامادەکردنی وێنەی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage(t("shop.shareImageError"));
     }
   }
 
@@ -994,8 +995,8 @@ export default function ShopPage() {
                           <span className="text-2xl" aria-hidden="true">{categoryEmojis[item.categoryKey] || "🧺"}</span>
                         )}
                       </span>
-                      <span className="shakh-market-category-label">{item.name}</span>
-                      <span className="text-[9px] font-semibold text-slate-400">{item.isParent ? t("shop.allSections") : item.parentName}</span>
+                      <span className="shakh-market-category-label">{localizedCategoryLabels[item.categoryKey] || item.name}</span>
+                      <span className="text-[9px] font-semibold text-slate-400">{item.isParent ? t("shop.allSections") : localizedCategoryLabels[item.parentKey] || item.parentName}</span>
                     </button>
                   );
                 })}
@@ -1033,11 +1034,11 @@ export default function ShopPage() {
             <div className="mt-3 flex flex-wrap gap-3">
               <select aria-label={t("shop.primaryCategory")} value={category} onChange={(event) => { setCategory(event.target.value); setSubcategory("all"); }} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm">
                 <option value="all">{t("shop.allCategories")}</option>
-                {categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                {categories.map((item) => <option key={item.id} value={item.id}>{localizedCategoryLabels[item.category_key] || item.name}</option>)}
               </select>
               <select aria-label={t("shop.subcategory")} value={subcategory} onChange={(event) => setSubcategory(event.target.value)} disabled={category === "all" || subcategories.length === 0} className="w-full max-w-xs rounded-xl border border-slate-200 p-3 text-sm disabled:bg-slate-50 disabled:text-slate-400">
                 <option value="all">{category === "all" ? t("shop.chooseCategory") : t("shop.allSubcategories")}</option>
-                {subcategories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                {subcategories.map((item) => <option key={item.id} value={item.id}>{localizedCategoryLabels[item.subcategory_key] || item.name}</option>)}
               </select>
             </div>
           </section>
@@ -1251,7 +1252,7 @@ export default function ShopPage() {
               const subcategoryName = catalogSubcategories.find((item) => item.id === product.subcategory_id)?.name || "";
               const merchantName = product.is_shakh_store
                 ? "شاخ ستۆر"
-                : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || "فرۆشیاری شاخ";
+                : merchants.find((merchant) => merchant.id === product.merchant_id)?.business_name || t("shop.seller");
 
               return (
                 <article key={product.id} className="shakh-premium-product-card">
@@ -1262,7 +1263,7 @@ export default function ShopPage() {
                         registerProductView(product.id);
                         setImagePreviewProduct(product);
                       }}
-                      aria-label={`بینینی وێنە و زانیاری ${product.title}`}
+                      aria-label={`${t("shop.viewProductAlt")} ${product.title}`}
                       className="shakh-premium-product-card__image-preview"
                     >
                       {imageUrl ? (
@@ -1276,8 +1277,8 @@ export default function ShopPage() {
                         type="button"
                         onClick={() => { void add(product); }}
                         disabled={!identityLoaded || !merchantOwnersLoaded || isOwnProduct(product) || outOfStock || Boolean(loadingVariantProductId)}
-                        aria-label={`زیادکردنی ${product.title} بۆ سەبەتە`}
-                        title={isOwnProduct(product) ? t("shop.ownPost") : outOfStock ? "لە کۆگا نەماوە"  : t("shop.addCart")}
+                        aria-label={`${t("shop.addProductAlt")} ${product.title}`}
+                        title={isOwnProduct(product) ? t("shop.ownPost") : outOfStock ? t("shop.outOfStock")  : t("shop.addCart")}
                         className="shakh-premium-product-card__toolbar-cart"
                       >
                         <ShoppingCart size={19}/>
@@ -1285,14 +1286,14 @@ export default function ShopPage() {
                       <button
                         type="button"
                         onClick={() => shareProduct(product)}
-                        aria-label={`شێرکردنی ${product.title}`}
-                        title="ناردنی وێنە و زانیاری بۆ TikTok"
+                        aria-label={`${t("shop.shareProductAlt")} ${product.title}`}
+                        title={t("shop.shareTikTok")}
                         className="shakh-premium-product-card__toolbar-share"
                       >
                         <Share2 size={16}/>
                         <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
                       </button>
-                      <span className="shakh-premium-product-card__toolbar-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
+                      <span className="shakh-premium-product-card__toolbar-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} ${t("shop.views")}`}>
                         <Eye size={16}/>
                         <span>{Number(product.views_count || 0).toLocaleString("en-US")}</span>
                       </span>
@@ -1300,7 +1301,7 @@ export default function ShopPage() {
                     <span className="shakh-premium-product-card__source">{product.is_shakh_store ? "SHAKH STORE" : "فرۆشگای شاخ"}</span>
                     {(outOfStock || isOwnProduct(product)) && (
                       <span className={`shakh-premium-product-card__status ${outOfStock ? "is-out" : "is-own"}`}>
-                        {outOfStock ? "لە کۆگا نەماوە" : "پۆستی خۆتە"}
+                        {outOfStock ? t("shop.outOfStock") : t("shop.ownPost")}
                       </span>
                     )}
                   </div>
@@ -1326,12 +1327,12 @@ export default function ShopPage() {
                         }}
                         className="shakh-premium-product-card__details"
                       >
-                        <span>زانیاری زیاتر ببینە</span>
+                        <span>{t("shop.moreInfo")}</span>
                         <ArrowLeft size={16}/>
                       </button>
                       <div className="shakh-premium-product-card__price-box">
                         {product.variants.length > 0 && <span className="shakh-premium-product-card__variant">چەند هەڵبژاردەیەک</span>}
-                        <span className="shakh-premium-product-card__price">{product.variants.length > 0 ? "لە " : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
+                        <span className="shakh-premium-product-card__price">{product.variants.length > 0 ? t("shop.from") : ""}{listedPrice.toLocaleString("en-US")} د.ع</span>
                       </div>
                     </div>
                   </div>
