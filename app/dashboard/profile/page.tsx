@@ -213,7 +213,7 @@ export default function ProfilePage() {
                     <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} maxLength={500} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3" placeholder={t("profile.notePlaceholder")}/>
                   </label>
                   <button disabled={saving || (captainType === "merchant" && !merchantId)} className="rounded-xl bg-shakh-orange px-5 py-3 font-bold text-white disabled:opacity-50">
-                    {saving ? "{t("profile.wait")}" : t("profile.submit")}
+                    {saving ? t("profile.wait") : t("profile.submit")}
                   </button>
                 </form>
               )}
