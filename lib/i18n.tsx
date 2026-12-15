@@ -1746,6 +1746,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminTikTok.productLink": "بەستەری بەرهەم لە Shakh",
     "adminTikTok.approvalNoteTitle": "تێبینی پەسەندکردنی TikTok:",
     "adminTikTok.approvalNote": "تا ئەو کاتەی ئەپی Shakh پشکنینی Content Posting API تێنەپەڕێنێت، TikTok پۆستە ڕاستەوخۆکان بە تایبەتی دەکات. پێویستە دۆمەینی daim-post.online لە TikTok Developers پشتڕاست بکرێتەوە.",
+    "adminTikTok.officialAccountNote": "هەموو پۆستەکان لە یەک هەژماری فەرمی بڵاو دەکرێنەوە.",
 
   },
   ar: {
@@ -3498,6 +3499,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminTikTok.productLink": "رابط المنتج على شاخ",
     "adminTikTok.approvalNoteTitle": "ملاحظة اعتماد TikTok:",
     "adminTikTok.approvalNote": "إلى أن يجتاز تطبيق شاخ مراجعة Content Posting API، يقيّد TikTok المنشورات المباشرة. يجب التحقق من النطاق daim-post.online في TikTok Developers.",
+    "adminTikTok.officialAccountNote": "تُنشر جميع المنشورات من حساب رسمي واحد.",
 
   },
   en: {
@@ -5250,6 +5252,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "adminTikTok.productLink": "Product link on Shakh",
     "adminTikTok.approvalNoteTitle": "TikTok approval note:",
     "adminTikTok.approvalNote": "Until Shakh passes TikTok's Content Posting API review, TikTok restricts direct posts. The daim-post.online domain must be verified in TikTok Developers.",
+    "adminTikTok.officialAccountNote": "All posts are published from one official account.",
 
   },
 };
