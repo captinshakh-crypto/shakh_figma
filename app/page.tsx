@@ -242,17 +242,17 @@ export default function HomePage() {
           <div className="rounded-b-2xl rounded-t-lg bg-gradient-to-br from-[#ff9b21] to-[#ed5b16] px-3 py-2 shadow-lg sm:px-4">
             <ShakhBrand size="md" onDark />
           </div>
-          <nav aria-label="ناڤی سەرەکی" className="hidden items-center gap-1 xl:flex">
-            <Link href="/" className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-black text-white">سەرەتا</Link>
-            <Link href="/shop" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">بازاڕ</Link>
-            <Link href="#partner-stores" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">دوکانەکان</Link>
-            <Link href="#benefits" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">تایبەتمەندییەکان</Link>
-            <Link href="/support" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">پشتگیری</Link>
+          <nav aria-label={t("home")} className="hidden items-center gap-1 xl:flex">
+            <Link href="/" className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-black text-white">{t("home")}</Link>
+            <Link href="/shop" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">{t("marketplace")}</Link>
+            <Link href="#partner-stores" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">{t("stores")}</Link>
+            <Link href="#benefits" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">{t("benefits")}</Link>
+            <Link href="/support" className="rounded-xl px-4 py-2.5 text-sm font-bold text-blue-100 transition hover:bg-white/10 hover:text-white">{t("support")}</Link>
           </nav>
           <form action="/shop" role="search" className="shakh-home-search">
             <Search size={18} className="shrink-0 text-[#7c8da0]"/>
-            <input type="search" name="q" aria-label="گەڕان بە ناوی کاڵا یان دوکان" placeholder="گەڕان بە ناوی کاڵا یان دوکان..." />
-            <button type="submit">گەڕان</button>
+            <input type="search" name="q" aria-label="گەڕان بە ناوی کاڵا یان دوکان" placeholder={t("search")} />
+            <button type="submit">{t("search")}</button>
           </form>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguageSwitcher compact />
