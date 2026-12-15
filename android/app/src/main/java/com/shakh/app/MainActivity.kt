@@ -181,6 +181,18 @@ class MainActivity : ComponentActivity() {
         return connection
     }
 
+    private fun shareTextWithAndroid(title: String, text: String, url: String) {
+        runOnUiThread {
+            val content = listOf(text, url).filter { it.isNotBlank() }.joinToString("\n")
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, title)
+                putExtra(Intent.EXTRA_TEXT, content)
+            }
+            startActivity(Intent.createChooser(intent, "Share Shakh"))
+        }
+    }
+
     private fun shareImageWithAndroid(title: String, text: String, imageUrl: String) {
         var cachedImage: File? = null
         try {
@@ -197,28 +209,31 @@ class MainActivity : ComponentActivity() {
                 else -> ".jpg"
             }
             val shareDirectory = File(cacheDir, "share").apply { mkdirs() }
-            cachedImage = File.createTempFile("shakh-share-", extension, shareDirectory)
+            val imageFile = File.createTempFile("shakh-share-", extension, shareDirectory)
+            cachedImage = imageFile
             val maxBytes = 15L * 1024L * 1024L
-            val input = connection.inputStream
-            input.use { source ->
-                cachedImage.outputStream().use { destination ->
-                    val buffer = ByteArray(8 * 1024)
-                    var totalBytes = 0L
-                    while (true) {
-                        val count = source.read(buffer)
-                        if (count < 0) break
-                        totalBytes += count
-                        if (totalBytes > maxBytes) throw IOException("Shared image is too large")
-                        destination.write(buffer, 0, count)
+            try {
+                connection.inputStream.use { source ->
+                    imageFile.outputStream().use { destination ->
+                        val buffer = ByteArray(8 * 1024)
+                        var totalBytes = 0L
+                        while (true) {
+                            val count = source.read(buffer)
+                            if (count < 0) break
+                            totalBytes += count
+                            if (totalBytes > maxBytes) throw IOException("Shared image is too large")
+                            destination.write(buffer, 0, count)
+                        }
                     }
                 }
+            } finally {
+                connection.disconnect()
             }
-            connection.disconnect()
 
             val contentUri = FileProvider.getUriForFile(
                 this,
                 "$packageName.fileprovider",
-                cachedImage
+                imageFile
             )
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/*"
@@ -233,9 +248,7 @@ class MainActivity : ComponentActivity() {
             }
         } catch (_: Exception) {
             cachedImage?.delete()
-            runOnUiThread {
-                share(title, text, imageUrl)
-            }
+            shareTextWithAndroid(title, text, imageUrl)
         }
     }
 
@@ -270,15 +283,7 @@ class MainActivity : ComponentActivity() {
     inner class ShakhBridge {
         @JavascriptInterface
         fun share(title: String, text: String, url: String) {
-            runOnUiThread {
-                val content = listOf(text, url).filter { it.isNotBlank() }.joinToString("\n")
-                val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_SUBJECT, title)
-                    putExtra(Intent.EXTRA_TEXT, content)
-                }
-                startActivity(Intent.createChooser(intent, "Share Shakh"))
-            }
+            shareTextWithAndroid(title, text, url)
         }
 
         @JavascriptInterface
