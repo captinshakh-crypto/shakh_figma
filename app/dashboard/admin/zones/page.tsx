@@ -387,7 +387,7 @@ async function deleteZone(zone: Zone) {
                 </div>
                 <div className="text-left">
                   <p className="text-xs text-slate-500">{t("adminZones.fee")}</p>
-                  <b className="text-xl">{zone.delivery_fee_iqd.toLocaleString("en-US")} د.ع</b>
+                  <b className="text-xl">{zone.delivery_fee_iqd.toLocaleString("en-US")} {t("currency.iqd")}</b>
                 </div>
               </div>
               <div className="mt-4 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2">
