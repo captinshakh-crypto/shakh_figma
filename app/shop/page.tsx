@@ -816,11 +816,25 @@ export default function ShopPage() {
     }
   }
 
-  function shareAllProducts() {
+  async function shareAllProducts() {
     const url = getShopShareUrl();
-    const text = "هەموو " + products.length.toLocaleString("en-US") +
+    const caption = "هەموو " + products.length.toLocaleString("en-US") +
       " کاڵای بەردەست لە شاخ ستۆر ببینە؛ چێشتخانە، سوپەرمارکێت، گۆشت و سپیاتی و بەقالی لە یەک بازاڕدا.";
-    void shareUrl(url, "بازاڕی شاخ ستۆر | SHAKH STORE", text, "لینکی هەموو کاڵاکانی بازاڕ شێر کرا.");
+    const imageUrl = new URL("/opengraph-image", window.location.origin).toString();
+    try {
+      const result = await shareProductToTikTok({
+        title: "بازاڕی شاخ ستۆر | SHAKH STORE",
+        caption,
+        url,
+        imageUrl,
+      });
+      if (result === "cancelled") return;
+      setMessage(result === "shared"
+        ? "وێنەی شاخ و بەستەری بازاڕ ئامادەی شێرکردنە؛ TikTok هەڵبژێرە."
+        : "وێنەی شاخ داگیرا و بەستەرەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+    } catch {
+      setMessage("ئامادەکردنی وێنەی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+    }
   }
 
   return (
