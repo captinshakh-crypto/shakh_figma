@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, ExternalLink, LoaderCircle, ShieldCheck, Video, Image as ImageIcon, Unplug, UploadCloud, RefreshCw, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useShakhLanguage } from "@/lib/i18n";
 
 type Product = {
   id: string;
@@ -53,7 +54,7 @@ const VIDEO_TYPES: Record<string, string> = {
   "video/webm": "webm",
 };
 
-function getVideoDuration(file: File) {
+function getVideoDuration(file: File, t: (key: string) => string) {
   return new Promise<number>((resolve, reject) => {
     const video = document.createElement("video");
     const objectUrl = URL.createObjectURL(file);
@@ -61,29 +62,31 @@ function getVideoDuration(file: File) {
     video.onloadedmetadata = () => {
       const duration = video.duration;
       URL.revokeObjectURL(objectUrl);
-      if (!Number.isFinite(duration) || duration <= 0) reject(new Error("ماوەی ڤیدیۆ نەخوێندرایەوە."));
+      if (!Number.isFinite(duration) || duration <= 0) reject(new Error(t("adminTikTok.videoDurationError")));
       else resolve(duration);
     };
     video.onerror = () => {
       URL.revokeObjectURL(objectUrl);
-      reject(new Error("فایلی ڤیدیۆکە نەخوێندرایەوە."));
+      reject(new Error(t("adminTikTok.videoReadError")));
     };
     video.src = objectUrl;
   });
 }
 
-function statusLabel(status: string) {
-  const labels: Record<string, string> = {
-    PUBLISH_COMPLETE: "پۆستەکە بە سەرکەوتوویی بڵاوکرایەوە.",
-    PROCESSING_UPLOAD: "TikTok میدیاکە وەردەگرێت...",
-    PROCESSING_DOWNLOAD: "TikTok میدیاکە دادەبەزێنێت...",
-    SEND_TO_USER_INBOX: "پۆستەکە نێردراوە بۆ Inbox.",
-    FAILED: "TikTok پۆستەکەی ڕەتکردەوە.",
+function statusLabel(status: string, t: (key: string) => string) {
+  const keys: Record<string, string> = {
+    PUBLISH_COMPLETE: "adminTikTok.status.complete",
+    PROCESSING_UPLOAD: "adminTikTok.status.uploading",
+    PROCESSING_DOWNLOAD: "adminTikTok.status.downloading",
+    SEND_TO_USER_INBOX: "adminTikTok.status.inbox",
+    FAILED: "adminTikTok.status.failed",
   };
-  return labels[status] || "TikTok پۆستەکە پرۆسێس دەکات...";
+  return keys[status] ? t(keys[status]) : t("adminTikTok.status.processing");
 }
 
 export default function AdminTikTokPage() {
+  const { t, direction } = useShakhLanguage();
+  const privacyText = (option: string) => { const map: Record<string,string> = { PUBLIC_TO_EVERYONE: "adminTikTok.privacy.public", MUTUAL_FOLLOW_FRIENDS: "adminTikTok.privacy.friends", FOLLOWER_OF_CREATOR: "adminTikTok.privacy.followers", SELF_ONLY: "adminTikTok.privacy.onlyMe" }; return map[option] ? t(map[option]) : option; };
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -113,7 +116,7 @@ export default function AdminTikTokPage() {
     ? createClient().storage.from("product-images").getPublicUrl(selectedProduct.image_path).data.publicUrl
     : null;
   const selectedStore = selectedProduct?.merchant_id
-    ? storeNames[selectedProduct.merchant_id] || "دوکانی هاوبەش"
+    ? storeNames[selectedProduct.merchant_id] || t("adminTikTok.storePartner")
     : "SHAKH STORE";
 
   async function loadProducts() {
@@ -150,12 +153,12 @@ export default function AdminTikTokPage() {
   async function loadConnection() {
     const response = await fetch("/api/tiktok/status", { cache: "no-store" });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "نەتوانرا دۆخی TikTok بخوێندرێتەوە.");
+    if (!response.ok) throw new Error(result.error || t("adminTikTok.loadStatusError"));
     setConnection(result as TikTokConnection);
     if (result.connected) {
       const creatorResponse = await fetch("/api/tiktok/creator-info", { cache: "no-store" });
       const creatorResult = await creatorResponse.json();
-      if (!creatorResponse.ok) throw new Error(creatorResult.error || "نەتوانرا زانیاری هەژماری TikTok بخوێندرێتەوە.");
+      if (!creatorResponse.ok) throw new Error(creatorResult.error || t("adminTikTok.loadCreatorError"));
       const info = creatorResult.creatorInfo as CreatorInfo;
       setCreatorInfo(info);
       setDisableComment(info.comment_disabled === true);
@@ -183,7 +186,7 @@ export default function AdminTikTokPage() {
       }
       await Promise.all([loadProducts(), loadConnection()]);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "بارکردنی بەشی TikTok سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("adminTikTok.loadError"));
       setMessageError(true);
     } finally {
       setLoading(false);
@@ -194,19 +197,19 @@ export default function AdminTikTokPage() {
     void load();
     const params = new URLSearchParams(window.location.search);
     if (params.get("connected") === "1") {
-      setMessage("هەژماری فەرمی TikTok بە سەرکەوتوویی پەیوەست کرا.");
+      setMessage(t("adminTikTok.connected"));
       setMessageError(false);
       window.history.replaceState({}, "", "/dashboard/admin/tiktok");
     } else if (params.has("error")) {
-      setMessage("پەیوەستکردنی TikTok تەواو نەبوو. دڵنیابە لە OAuth settings و redirect URL.");
+      setMessage(t("adminTikTok.oauthError"));
       setMessageError(true);
       window.history.replaceState({}, "", "/dashboard/admin/tiktok");
     } else if (params.get("setup") === "missing") {
-      setMessage("سەرەتا TIKTOK_CLIENT_KEY و TIKTOK_CLIENT_SECRET و کلیلی پاراستنی token لە Vercel زیاد بکە.");
+      setMessage(t("adminTikTok.missingSecrets"));
       setMessageError(true);
       window.history.replaceState({}, "", "/dashboard/admin/tiktok");
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!videoFile) {
@@ -235,19 +238,19 @@ export default function AdminTikTokPage() {
     setVideoDuration(0);
     if (!file) return;
     if (!VIDEO_TYPES[file.type]) {
-      setMessage("تەنها ڤیدیۆی MP4، MOV یان WebM پەسەند دەکرێت.");
+      setMessage(t("adminTikTok.videoFormat"));
       setMessageError(true);
       return;
     }
     if (file.size > MAX_VIDEO_BYTES) {
-      setMessage("قەبارەی ڤیدیۆ نابێت لە ١٠٠ مێگابایت زیاتر بێت.");
+      setMessage(t("adminTikTok.videoTooLarge"));
       setMessageError(true);
       return;
     }
     try {
-      const duration = await getVideoDuration(file);
+      const duration = await getVideoDuration(file, t);
       if (creatorInfo?.max_video_post_duration_sec && duration > creatorInfo.max_video_post_duration_sec) {
-        setMessage("ماوەی ڤیدیۆ لە سنووری TikTok زیاترە: " + creatorInfo.max_video_post_duration_sec + " چرکە.");
+        setMessage(t("adminTikTok.durationTooLong") + creatorInfo.max_video_post_duration_sec + t("adminTikTok.seconds"));
         setMessageError(true);
         return;
       }
@@ -258,7 +261,7 @@ export default function AdminTikTokPage() {
       setMessageError(false);
       setPublishResult(null);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "ڤیدیۆکە نەخوێندرایەوە.");
+      setMessage(error instanceof Error ? error.message : t("adminTikTok.videoReadFailed"));
       setMessageError(true);
     }
   }
@@ -286,18 +289,18 @@ export default function AdminTikTokPage() {
       });
       const result = await response.json();
       if (!response.ok) {
-        setPublishStatus(result.error || "نەتوانرا دۆخی پۆست بخوێندرێتەوە.");
+        setPublishStatus(result.error || t("adminTikTok.pollError"));
         setPolling(false);
         return;
       }
       const status = String(result.status?.status || "");
-      setPublishStatus(status ? statusLabel(status) : "چاوەڕوانی وەڵامی TikTok...");
+      setPublishStatus(status ? statusLabel(status, t) : t("adminTikTok.awaiting"));
       if (status === "PUBLISH_COMPLETE") {
         if (uploadedVideoPath) {
           await createClient().storage.from("tiktok-media").remove([uploadedVideoPath]);
         }
         setPolling(false);
-        setMessage("پۆستەکە لە هەژماری فەرمی TikTok بە سەرکەوتوویی بڵاوکرایەوە.");
+        setMessage(t("adminTikTok.published"));
         setMessageError(false);
         return;
       }
@@ -306,35 +309,35 @@ export default function AdminTikTokPage() {
           await createClient().storage.from("tiktok-media").remove([uploadedVideoPath]);
         }
         setPolling(false);
-        setMessage("TikTok پۆستەکەی ڕەتکردەوە: " + String(result.status?.fail_reason || "هۆکاری ورد لە وەڵامی TikTok نەبوو."));
+        setMessage(t("adminTikTok.failedReason") + String(result.status?.fail_reason || t("adminTikTok.noDetailedReason")));
         setMessageError(true);
         return;
       }
       await new Promise((resolve) => window.setTimeout(resolve, 4000));
     }
     setPolling(false);
-    setPublishStatus("هێشتا TikTok پرۆسێسی پۆستەکە تەواو نەکردووە؛ دەتوانیت دواتر دۆخەکە نوێ بکەیتەوە.");
+    setPublishStatus(t("adminTikTok.processingPending"));
   }
 
   async function publish() {
     if (!selectedProduct || !creatorInfo || !connection?.connected) return;
     if (!privacyLevel) {
-      setMessage("پێویستە ئاستی تایبەتییەتی بە دەستی هەڵبژێریت.");
+      setMessage(t("adminTikTok.privacyRequired"));
       setMessageError(true);
       return;
     }
     if (creatorInfo.can_post === false) {
-      setMessage("ئەم هەژمارەی TikTok ئێستا ناتوانێت پۆستی نوێ بڵاو بکاتەوە.");
+      setMessage(t("adminTikTok.cannotPost"));
       setMessageError(true);
       return;
     }
     if (brandContentToggle && brandOrganicToggle) {
-      setMessage("تکایە تەنها یەک جۆری ناساندنی بازرگانی هەڵبژێرە.");
+      setMessage(t("adminTikTok.oneCommercialType"));
       setMessageError(true);
       return;
     }
     if (!videoFile && !selectedProduct.image_path) {
-      setMessage("بەرهەمەکە وێنەی نییە؛ ڤیدیۆ باربکە یان بەرهەمێکی تر هەڵبژێرە.");
+      setMessage(t("adminTikTok.productNoImage"));
       setMessageError(true);
       return;
     }
@@ -369,20 +372,20 @@ export default function AdminTikTokPage() {
         }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "ناردنی پۆست بۆ TikTok سەرکەوتوو نەبوو.");
+      if (!response.ok) throw new Error(result.error || t("adminTikTok.publishError"));
       const data: PublishResult = {
         publishId: result.publishId,
         productUrl: result.productUrl,
         mediaType: result.mediaType,
       };
       setPublishResult(data);
-      setPublishStatus("پۆستەکە نێردرا بۆ TikTok؛ چاوەڕوانی پرۆسێسکردن...");
+      setPublishStatus(t("adminTikTok.submitted"));
       void pollStatus(data.publishId, uploadedVideoPath);
     } catch (error) {
       if (uploadedVideoPath) {
         await createClient().storage.from("tiktok-media").remove([uploadedVideoPath]).catch(() => undefined);
       }
-      setMessage(error instanceof Error ? error.message : "پۆستکردن سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("adminTikTok.postFailed"));
       setMessageError(true);
     } finally {
       setBusy(false);
@@ -390,18 +393,18 @@ export default function AdminTikTokPage() {
   }
 
   async function disconnect() {
-    if (!window.confirm("دڵنیایت دەتەوێت هەژماری فەرمی TikTok لە شاخ جیا بکەیتەوە؟")) return;
+    if (!window.confirm(t("adminTikTok.disconnectConfirm"))) return;
     setBusy(true);
     try {
       const response = await fetch("/api/tiktok/disconnect", { method: "POST" });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "جیاکردنەوە سەرکەوتوو نەبوو.");
+      if (!response.ok) throw new Error(result.error || t("adminTikTok.disconnectError"));
       setConnection((current) => current ? { ...current, connected: false, displayName: null } : current);
       setCreatorInfo(null);
-      setMessage("هەژماری TikTok جیاکرایەوە.");
+      setMessage(t("adminTikTok.disconnected"));
       setMessageError(false);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "جیاکردنەوە سەرکەوتوو نەبوو.");
+      setMessage(error instanceof Error ? error.message : t("adminTikTok.disconnectError"));
       setMessageError(true);
     } finally {
       setBusy(false);
@@ -412,16 +415,16 @@ export default function AdminTikTokPage() {
   const isConnected = connection?.connected === true;
 
   return (
-    <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
+    <main dir={direction} className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Link href="/dashboard/admin" className="text-sm font-bold text-shakh-blue">← داشبۆردی سوپەر ئەدمین</Link>
-            <h1 className="mt-4 text-2xl font-black text-slate-900 sm:text-3xl">بڵاوکردنەوەی پۆست لە TikTok</h1>
-            <p className="mt-2 text-sm leading-6 text-slate-500">پۆستی تەواوی بەرهەمەکانی شاخ، لەگەڵ وێنە یان ڤیدیۆ، نرخ، ناوی دوکان و لینکی هەمان بەرهەم.</p>
+            <Link href="/dashboard/admin" className="text-sm font-bold text-shakh-blue">← {t("adminTikTok.back")}</Link>
+            <h1 className="mt-4 text-2xl font-black text-slate-900 sm:text-3xl">{t("adminTikTok.title")}</h1>
+            <p className="mt-2 text-sm leading-6 text-slate-500">{t("adminTikTok.subtitle")}</p>
           </div>
           <button type="button" onClick={() => void load()} disabled={loading || busy} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 disabled:opacity-50">
-            <RefreshCw size={16}/> نوێکردنەوە
+            <RefreshCw size={16}/> {t("adminTikTok.refresh")}
           </button>
         </div>
 
@@ -430,50 +433,50 @@ export default function AdminTikTokPage() {
           <span>{message}</span>
         </div>}
 
-        {loading ? <div className="py-20 text-center text-slate-500"><LoaderCircle className="mx-auto animate-spin" size={28}/>بارکردن...</div> : (
+        {loading ? <div className="py-20 text-center text-slate-500"><LoaderCircle className="mx-auto animate-spin" size={28}/>{t("adminTikTok.loading")}</div> : (
           <div className="mt-6 space-y-6">
             <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-black text-white"><Video size={22}/></span>
                   <div>
-                    <h2 className="font-black text-slate-900">هەژماری فەرمی Shakh Store</h2>
-                    <p className="text-xs text-slate-500">هەموو پۆستەکان لە یەک هەژماری فەرمی بڵاو دەکرێنەوە.</p>
+                    <h2 className="font-black text-slate-900">{t("adminTikTok.officialAccount")}</h2>
+                    <p className="text-xs text-slate-500">{t("adminTikTok.officialAccountNote")}</p>
                   </div>
                 </div>
-                {isConnected ? <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-black text-green-700">پەیوەستە</span> : <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-black text-amber-700">پەیوەست نییە</span>}
+                {isConnected ? <span className="rounded-full bg-green-50 px-3 py-1.5 text-xs font-black text-green-700">{t("adminTikTok.connectedStatus")}</span> : <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-black text-amber-700">{t("adminTikTok.notConnected")}</span>}
               </div>
 
               {isConnected ? (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3">
                   <div className="flex items-center gap-3">
-                    {connection?.avatarUrl ? <img src={connection.avatarUrl} alt="" className="h-10 w-10 rounded-full object-cover"/> : <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200"><ShieldCheck size={18}/></span>}
+                    {connection?.avatarUrl ? <img src={connection.avatarUrl} alt={creatorInfo?.creator_nickname || connection?.displayName || t("adminTikTok.officialAccount")} className="h-10 w-10 rounded-full object-cover"/> : <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200"><ShieldCheck size={18}/></span>}
                     <div>
-                      <p className="font-bold text-slate-900">{creatorInfo?.creator_nickname || connection?.displayName || "هەژماری پەیوەستکراو"}</p>
-                      <p className="text-xs text-slate-500">هەژماری مۆڵەتدەر: {connection?.openId?.slice(0, 10) || "TikTok"}</p>
+                      <p className="font-bold text-slate-900">{creatorInfo?.creator_nickname || connection?.displayName || t("adminTikTok.linkedAccount")}</p>
+                      <p className="text-xs text-slate-500">{t("adminTikTok.authorizedAccount")} {connection?.openId?.slice(0, 10) || "TikTok"}</p>
                     </div>
                   </div>
-                  <button type="button" onClick={() => void disconnect()} disabled={busy} className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-bold text-red-700 disabled:opacity-50"><Unplug size={15}/> جیاکردنەوە</button>
+                  <button type="button" onClick={() => void disconnect()} disabled={busy} className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-bold text-red-700 disabled:opacity-50"><Unplug size={15}/> {t("adminTikTok.disconnect")}</button>
                 </div>
               ) : (
                 <div className="mt-4 rounded-xl border border-dashed border-slate-300 p-4">
-                  <p className="text-sm leading-6 text-slate-600">سەرەتا هەژماری فەرمی TikTok ـی شاخ پەیوەست بکە. مۆڵەتەکان تەنها لەسەر سێرڤەر پارێزراون و لە وێبگەڕ نیشان نادرێن.</p>
+                  <p className="text-sm leading-6 text-slate-600">{t("adminTikTok.connectHelp")}</p>
                   <a href="/api/tiktok/connect" className={"mt-3 inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-black text-white " + (connection?.configured ? "bg-black hover:bg-slate-800" : "pointer-events-none bg-slate-400")}>
-                    <Video size={17}/> پەیوەستکردنی TikTok
+                    <Video size={17}/> {t("adminTikTok.connect")}
                   </a>
-                  {!connection?.configured && <p className="mt-2 text-xs text-amber-700">پێویستە سەرەتا TIKTOK_CLIENT_KEY، TIKTOK_CLIENT_SECRET و TIKTOK_TOKEN_ENCRYPTION_KEY لە Vercel زیاد بکرێن.</p>}
+                  {!connection?.configured && <p className="mt-2 text-xs text-amber-700">{t("adminTikTok.setupRequired")}</p>}
                 </div>
               )}
             </section>
 
             {isConnected && creatorInfo && (
               <>
-                {creatorInfo.can_post === false && <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">ئەم هەژمارە ناتوانێت ئێستا پۆستی نوێ بڵاو بکاتەوە. دواتر هەوڵ بدە.</div>}
+                {creatorInfo.can_post === false && <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{t("adminTikTok.cannotPostHint")}</div>}
                 <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-lg font-black text-slate-900">ئامادەکردنی پۆست</h2>
-                      <p className="mt-1 text-sm text-slate-500">بەرهەمێک هەڵبژێرە، زانیارییەکان پێداچوونەوەیان بکە و پاشان بڵاوی بکەرەوە.</p>
+                      <h2 className="text-lg font-black text-slate-900">{t("adminTikTok.preparePost")}</h2>
+                      <p className="mt-1 text-sm text-slate-500">{t("adminTikTok.prepareHint")}</p>
                     </div>
                     <span className="rounded-lg bg-orange-50 p-2 text-orange-700"><UploadCloud size={20}/></span>
                   </div>
@@ -481,77 +484,77 @@ export default function AdminTikTokPage() {
                   <div className="mt-5 grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
                     <div className="space-y-4">
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-bold text-slate-700">بەرهەمی شاخ</span>
+                        <span className="mb-1.5 block text-sm font-bold text-slate-700">{t("adminTikTok.product")}</span>
                         <select value={productId} onChange={(event) => setProductId(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-orange-400">
                           {products.map((product) => <option key={product.id} value={product.id}>{product.title} — {Number(product.price_iqd).toLocaleString("en-US")} IQD</option>)}
                         </select>
-                        {!products.length && <span className="mt-1 block text-xs text-amber-700">هیچ بەرهەمی پەسەندکراو و بەردەست نییە.</span>}
+                        {!products.length && <span className="mt-1 block text-xs text-amber-700">{t("adminTikTok.noApprovedProducts")}</span>}
                       </label>
 
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-bold text-slate-700">ناونیشانی پۆست</span>
-                        <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={90} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-orange-400" placeholder="ناونیشان..."/>
+                        <span className="mb-1.5 block text-sm font-bold text-slate-700">{t("adminTikTok.postTitle")}</span>
+                        <input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={90} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-orange-400" placeholder={t("adminTikTok.titlePlaceholder")}/>
                         <span className="mt-1 block text-right text-xs text-slate-400">{title.length}/90</span>
                       </label>
 
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-bold text-slate-700">وەسف و زانیارییەکانی پۆست</span>
-                        <textarea value={caption} onChange={(event) => setCaption(event.target.value)} rows={7} maxLength={videoFile ? 1800 : 4000} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm leading-6 outline-none focus:border-orange-400" placeholder="وەسفی بەرهەم و زانیارییەکان..."/>
+                        <span className="mb-1.5 block text-sm font-bold text-slate-700">{t("adminTikTok.caption")}</span>
+                        <textarea value={caption} onChange={(event) => setCaption(event.target.value)} rows={7} maxLength={videoFile ? 1800 : 4000} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm leading-6 outline-none focus:border-orange-400" placeholder={t("adminTikTok.captionPlaceholder")}/>
                         <span className="mt-1 block text-right text-xs text-slate-400">{caption.length}/{videoFile ? 1800 : 4000}</span>
                       </label>
 
                       <div>
-                        <span className="mb-2 block text-sm font-bold text-slate-700">میدیا</span>
+                        <span className="mb-2 block text-sm font-bold text-slate-700">{t("adminTikTok.media")}</span>
                         <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 hover:border-orange-300">
                           <input type="radio" checked={!videoFile} onChange={() => setVideoFile(null)} className="accent-orange-500"/>
                           <ImageIcon size={20} className="text-orange-600"/>
-                          <span className="text-sm font-bold text-slate-700">وێنەی بەرهەم</span>
+                          <span className="text-sm font-bold text-slate-700">{t("adminTikTok.productPhoto")}</span>
                         </label>
                         <label className="mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-3 hover:border-orange-300">
                           <input type="radio" checked={Boolean(videoFile)} onChange={() => document.getElementById("tiktok-video-file")?.click()} className="accent-orange-500"/>
                           <Video size={20} className="text-orange-600"/>
-                          <span className="text-sm font-bold text-slate-700">ڤیدیۆی تایبەت بۆ ئەم پۆستە</span>
+                          <span className="text-sm font-bold text-slate-700">{t("adminTikTok.customVideo")}</span>
                         </label>
                         <input id="tiktok-video-file" type="file" accept="video/mp4,video/quicktime,video/webm" className="hidden" onChange={(event) => void chooseVideo(event.target.files?.[0] || null)}/>
-                        <p className="mt-2 text-xs leading-5 text-slate-500">ڤیدیۆی MP4، MOV یان WebM تا ١٠٠ مێگابایت. ماوەی ڤیدیۆش بە سنووری ئەو هەژمارە ڕێکدەخرێت.</p>
-                        {videoFile && <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-slate-50 p-2 text-xs"><span className="truncate">{videoFile.name} · {videoDuration.toFixed(1)}s</span><button type="button" onClick={() => setVideoFile(null)} className="font-bold text-red-600">لابردن</button></div>}
+                        <p className="mt-2 text-xs leading-5 text-slate-500">{t("adminTikTok.videoFormatLimit")}</p>
+                        {videoFile && <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-slate-50 p-2 text-xs"><span className="truncate">{videoFile.name} · {videoDuration.toFixed(1)}s</span><button type="button" onClick={() => setVideoFile(null)} className="font-bold text-red-600">{t("adminTikTok.removeVideo")}</button></div>}
                       </div>
 
                       <label className="block">
-                        <span className="mb-1.5 block text-sm font-bold text-slate-700">ئاستی تایبەتییەتی (Privacy)</span>
+                        <span className="mb-1.5 block text-sm font-bold text-slate-700">{t("adminTikTok.privacy")}</span>
                         <select value={privacyLevel} onChange={(event) => setPrivacyLevel(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-orange-400">
-                          <option value="">تکایە هەڵبژێرە — هیچ هەڵبژاردنێک پێشوەختە نییە</option>
-                          {(creatorInfo.privacy_level_options || []).map((option) => <option key={option} value={option}>{option === "PUBLIC_TO_EVERYONE" ? "هەمووان ببینن" : option === "MUTUAL_FOLLOW_FRIENDS" ? "هاوڕێی هاوبەش" : option === "FOLLOWER_OF_CREATOR" ? "شوێنکەوتووان" : option === "SELF_ONLY" ? "تەنها خۆم" : option}</option>)}
+                          <option value="">{t("adminTikTok.choosePrivacy")}</option>
+                          {(creatorInfo.privacy_level_options || []).map((option) => <option key={option} value={option}>{privacyText(option)}</option>)}
                         </select>
                       </label>
 
                       <div className="space-y-2 rounded-xl bg-slate-50 p-3">
-                        <p className="text-sm font-black text-slate-800">کۆنترۆڵی بەکارهێنانی پۆست</p>
-                        <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={!disableComment} onChange={(event) => setDisableComment(!event.target.checked)} disabled={creatorInfo.comment_disabled === true} className="accent-orange-500"/> ڕێگەدان بە کۆمێنت</label>
-                        {videoFile && <><label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={!disableDuet} onChange={(event) => setDisableDuet(!event.target.checked)} disabled={creatorInfo.duet_disabled === true} className="accent-orange-500"/> ڕێگەدان بە Duet</label>
-                        <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={!disableStitch} onChange={(event) => setDisableStitch(!event.target.checked)} disabled={creatorInfo.stitch_disabled === true} className="accent-orange-500"/> ڕێگەدان بە Stitch</label></>}
+                        <p className="text-sm font-black text-slate-800">{t("adminTikTok.postControls")}</p>
+                        <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={!disableComment} onChange={(event) => setDisableComment(!event.target.checked)} disabled={creatorInfo.comment_disabled === true} className="accent-orange-500"/> {t("adminTikTok.allowComments")}</label>
+                        {videoFile && <><label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={!disableDuet} onChange={(event) => setDisableDuet(!event.target.checked)} disabled={creatorInfo.duet_disabled === true} className="accent-orange-500"/> {t("adminTikTok.allowDuet")}</label>
+                        <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={!disableStitch} onChange={(event) => setDisableStitch(!event.target.checked)} disabled={creatorInfo.stitch_disabled === true} className="accent-orange-500"/> {t("adminTikTok.allowStitch")}</label></>}
                       </div>
 
                       <div className="space-y-2 rounded-xl border border-orange-100 bg-orange-50/60 p-3">
-                        <p className="text-sm font-black text-slate-800">ناسینەوەی ناوەڕۆکی بازرگانی</p>
-                        <label className="flex items-start gap-2 text-sm leading-5 text-slate-700"><input type="checkbox" checked={brandContentToggle} onChange={(event) => setBrandContentToggle(event.target.checked)} className="mt-1 accent-orange-500"/> پەیوەندی بازرگانی/پێشکەشکردنی پارەدار بۆ براندێکی دیکە</label>
-                        <label className="flex items-start gap-2 text-sm leading-5 text-slate-700"><input type="checkbox" checked={brandOrganicToggle} onChange={(event) => setBrandOrganicToggle(event.target.checked)} className="mt-1 accent-orange-500"/> ڕیکلامی کاروباری خۆمان (Shakh Store)</label>
-                        <p className="text-xs text-slate-500">بەپێی جۆری پەیوەندی بازرگانی هەڵبژێرە؛ هەردووکیان لە یەک پۆستدا هەڵمەبژێرە.</p>
+                        <p className="text-sm font-black text-slate-800">{t("adminTikTok.commercialDisclosure")}</p>
+                        <label className="flex items-start gap-2 text-sm leading-5 text-slate-700"><input type="checkbox" checked={brandContentToggle} onChange={(event) => setBrandContentToggle(event.target.checked)} className="mt-1 accent-orange-500"/> {t("adminTikTok.thirdPartyBrand")}</label>
+                        <label className="flex items-start gap-2 text-sm leading-5 text-slate-700"><input type="checkbox" checked={brandOrganicToggle} onChange={(event) => setBrandOrganicToggle(event.target.checked)} className="mt-1 accent-orange-500"/> {t("adminTikTok.ownBrand")}</label>
+                        <p className="text-xs text-slate-500">{t("adminTikTok.disclosureHint")}</p>
                       </div>
                     </div>
 
                     <div className="space-y-3">
                       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                         <div className="flex items-center justify-between border-b border-slate-200 bg-white px-3 py-2">
-                          <span className="text-xs font-black text-slate-700">پێشبینینی پۆست</span>
+                          <span className="text-xs font-black text-slate-700">{t("adminTikTok.preview")}</span>
                           <span className="text-[11px] text-slate-400">TikTok</span>
                         </div>
                         {videoFile && videoPreview ? <video src={videoPreview} controls className="aspect-[4/5] w-full bg-black object-contain"/> :
-                          productImageUrl ? <img src={productImageUrl} alt={selectedProduct?.title || "بەرهەم"} className="aspect-[4/5] w-full object-cover"/> :
+                          productImageUrl ? <img src={productImageUrl} alt={selectedProduct?.title || t("adminTikTok.productAlt")} className="aspect-[4/5] w-full object-cover"/> :
                           <div className="flex aspect-[4/5] items-center justify-center text-slate-400"><ImageIcon size={42}/></div>}
                         <div className="space-y-2 bg-white p-4">
-                          <div className="text-sm font-black text-slate-900">{title || selectedProduct?.title || "ناونیشانی بەرهەم"}</div>
-                          <div className="whitespace-pre-wrap break-words text-xs leading-6 text-slate-600">{caption || "وەسفی پۆست و زانیارییەکان لێرە پیشان دەدرێت."}</div>
+                          <div className="text-sm font-black text-slate-900">{title || selectedProduct?.title || t("adminTikTok.productTitle")}</div>
+                          <div className="whitespace-pre-wrap break-words text-xs leading-6 text-slate-600">{caption || t("adminTikTok.captionPreview")}</div>
                           {selectedProduct && <div className="border-t border-slate-100 pt-2 text-xs font-bold text-orange-700">{Number(selectedProduct.price_iqd).toLocaleString("en-US")} IQD · {selectedStore}</div>}
                         </div>
                       </div>
@@ -559,9 +562,9 @@ export default function AdminTikTokPage() {
                         {busy ? <LoaderCircle className="animate-spin" size={18}/> : <Video size={18}/>} بڵاوکردنەوە لە هەژماری فەرمی TikTok
                       </button>
                       {publishStatus && <div className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm leading-6 text-blue-900">{publishStatus}{polling && <LoaderCircle size={15} className="mr-2 inline animate-spin"/>}</div>}
-                      {publishResult?.productUrl && <a href={publishResult.productUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 break-all text-xs font-bold text-blue-700"><ExternalLink size={14}/> بەستەری بەرهەم لە Shakh</a>}
+                      {publishResult?.productUrl && <a href={publishResult.productUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 break-all text-xs font-bold text-blue-700"><ExternalLink size={14}/> {t("adminTikTok.productLink")}</a>}
                       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900">
-                        <b>تێبینی پەسەندکردنی TikTok:</b> تا ئەو کاتەی ئەپی Shakh پشکنینی Content Posting API تێنەپەڕێنێت، TikTok پۆستە ڕاستەوخۆکان بە تایبەتی دەکات. پێویستە دۆمەینی daim-post.online لە TikTok Developers پشتڕاست بکرێتەوە.
+                        <b>{t("adminTikTok.approvalNoteTitle")}</b> {t("adminTikTok.approvalNote")}
                       </div>
                     </div>
                   </div>
