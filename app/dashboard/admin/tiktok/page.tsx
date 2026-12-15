@@ -23,6 +23,7 @@ type TikTokConnection = {
   connected: boolean;
   displayName: string | null;
   avatarUrl: string | null;
+  openId: string | null;
   expiresAt: string | null;
   scopes: string[];
 };
