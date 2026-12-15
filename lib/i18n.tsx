@@ -970,7 +970,6 @@ const messages: Record<ShakhLocale, Messages> = {
     "dash.managePosts": "Manage posts",
     "dash.trackOrders": "Track orders",
     "dash.loadError": "Could not load account information.",
-  },
     "cart.title": "Cart and checkout",
     "cart.back": "Back to marketplace",
     "cart.empty": "Your cart is empty",
@@ -1217,7 +1216,7 @@ const messages: Record<ShakhLocale, Messages> = {
     "shop.moreInfo": "View more details",
     "shop.variantOptions": "options available",
     "shop.from": "From ",
-    "shop.shareProductCaption": "شاهد هذا المنتج واطلبه من متجر شاخ.",
+    "shop.shareProductCaption": "View and order this product on Shakh Store.",
   },
 };
 
