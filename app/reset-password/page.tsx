@@ -28,13 +28,13 @@ export default function ResetPasswordPage() {
       setReady(!!data.session);
       if (error) {
         setMessageError(true);
-        setMessage("نەتوانرا سێشنەکە پشتڕاست بکرێتەوە. تکایە لینکی نوێ داوا بکە.");
+        setMessage(t("reset.sessionError"));
       }
     }).catch(() => {
       if (active) {
         setReady(false);
         setMessageError(true);
-        setMessage("پشکنینی لینکی گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو.");
+        setMessage(t("reset.sessionCheckError"));
       }
     });
 
@@ -42,7 +42,7 @@ export default function ResetPasswordPage() {
       active = false;
       subscription.unsubscribe();
     };
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const error = new URLSearchParams(window.location.search).get("error");
@@ -51,10 +51,10 @@ export default function ResetPasswordPage() {
       setMessageError(true);
       setMessage(
         error === "missing_code"
-          ? "لینکی ئیمەیڵەکە کۆدی پشتڕاستکردنەوەی تێدا نییە."
+          ? t("reset.missingCode")
           : error === "missing_token"
-            ? "لینکی ئیمەیڵەکە ناسنامەی پشتڕاستکردنەوەی تێدا نییە."
-            : "کۆدی لینکی گۆڕینی وشەی نهێنی نەیتوانی سێشن دروست بکات. تکایە لینکی نوێ داوا بکە."
+            ? t("reset.missingToken")
+            : t("reset.invalidCode")
       );
     }
   }, []);
@@ -63,12 +63,12 @@ export default function ResetPasswordPage() {
     event.preventDefault();
     if (password.length < 8) {
       setMessageError(true);
-      setMessage("وشەی نهێنی دەبێت لانیکەم ٨ پیت بێت.");
+      setMessage(t("reset.passwordShort"));
       return;
     }
     if (password !== confirm) {
       setMessageError(true);
-      setMessage("دوو وشەی نهێنییەکە یەکسان نین.");
+      setMessage(t("reset.passwordMismatch"));
       return;
     }
 
@@ -79,14 +79,14 @@ export default function ResetPasswordPage() {
       const { error } = await createClient().auth.updateUser({ password });
       if (error) {
         setMessageError(true);
-        setMessage("گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو. تکایە لینکی نوێ داوا بکە.");
+        setMessage(t("reset.updateError"));
       } else {
-        setMessage("وشەی نهێنی بە سەرکەوتوویی گۆڕدرا.");
+        setMessage(t("reset.updated"));
         window.setTimeout(() => window.location.replace("/dashboard"), 1200);
       }
     } catch {
       setMessageError(true);
-      setMessage("هەڵەیەک ڕوویدا. تکایە دووبارە هەوڵ بدەرەوە.");
+      setMessage(t("reset.genericError"));
     } finally {
       setBusy(false);
     }
