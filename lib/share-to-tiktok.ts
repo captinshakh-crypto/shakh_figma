@@ -1,23 +1,22 @@
 "use client";
 
-type TikTokProductShareInput = {
+export type ShareProductInput = {
   title: string;
   caption: string;
   url: string;
   imageUrl?: string | null;
 };
 
-export type TikTokProductShareResult = "shared" | "prepared" | "cancelled";
+export type ShareProductResult = "shared" | "prepared" | "cancelled";
 
 declare global {
   interface Window {
     ShakhNative?: {
+      share?: (title: string, text: string, url: string) => void;
       shareImage?: (title: string, text: string, imageUrl: string) => void;
     };
   }
 }
-
-const TIKTOK_UPLOAD_URL = "https://www.tiktok.com/upload?lang=en";
 
 async function copyText(value: string) {
   if (navigator.clipboard?.writeText) {
@@ -35,6 +34,11 @@ async function copyText(value: string) {
   const copied = document.execCommand("copy");
   field.remove();
   if (!copied) throw new Error("Clipboard is unavailable");
+}
+
+/** Copies only the canonical URL of this product/post. */
+export async function copyProductLink(url: string) {
+  await copyText(url);
 }
 
 function getImageExtension(mimeType: string) {
@@ -87,22 +91,27 @@ function downloadImage(file: File) {
 }
 
 /**
- * Shares product media as image/* instead of text/plain. The Shakh Android
- * wrapper uses a native ACTION_SEND image intent, while browsers use Web Share.
+ * Opens the device/browser share chooser. It never navigates to TikTok by itself.
+ * The chooser receives the product image (when available), its caption, and URL.
  */
-export async function shareProductToTikTok(
-  input: TikTokProductShareInput,
-): Promise<TikTokProductShareResult> {
+export async function shareProductViaApps(
+  input: ShareProductInput,
+): Promise<ShareProductResult> {
   const shareText = [input.caption, input.url].filter(Boolean).join("\n");
 
-  // The native Android wrapper must share an image MIME type. Its previous
-  // text/plain bridge caused TikTok to be filtered out of Xiaomi's share list.
-  if (input.imageUrl && typeof window !== "undefined" && window.ShakhNative?.shareImage) {
-    window.ShakhNative.shareImage(input.title, shareText, input.imageUrl);
-    return "shared";
+  // The Shakh Android wrapper uses ACTION_SEND and always presents Android's chooser.
+  if (typeof window !== "undefined" && window.ShakhNative) {
+    if (input.imageUrl && window.ShakhNative.shareImage) {
+      window.ShakhNative.shareImage(input.title, shareText, input.imageUrl);
+      return "shared";
+    }
+    if (window.ShakhNative.share) {
+      window.ShakhNative.share(input.title, input.caption, input.url);
+      return "shared";
+    }
   }
 
-  const fileShareSupported = (() => {
+  const canShareFiles = (() => {
     try {
       if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
       const probe = new File(["shakh"], "shakh-share.jpg", { type: "image/jpeg" });
@@ -112,18 +121,11 @@ export async function shareProductToTikTok(
     }
   })();
 
-  // Open the upload page during the click gesture on browsers that cannot
-  // share files, so popup blockers are less likely to suppress it.
-  const openedTikTokEarly = !fileShareSupported || !input.imageUrl;
-  if (openedTikTokEarly) {
-    window.open(TIKTOK_UPLOAD_URL, "_blank", "noopener,noreferrer");
-  }
-
   const imageFile = input.imageUrl
     ? await loadProductImage(input.imageUrl, input.title)
     : null;
 
-  if (imageFile && fileShareSupported) {
+  if (imageFile && canShareFiles) {
     try {
       await navigator.share({
         files: [imageFile],
@@ -136,12 +138,21 @@ export async function shareProductToTikTok(
     }
   }
 
-  await copyText(shareText);
-  if (imageFile) downloadImage(imageFile);
-
-  if (!openedTikTokEarly) {
-    window.open(TIKTOK_UPLOAD_URL, "_blank", "noopener,noreferrer");
+  // Text-only share fallback still uses the system chooser when available.
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: input.title,
+        text: input.caption,
+        url: input.url,
+      });
+      return "shared";
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
+    }
   }
 
+  await copyText(shareText);
+  if (imageFile) downloadImage(imageFile);
   return "prepared";
 }
