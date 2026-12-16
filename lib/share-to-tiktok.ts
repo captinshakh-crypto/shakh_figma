@@ -1,28 +1,31 @@
 "use client";
 
-type TikTokProductShareInput = {
+type ProductShareInput = {
   title: string;
   caption: string;
   url: string;
   imageUrl?: string | null;
 };
 
-export type TikTokProductShareResult = "shared" | "prepared" | "cancelled";
+export type ProductShareResult = "shared" | "copied" | "cancelled";
 
 declare global {
   interface Window {
     ShakhNative?: {
+      share?: (title: string, text: string, url: string) => void;
       shareImage?: (title: string, text: string, imageUrl: string) => void;
     };
   }
 }
 
-const TIKTOK_UPLOAD_URL = "https://www.tiktok.com/upload?lang=en";
-
 async function copyText(value: string) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(value);
-    return;
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return;
+    } catch {
+      // Continue to the legacy clipboard fallback below.
+    }
   }
 
   const field = document.createElement("textarea");
@@ -30,11 +33,17 @@ async function copyText(value: string) {
   field.setAttribute("readonly", "");
   field.style.position = "fixed";
   field.style.opacity = "0";
+  field.style.pointerEvents = "none";
   document.body.appendChild(field);
   field.select();
   const copied = document.execCommand("copy");
   field.remove();
   if (!copied) throw new Error("Clipboard is unavailable");
+}
+
+/** Copy only the canonical URL for a product/post. */
+export async function copyProductLink(url: string) {
+  await copyText(url);
 }
 
 function getImageExtension(mimeType: string) {
@@ -74,61 +83,64 @@ async function loadProductImage(imageUrl: string, title: string): Promise<File |
   }
 }
 
-function downloadImage(file: File) {
-  const objectUrl = URL.createObjectURL(file);
-  const link = document.createElement("a");
-  link.href = objectUrl;
-  link.download = file.name;
-  link.style.display = "none";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+function canShareFiles(file: File) {
+  try {
+    return typeof navigator.share === "function" &&
+      typeof navigator.canShare === "function" &&
+      navigator.canShare({ files: [file] });
+  } catch {
+    return false;
+  }
 }
 
 /**
- * Shares product media as image/* instead of text/plain. The Shakh Android
- * wrapper uses a native ACTION_SEND image intent, while browsers use Web Share.
+ * Opens the operating system/browser share sheet. It never redirects users
+ * to TikTok or any other app. Android Shakh builds share image/* via the
+ * native bridge; other browsers use Web Share where available. If sharing is
+ * unavailable, it copies the exact post URL so the user can paste it anywhere.
  */
 export async function shareProductToTikTok(
-  input: TikTokProductShareInput,
-): Promise<TikTokProductShareResult> {
-  const shareText = [input.caption, input.url].filter(Boolean).join("\n");
+  input: ProductShareInput,
+): Promise<ProductShareResult> {
+  const shareText = input.caption.trim();
+  const imageUrl = input.imageUrl?.trim();
 
-  // The native Android wrapper must share an image MIME type. Its previous
-  // text/plain bridge caused TikTok to be filtered out of Xiaomi's share list.
-  if (input.imageUrl && typeof window !== "undefined" && window.ShakhNative?.shareImage) {
-    window.ShakhNative.shareImage(input.title, shareText, input.imageUrl);
+  // Native Android bridge shares the real image and caption+link in one chooser.
+  if (imageUrl && typeof window !== "undefined" && window.ShakhNative?.shareImage) {
+    window.ShakhNative.shareImage(input.title, [shareText, input.url].filter(Boolean).join("\n"), imageUrl);
     return "shared";
   }
 
-  const fileShareSupported = (() => {
-    try {
-      if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
-      const probe = new File(["shakh"], "shakh-share.jpg", { type: "image/jpeg" });
-      return navigator.canShare({ files: [probe] });
-    } catch {
-      return false;
-    }
-  })();
-
-  // Open the upload page during the click gesture on browsers that cannot
-  // share files, so popup blockers are less likely to suppress it.
-  const openedTikTokEarly = !fileShareSupported || !input.imageUrl;
-  if (openedTikTokEarly) {
-    window.open(TIKTOK_UPLOAD_URL, "_blank", "noopener,noreferrer");
+  // Fetch the photo for browsers that support sharing files.
+  let imageFile: File | null = null;
+  if (imageUrl) {
+    imageFile = await loadProductImage(imageUrl, input.title);
   }
 
-  const imageFile = input.imageUrl
-    ? await loadProductImage(input.imageUrl, input.title)
-    : null;
-
-  if (imageFile && fileShareSupported) {
+  // Prefer the full image+caption share when the browser supports file sharing.
+  if (imageFile && canShareFiles(imageFile)) {
     try {
       await navigator.share({
         files: [imageFile],
         title: input.title,
         text: shareText,
+        url: input.url,
+      });
+      return "shared";
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
+      // Fall back to a normal share sheet containing the post URL and caption.
+    }
+  }
+
+  // Text/URL sharing still opens the app chooser (WhatsApp, Facebook, etc.).
+  // This is also the Android WebView bridge fallback when no image is available.
+  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: input.title,
+        text: shareText,
+        url: input.url,
       });
       return "shared";
     } catch (error) {
@@ -136,12 +148,7 @@ export async function shareProductToTikTok(
     }
   }
 
-  await copyText(shareText);
-  if (imageFile) downloadImage(imageFile);
-
-  if (!openedTikTokEarly) {
-    window.open(TIKTOK_UPLOAD_URL, "_blank", "noopener,noreferrer");
-  }
-
-  return "prepared";
+  // No share sheet on this browser: give the user the product link to paste.
+  await copyText(input.url);
+  return "copied";
 }
