@@ -16,8 +16,13 @@ const TIKTOK_UPLOAD_URL = "https://www.tiktok.com/upload?lang=en";
 
 async function copyText(value: string) {
   if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(value);
-    return;
+    try {
+      await navigator.clipboard.writeText(value);
+      return;
+    } catch {
+      // Fall back to the selection-based copy path when browser permissions
+      // or an embedded WebView deny the asynchronous Clipboard API.
+    }
   }
 
   const field = document.createElement("textarea");
