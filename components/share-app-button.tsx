@@ -34,7 +34,7 @@ async function copyText(value: string) {
 }
 
 export default function ShareAppButton() {
-  const [status, setStatus] = useState<"idle" | "shared" | "copied" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "opened" | "ready" | "error">("idle");
 
   async function share() {
     const url = getPublicShareUrl();
@@ -48,24 +48,23 @@ export default function ShareAppButton() {
         url,
         imageUrl,
       });
-      if (result === "cancelled") return;
-      setStatus(result === "prepared" ? "copied" : "shared");
+      setStatus(result.imageDownloaded && result.linkCopied ? "ready" : "opened");
     } catch {
-      try { await copyText(url); setStatus("copied"); }
+      try { await copyText(url); setStatus("opened"); }
       catch { setStatus("error"); }
     }
   }
 
-  const label = status === "shared" ? "بەستەرەکە شێر کرا"
-    : status === "copied" ? "بەستەر کۆپی کرا"
-    : status === "error" ? "شێرکردن بەردەست نییە" : "شێرکردن";
+  const label = status === "ready" ? "TikTok ئامادەی پۆستە"
+    : status === "opened" ? "TikTok کرایەوە"
+    : status === "error" ? "ئامادەکردنی شێرکردن سەرکەوتوو نەبوو" : "شێرکردن";
 
   return (
     <div className="shakh-share-control" dir="rtl">
       <button type="button" onClick={() => void share()}
         aria-label="شێرکردنی بەستەری شاخ ستۆر" title="شێرکردنی شاخ ستۆر"
         className="inline-flex items-center gap-2 rounded-full border border-orange-300/70 bg-gradient-to-l from-[#ff9d13] via-[#ff7115] to-[#ef4b12] px-4 py-3 text-xs font-black text-white shadow-lg shadow-orange-300/40 transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47721]">
-        {status === "copied" || status === "shared" ? <Check size={17}/> : <Share2 size={17}/>}
+        {status === "ready" || status === "opened" ? <Check size={17}/> : <Share2 size={17}/>}
         <span>{label}</span>
       </button>
       <span className="sr-only" role="status" aria-live="polite">{label}</span>
