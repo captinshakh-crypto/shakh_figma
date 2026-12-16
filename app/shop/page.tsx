@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Eye, MapPin } from "lucide-react";
+import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Copy, Eye, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
-import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { copyProductLink, shareProductToTikTok } from "@/lib/share-to-tiktok";
 
 type ProductVariant = {
   id: string;
@@ -816,6 +816,15 @@ export default function ShopPage() {
     }
   }
 
+  async function copyProductPostLink(product: Product) {
+    try {
+      await copyProductLink(getShopShareUrl(product.id));
+      setMessage("لینکی هەمان پۆست کۆپی کرا؛ دەتوانیت لە هەر ئەپێک دایبنێیت.");
+    } catch {
+      setMessage("کۆپی کردنی لینک سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+    }
+  }
+
   async function shareAllProducts() {
     const url = getShopShareUrl();
     const caption = "هەموو " + products.length.toLocaleString("en-US") +
@@ -1273,11 +1282,20 @@ export default function ShopPage() {
                         type="button"
                         onClick={() => shareProduct(product)}
                         aria-label={`شێرکردنی ${product.title}`}
-                        title="ناردنی وێنە و زانیاری بۆ TikTok"
+                        title="پیشاندانی ئەپەکانی شێرکردن"
                         className="shakh-premium-product-card__toolbar-share"
                       >
                         <Share2 size={16}/>
                         <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void copyProductPostLink(product)}
+                        aria-label={`کۆپی کردنی لینکی ${product.title}`}
+                        title="کۆپی کردنی لینکی ئەم پۆستە"
+                        className="shakh-premium-product-card__toolbar-share"
+                      >
+                        <Copy size={15}/>
                       </button>
                       <span className="shakh-premium-product-card__toolbar-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
                         <Eye size={16}/>

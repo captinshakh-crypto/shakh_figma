@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Share2, Check } from "lucide-react";
-import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { Share2, Check, Copy } from "lucide-react";
+import { copyProductLink, shareProductToTikTok } from "@/lib/share-to-tiktok";
 
 function getPublicShareUrl() {
   const current = new URL(window.location.href);
@@ -49,10 +49,19 @@ export default function ShareAppButton() {
         imageUrl,
       });
       if (result === "cancelled") return;
-      setStatus(result === "prepared" ? "copied" : "shared");
+      setStatus(result === "copied" ? "copied" : "shared");
     } catch {
       try { await copyText(url); setStatus("copied"); }
       catch { setStatus("error"); }
+    }
+  }
+
+  async function copyAppLink() {
+    try {
+      await copyProductLink(getPublicShareUrl());
+      setStatus("copied");
+    } catch {
+      setStatus("error");
     }
   }
 
@@ -67,6 +76,12 @@ export default function ShareAppButton() {
         className="inline-flex items-center gap-2 rounded-full border border-orange-300/70 bg-gradient-to-l from-[#ff9d13] via-[#ff7115] to-[#ef4b12] px-4 py-3 text-xs font-black text-white shadow-lg shadow-orange-300/40 transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47721]">
         {status === "copied" || status === "shared" ? <Check size={17}/> : <Share2 size={17}/>}
         <span>{label}</span>
+      </button>
+      <button type="button" onClick={() => void copyAppLink()}
+        aria-label="کۆپی کردنی لینکی شاخ ستۆر" title="کۆپی کردنی لینک"
+        className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-3 text-xs font-black text-slate-700 shadow-sm transition hover:bg-slate-50">
+        {status === "copied" ? <Check size={17}/> : <Copy size={17}/>}
+        <span>کۆپی لینک</span>
       </button>
       <span className="sr-only" role="status" aria-live="polite">{label}</span>
     </div>
