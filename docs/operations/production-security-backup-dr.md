@@ -283,3 +283,24 @@ During this assessment:
 - No wallet, order, commission, or merchant business rule was changed.
 - The CI dependency-audit step was changed on this assessment branch to fail on reported vulnerabilities.
 - Remaining issues are documented rather than silently waived.
+
+
+## 9. Product-view counter integrity review (2026-12-16)
+
+The product-view flow was traced from the current branch source through its SQL definition:
+
+- The storefront implementation in `app/shop/page.tsx` defines `registerProductView(productId)`. The image-preview, product-title, and details buttons each call it when opening a product. The RPC request sends a one-element array: `p_product_ids: [productId]`.
+- The current RPC definition was introduced in `supabase/migrations/20261128110840_batch_product_view_updates.sql`. It is a `SECURITY DEFINER` function with an empty search path and is executable by both `anon` and `authenticated`. It increments `views_count` for any submitted UUID that matches an approved and available product.
+- The frontend call currently sends one product ID per interaction. The SQL function itself does not limit the input array length, enforce per-caller/IP rate limits, or prevent repeated calls. An unauthenticated client can call the Supabase RPC directly and inflate view counts, including in batches. This finding affects the integrity of the displayed engagement metric; the reviewed function does not write wallet, commission, or order data.
+- No counter semantics or database behavior were changed in this assessment. Client-side deduplication alone would not be a security boundary because callers can bypass the browser and invoke the public RPC directly.
+- Before release, decide whether view counts are merely informational or are used for ranking, promotion, rewards, or other business decisions. If integrity matters, prefer a server-side rate-limited ingestion path (with a deliberate anonymous-view identity strategy), then remove direct public execution only after storefront regression tests. Test one valid view, unavailable/unapproved products, burst requests, batch-size abuse, and repeated requests.
+
+## 10. Assessment Preview evidence and remaining verification (2026-12-16)
+
+- A Vercel Preview deployment was created for branch `security/production-readiness-2026-12-15`, exact commit `de63dbb683546dcf7e44a29875a3d8a4fa3258a1`.
+- Deployment ID: `dpl_5FTT78X1pQ9c7Pc8jvjgiXdA6oLA`; deployment URL: https://shakh-figma-j2nlvwu1i-sardar-walees-projects.vercel.app
+- Vercel reported the deployment `READY`. The build completed in 41 seconds and produced the Next.js routes, including `/opengraph-image`.
+- The Vercel build emitted the warning: `Found lockfile missing swc dependencies, run next locally to automatically patch`. The repository tree still has no tracked `package-lock.json`, `pnpm-lock.yaml`, or `yarn.lock`; CI and the Vercel build currently resolve dependencies without a committed lockfile. The strict CI workflow passed on the exact commit, but deterministic dependency resolution is still not achieved.
+- Direct HTTP verification of response headers and a non-empty OpenGraph PNG could not be completed with the available preview access path. The Preview deployment being `READY` and its build completing do not prove that runtime headers or the image response are correct. Keep those checks open until they can be executed against the deployed Preview using authorized access.
+- This is a Preview deployment only. No Production deployment, Production alias change, or Supabase database change was made.
+
