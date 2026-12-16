@@ -60,7 +60,6 @@ function FeaturedProductsRail() {
         url: url.toString(),
         imageUrl,
       });
-      if (result === "cancelled") return;
       setShareCounts((current) => ({
         ...current,
         [product.id]: (current[product.id] || 0) + 1,
