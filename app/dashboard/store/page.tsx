@@ -4,9 +4,9 @@ import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Enums } from "@/lib/supabase/database.types";
-import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, Video, ShoppingCart, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
+import { PackagePlus, Pencil, Trash2, Eye, EyeOff, X, Save, Store, ImagePlus, Camera, Share2, Copy, Video, ShoppingCart, Plus, LayoutDashboard, ClipboardList, MapPin, Wallet, Gift, Settings, Headset, TrendingUp, ChevronLeft } from "lucide-react";
 import ShakhBrand from "@/components/shakh-brand";
-import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { copyProductLink, shareProductToTikTok } from "@/lib/share-to-tiktok";
 import MerchantShopLocationControl from "@/components/merchant-shop-location-control";
 import ShakhStoreLocationControl from "@/components/shakh-store-location-control";
 
@@ -801,6 +801,17 @@ export default function StorePage() {
     }
   }
 
+  async function copyProductPostLink(product: Product) {
+    const url = new URL("https://www.daim-post.online/shop");
+    url.searchParams.set("product", product.id);
+    try {
+      await copyProductLink(url.toString());
+      setMessage("لینکی هەمان پۆست کۆپی کرا؛ دەتوانیت لە هەر ئەپێک دایبنێیت.");
+    } catch {
+      setMessage("کۆپی کردنی لینک سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+    }
+  }
+
   async function shareProductReward(product: Product) {
     if (product.referral_commission_iqd <= 0) {
       setMessage("ئەم کاڵایە خەڵاتی شێری نییە؛ بڕی خەڵات لە پۆستەکە سفرە.");
@@ -1377,8 +1388,11 @@ export default function StorePage() {
                               <Link href={`/shop?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control is-preview" aria-label={`پیشاندانی ${product.title} لە بازاڕ`} title="بینینی پۆست لە بازاڕ">
                                 <ShoppingCart size={17}/>
                               </Link>
-                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`} title="ناردنی وێنە و زانیاری بۆ TikTok">
+                              <button type="button" onClick={() => void shareProductLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`} title="پیشاندانی ئەپەکانی شێرکردن">
                                 <Share2 size={15}/><span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
+                              </button>
+                              <button type="button" onClick={() => void copyProductPostLink(product)} disabled={product.approval_status !== "approved" || !product.is_available || outOfStock} className="shakh-store-manage-toolbar-control" aria-label={`کۆپی کردنی لینکی ${product.title}`} title="کۆپی کردنی لینکی ئەم پۆستە">
+                                <Copy size={15}/>
                               </button>
                               {isAdmin && product.approval_status === "approved" && product.is_available && !outOfStock && <Link href={`/dashboard/admin/tiktok?product=${encodeURIComponent(product.id)}`} className="shakh-store-manage-toolbar-control" aria-label={`ئامادەکردنی پۆستی ${product.title} بۆ TikTok`} title="بڵاوکردنەوەی پۆستی تەواو لە TikTok">
                                 <Video size={15}/>
