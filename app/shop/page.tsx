@@ -748,49 +748,6 @@ export default function ShopPage() {
     return url.toString();
   }
 
-  async function copyShareUrl(url: string) {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(url);
-      return;
-    }
-    const field = document.createElement("textarea");
-    field.value = url;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
-    const copied = document.execCommand("copy");
-    field.remove();
-    if (!copied) throw new Error("Copy was not available");
-  }
-
-  async function shareUrl(
-    url: string,
-    title: string,
-    text: string,
-    successMessage: string,
-    onShared?: () => void,
-  ) {
-    try {
-      if (typeof navigator.share === "function") {
-        try {
-          await navigator.share({ title, text, url });
-          setMessage(successMessage);
-          onShared?.();
-          return;
-        } catch (error) {
-          if (error instanceof DOMException && error.name === "AbortError") return;
-        }
-      }
-      await copyShareUrl(url);
-      setMessage("بەستەری شێرکردن کۆپی کرا؛ دەتوانیت لە هەر سۆشیال میدیایەک دایبنێیت.");
-      onShared?.();
-    } catch {
-      setMessage("شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
-    }
-  }
-
   async function shareProduct(product: Product) {
     const url = getShopShareUrl(product.id);
     const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") +
