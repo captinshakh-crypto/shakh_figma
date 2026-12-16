@@ -7,10 +7,10 @@ import {
   ArrowLeft, Beef, Carrot, ChevronLeft, Clock3, Gift, LayoutDashboard,
   PackageCheck, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
   UserRound, WalletCards, Sparkles, ShoppingBasket, Search, MapPin, Eye,
-  Share2, ShoppingCart,
+  Share2, Copy, ShoppingCart,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { copyShareLink, shareProductToTikTok } from "@/lib/share-to-tiktok";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
 import ShakhBrand from "@/components/shakh-brand";
 import { NotificationsHeaderBell } from "@/components/notifications-center";
@@ -60,13 +60,24 @@ function FeaturedProductsRail() {
         url: url.toString(),
         imageUrl,
       });
-      if (result === "cancelled") return;
-      setShareCounts((current) => ({
-        ...current,
-        [product.id]: (current[product.id] || 0) + 1,
-      }));
+      if (result === "shared") {
+        setShareCounts((current) => ({
+          ...current,
+          [product.id]: (current[product.id] || 0) + 1,
+        }));
+      }
     } catch {
-      // Keep the page usable if the browser blocks sharing or downloading.
+      // Keep the page usable if the browser blocks sharing.
+    }
+  }
+
+  async function copyFeaturedProductLink(product: FeaturedProduct) {
+    const url = new URL("/shop", window.location.origin);
+    url.searchParams.set("product", product.id);
+    try {
+      await copyShareLink(url.toString());
+    } catch {
+      // Keep the page usable if clipboard access is unavailable.
     }
   }
 
@@ -145,10 +156,13 @@ function FeaturedProductsRail() {
                       onClick={() => void shareFeaturedProduct(product)}
                       className="shakh-home-featured-toolbar-control"
                       aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`}
-                      title="ناردنی وێنە و زانیاری بۆ TikTok"
+                      title="شێرکردن لەگەڵ ئەپەکانی تر"
                     >
                       <Share2 size={15}/>
                       <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
+                    </button>
+                    <button type="button" onClick={() => void copyFeaturedProductLink(product)} className="shakh-home-featured-toolbar-control" aria-label={`کۆپیکردنی لینکی ${product.title}`} title="کۆپی کردنی لینکی پۆست">
+                      <Copy size={15}/>
                     </button>
                     <span className="shakh-home-featured-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
                       <Eye size={15}/>
