@@ -7,10 +7,10 @@ import {
   ArrowLeft, Beef, Carrot, ChevronLeft, Clock3, Gift, LayoutDashboard,
   PackageCheck, ShieldCheck, ShoppingBag, Store, Truck, Utensils,
   UserRound, WalletCards, Sparkles, ShoppingBasket, Search, MapPin, Eye,
-  Share2, ShoppingCart,
+  Share2, Copy, Check, ShoppingCart,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { copyProductLink, shareProductToTikTok } from "@/lib/share-to-tiktok";
 import HeroAdvertisementBanner from "@/components/hero-advertisement";
 import ShakhBrand from "@/components/shakh-brand";
 import { NotificationsHeaderBell } from "@/components/notifications-center";
@@ -46,6 +46,7 @@ function FeaturedProductsRail() {
   const [products, setProducts] = useState<FeaturedProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [shareCounts, setShareCounts] = useState<Record<string, number>>({});
+  const [copiedProductId, setCopiedProductId] = useState<string | null>(null);
 
   async function shareFeaturedProduct(product: FeaturedProduct) {
     const url = new URL("/shop", window.location.origin);
@@ -67,6 +68,17 @@ function FeaturedProductsRail() {
       }));
     } catch {
       // Keep the page usable if the browser blocks sharing or downloading.
+    }
+  }
+
+  async function copyFeaturedProductLink(product: FeaturedProduct) {
+    const url = new URL("/shop", window.location.origin);
+    url.searchParams.set("product", product.id);
+    try {
+      await copyProductLink(url.toString());
+      setCopiedProductId(product.id);
+    } catch {
+      setCopiedProductId(null);
     }
   }
 
@@ -145,10 +157,19 @@ function FeaturedProductsRail() {
                       onClick={() => void shareFeaturedProduct(product)}
                       className="shakh-home-featured-toolbar-control"
                       aria-label={`شێرکردنی ${product.title}; ژمارە: ${Number(shareCounts[product.id] || 0)}`}
-                      title="ناردنی وێنە و زانیاری بۆ TikTok"
+                      title="پیشاندانی ئەپەکانی شێرکردن"
                     >
                       <Share2 size={15}/>
                       <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void copyFeaturedProductLink(product)}
+                      className="shakh-home-featured-toolbar-control"
+                      aria-label={`کۆپی کردنی لینکی ${product.title}`}
+                      title="کۆپی کردنی لینکی ئەم پۆستە"
+                    >
+                      {copiedProductId === product.id ? <Check size={15}/> : <Copy size={15}/>}
                     </button>
                     <span className="shakh-home-featured-toolbar-control is-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
                       <Eye size={15}/>
