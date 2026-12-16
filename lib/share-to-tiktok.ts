@@ -7,22 +7,22 @@ type TikTokProductShareInput = {
   imageUrl?: string | null;
 };
 
-export type TikTokProductShareResult = "shared" | "prepared" | "cancelled";
-
-declare global {
-  interface Window {
-    ShakhNative?: {
-      shareImage?: (title: string, text: string, imageUrl: string) => void;
-    };
-  }
-}
+export type TikTokProductShareResult = {
+  imageDownloaded: boolean;
+  linkCopied: boolean;
+};
 
 const TIKTOK_UPLOAD_URL = "https://www.tiktok.com/upload?lang=en";
 
 async function copyText(value: string) {
   if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(value);
-    return;
+    try {
+      await navigator.clipboard.writeText(value);
+      return;
+    } catch {
+      // Fall back to the selection-based copy path when browser permissions
+      // or an embedded WebView deny the asynchronous Clipboard API.
+    }
   }
 
   const field = document.createElement("textarea");
@@ -87,61 +87,60 @@ function downloadImage(file: File) {
 }
 
 /**
- * Shares product media as image/* instead of text/plain. The Shakh Android
- * wrapper uses a native ACTION_SEND image intent, while browsers use Web Share.
+ * Opens TikTok's upload page directly. It deliberately does not use the Web
+ * Share API or the Android ACTION_SEND bridge, because both display a chooser
+ * containing multiple social apps. The image is downloaded and the caption
+ * plus product URL are copied for the user to add in TikTok's composer.
  */
+function openTikTokUploadPage(): boolean {
+  try {
+    // Open a blank tab synchronously during the button gesture so popup
+    // blockers allow it; then navigate that tab straight to TikTok Upload.
+    const uploadTab = window.open("about:blank", "_blank");
+    if (!uploadTab) return false;
+
+    try {
+      uploadTab.opener = null;
+    } catch {
+      // Some embedded browsers do not expose the opener property.
+    }
+    uploadTab.location.replace(TIKTOK_UPLOAD_URL);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function shareProductToTikTok(
   input: TikTokProductShareInput,
 ): Promise<TikTokProductShareResult> {
   const shareText = [input.caption, input.url].filter(Boolean).join("\n");
 
-  // The native Android wrapper must share an image MIME type. Its previous
-  // text/plain bridge caused TikTok to be filtered out of Xiaomi's share list.
-  if (input.imageUrl && typeof window !== "undefined" && window.ShakhNative?.shareImage) {
-    window.ShakhNative.shareImage(input.title, shareText, input.imageUrl);
-    return "shared";
-  }
+  // Must happen before the first await so mobile browsers treat it as a
+  // user-initiated navigation and do not show the operating-system share sheet.
+  const openedInNewTab = openTikTokUploadPage();
 
-  const fileShareSupported = (() => {
-    try {
-      if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
-      const probe = new File(["shakh"], "shakh-share.jpg", { type: "image/jpeg" });
-      return navigator.canShare({ files: [probe] });
-    } catch {
-      return false;
-    }
-  })();
-
-  // Open the upload page during the click gesture on browsers that cannot
-  // share files, so popup blockers are less likely to suppress it.
-  const openedTikTokEarly = !fileShareSupported || !input.imageUrl;
-  if (openedTikTokEarly) {
-    window.open(TIKTOK_UPLOAD_URL, "_blank", "noopener,noreferrer");
-  }
+  // Start copying immediately while the click's user activation is still fresh.
+  const copyPromise = copyText(shareText).then(
+    () => true,
+    () => false,
+  );
 
   const imageFile = input.imageUrl
     ? await loadProductImage(input.imageUrl, input.title)
     : null;
 
-  if (imageFile && fileShareSupported) {
-    try {
-      await navigator.share({
-        files: [imageFile],
-        title: input.title,
-        text: shareText,
-      });
-      return "shared";
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
-    }
-  }
-
-  await copyText(shareText);
   if (imageFile) downloadImage(imageFile);
+  const linkCopied = await copyPromise;
 
-  if (!openedTikTokEarly) {
-    window.open(TIKTOK_UPLOAD_URL, "_blank", "noopener,noreferrer");
+  // If the browser blocked a new tab (common in some embedded WebViews),
+  // navigate the current tab to TikTok instead of falling back to a share chooser.
+  if (!openedInNewTab) {
+    window.location.assign(TIKTOK_UPLOAD_URL);
   }
 
-  return "prepared";
+  return {
+    imageDownloaded: Boolean(imageFile),
+    linkCopied,
+  };
 }

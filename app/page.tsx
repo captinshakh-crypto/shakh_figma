@@ -54,13 +54,12 @@ function FeaturedProductsRail() {
       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
       : null;
     try {
-      const result = await shareProductToTikTok({
+      await shareProductToTikTok({
         title: product.title + " | SHAKH",
         caption: product.title + " لە بازاڕی شاخ ببینە.",
         url: url.toString(),
         imageUrl,
       });
-      if (result === "cancelled") return;
       setShareCounts((current) => ({
         ...current,
         [product.id]: (current[product.id] || 0) + 1,

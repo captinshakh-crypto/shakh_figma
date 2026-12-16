@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Eye, Share2, ShoppingCart, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { shareProductToTikTok } from "@/lib/share-to-tiktok";
 type Product={id:string;merchant_id:string|null;is_shakh_store:boolean;cost_price_iqd:number|null;title:string;description:string|null;price_iqd:number;merchant_commission_per_unit_iqd:number;referral_commission_iqd:number;category_key:string;image_path:string|null;is_available:boolean;approval_status:string;rejection_reason:string|null;created_at:string;views_count:number};
 type Merchant={id:string;business_name:string;address:string|null};
 export default function AdminMerchantPostsPage(){
@@ -47,28 +48,26 @@ export default function AdminMerchantPostsPage(){
   }
  }
  async function shareProduct(p:Product){
-  const url=new URL("/shop",window.location.origin);
-  url.searchParams.set("product",p.id);
-  const shareUrl=url.toString();
-  try{
-   if(typeof navigator.share==="function"){
-    try{
-     await navigator.share({title:p.title+" | SHAKH",text:p.title+" لە بازاڕی شاخ",url:shareUrl});
-     setShareCounts(old=>({...old,[p.id]:(old[p.id]||0)+1}));
-     return;
-    }
-    catch(error){if(error instanceof DOMException&&error.name==="AbortError")return;}
-   }
-   if(navigator.clipboard?.writeText){
-    await navigator.clipboard.writeText(shareUrl);
+   const url=new URL("/shop",window.location.origin);
+   url.searchParams.set("product",p.id);
+   const shareUrl=url.toString();
+   const imageUrl=p.image_path
+    ? createClient().storage.from("product-images").getPublicUrl(p.image_path).data.publicUrl
+    : null;
+   try{
+    const result=await shareProductToTikTok({
+     title:p.title+" | SHAKH STORE",
+     caption:p.title+" لە بازاڕی شاخ",
+     url:shareUrl,
+     imageUrl,
+    });
     setShareCounts(old=>({...old,[p.id]:(old[p.id]||0)+1}));
-    setError("لینکی پۆست کۆپی کرا.");
-    return;
-   }
-   setError("لینکی پۆست: "+shareUrl);
-  }catch{setError("شێرکردنی پۆست سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");}
- }
- const filtered=products.filter(p=>(filter==="all"||p.approval_status===filter)&&(p.title+" "+(p.description||"")+" "+(p.is_shakh_store?"SHAKH STORE شاخ ستۆر ":"")+(merchants[p.merchant_id||""]||"")).toLowerCase().includes(search.toLowerCase()));
+    setError(result.imageDownloaded&&result.linkCopied
+     ? "TikTok کرایەوە؛ وێنەکە داگیرا و بەستەر و دەقەکە کۆپی کران."
+     : "TikTok کرایەوە؛ بەستەرەکە ئامادەیە، ئەگەر وێنەکە داگیرانەوە نەکرا لە ئامێرەکەت هەڵیبژێرە.");
+   }catch{setError("کردنەوەی TikTok سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");}
+  }
+  const filtered=products.filter(p=>(filter==="all"||p.approval_status===filter)&&(p.title+" "+(p.description||"")+" "+(p.is_shakh_store?"SHAKH STORE شاخ ستۆر ":"")+(merchants[p.merchant_id||""]||"")).toLowerCase().includes(search.toLowerCase()));
  const counts={pending:products.filter(p=>p.approval_status==="pending").length,approved:products.filter(p=>p.approval_status==="approved").length,rejected:products.filter(p=>p.approval_status==="rejected").length};
  return <main className="shakh-route-admin-products min-h-screen px-4 py-8"><div className="mx-auto max-w-6xl"><Link href="/dashboard/admin" className="font-bold text-shakh-blue">← داشبۆردی سوپەر ئەدمین</Link><header className="mt-6"><h1 className="text-3xl font-black">بەڕێوەبردن و ڕەتکردنەوەی هەموو پۆستەکان</h1><p className="mt-2 text-sm text-slate-500">هەموو پۆستەکانی شاخ ستۆر و دوکانە هاوبەشەکان لێرە کۆکراونەتەوە. سوپەر ئەدمین دەتوانێت پۆستی پەسەندکراو ڕەت بکاتەوە و پۆستی ڕەتکراو دووبارە پەسەند بکات. کۆمسیۆنی دوکان و خەڵاتی شێر جیاوازن.</p></header>
  {error&&<p className="mt-4 rounded-xl bg-red-50 p-4 text-red-700">{error}</p>}

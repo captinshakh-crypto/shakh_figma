@@ -791,10 +791,11 @@ export default function StorePage() {
         url: url.toString(),
         imageUrl,
       });
-      if (result === "cancelled") return;
-      setMessage(result === "shared"
-        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
-        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+      setMessage(
+        "لاپەڕەی پۆستکردنی TikTok کرایەوە؛ " +
+        (result.imageDownloaded ? "وێنەکە داگیرا. " : "وێنەکە بە ئۆتۆماتیکی داگیرانەوە نەکرا. ") +
+        (result.linkCopied ? "ناونیشان و بەستەرەکە کۆپی کران؛ لە TikTok دایانبنێ." : "کۆپیکردنی دەق سەرکەوتوو نەبوو.")
+      );
       setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
       setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
@@ -851,23 +852,22 @@ export default function StorePage() {
       url.searchParams.set("product", product.id);
       const shareUrl = url.toString();
       const shareText = `ئەم کاڵایە لە شاخ ستۆر ببینە: ${product.title}. ئەگەر بە لینکەکەم داواکاری بکەیت و گەیاندن تەواو بێت، خەڵاتی شێر بۆ من تۆمار دەکرێت.`;
-
-      if (typeof navigator.share === "function") {
-        try {
-          await navigator.share({ title: "SHAKH STORE | شاخ ستۆر", text: shareText, url: shareUrl });
-          setMessage("لینکی تایبەتی ئەم پۆستە شێر کرا. خەڵات دوای گەیاندنی داواکاریی کڕیار بۆ جزدان زیاد دەبێت.");
-          return;
-        } catch (error) {
-          if (error instanceof DOMException && error.name === "AbortError") return;
-        }
-      }
-
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        setMessage("لینکی تایبەتی ئەم پۆستە کۆپی کرا. بۆ کڕیاری تر بینێرە؛ خەڵات دوای گەیاندن بۆ جزدان زیاد دەبێت.");
-      } catch {
-        setMessage("لینکی تایبەتی ئەم پۆستە: " + shareUrl);
-      }
+      const imageUrl = product.image_path
+        ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
+        : null;
+      const result = await shareProductToTikTok({
+        title: product.title + " | SHAKH STORE",
+        caption: shareText,
+        url: shareUrl,
+        imageUrl,
+      });
+      setMessage(
+        "لاپەڕەی پۆستکردنی TikTok کرایەوە؛ " +
+        (result.imageDownloaded ? "وێنەکە داگیرا. " : "وێنەکە بە ئۆتۆماتیکی داگیرانەوە نەکرا. ") +
+        (result.linkCopied
+          ? "لینکی خەڵات و دەقەکە کۆپی کران. خەڵات دوای گەیاندنی داواکاریی کڕیار بۆ جزدان زیاد دەبێت."
+          : "کۆپیکردنی دەق سەرکەوتوو نەبوو؛ خەڵاتی شێر دوای گەیاندنی داواکاری تۆمار دەبێت.")
+      );
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "دروستکردنی لینکی شێرکردنی پۆست سەرکەوتوو نەبوو.");
     } finally {

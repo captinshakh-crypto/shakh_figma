@@ -748,49 +748,6 @@ export default function ShopPage() {
     return url.toString();
   }
 
-  async function copyShareUrl(url: string) {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(url);
-      return;
-    }
-    const field = document.createElement("textarea");
-    field.value = url;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
-    const copied = document.execCommand("copy");
-    field.remove();
-    if (!copied) throw new Error("Copy was not available");
-  }
-
-  async function shareUrl(
-    url: string,
-    title: string,
-    text: string,
-    successMessage: string,
-    onShared?: () => void,
-  ) {
-    try {
-      if (typeof navigator.share === "function") {
-        try {
-          await navigator.share({ title, text, url });
-          setMessage(successMessage);
-          onShared?.();
-          return;
-        } catch (error) {
-          if (error instanceof DOMException && error.name === "AbortError") return;
-        }
-      }
-      await copyShareUrl(url);
-      setMessage("بەستەری شێرکردن کۆپی کرا؛ دەتوانیت لە هەر سۆشیال میدیایەک دایبنێیت.");
-      onShared?.();
-    } catch {
-      setMessage("شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
-    }
-  }
-
   async function shareProduct(product: Product) {
     const url = getShopShareUrl(product.id);
     const caption = product.title + " — " + product.price_iqd.toLocaleString("en-US") +
@@ -806,10 +763,11 @@ export default function ShopPage() {
         url,
         imageUrl,
       });
-      if (result === "cancelled") return;
-      setMessage(result === "shared"
-        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
-        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+      setMessage(
+        "لاپەڕەی پۆستکردنی TikTok کرایەوە؛ " +
+        (result.imageDownloaded ? "وێنەکە داگیرا. " : "وێنەکە بە ئۆتۆماتیکی داگیرانەوە نەکرا. ") +
+        (result.linkCopied ? "ناونیشان و بەستەرەکە کۆپی کران؛ لە TikTok دایانبنێ." : "کۆپیکردنی دەق سەرکەوتوو نەبوو؛ لە شاخ دووبارە هەوڵ بدە.")
+      );
       setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
       setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
@@ -828,10 +786,11 @@ export default function ShopPage() {
         url,
         imageUrl,
       });
-      if (result === "cancelled") return;
-      setMessage(result === "shared"
-        ? "وێنەی شاخ و بەستەری بازاڕ ئامادەی شێرکردنە؛ TikTok هەڵبژێرە."
-        : "وێنەی شاخ داگیرا و بەستەرەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+      setMessage(
+        "لاپەڕەی پۆستکردنی TikTok کرایەوە؛ " +
+        (result.imageDownloaded ? "وێنەی شاخ داگیرا. " : "وێنەی شاخ بە ئۆتۆماتیکی داگیرانەوە نەکرا. ") +
+        (result.linkCopied ? "بەستەر و دەقەکە کۆپی کران؛ لە TikTok دایانبنێ." : "کۆپیکردنی دەق سەرکەوتوو نەبوو.")
+      );
     } catch {
       setMessage("ئامادەکردنی وێنەی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
     }
