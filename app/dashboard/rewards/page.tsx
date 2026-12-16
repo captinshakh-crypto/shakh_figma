@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { shareProductToTikTok } from "@/lib/share-to-tiktok";
 import { Check, Copy, Gift, Share2, Wallet } from "lucide-react";
 
 type Campaign = {
@@ -101,7 +102,7 @@ export default function RewardsPage() {
         is_active: true,
       });
       if (error) throw error;
-      setMessage("لینکی تایبەتت دروست کرا. ئێستا دەتوانیت لە TikTok و سۆشیال میدیا بڵاوی بکەیتەوە.");
+      setMessage("لینکی تایبەتت دروست کرا. ئێستا دەتوانیت ڕاستەوخۆ لە TikTok بڵاوی بکەیتەوە.");
       setTitle("لینکی شێر و خەڵاتی من");
       setDescription("");
       await load();
@@ -116,7 +117,7 @@ export default function RewardsPage() {
     const url = shareUrl(id);
     try {
       await navigator.clipboard.writeText(url);
-      setMessage("لینکی شێر و خەڵات کۆپی کرا؛ لە TikTok، Instagram یان هەر سۆشیال میدیایەک دایبنێ.");
+      setMessage("لینکی شێر و خەڵات کۆپی کرا؛ لە TikTok دایبنێ.");
     } catch {
       setMessage(url);
     }
@@ -124,21 +125,18 @@ export default function RewardsPage() {
 
   async function shareLink(id: string, campaignTitle: string) {
     const url = shareUrl(id);
-    const payload = {
-      title: "SHAKH STORE | شاخ ستۆر",
-      text: "ئەم لینکە بکەرەوە، کاڵاکانی شاخ ستۆر ببینە و بە لینکەکەم کڕین بکە؛ منیش خەڵاتی شێر و خەڵات وەردەگرم: " + campaignTitle,
-      url,
-    };
+    const caption = "ئەم لینکە بکەرەوە، کاڵاکانی شاخ ستۆر ببینە و بە لینکەکەم کڕین بکە؛ منیش خەڵاتی شێر و خەڵات وەردەگرم: " + campaignTitle;
     try {
-      if (typeof navigator.share === "function") {
-        await navigator.share(payload);
-        setMessage("لینکەکە بۆ هاوبەشکردن ئامادە کرا.");
-      } else {
-        await copyLink(id);
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      await copyLink(id);
+      const result = await shareProductToTikTok({
+        title: "SHAKH STORE | شاخ ستۆر",
+        caption,
+        url,
+      });
+      setMessage(result.linkCopied
+        ? "لاپەڕەی پۆستکردنی TikTok کرایەوە؛ لینکی خەڵات و دەقەکە کۆپی کران. لە TikTok دایانبنێ."
+        : "لاپەڕەی TikTok کرایەوە، بەڵام کۆپیکردنی دەق سەرکەوتوو نەبوو.");
+    } catch {
+      setMessage("کردنەوەی TikTok سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
     }
   }
 
