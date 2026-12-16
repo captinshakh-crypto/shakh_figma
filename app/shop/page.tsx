@@ -806,10 +806,11 @@ export default function ShopPage() {
         url,
         imageUrl,
       });
-      if (result === "cancelled") return;
-      setMessage(result === "shared"
-        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
-        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+      setMessage(
+        "لاپەڕەی پۆستکردنی TikTok کرایەوە؛ " +
+        (result.imageDownloaded ? "وێنەکە داگیرا. " : "وێنەکە بە ئۆتۆماتیکی داگیرانەوە نەکرا. ") +
+        (result.linkCopied ? "ناونیشان و بەستەرەکە کۆپی کران؛ لە TikTok دایانبنێ." : "کۆپیکردنی دەق سەرکەوتوو نەبوو؛ لە شاخ دووبارە هەوڵ بدە.")
+      );
       setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
     } catch {
       setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
@@ -828,10 +829,11 @@ export default function ShopPage() {
         url,
         imageUrl,
       });
-      if (result === "cancelled") return;
-      setMessage(result === "shared"
-        ? "وێنەی شاخ و بەستەری بازاڕ ئامادەی شێرکردنە؛ TikTok هەڵبژێرە."
-        : "وێنەی شاخ داگیرا و بەستەرەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
+      setMessage(
+        "لاپەڕەی پۆستکردنی TikTok کرایەوە؛ " +
+        (result.imageDownloaded ? "وێنەی شاخ داگیرا. " : "وێنەی شاخ بە ئۆتۆماتیکی داگیرانەوە نەکرا. ") +
+        (result.linkCopied ? "بەستەر و دەقەکە کۆپی کران؛ لە TikTok دایانبنێ." : "کۆپیکردنی دەق سەرکەوتوو نەبوو.")
+      );
     } catch {
       setMessage("ئامادەکردنی وێنەی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
     }
