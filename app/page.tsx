@@ -54,7 +54,7 @@ function FeaturedProductsRail() {
       ? createClient().storage.from("product-images").getPublicUrl(product.image_path).data.publicUrl
       : null;
     try {
-      const result = await shareProductToTikTok({
+      await shareProductToTikTok({
         title: product.title + " | SHAKH",
         caption: product.title + " لە بازاڕی شاخ ببینە.",
         url: url.toString(),
