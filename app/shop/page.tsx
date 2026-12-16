@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Eye, MapPin } from "lucide-react";
+import { ArrowLeft, ShoppingCart, ShoppingBasket, Store, Search, Package, SlidersHorizontal, Share2, Copy, Eye, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import ShakhBrand from "@/components/shakh-brand";
 import { Headset } from "lucide-react";
-import { shareProductToTikTok } from "@/lib/share-to-tiktok";
+import { copyShareLink, shareProductToTikTok } from "@/lib/share-to-tiktok";
 
 type ProductVariant = {
   id: string;
@@ -808,11 +808,22 @@ export default function ShopPage() {
       });
       if (result === "cancelled") return;
       setMessage(result === "shared"
-        ? "وێنە و زانیارییەکە نێردرا بۆ پەنجەرەی شێرکردن؛ TikTok هەڵبژێرە."
-        : "وێنەکە داگرت و ناونیشان و لینکەکە کۆپی کرا؛ لە TikTok بڵاوی بکەرەوە.");
-      setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
+        ? "پەنجەرەی شێرکردن کرایەوە؛ ئەپی دڵخوازت هەڵبژێرە."
+        : "پەنجەرەی شێرکردن بەردەست نەبوو؛ لینکی پۆستەکە کۆپی کرا.");
+      if (result === "shared") {
+        setShareCounts((current) => ({ ...current, [product.id]: (current[product.id] || 0) + 1 }));
+      }
     } catch {
-      setMessage("ئامادەکردنی شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+      setMessage("شێرکردن سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
+    }
+  }
+
+  async function copyProductLink(product: Product) {
+    try {
+      await copyShareLink(getShopShareUrl(product.id));
+      setMessage("لینکی پۆستی «" + product.title + "» کۆپی کرا.");
+    } catch {
+      setMessage("کۆپیکردنی لینک سەرکەوتوو نەبوو؛ تکایە دووبارە هەوڵ بدە.");
     }
   }
 
@@ -1273,11 +1284,14 @@ export default function ShopPage() {
                         type="button"
                         onClick={() => shareProduct(product)}
                         aria-label={`شێرکردنی ${product.title}`}
-                        title="ناردنی وێنە و زانیاری بۆ TikTok"
+                        title="شێرکردن لەگەڵ ئەپەکانی تر"
                         className="shakh-premium-product-card__toolbar-share"
                       >
                         <Share2 size={16}/>
                         <span>{Number(shareCounts[product.id] || 0).toLocaleString("en-US")}</span>
+                      </button>
+                      <button type="button" onClick={() => void copyProductLink(product)} aria-label={`کۆپیکردنی لینکی ${product.title}`} title="کۆپی کردنی لینکی پۆست" className="shakh-premium-product-card__toolbar-share">
+                        <Copy size={16}/>
                       </button>
                       <span className="shakh-premium-product-card__toolbar-views" aria-label={`${Number(product.views_count || 0).toLocaleString("en-US")} بینین`}>
                         <Eye size={16}/>
