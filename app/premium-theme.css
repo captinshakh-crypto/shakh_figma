@@ -5764,3 +5764,32 @@ body.shakh-premium:has(.shakh-product-detail-backdrop) {
     min-height: 50px !important;
   }
 }
+
+
+/* Mobile safe-area correction:
+   reserve the Android/iOS status-bar area above the dashboard header,
+   and extend the mobile navigation background to the physical screen edge. */
+@media (max-width: 767px) {
+  body.shakh-premium .shakh-dashboard-mobilebar {
+    padding-top: max(8px, env(safe-area-inset-top, 0px)) !important;
+  }
+
+  body.shakh-premium .shakh-mobile-nav {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 6px 7px max(6px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Installed PWAs can draw edge-to-edge beneath the operating-system status bar.
+   Add a 24px minimum on Android, while respecting larger iOS notch insets. */
+@media (max-width: 767px) and (display-mode: standalone),
+       (max-width: 767px) and (display-mode: fullscreen) {
+  body.shakh-premium .shakh-dashboard-mobilebar {
+    min-height: calc(65px + max(24px, env(safe-area-inset-top, 0px))) !important;
+    padding-top: max(24px, env(safe-area-inset-top, 0px)) !important;
+  }
+}

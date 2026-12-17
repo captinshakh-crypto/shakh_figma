@@ -62,6 +62,7 @@ export const viewport: Viewport = {
   themeColor: "#F47721",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 const structuredData = {
